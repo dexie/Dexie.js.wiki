@@ -1,2 +1,5 @@
 ## [Dexie](Dexie)
-
+[version()](Dexie.version)
+[open()](Dexie.open)
+[close()](Dexie.close)
+[delete()](Dexie.delete)
