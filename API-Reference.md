@@ -1,11 +1,11 @@
 ### All Classes
 #### [Dexie](Dexie)
 #### [Transaction](Transaction)
-#### [WriteableTransaction](WriteableTransaction) (extends [Transaction](Transaction))
+#### [WriteableTransaction](WriteableTransaction)
 #### [Table](Table)
-#### [WriteableTable](WriteableTable) (extends [Table](Table))
+#### [WriteableTable](WriteableTable)
 #### [Collection](Collection)
-#### [WriteableCollection](WriteableCollection) (extends [Collection](Collection))
+#### [WriteableCollection](WriteableCollection)
 
 ### All Methods
 
