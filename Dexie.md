@@ -1,6 +1,6 @@
 ### Syntax
 
-`var db = new Dexie("MyDatabase");`
+`var db = new Dexie(dbName);`
 
 ### Return Value
 
