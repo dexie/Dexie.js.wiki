@@ -30,13 +30,17 @@
         console.log("Found young friend: " + JSON.stringify(friend));
     });
 #####
-    db.friends.where("name").equalsIgnoreCase("Josephine").each(function(friend) {
+    db.friends.where("name").equalsIgnoreCase("josephine").each(function(friend) {
         console.log("Found Josephine: " + JSON.stringify(friend));
+    });
+#####
+    db.friends.where("name").equalsAnyOf(["Josephine", "Ylva"]).each(function(friend) {
+        console.log("Found: " + JSON.stringify(friend));
     });
 
 Full list of query methods: [WhereClause](WhereClause)
 
-Full list of collection methods for readonly operations: [Collection](Collection)
+Additional query options: [Collection methods](WriteableCollection)
 
 #### Working With Transactions
 
