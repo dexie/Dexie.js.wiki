@@ -42,14 +42,14 @@ Full list of query methods: [WhereClause](WhereClause)
 
 Additional query options: [Collection methods](WriteableCollection)
 
-#### Error handling
+#### Simplified and Robust Exception Handling
 In the native indexedDB api, you need to do both try..catch AND req.onerror = .... In contrary with Dexie, you never need to do try..catch! There are methods that may throw, but only if method is used in a wrong way , which of course should be handled by correcting your code, not catching the error!
 
 You must remember these three things:
 
 1. __Always call db.error(fn)__ to catch errors occurring during db.open()
 2. __Always call transaction.error(fn)__ to catch any error occurring during a transaction
-3. In case you dont work with a transaction, __call .catch()__ wherever a Promise is returned.
+3. If not using transaction, __always call .catch()__ on returned Promises.
 
 #### Working With Transactions
 Whenever you want to do more than a single operation, you simplify your code by using transactions. To start a transactions, write:
