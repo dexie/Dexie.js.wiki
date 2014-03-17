@@ -15,7 +15,7 @@
         // In case database needs to be created, populate it with ground data:
         transaction.friends.add({name: "Josephine", age: 21, isCloseFriend: true});
     });
-    db.open(); // At this point, database interaction is started. All lines below are queued until database is successfully opened.
+    db.open(); // At this point, the interaction with indexedDB starts happening. All lines below are queued until database is successfully opened.
     db.friends.where("isCloseFriend").equals(true).each(function(friend) {
         console.log("Found close friend: " + JSON.stringify(friend));
     }).then(function(){
