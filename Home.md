@@ -1,4 +1,6 @@
-Dexie.js is a dabase
+# Dexie.js
+
+Dexie.js is a database for the browser.
 
 #### API Reference
 [API Reference and tutorials](API Reference)
