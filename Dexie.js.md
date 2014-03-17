@@ -1,3 +1,5 @@
+- an indexedDB wrapper you can rely on
+
 [Tutorial](Tutorial)
 
 [API Reference](API Reference)
