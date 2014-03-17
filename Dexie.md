@@ -17,7 +17,7 @@
     });
     db.open(); // At this point, the interaction with indexedDB starts happening.
 
-    // Any lines below are queued until db.open() succeeds.
+    // Now you can directly start interacting with the database. Don't worry waiting for db.ready().
     db.friends.where("isCloseFriend").equals(true).each(function(friend) {
         console.log("Found close friend: " + JSON.stringify(friend));
     }).then(function(){
