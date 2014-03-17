@@ -43,13 +43,13 @@ Full list of query methods: [WhereClause](WhereClause)
 Additional query options: [Collection methods](WriteableCollection)
 
 #### Exception Handling Robustness
-In the native indexedDB api, you need to do both try..catch AND req.onerror on each and ever request in order to make sure that you react on any error that could occur. With Dexie, in contrary to indexedDB, you will never need to do try..catch since all errors are fired as Promise/A+ error events. There are however methods that may throw Errors, but only if method is used in a faulty manner, which of course should be handled by correcting your code, not catching the error!
+In the native indexedDB api, you need to do both try..catch AND req.onerror on each and every request if you want to make sure that you react on any error that could occur. With Dexie, in contrary to indexedDB, there is one single way to catch exceptions. You will never need to do try..catch since all errors are fired as Promise/A+ error events. There are however methods that may throw Errors, but only if method is used in a faulty manner, which of course should be handled by correcting your code, not catching the error!
 
-Just remember these three things:
+To gain robust error handling, just remember these three things:
 
 1. __Always call db.error(fn)__ to catch errors occurring during db.open()
-2. __Always call transaction.error(fn)__ to catch any error occurring during a transaction
-3. If not using transaction, __always call .catch()__ on returned Promises.
+2. __Always call .catch()__ on any returned Promise.
+3. When using transactions, __always use the try() method__.
 
 #### Working With Transactions
 Whenever you want to do more than a single operation, you simplify your code by using transactions. To start a transactions, write:
@@ -67,17 +67,21 @@ By working with transactions, you get the following benefits:
 * Not a single error will just slip away - you catch all in the transaction.error event.
 
 ##### Without Transaction
-    db.friends.add({name: "Ulla Bella", age: 87, isCloseFriend: false})
-        .then(function(){
-            db.friends.where("age").above(65).each(function(friend){
-                console.log("Retired friend: " + friend.name);
-            }).catch(function(errorInEach) {
-                console.error(errorInEach);
-            });
-        }).catch(function (errorInAdd) {
-            console.error(errorInAdd);
+    db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: false })
+        .then(function () {
+            db.friends.add({ name: "Elna", age: 99, isCloseFriend: true })
+                .then(function () {
+                    db.friends.where("age").above(65).each(function (friend) {
+                        console.log("Retired friend: " + friend.name);
+                    }).catch(function (error) {
+                        console.error(error);
+                    });
+                }).catch(function (error) {
+                    console.error(error);
+                });
+        }).catch(function (error) {
+            console.error(error);
         });
-    });
 
 ##### With Transaction
     var transaction = db.transaction("rw", db.friends);
