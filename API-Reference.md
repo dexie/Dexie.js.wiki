@@ -54,17 +54,23 @@ To gain robust error handling, just remember these three things:
 #### Working With Transactions
 Whenever you want to do more than a single operation, you simplify your code by using transactions. To start a transactions, write:
 
-`var transaction = db.transaction("rw", db.friends);` where `"rw"` should be replaced with `"r"` if you are just going to read from friends.
-
-To react on any error that could occur in your transaction, write:
-    transaction.error(function(error){
+    db.transaction("rw", db.friends, db.pets).try(function(friends, pets){
+        // Use the WriteableTable instances friends and pets as you wish
+        // Any database error event that occur will abort transaction and be sent to the catch() method below.
+        // The exact same rule if any exception is thrown what so ever.
+    }).catch(function (error) {
         // Log or display the error
-    })
+    });
+
+Notes:
+* 'friends' and 'pets' are objectStores registered using [version()](Dexie.version) method.
+* Replace `"rw"` should be replaced with `"r"` if you are just going to read from friends.
+* It is possible to prohibit the transaction from being aborted if you also catch specific errors. (See [Dexie.transaction](Dexie.transaction) ).
 
 By working with transactions, you get the following benefits:
 * If modifying database and any error occur, every modification will be rolled back!
 * You may do all write operations synchonically without the need to wait for it to finish before starting the next one.
-* Not a single error will just slip away - you catch all in the transaction.error event.
+* Not a single error will just slip away - you catch all in the final catch() method - both error events and ordinary exceptions of any kind.
 
 ##### Without Transaction
     db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: false })
@@ -84,11 +90,12 @@ By working with transactions, you get the following benefits:
         });
 
 ##### With Transaction
-    var transaction = db.transaction("rw", db.friends);
-    transaction.friends.add({name: "Ulla Bella", age: 87, isCloseFriend: false});
-    transaction.friends.where("age").above(65).each(function(friend) {
-        console.log("Retired friend: " + friend.name);
-    });
-    transaction.error(function(error) {
+    db.transaction("rw", db.friends).try(function (friends) {
+        friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: false });
+        friends.add({ name: "Elna", age: 99, isCloseFriend: true });
+        friends.where("age").above(65).each(function (friend) {
+            console.log("Retired friend: " + friend.name);
+        });
+    }).catch(function (error) {
         console.error(error);
     });
