@@ -1,7 +1,12 @@
-### Construction
+### Syntax
 
 `var db = new Dexie("MyDatabase");`
 
+### Return Value
+
+Dexie
+
+### Parameters
 <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr>
 <tr><td>dbName</td><td>String</td><td>Database name</td></tr>
 </table>
