@@ -1,3 +1,3 @@
-Welcome to the sfdb.js wiki!
+Welcome to the Dexie.js wiki!
 
 [API Reference](API Reference)
