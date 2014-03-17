@@ -42,5 +42,26 @@ Full list of query methods: [WhereClause](WhereClause)
 
 Additional query options: [Collection methods](WriteableCollection)
 
+#### Error handling
+In the native indexedDB api, you need to do both try..catch AND req.onerror = .... In contrary with Dexie, you never need to do try..catch! There are methods that may throw, but only if method is used in a wrong way , which of course should be handled by correcting your code, not catching the error!
+
+Instead, the only three things you must remember is:
+* Always call db.error(fn) to catch errors occurring during db.open()
+* Always call transaction.error(fn) to catch any error occurring during a transaction
+* In case you dont work with a transaction, call .catch() wherever a Promise is returned.
+
 #### Working With Transactions
+Whenever you want to do more than a single operation, you simplify your code by using transactions. To start a transactions, write:
+`var transaction = db.transaction("r", db.friends);`
+
+To react on any error that could occur in your transaction, write:
+    transaction.error(function(error){
+        // Log or display the error
+    })
+
+By working with transactions, you get the following benefits:
+* If modifying database and any error occur, every modification will be rolled back!
+* You code looks more like if the API where synchronous since you dont need wait for each operation to complete before starting the next one.
+* No error will just slip away - you catch all in the transaction.error event.
+
 
