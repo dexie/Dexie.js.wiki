@@ -2,14 +2,14 @@
 
 `var db = new Dexie(dbName);`
 
-### Return Value
-
-[Dexie](Dexie)
-
 ### Parameters
 <table>
 <tr><td>dbName : String</td><td>Database name</td></tr>
 </table>
+
+### Return Value
+
+[Dexie](Dexie)
 
 ### Sample
 
