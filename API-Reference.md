@@ -54,7 +54,7 @@ Just remember these three things:
 #### Working With Transactions
 Whenever you want to do more than a single operation, you simplify your code by using transactions. To start a transactions, write:
 
-`var transaction = db.transaction("rw", db.friends);` where "rw" should be replaced with "r" if you are just going to read from the object store.
+`var transaction = db.transaction("rw", db.friends);` where `"rw"` should be replaced with `"r"` if you are just going to read from friends.
 
 To react on any error that could occur in your transaction, write:
     transaction.error(function(error){
@@ -63,7 +63,17 @@ To react on any error that could occur in your transaction, write:
 
 By working with transactions, you get the following benefits:
 * If modifying database and any error occur, every modification will be rolled back!
-* You code looks more like if the API where synchronous since you dont need wait for each operation to complete before starting the next one.
-* No error will just slip away - you catch all in the transaction.error event.
+* You may do all write operations synchonically without the need to wait for it to finish before starting the next one.
+* Not a single error will just slip away - you catch all in the transaction.error event.
 
+#### Without transaction
+    db.friends.add({name: "Ulla Bella", age: 87, isCloseFriend: false})
+        .then(function(){
+            db.friends.where("age").above(65).each(function(friend){ console.log("Retired friend: " + friend.name); }).catch(function(errorInEach) {
+                console.log(errorInEach);
+            });
+        }).catch(function (errorInAdd) {
+            console.log(errorInAdd);
+        });
+});
 
