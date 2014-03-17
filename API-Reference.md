@@ -45,8 +45,8 @@ Additional query options: [Collection methods](WriteableCollection)
 #### Error handling
 In the native indexedDB api, you need to do both try..catch AND req.onerror = .... In contrary with Dexie, you never need to do try..catch! There are methods that may throw, but only if method is used in a wrong way , which of course should be handled by correcting your code, not catching the error!
 
-Instead, the only three things you must remember is:
-* Always call db.error(fn) to catch errors occurring during db.open()
+You must remember these three things:
+* __Always call db.error(fn)__ to catch errors occurring during db.open()
 * Always call transaction.error(fn) to catch any error occurring during a transaction
 * In case you dont work with a transaction, call .catch() wherever a Promise is returned.
 
