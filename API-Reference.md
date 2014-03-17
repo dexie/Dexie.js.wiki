@@ -6,7 +6,7 @@
 * [Transaction](Transaction)
 * [Version](Version)
 * [WhereClause](WhereClause)
-* [WriteableCollection](WriteableCollection)
+* [WriteableCollection](WriteableCollection) extends [Collection](Collection)
 * [WriteableTable](WriteableTable)
 * [WriteableTransaction](WriteableTransaction)
 
