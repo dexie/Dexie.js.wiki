@@ -1,4 +1,4 @@
-Welcome to the Dexie.js wiki!
+Dexie.js is a dabase
 
 #### API Reference
 [API Reference and tutorials](API Reference)
