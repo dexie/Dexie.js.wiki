@@ -4,7 +4,7 @@
 
 ### Return Value
 
-Dexie
+[Dexie](Dexie)
 
 ### Parameters
 <table>
