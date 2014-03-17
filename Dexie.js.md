@@ -1,3 +1,5 @@
+[API Reference](API Reference)
+
 #### What is Dexie.js?
 Dexie.js is a wrapper library for indexedDB.
 
