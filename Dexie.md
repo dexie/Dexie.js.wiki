@@ -17,11 +17,11 @@
 
 ### Construction
 
-This class is instanciated throw the new keyword:
-
 `var db = new Dexie("MyDatabase");`
 
-It takes one single argument: databaseName : String
+<table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr>
+<tr><td>dbName</td><td>String</td><td>Database name</td></tr>
+</table>    
 
 
 ### Methods
