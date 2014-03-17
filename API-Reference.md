@@ -17,12 +17,30 @@ Open database and make it start functioning.
 ### [transaction()](Dexie.transaction)
 Start a database transaction
 
-### [table()](Dexie.table)
-Returns a Table instance
-
 ### [close()](Dexie.close)
 Close the database
 
-[delete()](Dexie.delete)
+### [delete()](Dexie.delete)
 Delete the database
 
+## [Transaction](Transaction)
+
+### [on()](Transaction.on)
+Subscribe to events
+
+### [complete()](Transaction.complete)
+Subscribe to the complete event
+
+### [error()](Transaction.error)
+Subscribe to the error event
+
+### [error()](Transaction.error)
+Subscribe to the error event
+
+### [abort()](Transaction.abort)
+Abort transaction
+
+### [table()](Transaction.table)
+Get a [Table](Table) instance
+
+## [Table](Table)
