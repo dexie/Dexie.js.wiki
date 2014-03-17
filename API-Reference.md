@@ -42,17 +42,22 @@ Full list of query methods: [WhereClause](WhereClause)
 
 Additional query options: [Collection methods](WriteableCollection)
 
-#### Exception Handling Robustness
-In the native indexedDB api, you need to do both try..catch AND req.onerror on each and every request if you want to make sure that you react on any error that could occur. With Dexie, in contrary to indexedDB, there is one single way to catch exceptions. You will never need to do try..catch since all errors are fired as Promise/A+ error events. There are however methods that may throw Errors, but only if method is used in a faulty manner, which of course should be handled by correcting your code, not catching the error!
+#### Working with Asynchronic APIs
+Dexie.js is an asynchronic API. In synchronic APIs, errors are normally handled using exceptions. This is very convinient because you code on without doing error checking everywhere and instead catch exceptions on a higher level. Asynchronic APIs normally use success- and error events to signal back when operation complete. Since indexedDB uses a combination of exceptions and error events to notify the caller, it is quite cumbersome to code against it using correct error handling - you need both to do try..catch and request.onerror for each and every request. Dexie.js solves this by working with ECMAScript6 compliant [Promises](http://www.html5rocks.com/en/tutorials/es6/promises/) making error handling as easy as it is on a synchronous API with try..catch error handling.
 
-To gain robust error handling, just remember these three things:
+#### Working with [Promises](http://www.html5rocks.com/en/tutorials/es6/promises/)
+Promise based APIs (such as Dexie.js) will look more like synchronous APIs than event based APIs, but instead of returning the result, it will return an instance of [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). ECMAScript6 promises has two methods: [then()](Promise.then) and [catch()](Promise.catch). These methods expects a callback to call when the operation succeeds or fails respectively. All asynchronic methods in Dexie returns a Promise instance and this makes the API way more easy to use, as you will see in our examples.
 
-1. __Always call db.error(fn)__ to catch errors occurring during db.open()
-2. __Always call .catch()__ on any returned Promise.
-3. When using transactions, __always use the try() method__.
+#### Exception Handling
+With Dexie, in contrary to indexedDB, there is one single way to catch exceptions - through the Promise.catch() method. Nowhere do you need to do a standard try..catch(). The reason for this is to not enforce the caller to need to think about several ways of error handling. When you work with transactions, you will also get the benefit of being able to catch all errors in one single place - at the end of the transaction, instead of having to catch() every promise of each database operation.
 
 #### Working With Transactions
-Whenever you want to do more than a single operation, you simplify your code by using transactions. To start a transactions, write:
+Whenever you want to do more than a single operation, you simplify your code by using transactions. By working with transactions, you get the following benefits:
+* If modifying database and any error occur, every modification will be rolled back!
+* You may do all write operations synchonically without the need to wait for it to finish before starting the next one (see the 2nd example code below)
+* Not a single error will just slip away - you catch all in the final catch() method - both error events and ordinary exceptions of any kind.
+
+Here is how you enter a transaction block:
 
     db.transaction("rw", db.friends, db.pets).try(function(friends, pets){
         // Use the WriteableTable instances friends and pets as you wish
@@ -65,14 +70,10 @@ Whenever you want to do more than a single operation, you simplify your code by 
 Notes:
 * 'friends' and 'pets' are objectStores registered using [version()](Dexie.version) method.
 * Replace `"rw"` should be replaced with `"r"` if you are just going to read from friends.
+* Also errors occurring in nested callbacks in the block will be catched by the catch() method as long as the nested callbacks are Dexie Promises (If doing a setTimeout() in the block, the callback of that will not be part of the block, but if doing `pets.where('fur').equals('black').toArray(function(a){...})`, and an exception is thrown within that inner callback, it will indeed be catched by the outer transaction catch!
 * It is possible to prohibit the transaction from being aborted if you also catch specific errors. (See [Dexie.transaction](Dexie.transaction) ).
 
-By working with transactions, you get the following benefits:
-* If modifying database and any error occur, every modification will be rolled back!
-* You may do all write operations synchonically without the need to wait for it to finish before starting the next one.
-* Not a single error will just slip away - you catch all in the final catch() method - both error events and ordinary exceptions of any kind.
-
-##### Without Transaction
+##### Code Example Without Transaction
     db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: false })
         .then(function () {
             db.friends.add({ name: "Elna", age: 99, isCloseFriend: true })
@@ -89,7 +90,7 @@ By working with transactions, you get the following benefits:
             console.error(error);
         });
 
-##### With Transaction
+##### Same Code Example With Transaction
     db.transaction("rw", db.friends).try(function (friends) {
         friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: false });
         friends.add({ name: "Elna", age: 99, isCloseFriend: true });
@@ -99,3 +100,9 @@ By working with transactions, you get the following benefits:
     }).catch(function (error) {
         console.error(error);
     });
+
+Conclusion:
+1. Transactions make the code easier to read
+2. Transactions try..catch blocks catches not only Dexie errors but any exception that may occur in the block
+3. Whenever an error occur, the transaction is aborted (unless you add .catch() to the result of a specific operation.
+
