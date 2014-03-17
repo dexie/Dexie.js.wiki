@@ -1,4 +1,4 @@
--an indexedDB wrapper you can rely on
+an indexedDB wrapper you can rely on
 
 [Tutorial](Tutorial)
 
