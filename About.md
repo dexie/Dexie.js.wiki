@@ -7,7 +7,7 @@ IndexedDB is a well architectured API that makes browser database possible with 
 #### Please Show me a Hello World Example
     var db = new Dexie("MyDatabase");
     db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
-    db.open(); // At this point, the interaction with indexedDB starts happening.
+    db.open();
     db.friends.add({name: "Josephine", age: 21, isCloseFriend: true}).then(function(){
         db.friends.where("name").equalsIgnoreCase("josephine").each(function(friend) {
             console.log("Found close friend: " + JSON.stringify(friend));
