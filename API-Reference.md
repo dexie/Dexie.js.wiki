@@ -26,6 +26,7 @@
         console.log("Found close friend: " + JSON.stringify(friend));
     });
 ``
+
     db.friends.where("age").between(20, 25).each(function(friend) {
         console.log("Found young friend: " + JSON.stringify(friend));
     });
