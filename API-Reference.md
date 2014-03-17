@@ -101,7 +101,8 @@ Notes:
         console.error(error);
     });
 
-Conclusion:
+Conclusions:
+
 1. Transactions make the code easier to read
 2. Transactions try..catch blocks catches not only Dexie errors but any exception that may occur in the block
 3. Whenever an error occur, the transaction is aborted (unless you add .catch() to the result of a specific operation.
