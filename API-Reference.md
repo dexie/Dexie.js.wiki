@@ -66,14 +66,25 @@ By working with transactions, you get the following benefits:
 * You may do all write operations synchonically without the need to wait for it to finish before starting the next one.
 * Not a single error will just slip away - you catch all in the transaction.error event.
 
-#### Without transaction
+##### Without Transaction
     db.friends.add({name: "Ulla Bella", age: 87, isCloseFriend: false})
         .then(function(){
-            db.friends.where("age").above(65).each(function(friend){ console.log("Retired friend: " + friend.name); }).catch(function(errorInEach) {
-                console.log(errorInEach);
+            db.friends.where("age").above(65).each(function(friend){
+                console.log("Retired friend: " + friend.name);
+            }).catch(function(errorInEach) {
+                console.error(errorInEach);
             });
         }).catch(function (errorInAdd) {
-            console.log(errorInAdd);
+            console.error(errorInAdd);
         });
-});
+    });
 
+##### With Transaction
+    var transaction = db.transaction("rw", db.friends);
+    transaction.friends.add({name: "Ulla Bella", age: 87, isCloseFriend: false});
+    transaction.friends.where("age").above(65).each(function(friend) {
+        console.log("Retired friend: " + friend.name);
+    });
+    transaction.error(function(error) {
+        console.error(error);
+    });
