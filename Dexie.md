@@ -1,3 +1,6 @@
+## Constuction
+
+## Methods
 
 #### [version(verNo)](Dexie.version)
 Specify the database schema (object stores and indexes) for a certain version.
@@ -22,3 +25,6 @@ Close the database
 
 #### [delete()](Dexie.delete)
 Delete the database
+
+## Samples
+
