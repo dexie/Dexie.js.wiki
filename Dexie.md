@@ -35,7 +35,7 @@ Represents a database.
 
 ### Methods
 
-#### [version(verNo)](Dexie.version)
+#### [version()](Dexie.version)
 Specify the database schema (object stores and indexes) for a certain version.
 
 #### [on()](Dexie.on)
