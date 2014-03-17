@@ -44,4 +44,18 @@ Get a [Table](Table) instance representing one of your object stores specified i
 Shortcut for accessing your [Table](Table) instance with current transaction.
 
 ## [Table](Table)
+Represents an IDBObjectStore.
+
+#### [get()](Table.get)
+Retrieve object by primary key.
+
+#### [where()](Table.where)
+Retrieve objects using a query.
+
+#### [count()](Table.count)
+Count all objects.
+
+#### [limit()](Table.limit)
+Get the first N objects in store.
+
 
