@@ -4,7 +4,7 @@
 
 <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr>
 <tr><td>dbName</td><td>String</td><td>Database name</td></tr>
-</table>    
+</table>
 
 ### Sample
 
