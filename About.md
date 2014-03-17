@@ -15,8 +15,8 @@ IndexedDB is a well architectured API that makes browser database possible with 
 * Chrome for Android
 * Firefox for Android
 * IE Mobile
-* Safari (using [IndexedDB Polyfill over WebSql](http://nparashuram.com/IndexedDBShim/)
-* IOS Safari (using [IndexedDB Polyfill over WebSql](http://nparashuram.com/IndexedDBShim/)
+* Safari (using [IndexedDB Polyfill over WebSql](http://nparashuram.com/IndexedDBShim/) )
+* IOS Safari (using [IndexedDB Polyfill over WebSql](http://nparashuram.com/IndexedDBShim/) )
 
 #### Other indexedDB wrappers to check out if not satisfied with Dexie.js
 * [jquery-indexeddb] (http://nparashuram.com/jquery-indexeddb/)
