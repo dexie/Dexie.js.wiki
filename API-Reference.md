@@ -46,8 +46,6 @@ Shortcut for accessing your [Table](Table) instance with current transaction.
 ## [Table](Table)
 The Table class represents an IDBObjectStore.
 
-### Methods
-
 #### [get()](Table.get)
 Retrieve object by primary key.
 
@@ -60,4 +58,15 @@ Count all objects.
 #### [limit()](Table.limit)
 Get the first N objects in store.
 
+#### [each()](Table.each)
+Iterate all objects in store.
+
+#### [toArray()](Table.toArray)
+Get an array containing all objects in store.
+
+#### [orderBy()](Table.orderBy)
+Return a Collection instance ordered by given index.
+
+## [WriteableTable](WriteableTable) (extends [Table](Table))
+The WriteableTable class represents an IDBObjectStore opened from an "rw" transaction.
 
