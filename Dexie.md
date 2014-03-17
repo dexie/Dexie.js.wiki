@@ -1,4 +1,4 @@
-### Constuction
+### Samle
 
     var db = new Dexie("MyDatabase");
     db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
@@ -14,6 +14,14 @@
     }).catch(function(e) {
         console.error(e);
     });
+
+### Construction
+
+This class is instanciated throw the new keyword:
+
+`var db = new Dexie("MyDatabase");`
+
+It takes one single argument: databaseName : String
 
 
 ### Methods
