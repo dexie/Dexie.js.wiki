@@ -53,7 +53,8 @@ Just remember these three things:
 
 #### Working With Transactions
 Whenever you want to do more than a single operation, you simplify your code by using transactions. To start a transactions, write:
-`var transaction = db.transaction("r", db.friends);`
+
+`var transaction = db.transaction("rw", db.friends);` where "rw" should be replaced with "r" if you are just going to read from the object store.
 
 To react on any error that could occur in your transaction, write:
     transaction.error(function(error){
