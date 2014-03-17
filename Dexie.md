@@ -1,3 +1,5 @@
+Represents a database. 
+
 ### Syntax
 
 `var db = new Dexie(dbName);`
