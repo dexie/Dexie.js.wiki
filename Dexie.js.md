@@ -1,3 +1,5 @@
+[Tutorial](Tutorial)
+
 [API Reference](API Reference)
 
 #### What is Dexie.js?
