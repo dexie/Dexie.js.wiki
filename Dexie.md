@@ -1,4 +1,12 @@
-### Samle
+### Construction
+
+`var db = new Dexie("MyDatabase");`
+
+<table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr>
+<tr><td>dbName</td><td>String</td><td>Database name</td></tr>
+</table>    
+
+### Sample
 
     var db = new Dexie("MyDatabase");
     db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
@@ -14,15 +22,6 @@
     }).catch(function(e) {
         console.error(e);
     });
-
-### Construction
-
-`var db = new Dexie("MyDatabase");`
-
-<table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr>
-<tr><td>dbName</td><td>String</td><td>Database name</td></tr>
-</table>    
-
 
 ### Methods
 
