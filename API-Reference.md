@@ -7,6 +7,7 @@
 #### [WriteableTable](WriteableTable)
 #### [Collection](Collection)
 #### [WriteableCollection](WriteableCollection)
+#### [Promise](Promise)
 
 ### All Methods
 
