@@ -44,7 +44,9 @@ Get a [Table](Table) instance representing one of your object stores specified i
 Shortcut for accessing your [Table](Table) instance with current transaction.
 
 ## [Table](Table)
-Represents an IDBObjectStore.
+The Table class represents an IDBObjectStore.
+
+### Methods
 
 #### [get()](Table.get)
 Retrieve object by primary key.
