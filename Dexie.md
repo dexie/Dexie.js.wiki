@@ -1,20 +1,20 @@
 ## Constuction
 
 `
-var db = new Dexie("MyDatabase");
-db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
-db.error(function(e) { console.error(e); });
-db.on("populate", function(transaction){
-    transaction.friends.add({name: "Josephine", age: 21, isCloseFriend: true});
-});
-db.open();
-db.friends.where("isCloseFriend").equals(true).each(function(friend) {
-    console.log("Found close friend: " + JSON.stringify(friend));
-}).then(function(){
-    console.log("Successfully finished searching for close friends");
-}).catch(function(e) {
-    console.error(e);
-});
+    var db = new Dexie("MyDatabase");
+    db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
+    db.error(function(e) { console.error(e); });
+    db.on("populate", function(transaction){
+        transaction.friends.add({name: "Josephine", age: 21, isCloseFriend: true});
+    });
+    db.open();
+    db.friends.where("isCloseFriend").equals(true).each(function(friend) {
+        console.log("Found close friend: " + JSON.stringify(friend));
+    }).then(function(){
+        console.log("Successfully finished searching for close friends");
+    }).catch(function(e) {
+        console.error(e);
+    });
 `
 
 ## Methods
