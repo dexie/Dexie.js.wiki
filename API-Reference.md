@@ -29,11 +29,11 @@
     db.friends.where("age").between(20, 25).each(function(friend) {
         console.log("Found young friend: " + JSON.stringify(friend));
     });
-
+````
     db.friends.where("name").equalsIgnoreCase("Josephine").each(function(friend) {
         console.log("Found Josephine: " + JSON.stringify(friend));
     });
-
+``
 Full list of query methods: [WhereClause](WhereClause)
 
 Full list of collection methods for readonly operations: [Collection](Collection)
