@@ -7,7 +7,7 @@
 Dexie
 
 ### Parameters
-<table><tr><td> _Parameter _</td><td>_Type_</td><td>_Description_</td><tr>
+<table><tr><td><i>Parameter</i></td><td>Type</td><td>Description</td><tr>
 <tr><td>dbName</td><td>String</td><td>Database name</td></tr>
 </table>
 
