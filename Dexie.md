@@ -10,11 +10,12 @@
 
     var db = new Dexie("MyDatabase");
     db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
-    db.error(function(e) { console.error(e); });
+    db.error(function(e) { console.error(e); }); // In case open() fails, log the error.
     db.on("populate", function(transaction){
+        // In case database needs to be created, populate it with ground data:
         transaction.friends.add({name: "Josephine", age: 21, isCloseFriend: true});
     });
-    db.open();
+    db.open(); // At this point, database interaction is started. All lines below are queued until database is successfully opened.
     db.friends.where("isCloseFriend").equals(true).each(function(friend) {
         console.log("Found close friend: " + JSON.stringify(friend));
     }).then(function(){
