@@ -44,7 +44,7 @@ IndexedDB is a well architectured API that makes browser database possible with 
 * Robust and well thought-through upgrade handling
 * Simpel and readable API makes your code more readable and less error-prone.
 * Dexie can work with "real classes" - you may map a constructor function (class) to an objectStore (table) so that any objects retrieved from DB be `instanceof` the mapped class.
-* Dexie doesnt hide the backend indexedDB objects event if they are not needed, you always have access to when you need to debug your code and understand what is happening.
+* Dexie doesnt hide the backend indexedDB objects from the caller.
 * Built with extendability in mind - it is easy to extend Dexie - either by deriving it or by extending its prototyped API.
 
 
