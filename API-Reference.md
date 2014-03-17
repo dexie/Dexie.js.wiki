@@ -1,46 +1,47 @@
 ## [Dexie](Dexie)
-### [version(verNo)](Dexie.version)
+#### [version(verNo)](Dexie.version)
 Specify the database schema (object stores and indexes) for a certain version.
 
-### [on()](Dexie.on)
+#### [on()](Dexie.on)
 Subscribe to events
 
-### [ready()](Dexie.ready)
+#### [ready()](Dexie.ready)
 Subscribe to the ready event.
 
-### [error()](Dexie.error)
+#### [error()](Dexie.error)
 Subscribe to the error event.
 
-### [open()](Dexie.open)
+#### [open()](Dexie.open)
 Open database and make it start functioning.
 
-### [transaction()](Dexie.transaction)
+#### [transaction()](Dexie.transaction)
 Start a database transaction
 
-### [close()](Dexie.close)
+#### [close()](Dexie.close)
 Close the database
 
-### [delete()](Dexie.delete)
+#### [delete()](Dexie.delete)
 Delete the database
 
 ## [Transaction](Transaction)
 
-### [on()](Transaction.on)
+#### [on()](Transaction.on)
 Subscribe to events
 
-### [complete()](Transaction.complete)
+#### [complete()](Transaction.complete)
 Subscribe to the complete event
 
-### [error()](Transaction.error)
+#### [error()](Transaction.error)
 Subscribe to the error event
 
-### [error()](Transaction.error)
-Subscribe to the error event
-
-### [abort()](Transaction.abort)
+#### [abort()](Transaction.abort)
 Abort transaction
 
-### [table()](Transaction.table)
-Get a [Table](Table) instance
+#### [table()](Transaction.table)
+Get a [Table](Table) instance representing one of your object stores specified in [Dexie.version](Dexie.version)
+
+#### [(table-name)](Transaction.table-shortcut)
+Shortcut for accessing your [Table](Table) instance without the need to call [Transaction.table()](Transaction.table)
 
 ## [Table](Table)
+
