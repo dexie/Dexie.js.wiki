@@ -1,6 +1,6 @@
 ## Constuction
 
-`
+
     var db = new Dexie("MyDatabase");
     db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
     db.error(function(e) { console.error(e); });
@@ -15,7 +15,7 @@
     }).catch(function(e) {
         console.error(e);
     });
-`
+
 
 ## Methods
 
