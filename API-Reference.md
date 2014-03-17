@@ -7,8 +7,8 @@
 * [Version](Version)
 * [WhereClause](WhereClause)
 * [WriteableCollection](WriteableCollection) extends [Collection](Collection)
-* [WriteableTable](WriteableTable)
-* [WriteableTransaction](WriteableTransaction)
+* [WriteableTable](WriteableTable) extends [Table](Table)
+* [WriteableTransaction](WriteableTransaction) extends [Transaction](Transaction)
 
 ### All Methods
 
