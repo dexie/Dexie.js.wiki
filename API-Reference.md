@@ -1,5 +1,6 @@
 ### All Classes
 #### [Dexie](Dexie)
+#### [Version](Version)
 #### [WhereClause](WhereClause)
 #### [Transaction](Transaction)
 #### [WriteableTransaction](WriteableTransaction)
