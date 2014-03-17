@@ -43,7 +43,9 @@ Full list of query methods: [WhereClause](WhereClause)
 Additional query options: [Collection methods](WriteableCollection)
 
 #### Simplified and Robust Exception Handling
-In the native indexedDB api, you need to do both try..catch AND req.onerror = .... In contrary with Dexie, you never need to do try..catch! There are methods that may throw, but only if method is used in a wrong way , which of course should be handled by correcting your code, not catching the error!
+In the native indexedDB api, you need to do both try..catch AND req.onerror = .... in order to make sure that you react on any error that could occur.
+
+With Dexie, in contrary to indexedDB, you will never need to do try..catch since all errors are fired as Promise/A+ error events. There are however methods that may throw Errors, but only if method is used in a faulty manner, which of course should be handled by correcting your code, not catching the error!
 
 You must remember these three things:
 
