@@ -12,7 +12,7 @@
 
 ### Tutorials
 
-#### Instanciation
+#### Instantiation
     var db = new Dexie("MyDatabase");
     db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
     db.error(function(e) { console.error(e); }); // In case open() fails, log the error.
