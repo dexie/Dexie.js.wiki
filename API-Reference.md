@@ -10,7 +10,25 @@
 * [WriteableTable](WriteableTable) extends [Table](Table)
 * [WriteableTransaction](WriteableTransaction) extends [Transaction](Transaction)
 
-### Samples
+### Tutorials
 
-#### Simple
-    
+#### Instanciation
+    var db = new Dexie("MyDatabase");
+    db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
+    db.error(function(e) { console.error(e); }); // In case open() fails, log the error.
+    db.open(); // At this point, the interaction with indexedDB starts happening.
+
+#### Add Items
+    db.friends.add({name: "Josephine", age: 21, isCloseFriend: true});
+
+#### Query Items
+    db.friends.where("isCloseFriend").equals(true).each(function(friend) {
+        console.log("Found close friend: " + JSON.stringify(friend));
+    });
+
+Full list of query methods: [WhereClause](WhereClause)
+
+Full list of collection methods for readonly operations: [Collection](Collection)
+
+#### Working With Transactions
+
