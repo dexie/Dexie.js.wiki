@@ -57,7 +57,7 @@ In case you are going to do more than a single operation on your database, you s
 
 Here is how you enter a transaction block:
 
-    db.transaction("rw", [db.friends, db.pets], function(friends, pets){
+    db.transaction("rw", [db.friends, db.pets], function(friends, pets) {
         // Use the WriteableTable instances friends and pets as you wish
         // Any database error event that occur will abort transaction and be sent to the catch() method below.
         // The exact same rule if any exception is thrown what so ever.
