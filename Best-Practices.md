@@ -41,9 +41,9 @@ Once db.open() has been called you can start using it. Any operation will be que
 ### Use transaction() blocks wherever you gonna make more than one operation
 In case you are going to do more than a single operation on your database, you should always use transactions. When working with transactions you get the following benefits:
 
-* If modifying database and any error occur, every modification will be rolled back!
-* You may do all write operations synchonically without the need to wait for it to finish before starting the next one.
-* Not a single error will just slip away - you catch all in the final catch() method - both error events and ordinary exceptions of any kind.
+* Robustness: If any error occur, transaction will be rolled back!
+* Simpler code: You may do all operations sequencially - they get queued on the transaction.
+* One single line to catch them all - exceptions, errors wherever they occur.
 
 Here is how you enter a transaction block:
 
