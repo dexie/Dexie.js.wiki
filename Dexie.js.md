@@ -47,7 +47,7 @@ IndexedDB is a well architectured API that makes browser database possible with 
 * Robust and well thought-through error handling
 * Marvellous code completion in VS2012, IntelliJ and other modern IDEs
 * Uses an ECMAScript 6 compliant Promise/A+ implemetation
-* Uses a function scope for DB transactions --> more reliable error handling
+* Uses function scope for transactions --> more reliable error handling
 * Robust and well thought-through upgrade handling
 * Simpel and readable API makes your code more readable and less error-prone.
 * Dexie can work with "real classes" - you may map a constructor function (class) to an objectStore (table) so that any objects retrieved from DB be `instanceof` the mapped class.
