@@ -77,7 +77,7 @@ Thanks to the excellent backend architecture of indexedDB, database versioning i
 
 Lets say you initially have the following database schema:
 
-    var db = new Dexie("FriendsAndPetsDB");
+    var db = new Dexie("FriendsDB");
     db.version(1).stores({friends: "id++,name"});
 
 Your app then stores friends with lots of properties, like `phone`, `email` etc:
@@ -93,7 +93,7 @@ Voila, that's it.
 
 So what if need to change the data architecture of your app? Let's say you want to split name into firstName and lastName. Here's how you do it. (I present the entire code now so you can see it in it's whole):
 
-    var db = new Dexie("FriendsAndPetsDB");
+    var db = new Dexie("FriendsDB");
     db.version(1).stores({friends: "id++,name"});
     db.version(2).stores({friends: "id++,name,shoeSize"};
     db.versoin(3).stores({friends: "id++,firstName,lastName,shoeSize"}).upgrade(function(trans) {
