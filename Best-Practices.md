@@ -53,22 +53,17 @@ There are two different methods available to accomplish this. Use whichever you 
         files: "++id,filename,extension,folderId"
     });
 
+    // Folder class
     function Folder(path, description) {
         this.path = path;
         this.description = description; 
     }
 
+    /// File class
     function File(filename, extention, parentFolderId) {
         this.filename = filename;
         this.extention = extention;
         this.folderId = parentFolderId;
-    }
-
-    File.prototype.getFullPath = function (trans) {
-        var file = this;
-        return (trans || db).folders.get(this.folderId, function (folder) {
-            return folder.path + "/" + file.filename + (file.extension || "");
-        });
     }
 
     db.folders.mapToClass(Folder);
@@ -98,3 +93,4 @@ There are two different methods available to accomplish this. Use whichever you 
         folderId: Number
     });
     
+    db.open();
