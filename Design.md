@@ -116,6 +116,34 @@ So how can Dexie know when an upgrader function is finished? It doesnt need to c
 
 Error handling: If any error occur in any upgrade function in the sequence, the upgrade transaction will roll back and db.open() will fail. This means that data will under no cicumbstances be left half-upgraded.
 
+#### The [Promises](http://www.html5rocks.com/en/tutorials/es6/promises/) class
+Dexie comes with its own implementation of Promise that is ECMAScript 6 compliant. ECMAScript6 promises has two methods: [then()](Promise.then) and [catch()](Promise.catch). These methods expects a callback to call when the operation succeeds or fails respectively. All asynchronic methods in Dexie returns a Promise instance and this makes the API way more easy to use and makes error handling more robust.
+
+Example:
+
+    var arrayPromise = db.friends.where('name').startsWithIgnoreCase('arnold').toArray();
+    arrayPromise.then(function(a) { console.log(a.length); });
+    arrayPromise.catch(function(err) { console.error(err); );
+
+But to simplify this call, you can also do:
+
+    db.friends.where('name').startsWithIgnoreCase('arnold').toArray().then(function(a) {
+        console.log(a.length);
+    }).catch(function(err) {
+        console.error(err);
+    });
+
+But Dexie gives you a little shortcut in all methods returning a promise with a value, so the above code will be equal to:
+
+    db.friends.where('name').startsWithIgnoreCase('arnold').toArray(function(a) {
+        console.log(a.length);
+    }).catch(function(err) {
+        console.error(err);
+    });
+
+<i>Note: Promises are returned from all methods in Dexie that perform asynchronic work. Also, most methods that has a value result, such as toArray(), does also provide a shortcut for `then()` - you can pass in your callback directly to the method instead of calling then().
+</i>
+
 ### The WhereClause
 
 You can retrieve objects from you [Table](Table) instances using two methods:
