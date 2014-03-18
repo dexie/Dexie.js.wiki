@@ -52,8 +52,9 @@ Here is how you enter a transaction block:
         friends.add({name: "Nils", isCloseFriend: true});
         friends.add({name: "Jon", isCloseFriend: true});
 
-        // Since we are in a transaction, we can query the table right away without having to do
-        // then() on the operations above.
+        // Since we are in a transaction, we can query the table right away.
+        // If this was not in a transaction, we would have to wait for all three add() operations
+        // to complete before querying it if we would like to get the latest added data.
         friends.where("isCloseFriend").equals(true).each(function(friend){
             console.log("Found close friend: " + JSON.stringify(friend);
             // Any database error event that occur will abort transaction and be sent to the catch() method below.
