@@ -1,4 +1,4 @@
-### The Dexie class
+### The Dexie Class
 Dexie is the only 'public' class. In a browser environment this means that Dexie.js will only modify window with window.Dexie. In Node.js, this means that Dexie is the exported symbol of the module. You create an instance of Dexie that will represent your application database.
 
     // Create your instance
@@ -18,7 +18,7 @@ Dexie, as its backend indexedDB implementaion, is an asynchronic database, meani
 
 Dexie also supports queing operations, meaning you can start using the database directly after db.open() has been called even if open() has not finished yet. In case open() fails, queued operations will immediately fail with the error event from the open request. This means that you dont need to do catch() on db.open() since the error will be catched by any request towards the database.
 
-### The Table classes
+### The Table Classes
 
 [Table](Table) and its subclass [WriteableTable](WriteableTable) represents an object store. Table instances can be transactional or non-transactional. On your Dexie instance you will have direct access to non-transactional instances of WriteableTable for each object store you have defined on `db.version(x).stores(objectStores)`.
 
@@ -47,7 +47,7 @@ This goes on also for Promise callbacks where your IDE will know the type of you
 
 Why is this so important? It's because the chance of miss-spelling your objects become significally lower! You will code faster and better.
 
-### The Transaction classes
+### The Transaction Classes
 
 In case you are going to do more than a single operation on your database, you should always use transactions. [Transaction](Transaction) and its subclass [WriteableTransaction](WriteableTransaction) represents transaction objects. When working with transactions you get the following benefits:
 
@@ -76,10 +76,10 @@ IndexedDB transactions are short-lived. Remember that! :) A transaction is auto-
 
 There is no commit() method on transactions, because it is not needed since it will auto-commit if not any error occur. You can abort() it however.
 
-#### Prohib Transactions from being aborted
+#### Prohib Transactions from being Aborted
 If you do not want your transaction to be aborted when errors occur, make sure to both do `try`...`catch` in every function scope, and `catch()` on every returned Promise where you have a plan on how to handle the error and continue committing the transaction. <i>(Dexie believes you must prove yourself that you know what you are doing if we should let the transaction live :))</i>
 
-### Database versioning
+### Database Versioning
 
 Thanks to the excellent backend architecture of indexedDB, database versioning is essential when working with indexedDB. With Dexie, you get an even easier upgrading framework built upon the indexedDB framework.
 
@@ -230,7 +230,7 @@ The `or()` method takes a string argument and then works the same as `where()`, 
 * Logical OR _cannot_ be done by filtering - we must query the database with two querys to get it.
 * We would gain no performance by letting the database handle Logical AND (launching two separate queries and the filter away entries that dont exist in both collections). The best pick for AND is undoubtly a plain javascript filter. It also makes it obvious for the caller that it is important to pick a good index in the `where()` method and filter out the rest in the `and()` filter.
 
-#### No soft brackets?
+#### No Soft Brackets?
 There is no support for soft brackets in the logical operations so far. It might be in a future version in case users find it useful. For now, logical OR operations work as an old calculator:
 
     a.and(b).or(c)              is equivalent to (a AND b) or c
