@@ -3,15 +3,7 @@ With good autocomplete features you dont need to look at this wiki since your ID
 
 Autocomplete works well with Visual Studio 2012/2013 and IntelliJ 13 but might work with others as well.
 
-    var db = new Dexie("TestDB");
-    
-    db.version(1).stores({
-        pets: "++id,first,last,&username,*&email,*pets",
-        friends: "++id,name,age,isCloseFriend"
-    });
-
-
-![Autocomplete with VS2012](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion2.png)
+![Autocomplete with VS2012](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion3.png)
 
 ### Declare your Dexie instance right away
 Dont wait for DOMReady or document.onload event before creating your db instance! It's simply not needed.
