@@ -6,6 +6,7 @@ Autocomplete works well with the following IDEs (might work with others as well)
 * Visual Studio 2012 +
 * IntelliJ 13 +
 
+
     var db = new Dexie("TestDB");
 
     db.version(1).stores({
