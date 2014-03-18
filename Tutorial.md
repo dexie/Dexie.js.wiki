@@ -1,4 +1,4 @@
-[How Dexie is Designed](Design)
+[Dexie Architecture](Design)
 
 [Hello World Example](Hello World)
 
