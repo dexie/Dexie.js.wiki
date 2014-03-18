@@ -48,7 +48,7 @@ Why is this so important? It's because the chance of miss-spelling your objects 
 In case you are going to do more than a single operation on your database, you should always use transactions. [Transaction](Transaction) and its subclass [WriteableTransaction](WriteableTransaction) represents transaction objects. When working with transactions you get the following benefits:
 
 * If modifying database and any error occur, every modification will be rolled back!
-* You may do all write operations synchonically without the need to wait for it to finish before starting the next one (see the 2nd example code below)
+* You may do all write operations synchonically without the need to wait for it to finish before starting the next one.
 * Not a single error will just slip away - you catch all in the final catch() method - both error events and ordinary exceptions of any kind.
 
 Here is how you enter a transaction block:
