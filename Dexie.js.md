@@ -42,13 +42,13 @@ IndexedDB is a well architectured API that makes browser database possible with 
 * [IDBWrapper] (https://github.com/jensarps/IDBWrapper)
 
 #### Compared to other indexedDB wrappers, what does Dexie.js do different?
+* Simpler API --> Your code will be less error-prone.
 * Dexie.js is the first to support __case insensitive__ search, __set matching__, logical __OR__ operations and more.
 * Written for modern browsers only (See supported browser above)
 * Robust and well thought-through error handling
 * Marvellous code completion in VS2012, IntelliJ and other modern IDEs
 * Uses an ECMAScript 6 compliant Promise/A+ implemetation
 * Uses function scope for transactions --> more reliable error handling
-* Simpel and readable API makes your code more readable and less error-prone.
 * Minimalistic schema syntax. See [Tutorial](Tutorial)
 * Robust and well thought-through upgrade handling
 * Dexie can work with "real classes" - you may map a constructor function (class) to an objectStore (table) so that any objects retrieved from DB be `instanceof` the mapped class.
