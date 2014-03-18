@@ -35,5 +35,15 @@ Since modern javascript IDEs now have very good code completion facilities, you 
 
 ![Code completion in VS2012 IDE](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion1.png)
 
+And when typing ahead to friends, the IDE will guide you further:
+
 ![Code completion in VS2012 IDE](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion2.png)
+
+This goes on also for Promise callbacks where your IDE will know the type of your input arguments to your callbacks.
+
+Why is this so important? It's because the chance of miss-spelling your objects become significally lower! You will code faster and better.
+
+### The Transaction classes
+
+In case you are going to do more than a single operation on your database, you should always use transactions. [Transaction](Transaction) and its subclass [WriteableTransaction](WriteableTransaction) represents transaction objects. When working with transactions you get the following benefits:
 
