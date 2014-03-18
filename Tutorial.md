@@ -1,4 +1,4 @@
-[Dexie Architecture](Design)
+[Architectural Overview](Design)
 
 [Hello World Example](Hello World)
 
