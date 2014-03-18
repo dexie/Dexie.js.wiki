@@ -5,6 +5,12 @@ By using a good IDE with intelligent autocomplete for javascript, you wont missp
 ![Autocomplete with VS2012](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion3.png)
 
 ### Declare your Dexie instance right away
+
+    // At global scope, do:
+    var db = new Dexie("MyAppDB");
+    db.version(1).stores({...});
+    db.open();
+
 Dont wait for DOMReady or document.onload event before creating your db instance! It's simply not needed.
 
 ### Declare your Dexie instance globally
