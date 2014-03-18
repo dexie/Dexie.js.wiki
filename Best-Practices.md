@@ -1,5 +1,5 @@
 ### Use a good IDE with code completion
-With good autocomplete features you dont need to look at this wiki since your IDE will guide you. Also, you wont misspell any store name!
+With good autocomplete features you dont need to look at this wiki since your IDE will guide you. Also, you wont misspell any store name and query building will be easy as piece of cake.
 
 Dexie works very well with the following IDEs:
 * Visual Studio 2012 or above
