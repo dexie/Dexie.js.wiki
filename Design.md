@@ -24,8 +24,12 @@ Dexie also supports queing operations, meaning you can start using the database 
 
     var db = new Dexie("FriendsAndPetsDB");
     db.version(1).stores({friends: "id++,name,isCloseFriend", pets: "id++,name,kind"});
+    db.open();
     db.friends.add({name: "Ingemar Bergman", isCloseFriend: false});
     db.pets.add({name: "Josephina", kind: "dog", fur: "too long right now"});
+
+_Note: `id++` means that the primary key is auto-incremented_
+_Note2: You only need to specify properties that you wish to index. The object store will allow any properties on your stored objects but you can only query them by indexed properties_
 
 As you can see, `db.friends` and `db.pets` are instances of [WriteableTable](WriteableTable) that you can operate on directly.
 
@@ -66,3 +70,41 @@ Notes:
 * Replace `"rw"` should be replaced with `"r"` if you are just going to read from friends.
 * Also errors occurring in nested callbacks in the block will be catched by the catch() method as long as the nested callbacks are Dexie Promises (If doing a setTimeout() in the block, the callback of that will not be part of the block, but if doing `pets.where('fur').equals('black').toArray(function(a){...})`, and an exception is thrown within that inner callback, it will indeed be catched by the outer transaction catch!
 * It is possible to prohibit the transaction from being aborted if you also catch specific errors. (See [Dexie.transaction](Dexie.transaction) ).
+
+### Database versioning
+
+Thanks to the excellent backend architecture of indexedDB, database versioning is essential when working with indexedDB. With Dexie, you get an even easier upgrading framework built upon the indexedDB framework.
+
+Lets say you initially have the following database schema:
+
+    var db = new Dexie("FriendsAndPetsDB");
+    db.version(1).stores({friends: "id++,name"});
+
+Your app then stores friends with lots of properties, like `phone`, `email` etc:
+
+    db.friends.put({name: "Arnold", phone: "123456", email: "arnold@abc.com", shoeSize: 88});
+
+Then you publish your app and people starts using it. Now your user requests a new feature - to be able to search on shoeSize. But you have not indexed shoeSize in your schema. Here is how you add an index to an already published app:
+
+1. Keep the line `db.version(1).stores({friends: "id++,name"});` - never touch it in any future version as long as you have users running with that version.
+2. Add a new line to your code, above or below doesnt matter: `db.version(2).stores({friends: "id++,name,shoeSize"});`.
+
+Voila, that's it.
+
+So what if need to change the data architecture of your app? Let's say you want to split name into firstName and lastName. Here's how you do it. (I present the entire code now so you can see it in it's whole):
+
+    var db = new Dexie("FriendsAndPetsDB");
+    db.version(1).stores({friends: "id++,name"});
+    db.version(2).stores({friends: "id++,name,shoeSize"};
+    db.versoin(3).stores({friends: "id++,firstName,lastName,shoeSize"}).upgrade(function(trans) {
+        trans.friends.each(function(friend, cursor) {
+            friend.firstName = friend.name.split(' ')[0];
+            friend.lastName = friend.name.split(' ')[1];
+            delete friend.name;
+            cursor.update(friend);
+        });
+    });
+
+
+
+
