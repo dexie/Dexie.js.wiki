@@ -15,7 +15,7 @@ Dont wait for DOMReady or document.onload event before creating your db instance
 
 ### Use Dedicated JS-File for your Dexie Instance
 
-Have a JS file where you create your Dexie instance, define its schema and call db.open().
+Have a JS file where you create your Dexie instance at global scope, define its schema and call db.open().
 
 `appdb.js:`
 
