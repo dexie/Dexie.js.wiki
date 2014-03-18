@@ -105,7 +105,7 @@ So what if need to change the data architecture of your app? Let's say you want 
         });
     });
 
-<i>Note: The upgrade() method will always supply the upgrade transaction as the first argument to the callback, `trans`. The upgrade transaction is an instance of [WriteableTransaction](WriteableTransaction) opened with all available object stores in your current and previous version. In case an object store is removed in this version, you will still have access to it in the upgrade method, so that you may copy items from it to the new version.</i>
+<i>Note: The upgrade() method will always supply the upgrade transaction as the first argument to the callback, `trans`. The upgrade transaction is an instance of [WriteableTransaction](WriteableTransaction) opened with all available object stores in your current and previous version.</i>
 
 
 
