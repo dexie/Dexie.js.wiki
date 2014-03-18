@@ -76,6 +76,9 @@ IndexedDB transactions are short-lived. Remember that! :) A transaction is auto-
 
 There is no commit() method on transactions, because it is not needed since it will auto-commit if not any error occur. You can abort() it however.
 
+#### Prohib Transactions from being aborted
+If you do not want your transaction to be aborted when errors occur, make sure to both do try...catch AND Promise.catch() on every returned Promise. Dexie believes you must prove yourself that you know what you are doing if we should let the transaction live :)
+
 ### Database versioning
 
 Thanks to the excellent backend architecture of indexedDB, database versioning is essential when working with indexedDB. With Dexie, you get an even easier upgrading framework built upon the indexedDB framework.
