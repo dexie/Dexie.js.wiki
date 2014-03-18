@@ -26,6 +26,11 @@ Have a JS file where you create your Dexie instance at global scope, define its 
     });
     db.open();
 
+If you are concerned about namespaces, choose a longer name, such as `appdb` or put it in a common environment object for the app:
+
+    env.appDB = new Dexie("MyAppDB");
+    ...
+
 Dont hide you Dexie instance in a function scope and pass it along. There's no need for it. Look at the db instance as a global symbol that your APP relies on. This will give you better code completion since your IDE will be able to read tables and methods.
 
 ### Don't wait for db.open() to complete.
