@@ -77,7 +77,7 @@ IndexedDB transactions are short-lived. Remember that! :) A transaction is auto-
 There is no commit() method on transactions, because it is not needed since it will auto-commit if not any error occur. You can abort() it however.
 
 #### Prohib Transactions from being aborted
-If you do not want your transaction to be aborted when errors occur, make sure to both do try...catch AND Promise.catch() on every returned Promise where you have a plan on how to handle the error and continue committing the transaction. <i>Dexie believes you must prove yourself that you know what you are doing if we should let the transaction live :)</i>
+If you do not want your transaction to be aborted when errors occur, make sure to both do `try`...`catch` in every function scope, and `catch()` on every returned Promise where you have a plan on how to handle the error and continue committing the transaction. <i>(Dexie believes you must prove yourself that you know what you are doing if we should let the transaction live :))</i>
 
 ### Database versioning
 
