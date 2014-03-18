@@ -17,14 +17,15 @@ Represents a database.
 
     var db = new Dexie("MyDatabase");
     db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
-    db.error(function(e) { console.error(e); }); // In case open() fails, log the error.
     db.on("populate", function(transaction){
         // In case database needs to be created, populate it with ground data:
         transaction.friends.add({name: "Josephine", age: 21, isCloseFriend: true});
     });
-    db.open(); // At this point, the interaction with indexedDB starts happening.
+    db.open().catch(function(e){
+        console.error(e);
+    }); 
 
-    // Now you can start interacting with the database. Don't worry waiting for db.ready().
+    // Now you can start interacting with the database. Don't need wait for open() to complete.
     db.friends.where("isCloseFriend").equals(true).each(function(friend) {
         console.log("Found close friend: " + JSON.stringify(friend));
     }).then(function(){
