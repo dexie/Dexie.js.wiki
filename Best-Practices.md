@@ -48,9 +48,14 @@ In case you are going to do more than a single operation on your database, you s
 Here is how you enter a transaction block:
 
     db.transaction("rw", [db.friends, db.pets], function(friends, pets) {
-        // Use the WriteableTable instances friends and pets as you wish
-        // Any database error event that occur will abort transaction and be sent to the catch() method below.
-        // The exact same rule if any exception is thrown what so ever.
+        friends.add({name: "Måns", isCloseFriend: true});
+        friends.add({name: "Nils", isCloseFriend: true});
+        friends.add({name: "Jon", isCloseFriend: true});
+        friends.where("isCloseFriend").equals(true).each(function(friend){
+            console.log("Found close friend: " + JSON.stringify(friend);
+            // Any database error event that occur will abort transaction and be sent to the catch() method below.
+            // The exact same rule if any exception is thrown what so ever.
+        });
     }).catch(function (error) {
         // Log or display the error
     });
