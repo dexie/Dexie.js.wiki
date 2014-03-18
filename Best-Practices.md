@@ -39,6 +39,27 @@ Dont hide you Dexie instance in a function scope and pass it along. There's no n
 Once db.open() has been called you can start using it. Any operation will be queued until the database becomes open or fails. If open() fails, your db operation will fail with the same error - so you wont miss it!
 
 ### Use transaction() blocks wherever you make more than one operation in a row
+In case you are going to do more than a single operation on your database, you should always use transactions. [Transaction](Transaction) and its subclass [WriteableTransaction](WriteableTransaction) represents transaction objects. When working with transactions you get the following benefits:
+
+* If modifying database and any error occur, every modification will be rolled back!
+* You may do all write operations synchonically without the need to wait for it to finish before starting the next one.
+* Not a single error will just slip away - you catch all in the final catch() method - both error events and ordinary exceptions of any kind.
+
+Here is how you enter a transaction block:
+
+    db.transaction("rw", db.friends, db.pets).try(function(friends, pets){
+        // Use the WriteableTable instances friends and pets as you wish
+        // Any database error event that occur will abort transaction and be sent to the catch() method below.
+        // The exact same rule if any exception is thrown what so ever.
+    }).catch(function (error) {
+        // Log or display the error
+    });
+
+Notes:
+* 'friends' and 'pets' are objectStores registered using [version()](Dexie.version) method.
+* Replace `"rw"` should be replaced with `"r"` if you are just going to read from database.
+* Also errors occurring in nested callbacks in the block will be catched by the catch() method as long as the nested callbacks are Dexie Promises (If doing a setTimeout() in the block, the callback of that will not be part of the block, but if doing `pets.where('fur').equals('black').toArray(function(a){...})`, and an exception is thrown within that inner callback, it will indeed be catched by the outer transaction catch!
+* It is possible to prohibit the transaction from being aborted if you also catch specific errors. (See [Dexie.transaction](Dexie.transaction) ).
 
 
 ### Declare Your Javascript Classes
