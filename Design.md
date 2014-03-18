@@ -173,6 +173,8 @@ Supplementary info: With Dexies implementation of Promise.catch() you may utiliz
         console.error("TypeError occurred: " + err);
     }).catch(function(err) {
         console.error("Unknown error occurred: " + err);
+    }).finally(function(){
+        console.log("Query done.");
     });
 
 ### WhereClause
