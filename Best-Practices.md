@@ -5,8 +5,6 @@ Dexie works very well with the following IDEs:
 * Visual Studio 2012 or above
 * IntelliJ
 
-![Autocomplete with VS2012](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion1.png)
-
 ![Autocomplete with VS2012](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion2.png)
 
 ### Declare your Dexie instance right away
