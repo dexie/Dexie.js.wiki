@@ -1,9 +1,7 @@
 ### Use a good IDE with code completion
 With good autocomplete features you dont need to look at this wiki since your IDE will guide you. Also, you wont misspell any store name and query building will be easy as piece of cake.
 
-Autocomplete works well with the following IDEs (might work with others as well):
-
-
+Autocomplete works well with Visual Studio 2012/2013 and IntelliJ 13 but might work with others as well.
 
     var db = new Dexie("TestDB");
     
