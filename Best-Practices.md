@@ -38,7 +38,7 @@ Dont hide you Dexie instance in a function scope and pass it along. There's no n
 ### Don't wait for db.open() to complete.
 Once db.open() has been called you can start using it. Any operation will be queued until the database becomes open or fails. If open() fails, your db operation will fail with the same error - so you wont miss it!
 
-### Use transaction() blocks wherever you make more than one operation in a row
+### Use transaction() blocks wherever you gonna make more than one operation
 In case you are going to do more than a single operation on your database, you should always use transactions. [Transaction](Transaction) and its subclass [WriteableTransaction](WriteableTransaction) represents transaction objects. When working with transactions you get the following benefits:
 
 * If modifying database and any error occur, every modification will be rolled back!
