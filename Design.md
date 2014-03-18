@@ -96,7 +96,7 @@ So what if need to change the data architecture of your app? Let's say you want 
     var db = new Dexie("FriendsDB");
     db.version(1).stores({friends: "id++,name"});
     db.version(2).stores({friends: "id++,name,shoeSize"};
-    db.versoin(3).stores({friends: "id++,shoeSize,firstName,lastName"}).upgrade(function(trans) {
+    db.version(3).stores({friends: "id++,shoeSize,firstName,lastName"}).upgrade(function(trans) {
         trans.friends.each(function(friend, cursor) {
             friend.firstName = friend.name.split(' ')[0];
             friend.lastName = friend.name.split(' ')[1];
