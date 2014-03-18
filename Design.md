@@ -144,7 +144,7 @@ But Dexie gives you a little shortcut in all methods returning a promise with a 
 <i>Note: Promises are returned from all methods in Dexie that perform asynchronic work. Also, most methods that has a value result, such as toArray(), does also provide a shortcut for `then()` - you can pass in your callback directly to the method instead of calling then().
 </i>
 
-### Reading Data
+### Reading Data - WhereClause and get()
 
 You can retrieve objects from you [Table](Table) instances using two methods:
 
@@ -175,7 +175,7 @@ Example of an advanced where() query:
             console.log(JSON.stringify(friend);
         });
 
-### [Logical AND](Collection.and) and [Logical OR](Collection.or)
+### [AND](Collection.and) and [OR](Collection.or)
 
 Native indexedDB has no support for logical AND or OR operations. Dexie implements this in two different manner, which makes sense for their different purpuses in regard to performance. IndexedDB API only let us do four search types:
 
