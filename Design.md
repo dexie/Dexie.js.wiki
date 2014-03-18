@@ -117,7 +117,7 @@ So how can Dexie know when an upgrader function is finished? It doesnt need to c
 Error handling: If any error occur in any upgrade function in the sequence, the upgrade transaction will roll back and db.open() will fail. This means that data will under no cicumbstances be left half-upgraded.
 
 #### Promises
-Dexie comes with its own implementation of [Promise](Promise) that is ECMAScript 6 compliant. ECMAScript6 promises has two methods: [then()](Promise.then) and [catch()](Promise.catch). These methods expects a callback to call when the operation succeeds or fails respectively. All asynchronic methods in Dexie returns a Promise instance and this makes the API way more easy to use and makes error handling more robust.
+Dexie comes with its own implementation of [Promise](Promise) based on [promise-light](https://github.com/taylorhakes/promise-light) by [Taylor Hakes](https://github.com/taylorhakes) that is ECMAScript 6 compliant. ECMAScript6 promises has two methods: [then()](Promise.then) and [catch()](Promise.catch). These methods expects a callback to call when the operation succeeds or fails respectively. All asynchronic methods in Dexie returns a Promise instance and this makes the API way more easy to use and makes error handling more robust.
 
 Example:
 
