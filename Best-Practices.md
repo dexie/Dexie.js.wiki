@@ -90,7 +90,8 @@ There are two different methods available to accomplish this. Use whichever you 
         id: Number,
         filename: String,
         extension: String,
-        folderId: Number
+        folderId: Number,
+        fileContent: [Number]
     });
     
     db.open();
