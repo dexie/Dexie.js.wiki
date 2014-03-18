@@ -28,5 +28,6 @@ Dexie also supports queing operations, meaning you can start using the database 
     db.pets.add({name: "Josephina", kind: "dog", fur: "too long right now"});
 
 As you can see, `db.friends` and `db.pets` are instances of [WriteableTable](WriteableTable) that you can operate on directly. Since modern javascript IDEs now have very good code completion facilities, you get a benefit of coding by starting to type:
+
 ![Code completion in VS2012 IDE](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion1.png)
 
