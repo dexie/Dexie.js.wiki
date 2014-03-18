@@ -94,8 +94,8 @@ Your app then stores friends with lots of properties, like `phone`, `email` etc:
 
 Then you publish your app and people starts using it. Now your user requests a new feature - to be able to search on shoeSize. But you have not indexed shoeSize in your schema. Here is how you add an index to an already published app:
 
-1. Keep the line `db.version(1).stores({friends: "id++,name"});` - never touch it in any future version as long as you have users running with that version.
-2. Add a new line to your code, above or below doesnt matter: `db.version(2).stores({friends: "id++,name,shoeSize"});`.
+1. Keep the line `db.version(1).stores({friends: "id++,name"});` - Don't touch it once you have release your app.
+2. Instad, add a new line to your code: `db.version(2).stores({friends: "id++,name,shoeSize"});`.
 
 Voila, that's it.
 
