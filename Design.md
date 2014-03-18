@@ -144,7 +144,7 @@ But Dexie gives you a little shortcut in all methods returning a promise with a 
 <i>Note: Promises are returned from all methods in Dexie that perform asynchronic work. Also, most methods that has a value result, such as toArray(), does also provide a shortcut for `then()` - you can pass in your callback directly to the method instead of calling then().
 </i>
 
-### Reading Data - WhereClause and get()
+### WhereClause
 
 You can retrieve objects from you [Table](Table) instances using two methods:
 
