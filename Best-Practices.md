@@ -38,6 +38,9 @@ Dont hide you Dexie instance in a function scope and pass it along. There's no n
 ### Don't wait for db.open() to complete.
 Once db.open() has been called you can start using it. Any operation will be queued until the database becomes open or fails. If open() fails, your db operation will fail with the same error - so you wont miss it!
 
+### Use transaction() blocks wherever you make more than one operation in a row
+
+
 ### Declare Your Javascript Classes
 
 When you declare your object stores (`db.version(1).stores({...})`), you only specify nescessary indexes, not all properties. A good practice is to have a more detailed class declaration for your persistant classes. Not only to function as documentation of what is being stored, but also to help the IDE with autocomplete when working on your persistant objects. 
@@ -48,7 +51,7 @@ There are two different methods available to accomplish this. Use whichever you 
 
 Whichever method you use, your database will return real instances of your mapped class, so that the expression `(obj instanceof Class)` will return true, and you may use any methods declared via `Class.prototype.method = function(){}`.
 
-#### Method 1: Use [mapToClass()](WriteableTable.mapToClass) (map existing class)
+##### Method 1: Use [mapToClass()](WriteableTable.mapToClass) (map existing class)
 
     var db = new Dexie("MyAppDB");
 
@@ -75,7 +78,7 @@ Whichever method you use, your database will return real instances of your mappe
     
     db.open();
 
-#### Method 2: Use [declareClass()](WriteableTable.declareClass)
+##### Method 2: Use [declareClass()](WriteableTable.declareClass)
 
     var db = new Dexie("MyAppDB");
 
