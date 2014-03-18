@@ -116,7 +116,26 @@ So how can Dexie know when an upgrader function is finished? It doesnt need to c
 
 Error handling: If any error occur in any upgrade function in the sequence, the upgrade transaction will roll back and db.open() will fail. This means that data will under no cicumbstances be left half-upgraded.
 
-#### Promises
+#### The [populate](Dexie.on.populate) Event
+
+In case your database need initial data in order to work - data that must only be populated on database creation and never more, you can subscribe to the populate event. This will only be called in case the database is initially created - not when it is upgraded.
+
+    var db = new Dexie("MyTicketDB");
+
+    db.version(1).stores({
+        tickets: "++id,headline,description,statusId",
+        statuses: "++id,name,openess"
+    });
+
+    db.on("populate", function(trans) {
+        // Init your DB with some default statuses:
+        trans.statuses.add({id: 1, name: "opened", openess: true});
+        trans.statuses.add({id: 2, name: "closed", openess: false});
+        trans.statuses.add({id: 3, name: "resolved", openess: false});
+        trans.statuses.add({id: 4, name: "wontfix", openess: false});
+    }
+
+### Promises
 Dexie comes with its own implementation of [Promise](Promise) based on [promise-light](https://github.com/taylorhakes/promise-light) by [Taylor Hakes](https://github.com/taylorhakes) that is ECMAScript 6 compliant. ECMAScript6 promises has two methods: [then()](Promise.then) and [catch()](Promise.catch). These methods expects a callback to call when the operation succeeds or fails respectively. All asynchronic methods in Dexie returns a Promise instance and this makes the API way more easy to use and makes error handling more robust.
 
 Example:
@@ -196,4 +215,3 @@ There is no support for soft brackets in the logical operations so far. It might
     a.and(b).or(c)              is equivalent to (a AND b) or c
     a.and(b).or(c).and(d)       is equivalent to ((a AND b) or c) and d
     a.and(b).or(c).and(d).or(e) is equivalent to (((a AND b) or c) and d) or e
-
