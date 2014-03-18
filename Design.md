@@ -116,3 +116,9 @@ So how can Dexie know when an upgrader function is finished? It doesnt need to c
 
 Error handling: If any error occur in any upgrade function in the sequence, the upgrade transaction will roll back and db.open() will fail. This means that data will under no cicumbstances be left half-upgraded.
 
+### The WhereClause
+
+You can retrieve objects from you [Table](Table) instances using two methods:
+* get()
+* where()
+get() will just retrieve 
