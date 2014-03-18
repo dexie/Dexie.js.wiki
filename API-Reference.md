@@ -1,6 +1,6 @@
 ### All Classes
-* [Collection](Collection)
 * [Dexie](Dexie)
+* [Collection](Collection)
 * [Promise](Promise)
 * [Table](Table)
 * [Transaction](Transaction)
