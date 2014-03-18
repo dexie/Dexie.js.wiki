@@ -1,3 +1,5 @@
+This page contains some best practices for Dexie.js based web apps. Note that Dexie.js works fine without following these practices. Note that Dexie.js works well also without following these practices. 
+
 ### Use a good IDE with code completion
 
 By using a good IDE with intelligent autocomplete for javascript, you wont misspell your object stores and you dont need to look at this wiki that much, since your IDE will guide you. Autocomplete works well with Visual Studio 2012/2013 and IntelliJ 13 but might work with others as well. 
@@ -36,13 +38,15 @@ Dont hide you Dexie instance in a function scope and pass it along. There's no n
 ### Don't wait for db.open() to complete.
 Once db.open() has been called you can start using it. Any operation will be queued until the database becomes open or fails. If open() fails, your db operation will fail with the same error - so you wont miss it!
 
-### Map Javascript Classes to Your Object Stores
+### Declare Your Javascript Classes
 
-When you declare your object stores (`db.version(1).stores({...})`), you only specify nescessary indexes, not all properties. A good practice is to have a more detailed class declaration for your persistant classes. Not only to function as documentation of what is being stored, but also to help the IDE with autocomplete when working on your persistant objects.
+When you declare your object stores (`db.version(1).stores({...})`), you only specify nescessary indexes, not all properties. A good practice is to have a more detailed class declaration for your persistant classes. Not only to function as documentation of what is being stored, but also to help the IDE with autocomplete when working on your persistant objects. 
 
 There are two different methods available to accomplish this. Use whichever you prefer:
 1. [mapToClass()](WriteableTable.mapToClass) - map an existing class to an objectStore
 2. [declareClass()](WriteableTable.declareClass) - let Dexie declare a class for you
+
+Whichever method you use, your database will return real instances of your mapped class, so that the expression `(obj instanceof Class)` will return true, and you may use any methods declared via `Class.prototype.method = function(){}`.
 
 #### Method 1: Use [mapToClass()](WriteableTable.mapToClass) (map existing class)
 
