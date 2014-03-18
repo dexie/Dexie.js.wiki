@@ -8,11 +8,12 @@ Autocomplete works well with the following IDEs (might work with others as well)
 
 
     var db = new Dexie("TestDB");
-
+    
     db.version(1).stores({
         pets: "++id,first,last,&username,*&email,*pets",
         friends: "++id,name,age,isCloseFriend"
     });
+
 
 ![Autocomplete with VS2012](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion2.png)
 
