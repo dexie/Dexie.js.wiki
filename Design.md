@@ -144,9 +144,56 @@ But Dexie gives you a little shortcut in all methods returning a promise with a 
 <i>Note: Promises are returned from all methods in Dexie that perform asynchronic work. Also, most methods that has a value result, such as toArray(), does also provide a shortcut for `then()` - you can pass in your callback directly to the method instead of calling then().
 </i>
 
-### The WhereClause
+### Reading Data
 
 You can retrieve objects from you [Table](Table) instances using two methods:
-* get()
-* where()
-get() will just retrieve 
+
+* [Table.get()](Table.get) - retrieve an object by its primary key.
+* [Table.where()](Table.where) - do an advanced query.
+
+Example of a get() query:
+
+    db.friends.get(2).then(function(friend) {
+        console.log("Friend number 2: " + JSON.stringify(friend));
+    }
+
+Example of a simle where() query:
+
+    db.friends.where('shoeSize').above(37).count(function(count) {
+        console.log("I have " + count + " friends with shoesize above 37!");
+    });
+
+Example of an advanced where() query:
+
+    db.friends.where('shoeSize')
+        .between(37, 40)
+        .or('name')
+        .anyOf(['Arnold','Ingemar'])
+        .and(function(friend) { return friend.isCloseFriend; })
+        .limit(10)
+        .each(function(friend){
+            console.log(JSON.stringify(friend);
+        });
+
+### [Logical AND](Collection.and) and [Logical OR](Collection.or)
+
+Native indexedDB has no support for logical AND or OR operations. Dexie implements this in two different manner, which makes sense for their different purpuses in regard to performance. IndexedDB API only let us do four search types:
+
+* upperBound (= below)
+* lowerBound (= above)
+* bound (= between)
+* only (= equals)
+
+But Dexie can also do case insensitive search, set matching etc. base on some algorithms and the IDBCursor interface. Dexie can also perform logical OR by executing two different requests simultaniously and act on the union of these request (more about this in [this article](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB) ).
+
+The `or()` method takes a string argument and then works the same as `where()`, whereas the `and()` method takes a function argument (a filter) and filters the results in an iteration sequence. So how come we do it so differently? The reason is that:
+* Logical OR _cannot_ be done by filtering - we must query the database with two querys to get it.
+* We would gain no performance by letting the database handle Logical AND (launching two separate queries and the filter away entries that dont exist in both collections). The best pick for AND is undoubtly a plain javascript filter. It also makes it obvious for the caller that it is important to pick a good index in the `where()` method and filter out the rest in the `and()` filter.
+
+#### No soft brackets?
+There is no support for soft brackets in the logical operations so far. It might be in a future version in case users find it useful. For now, logical OR operations work as an old calculator:
+
+    a.and(b).or(c)              is equivalent to (a AND b) or c
+    a.and(b).or(c).and(d)       is equivalent to ((a AND b) or c) and d
+    a.and(b).or(c).and(d).or(e) is equivalent to (((a AND b) or c) and d) or e
+
