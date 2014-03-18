@@ -178,6 +178,12 @@ Supplementary info: With Dexies implementation of Promise.catch() you may utiliz
         console.log("Query done.");
     });
 
+##### More about Promises
+* http://www.html5rocks.com/en/tutorials/es6/promises/
+* https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+* http://promises-aplus.github.io/promises-spec/
+
+
 ### WhereClause
 
 You can retrieve objects from you [Table](Table) instances using two methods:
