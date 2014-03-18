@@ -1,4 +1,4 @@
-[About](Dexie.js)
+[About Dexie.js](Dexie.js)
 
 [Tutorial](Tutorial)
 
