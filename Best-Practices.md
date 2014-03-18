@@ -1,9 +1,9 @@
 ### Use a good IDE with code completion
+With good autocomplete features you dont need to look at this wiki since your IDE will guide you. Also, you wont misspell any store name!
+
 Dexie works very well with the following IDEs:
 * Visual Studio 2012 or above
 * IntelliJ
-
-With good autocomplete features you dont need to look at this wiki since your IDE will guide you. Also, you wont misspell any store name.
 
 ### Declare your Dexie instance right away
 Dont wait for DOMReady or document.onload event before creating your db instance! It's simply not needed.
