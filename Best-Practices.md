@@ -40,7 +40,11 @@ Once db.open() has been called you can start using it. Any operation will be que
 
 When you declare your object stores (`db.version(1).stores({...})`), you only specify nescessary indexes, not all properties. A good practice is to have a more detailed class declaration for your persistant classes. Not only to function as documentation of what is being stored, but also to help the IDE with autocomplete when working on your persistant objects.
 
-#### Reuse existing classes
+There are two different methods available to accomplish this. Use whichever you prefer:
+1. [mapToClass()](WriteableTable.mapToClass) - map an existing class to an objectStore
+2. [declareClass()](WriteableTable.declareClass) - let Dexie declare a class for you
+
+#### Method 1: Use [mapToClass()](WriteableTable.mapToClass) (map existing class)
 
     var db = new Dexie("MyAppDB");
 
@@ -72,7 +76,7 @@ When you declare your object stores (`db.version(1).stores({...})`), you only sp
     
     db.open();
 
-#### Declare classes using Dexie's [declareClass()](WriteableTable.declareClass)
+#### Method 2: Use [declareClass()](WriteableTable.declareClass)
 
     var db = new Dexie("MyAppDB");
 
