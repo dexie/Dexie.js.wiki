@@ -1,6 +1,6 @@
 [About](Dexie.js)
 
-[Tutorial](Tuturial)
+[Tutorial](Tutorial)
 
 [API Reference](API Reference)
 
