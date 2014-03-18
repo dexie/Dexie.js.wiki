@@ -5,6 +5,10 @@ Dexie works very well with the following IDEs:
 * Visual Studio 2012 or above
 * IntelliJ
 
+![Autocomplete with VS2012](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion1.png)
+
+![Autocomplete with VS2012](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion2.png)
+
 ### Declare your Dexie instance right away
 Dont wait for DOMReady or document.onload event before creating your db instance! It's simply not needed.
 
@@ -81,4 +85,3 @@ When you declare your object stores (`db.version(1).stores({...})`), you only sp
         folderId: Number
     });
     
-
