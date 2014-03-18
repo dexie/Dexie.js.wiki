@@ -8,7 +8,7 @@ an indexedDB wrapper to rely on.
 Dexie.js is a wrapper library for indexedDB.
 
 #### Why is Dexie.js needed?
-IndexedDB is a well architectured API. However, IndexedDB is designed for implementors on first hand. It is hard to write qualitative code towards indexedDB without a wrapper library.
+IndexedDB is a well architectured API. However, IndexedDB is designed for implementors on first hand. It is hard to write qualitative code towards indexedDB without a wrapper library. There are other wrapper libraries for indexedDB as well but Dexie.js aims to be the first-hand choice due to its well thought-through API design, robust error handling, extendability and its extended keyrange support with case insensitive searches, set matches and more.
 
 #### Please Show me a Hello World Example
     var db = new Dexie("FriendDatabase");
