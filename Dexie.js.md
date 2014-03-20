@@ -34,7 +34,7 @@ IndexedDB is a well architectured API. However, IndexedDB is designed for implem
 * Safari (using [IndexedDB Polyfill over WebSql](http://nparashuram.com/IndexedDBShim/) )
 * IOS Safari (using [IndexedDB Polyfill over WebSql](http://nparashuram.com/IndexedDBShim/) )
 
-#### Other indexedDB wrappers to check out if not satisfied with Dexie.js
+#### Other competing indexedDB wrappers
 * [jquery-indexeddb] (http://nparashuram.com/jquery-indexeddb/)
 * [PouchDB](http://pouchdb.com/)
 * [db.js] (http://aaronpowell.github.io/db.js/)
