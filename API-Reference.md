@@ -52,7 +52,7 @@ With Dexie, in contrary to indexedDB, there is one single way to catch exception
 
 #### Working With Transactions
 Whenever you want to do more than a single operation, you simplify your code by using transactions. By working with transactions, you get the following benefits:
-* If modifying database and any error occur, every modification will be rolled back!
+* If modifying database and any error occur - async error event or exception of any kind - then every modification will be rolled back!
 * You may do all write operations synchonically without the need to wait for it to finish before starting the next one (see the 2nd example code below).
 * Even read-operations can be done the line after a write operations without waiting for write to finish - still your result will include all modifications. This is possible because all operations are queued when there is a pending write operation going on in current transaction.
 * Not a single error will just slip away - you catch all in the final catch() method - both error events and ordinary exceptions of any kind.
