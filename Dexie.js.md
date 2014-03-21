@@ -4,6 +4,8 @@ an indexedDB wrapper to rely on.
 
 [API Reference](API Reference)
 
+[Download (not minified)](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/src/Dexie.js)
+
 #### What is Dexie.js?
 Dexie.js is a wrapper library for indexedDB.
 
