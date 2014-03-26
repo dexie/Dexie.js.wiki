@@ -57,4 +57,5 @@ Close the database
 #### [delete()](Dexie.delete())
 Delete the database
 
-#### &#91;store-name&#93;
+#### [&#91;store-name&#93;](Dexie.table())
+A shortcut for Dexie.table("store-name")
