@@ -42,9 +42,6 @@ Specify the database schema (object stores and indexes) for a certain version.
 #### [on()](Dexie.on())
 Subscribe to events
 
-#### [error()](Dexie.error)
-Subscribe to the error event.
-
 #### [open()](Dexie.open())
 Open database and make it start functioning.
 
