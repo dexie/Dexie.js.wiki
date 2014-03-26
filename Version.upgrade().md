@@ -13,9 +13,13 @@
 ### Sample
 
     var db = new Dexie("FriendsAndPetsDatabase");
+
+    db.version(1).stores({
+        friends: "++id,name,age,sex"
+    });
+
     db.version(2).stores({
-        friends: "++id,name,birthdate,sex",
-        pets: "++id,name,kind"
+        friends: "++id,name,birthdate,sex"
     }).upgrade (function (trans) {
         var YEAR = 365 * 24 * 60 * 60 * 1000;
         trans.friends.each (function (friend, cursor) {
@@ -24,9 +28,5 @@
             cursor.update (friend);
         });
     });
-    // Always keep the declarations previous versions as long as there might be users having them running.
-    db.version(1).stores({
-        friends: "++id,name,age,sex",
-        pets: "++id,name,kind"
-    });
+
     db.open(); 
