@@ -72,7 +72,7 @@ Notes:
 
 ### Declare Your Javascript Classes
 
-When you declare your object stores (`db.version(1).stores({...})`), you only specify nescessary indexes, not all properties. A good practice is to have a more detailed class declaration for your persistant classes. The declaration will function as documentation of what is being stored. It also helps the IDE with autocomplete. 
+When you declare your object stores (`db.version(1).stores({...})`), you only specify nescessary indexes, not all properties. A good practice is to have a more detailed class declaration for your persistant classes. It will help the IDE with autocomplete making life easier for you while coding. Also, it is very good to have a reference somewhere of what properties are actually used on your objects.
 
 There are two different methods available to accomplish this. Use whichever you prefer:
 1. [mapToClass()](WriteableTable.mapToClass) - map an existing class to an objectStore
