@@ -36,26 +36,26 @@ Dexie is the only class that are exported to the window object. Using an instanc
 
 ### Methods
 
-#### [version()](Dexie.version)
+#### [version()](Dexie.version())
 Specify the database schema (object stores and indexes) for a certain version.
 
-#### [on()](Dexie.on)
+#### [on()](Dexie.on())
 Subscribe to events
 
-#### [ready()](Dexie.ready)
+#### [ready()](Dexie.ready())
 Subscribe to the ready event.
 
 #### [error()](Dexie.error)
 Subscribe to the error event.
 
-#### [open()](Dexie.open)
+#### [open()](Dexie.open())
 Open database and make it start functioning.
 
-#### [transaction()](Dexie.transaction)
+#### [transaction()](Dexie.transaction())
 Start a database transaction
 
-#### [close()](Dexie.close)
+#### [close()](Dexie.close())
 Close the database
 
-#### [delete()](Dexie.delete)
+#### [delete()](Dexie.delete())
 Delete the database
