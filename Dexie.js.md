@@ -5,7 +5,7 @@ an indexedDB wrapper to rely on.
 [API Reference](API Reference)
 
 #### Download
-[Download Dexie.js (not minified)](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/src/Dexie.js)
+[![Click to download](https://dl.dropboxusercontent.com/u/8907080/dexie/download-button.png)](Download)
 
 #### What is Dexie.js?
 Dexie.js is a wrapper library for indexedDB.
@@ -65,4 +65,3 @@ IndexedDB is a well architectured API. However, IndexedDB is designed for implem
 3. Dexie can work with "real classes" - you may map a constructor function (class) to an objectStore (table) and let all objects that are returned be real instances of that class. The class may have methods that you can call on objects that are retrieved from the database.
 4. Using our own invented algorithms on top of the limited indexedDB API, Dexie supports functionality such as case insensitive search, prefix matching, set matching and more. See [WhereClause](WhereClause)
 5. Dexie supports logical OR between queries
-
