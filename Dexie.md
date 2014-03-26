@@ -1,4 +1,4 @@
-Represents a database. 
+Dexie is the only class that are exported to the window object. Using an instance of Dexie, you can reach all the rest of the API.
 
 ### Syntax
 
