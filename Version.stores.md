@@ -33,8 +33,8 @@ The schema explained:
 
 Queries you could do with these indexes:
 
-`db.users.get(2)` will give you the user with id 2
-`db.users.where('name').startsWithIgnoreCase('da')` - will give you all users starting with "da"
-`db.users.where('username').equals('usrname').first()` - will give you the user with username 'usrname'
-`db.users.where('email').startsWith('david@').distinct()` - will give you the users that have any of their emails starting with 'david@'
-`db.relations.where('userId1').equals(2)` - will 
+* `db.users.get(2)` will give you the user with id 2
+* `db.users.where('name').startsWithIgnoreCase('da')` - will give you all users starting with "da"
+* `db.users.where('username').equals('usrname').first()` - will give you the user with username 'usrname'
+* `db.users.where('email').startsWith('david@').distinct()` - will give you the users that have any of their emails starting with 'david@'
+* `db.relations.where('userId1').equals(2)` - will 
