@@ -42,9 +42,6 @@ Specify the database schema (object stores and indexes) for a certain version.
 #### [on()](Dexie.on())
 Subscribe to events
 
-#### [ready()](Dexie.ready())
-Subscribe to the ready event.
-
 #### [error()](Dexie.error)
 Subscribe to the error event.
 
