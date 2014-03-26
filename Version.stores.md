@@ -1,0 +1,33 @@
+### Syntax
+
+    version.stores(schemaDefinition);
+
+### Parameters
+<table>
+<tr><td>schemaDefinition: Object</td><td>Object where all keys are table names and all values are strings with the following syntax: "[++]primKey,[&][*]index1,[&][*]index1,..."</td></tr>
+</table>
+
+### Return Value
+
+[Version](Version)
+
+### Sample
+
+This sample shows how to define the schema of a given version:
+
+    var db = new Dexie("FriendsAndPetsDatabase");
+    db.version(1).stores({
+        users: "++id,name,&username,*email",
+        relations: "++,userId1,userId2,[userId1+userId2],relation"
+    });
+    db.open(); 
+
+The schema explained:
+* Table "users" has an auto-incremented primary key named **id**
+* Table "users" has an index on the name property which could be of any type.
+* Table "users" has a unique index on the username property
+* Table "users" has a _multi_ index on the email proptery, meaning that it allow multiple emails and the possibility to index each of them and find the single user object. _NOTE! This feature lacks support in IE._
+* Table "relations" doesnt have a "visible" primary key (however, it must have one autoincremented internally)
+* Table "relations" has index on the userId1, userId2 and relation properties
+* Table "relations" has a compound index of the properties userId1 and userId2 combined _NOTE! This feature lacks support in IE._
+
