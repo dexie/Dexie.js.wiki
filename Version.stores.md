@@ -30,3 +30,11 @@ The schema explained:
 * Table "relations" doesnt have a "visible" primary key (however, it must have one autoincremented internally)
 * Table "relations" has index on the **userId1**, **userId2** and **relation** properties
 * Table "relations" has a compound index of the properties **userId1 and userId2 combined** _NOTE! This feature lacks support in IE._
+
+Queries you could do with these indexes:
+
+`db.users.get(2)` will give you the user with id 2
+`db.users.where('name').startsWithIgnoreCase('da')` - will give you all users starting with "da"
+`db.users.where('username').equals('usrname').first()` - will give you the user with username 'usrname'
+`db.users.where('email').startsWith('david@').distinct()` - will give you the users that have any of their emails starting with 'david@'
+`db.relations.where('userId1').equals(2)` - will 
