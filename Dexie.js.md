@@ -1,4 +1,4 @@
-minimalistic and bullet proof indexedDB library.
+a minimalistic and bullet proof indexedDB library.
 
 [Tutorial](Tutorial)
 
