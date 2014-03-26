@@ -37,4 +37,8 @@ Queries you could do with these indexes:
 * `db.users.where('name').startsWithIgnoreCase('da')` - will give you all users starting with "da"
 * `db.users.where('username').equals('usrname').first()` - will give you the user with username 'usrname'
 * `db.users.where('email').startsWith('david@').distinct()` - will give you the users that have any of their emails starting with 'david@'
-* `db.relations.where('userId1').equals(2)` - will 
+* `db.relations.where('userId1').equals(2)` - will give you all relations that user with id 2 has to other users
+* `db.relations.where('relation').anyOf('wife', 'husband', 'son', 'daughter')` - will give you all relations in given set.
+* `db.relations.where('userId1').equals(2).or('userId2').equals(2)` - will give you all relations that user with id 2 has to other users or other users have to user 2
+* `db.relations.where('[userId1+userId2]').equals([2,3])` - will give you all the relations that user 1 has to user 2
+* `db.relations.where('[userId1+userId2]').equals([2,3]).or('[userId1+userId2]').equals([3,2])` - will give you all the relations that user 1 has to user 2 or user 2 has to user 1.
