@@ -1,4 +1,4 @@
-An instance of a Version class can only be returned from the [Dexie.version()](Dexie.version) method. Use it to define the schema and any upgrader function for that specific version.
+An instance of a Version class can only be returned from the [Dexie.version()](Dexie.version()) method. Use it to define the schema and any upgrader function for that specific version.
 
 ### Sample
 
