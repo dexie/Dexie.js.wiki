@@ -3,8 +3,6 @@ Dexie is the only class that are exported to the window object. Using an instanc
 ### Syntax
 
     var db = new Dexie(dbName);
-    db.version(1).stores({storeName: "primKey,index1,index2,..."};
-    db.open();
 
 ### Parameters
 <table>
