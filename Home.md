@@ -1,6 +1,6 @@
 ***
 
-[WIKI Home](Dexie.js)
+[Docs, Tutorials and API Reference ](Dexie.js)
 
 ***
 
