@@ -58,12 +58,3 @@ Then you realise "age" was not a good thing to store because it will change as t
         pets: "++id,name,kind"
     });
     db.open(); 
-
-### Methods
-
-#### [stores()](Version.stores)
-Specify the database schema (object stores and indexes) for a certain version.
-
-#### [upgrade()](Version.upgrade)
-Specify an upgrade function for upgrading between previous version to this one.
-
