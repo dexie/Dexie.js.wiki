@@ -4,7 +4,7 @@
 
 ### Parameters
 <table>
-<tr><td>schemaDefinition: Object</td><td>Object where all keys are table names and all values are strings with the following syntax: "[++]primKey,[&][*]index1,[&][*]index1,..."</td></tr>
+<tr><td>schemaDefinition: Object</td><td>Object where all keys are table names and all values are strings with the following syntax: "[++] primKey , [&] [*] index1 , [&] [*] index1 , ..."</td></tr>
 </table>
 
 ### Return Value
