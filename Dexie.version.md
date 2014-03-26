@@ -1,6 +1,6 @@
 ### Syntax
 
-    db.version(versionNumber);
+    db.version(versionNumber)
 
 ### Parameters
 <table>
