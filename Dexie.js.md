@@ -1,5 +1,7 @@
 minimalistic and bullet proof indexedDB library.
 
+***
+
 [Tutorial](Tutorial)
 
 [API Reference](API Reference)
