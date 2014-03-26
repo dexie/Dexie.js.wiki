@@ -1,4 +1,4 @@
-an indexedDB wrapper to rely on.
+minimalistic and bullet proof indexedDB library.
 
 [Tutorial](Tutorial)
 
