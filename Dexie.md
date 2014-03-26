@@ -45,6 +45,9 @@ Subscribe to events
 #### [open()](Dexie.open())
 Open database and make it start functioning.
 
+#### [table()](Dexie.table())
+Returns an object store to operate on
+
 #### [transaction()](Dexie.transaction())
 Start a database transaction
 
@@ -53,3 +56,5 @@ Close the database
 
 #### [delete()](Dexie.delete())
 Delete the database
+
+#### &lt;store-name&gt;
