@@ -65,7 +65,7 @@ Here is how you enter a transaction block:
     });
 
 Notes:
-* 'friends' and 'pets' are objectStores registered using [version()](Dexie.version) method.
+* 'friends' and 'pets' are objectStores registered using [version()](Dexie.version()) method.
 * Replace `"rw"` should be replaced with `"r"` if you are just going to read from database.
 * Also errors occurring in nested callbacks in the block will be catched by the catch() method as long as the nested callbacks are Dexie Promises (If doing a setTimeout() in the block, the callback of that will not be part of the block, but if doing `pets.where('fur').equals('black').toArray(function(a){...})`, and an exception is thrown within that inner callback, it will indeed be catched by the outer transaction catch!
 
