@@ -34,11 +34,6 @@ Dexie is the only class that are exported to the window object. Using an instanc
         console.error(e);
     });
 
-### Properties
-
-#### [&#91;store-name&#93;](Dexie.table())
-A shortcut for [Dexie.table("store-name")](Dexie.table())
-
 ### Methods
 
 #### [version()](Dexie.version())
@@ -61,3 +56,8 @@ Close the database
 
 #### [delete()](Dexie.delete())
 Delete the database
+
+### Properties
+
+#### [&#91;store-name&#93;](Dexie.table())
+A shortcut for [Dexie.table("store-name")](Dexie.table())
