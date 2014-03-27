@@ -31,4 +31,4 @@ Specify an upgrade function for upgrading between previous version to this one.
 
 ### See Also
 
-[Database Versioning](Design#database-versioning)
+#### [Database Versioning](Design#database-versioning)
