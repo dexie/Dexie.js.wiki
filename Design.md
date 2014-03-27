@@ -1,5 +1,5 @@
 ### The Dexie Class
-Dexie is the only 'public' class. In a browser environment this means that Dexie.js will only modify window with window.Dexie. In Node.js, this means that Dexie is the exported symbol of the module. You create an instance of Dexie that will represent your application database.
+Dexie is the only 'public' class. In a browser environment this means that Dexie.js will only modify window with window.Dexie. You create an instance of Dexie that will represent your application database.
 
     // Create your instance
     var db = new Dexie("MyDatabase"); 
