@@ -13,7 +13,7 @@
 
 ### See Also
 
-[Design#database-versioning](Design#database-versioning)
+[Database Versioning](Design#database-versioning)
 
 ### Sample
 
