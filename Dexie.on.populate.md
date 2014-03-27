@@ -4,7 +4,7 @@
 
 ### Parameters
 <table>
-<tr><td>transaction: [WriteableTransaction](WriteableTransaction)</td><td>Transaction object to work with</td></tr>
+<tr><td>transaction: <a href="WriteableTransaction">WriteableTransaction</a></td><td>Transaction object to work with</td></tr>
 </table>
 
 ### Description
