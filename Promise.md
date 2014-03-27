@@ -27,8 +27,6 @@ Modified by David Fahlander to be indexedDB compliant (See discussion: <https://
 
 #### [finally()](Promise.finally())
 
-#### [finally()](Promise.finally())
-
 ### Static Methods
 
 #### [Promise.resolve()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
