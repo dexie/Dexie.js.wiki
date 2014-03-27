@@ -4,7 +4,7 @@
 
 ### Parameters
 <table>
-<tr><td>upgraderFunction: Function</td><td>Callback function with signature function(transaction){} where transaction is an instance of WriteableTransaction</td></tr>
+<tr><td>upgraderFunction</td><td>Callback function with signature function(transaction){} where transaction is an instance of WriteableTransaction</td></tr>
 </table>
 
 ### Return Value
