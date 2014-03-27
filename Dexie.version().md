@@ -11,6 +11,10 @@
 
 [Version](Version)
 
+### See Also
+
+[Design#database-versioning](Design#database-versioning)
+
 ### Sample
 
 This sample shows how to upgrade your database. Assume your first app defines version 1 of the database like this:
