@@ -23,3 +23,8 @@ The populate event is fired during an onupgradeneeded event and before db.open()
         trans.friends.add({name: "Josephina", gender: "unisex"});
     };
     db.open();
+
+
+### See Also
+
+[The Populate Event](Design#the-populate-event)
