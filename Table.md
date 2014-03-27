@@ -1,5 +1,7 @@
 The Table class represents an IDBObjectStore.
 
+### Methods
+
 #### [get()](Table.get)
 Retrieve object by primary key.
 
@@ -20,3 +22,10 @@ Get an array containing all objects in store.
 
 #### [orderBy()](Table.orderBy)
 Return a Collection instance ordered by given index.
+
+#### [mapToClass()](Table.mapToClass())
+Map this table to javascript constructor function.
+
+#### [defineClass()](Table.defineClass())
+Define a javascript constructor function and map to this table.
+
