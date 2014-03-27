@@ -9,7 +9,7 @@
 
 ### Return Value
 
-[ObjectMappableTable](ObjectMappableTable)
+[WriteableTable](WriteableTable)
 
 ### Sample
 
