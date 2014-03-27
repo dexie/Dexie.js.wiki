@@ -2,5 +2,5 @@
 
 * [Table](Table)
   * [WriteableTable](WriteableTable)
-    * ObjectMappableTable
+    * [ObjectMappableTable](ObjectMappableTable)
 
