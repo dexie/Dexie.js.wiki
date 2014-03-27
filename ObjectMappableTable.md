@@ -1,6 +1,6 @@
 ### Prototype Inheritance Hierarchy
 
-* Table
-  * WriteableTable
+* [Table](Table)
+  * <WriteableTable>
     * ObjectMappableTable
 
