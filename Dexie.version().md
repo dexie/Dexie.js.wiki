@@ -62,3 +62,7 @@ Then you realise "age" was not a good thing to store because it will change as t
 ### See Also
 
 [Database Versioning](Design#database-versioning)
+
+[Version.stores()](Version.stores())
+
+[Version.upgrade()](Version.upgrade())
