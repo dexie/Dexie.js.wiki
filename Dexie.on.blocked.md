@@ -11,7 +11,7 @@ By default, Dexie will close any connection and reload the page when a "versionc
 ### Sample
 
     var db = new Dexie("MyDB");
-    db.on("blocked", function(trans) {
+    db.on("blocked", function() {
         alert ("Database upgrading was blocked by another window. " +
                "Please close down any other tabs or windows that has this page open");
     };
