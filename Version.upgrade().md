@@ -1,6 +1,6 @@
 ### Syntax
 
-    version.upgrade(upgraderFunction);
+    version.upgrade (upgraderFunction);
 
 ### Parameters
 <table>
