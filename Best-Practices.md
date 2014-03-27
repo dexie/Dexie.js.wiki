@@ -1,11 +1,10 @@
-
-### Use a good IDE with code completion
+### 1. Use a good IDE with code completion
 
 By using a good IDE with intelligent autocomplete for javascript, you wont misspell your object stores and you dont need to look at this wiki that much, since your IDE will guide you. Autocomplete works well with Visual Studio 2012/2013 and IntelliJ 13 but might work with others as well. 
 
 ![Autocomplete with VS2012](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion3.png)
 
-### Declare your Dexie instance right away
+### 2. Declare your Dexie instance right away
 
     // At global scope, do:
     var db = new Dexie("MyAppDB");
@@ -14,7 +13,7 @@ By using a good IDE with intelligent autocomplete for javascript, you wont missp
 
 Dont wait for DOMReady or document.onload event before creating your db instance! It's simply not needed.
 
-### Use Dedicated JS-File for your Dexie Instance
+### 3. Use Dedicated JS-File for your Dexie Instance
 
 Have a JS file where you create your Dexie instance at global scope, define its schema and call db.open().
 
@@ -34,10 +33,10 @@ If you are concerned about namespaces, choose a longer name, such as `appdb` or 
 
 Dont hide you Dexie instance in a function scope and pass it along. There's no need for it. Look at the db instance as a global symbol that your APP relies on. This will give you better code completion since your IDE will be able to read tables and methods.
 
-### Don't wait for db.open() to complete.
+### 4. Don't wait for db.open() to complete.
 Once db.open() has been called you can start using it. Any operation will be queued until the database becomes open or fails. If open() fails, your db operation will fail with the same error - so you wont miss it!
 
-### Use transaction() blocks wherever you gonna make more than one operation
+### 5. Use transaction() blocks wherever you gonna make more than one operation
 In case you are going to do more than a single operation on your database, you should always use transactions. When working with transactions you get the following benefits:
 
 * Robustness: If any error occur, transaction will be rolled back!
@@ -69,7 +68,7 @@ Notes:
 * Also errors occurring in nested callbacks in the block will be catched by the catch() method as long as the nested callbacks are Dexie Promises (If doing a setTimeout() in the block, the callback of that will not be part of the block, but if doing `pets.where('fur').equals('black').toArray(function(a){...})`, and an exception is thrown within that inner callback, it will indeed be catched by the outer transaction catch!
 
 
-### Declare Your Javascript Classes
+### 6. Declare Your Javascript Classes
 
 When you declare your object stores (`db.version(1).stores({...})`), you only specify nescessary indexes, not all properties. A good practice is to have a more detailed class declaration for your persistant classes. It will help the IDE with autocomplete making life easier for you while coding. Also, it is very good to have a reference somewhere of what properties are actually used on your objects.
 
