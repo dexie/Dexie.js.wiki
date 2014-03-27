@@ -1,5 +1,9 @@
 The Table class represents an IDBObjectStore.
 
+### Known subclasses
+
+#### [WriteableTable](WriteableTable)
+
 ### Methods
 
 #### [get()](Table.get)
