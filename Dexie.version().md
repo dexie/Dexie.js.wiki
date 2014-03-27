@@ -11,10 +11,6 @@
 
 [Version](Version)
 
-### See Also
-
-[Database Versioning](Design#database-versioning)
-
 ### Sample
 
 This sample shows how to upgrade your database. Assume your first app defines version 1 of the database like this:
@@ -62,3 +58,7 @@ Then you realise "age" was not a good thing to store because it will change as t
         pets: "++id,name,kind"
     });
     db.open(); 
+
+### See Also
+
+[Database Versioning](Design#database-versioning)
