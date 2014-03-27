@@ -1,4 +1,9 @@
-The WriteableTable class represents an IDBObjectStore opened from an "rw" transaction.
+The WriteableTable class represents an IDBObjectStore opened from an "rw" transaction or retrieved from [Dexie.table()](Dexie.table())
+
+### Inheritance Hierarchy (prototype)
+
+* [Table](Table)
+  * [WriteableTable](WriteableTable)
 
 ### Methods
 
