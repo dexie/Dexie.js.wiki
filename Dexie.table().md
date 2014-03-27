@@ -11,5 +11,3 @@
 
 [WriteableTable](WriteableTable)
 
-### Sample
-
