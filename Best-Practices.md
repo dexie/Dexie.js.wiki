@@ -1,4 +1,3 @@
-This page contains some best practices for Dexie.js based web apps. Note that Dexie.js works fine without following these practices. Note that Dexie.js works well also without following these practices. 
 
 ### Use a good IDE with code completion
 
