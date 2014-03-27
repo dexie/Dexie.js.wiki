@@ -33,4 +33,4 @@
 
 ### See Also
 
-#### [Database Versioning](Design#database-versioning)
+[Database Versioning](Design#database-versioning)
