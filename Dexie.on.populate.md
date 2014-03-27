@@ -1,1 +1,25 @@
-    db.on("populate", function(transaction) { /* upgrade code. transaction is instace of WriteableTransaction */ };
+### Syntax
+
+    db.on("populate", function (transaction) {});
+
+### Parameters
+<table>
+<tr><td>transaction: [WriteableTransaction](WriteableTransaction)</td><td>Transaction object to work with</td></tr>
+</table>
+
+### Description
+
+The populate event occurs only once in a database' lifetime - in case the database was not present on the client when db.open() was called, and the object stores was needed to be created.
+
+When upgrading database, on("populate") will NOT be called since it was already called before when database was created in the previous version. In case the populate method has changed since then, you should add an upgrade function to the new version that changes the earlier populated data.
+
+The populate event is fired during an onupgradeneeded event and before db.open() has been successfully committed. In case an exception is thrown or an error event happens during the populate event, the entire database creation will be aborted and db.open() will fail.
+
+### Sample
+
+    var db = new Dexie("MyDB");
+    db.version(1).stores({friends: "id++,name,gender"});
+    db.on("populate", function(trans) {
+        trans.friends.add({name: "Josephina", gender: "unisex"});
+    };
+    db.open();
