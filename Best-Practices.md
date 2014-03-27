@@ -31,7 +31,7 @@ If you are concerned about namespaces, choose a longer name, such as `appdb` or 
     env.appDB = new Dexie("MyAppDB");
     ...
 
-Dont hide you Dexie instance in a function scope and pass it along. There's no need for it. Look at the db instance as a global symbol that your APP relies on. This will give you better code completion since your IDE will be able to read tables and methods.
+Dont hide your Dexie instance in a function scope and pass it along. There's no need for it. Look at the db instance as a global symbol that your APP relies on. This will give you better code completion since your IDE will be able to read tables and methods.
 
 ### 4. Don't wait for db.open() to complete.
 Once db.open() has been called you can start using it. Any operation will be queued until the database becomes open or fails. If open() fails, your db operation will fail with the same error - so you wont miss it!
