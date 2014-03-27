@@ -59,5 +59,5 @@ Delete the database
 
 ### Properties
 
-#### [&#91;store-name&#93;](Dexie.table)
+#### [&#91;table&#93;](Dexie[table])
 Each object store defined in [version().stores()](Version.stores()) gets a [WriteableTable](WriteableTable) instance named by the object store.
