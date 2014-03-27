@@ -1,7 +1,6 @@
 ### All Classes
 * [Dexie](Dexie)
 * [Collection](Collection)
-* [ObjectMappableTable](ObjectMappableTable) extends [WriteableTable](WriteableTable)
 * [Promise](Promise)
 * [Table](Table)
 * [Transaction](Transaction)
