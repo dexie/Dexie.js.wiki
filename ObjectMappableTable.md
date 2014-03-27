@@ -6,6 +6,29 @@ A WriteableTable with the [mapToClass()](ObjectMappableTable.mapToClass()) and [
   * [WriteableTable](WriteableTable)
     * [ObjectMappableTable](ObjectMappableTable)
 
+### Methods
+
+#### [mapToClass()](ObjectMappableTable.mapToClass())
+
+#### [defineClass()](ObjectMappableTable.defineClass())
+
+### Methods derived from WriteableTable
+
+#### [add()](WriteableTable.add)
+Insert an object into store.
+
+#### [put()](WriteableTable.put)
+Update or insert an object into store.
+
+#### [delete()](WriteableTable.delete)
+Delete an object from store.
+
+#### [clear()](WriteableTable.clear)
+Clear store.
+
+#### [modify()](WriteableTable.modify)
+Apply given changes on each object in store.
+
 ### Methods derived from Table
 
 #### [get()](Table.get)
@@ -28,26 +51,3 @@ Get an array containing all objects in store.
 
 #### [orderBy()](Table.orderBy)
 Return a Collection instance ordered by given index.
-
-### Methods derived from WriteableTable
-
-#### [add()](WriteableTable.add)
-Insert an object into store.
-
-#### [put()](WriteableTable.put)
-Update or insert an object into store.
-
-#### [delete()](WriteableTable.delete)
-Delete an object from store.
-
-#### [clear()](WriteableTable.clear)
-Clear store.
-
-#### [modify()](WriteableTable.modify)
-Apply given changes on each object in store.
-
-### Methods
-
-#### [mapToClass()](ObjectMappableTable.mapToClass())
-
-#### [defineClass()](ObjectMappableTable.defineClass())
