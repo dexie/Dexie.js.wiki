@@ -13,7 +13,7 @@ By using a good IDE with intelligent autocomplete for javascript, you wont missp
 
 You dont need to wait for jQuery(document).ready(), DOMReady or document.onload event before creating your db instance. It's simply not needed.
 
-### 3. Use Dedicated JS-File for your Dexie Instance
+### 3. Use Dedicated JS-File for your db Instance
 
 Have a JS file where you create your Dexie instance at global scope, define its schema and call db.open().
 
