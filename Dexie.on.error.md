@@ -4,7 +4,7 @@
 
 ### Parameters
 <table>
-<tr><td>error: Any</td><td>Any uncatched error from a request or transaction will bubble up to the subscriber.</td></tr>
+<tr><td>error: any</td><td>Any uncatched error from a request or transaction will bubble up to the subscriber.</td></tr>
 </table>
 
 ### Sample
