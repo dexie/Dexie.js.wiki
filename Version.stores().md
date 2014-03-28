@@ -7,7 +7,7 @@
 <tr><td>schemaDefinition: Object</td><td>Object where all keys are table names and all values are strings with the following syntax:<br/>"[++] primKey , [&] [*] index1 , [&] [*] index1 , ..."</td></tr>
 </table>
 
-##### Index Definition Syntax
+##### Detailed Syntax
 
 <table>
 <tr><td colspan="2"><i>Primary Key</i></td></tr>
