@@ -8,7 +8,7 @@
 
 ****
 
-### API Reference
+#### API Reference
 
 #### [Dexie](Dexie)
 #### [Collection](Collection)
