@@ -4,7 +4,7 @@
 
 ### Parameters
 <table>
-<tr><td>callback: Function</td><td>[optional] function (count) { }</td></tr>
+<tr><td>callback: Function</td><td>function (count) { }</td><td><i>optional</i></td></tr>
 </table>
 
 ### Callback Parameters
