@@ -1,8 +1,8 @@
 ### Syntax
 
-    var db = new Dexie();
-    db.version(1).stores({store1: "primKey1,index1,index2,indexN"});
     db.open();
+
+where db is an instance of [Dexie](Dexie)
 
 ### Return Value
 
