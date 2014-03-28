@@ -10,11 +10,11 @@
 ##### Detailed Syntax
 
 <table>
-<tr><td colspan="3"><i>Primary Key</i></td></tr>
+<tr><td colspan="3"><i><b>Primary Key</b></i></td></tr>
 <tr><td>++keyPath</td><td>Autoincrement primary key</td><td>Means that the primary key will be auto-incremented. Primary key must always be unique.</td></tr>
 <tr><td>++</td><td>No primary key</td><td>Means that we do put the primary key on our object.</td></tr>
 <tr><td>keyPath</td><td>Dont autoincrement primary key</td><td>Means that primary key can be any type and we have to provide it ourself</td></tr>
-<tr><td colspan="3"><i>Indexes</i></td></tr>
+<tr><td colspan="3"><i><b>Indexes</b></i></td></tr>
 <tr><td>&amp;keyPath</td><td>Unique</td><td>Means that keys must be unique.</td></tr>
 <tr><td>*keyPath</td><td>Multi-valued</td><td>Means that if key is an array, each array value will be regarded as a key to the object.</td></tr>
 <tr><td>[keyPath1+keyPath2]</td><td>Compound</td><td>Defining a compound index for keyPath1 and keyPath2</td></tr>
