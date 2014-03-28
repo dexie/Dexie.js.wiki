@@ -4,10 +4,10 @@
 
 ### Parameters
 <table>
-<tr><td>schemaDefinition: Object</td><td>Object where all keys are table names and all values are strings with the following syntax:<br/><b>"[++] primKey , [&] [*] index1 , [&] [*] index1 , ..."</b></td></tr>
+<tr><td>schemaDefinition: Object</td><td>Object where all keys are table names and all values are strings with the following syntax:<br/>"[++] primKey , [&] [*] index1 , [&] [*] index1 , ..."</td></tr>
 </table>
 
-##### Defition Syntax
+##### Index Definition Syntax
 
 <table>
 <tr><td colspan="2"><i>Primary Key</i></td></tr>
