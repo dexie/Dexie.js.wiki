@@ -7,11 +7,7 @@
 <tr><td>schemaDefinition: Object</td><td>Object where all keys are table names and all values are strings with the following syntax: "[++] primKey , [&] [*] index1 , [&] [*] index1 , ..."</td></tr>
 </table>
 
-### Return Value
-
-[Version](Version)
-
-### Defition Syntax
+##### Defition Syntax
 
 <table>
 <tr><td colspan="2"><i>Primary Key</i></td></tr>
@@ -20,6 +16,11 @@
 <tr><td>&amp;</td><td>Unique</td></tr>
 <tr><td>*</td><td>Multi-valued</td></tr>
 </table>
+
+
+### Return Value
+
+[Version](Version)
 
 ### Sample
 
