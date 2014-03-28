@@ -18,7 +18,7 @@
 
 ### Remarks
 
-If callback is omitted and operation succeeds, returned Promise will resolve with the result of the operation.
+If callback is omitted and operation succeeds, returned Promise will resolve with the result of the operation, calling any [Promise.then()](Promise.then()] callback.
 
 If callback is specified and operation succeeds, given callback will be called and the returned Promise will resolve with the return value of given callback.
 
