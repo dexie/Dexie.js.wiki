@@ -9,7 +9,7 @@
 
 ### Callback Parameters
 <table>
-<tr><td>item: Object</td><td>Last item in the collection if any. Otherwise _undefined_</td></tr>
+<tr><td>item: Object</td><td>Last item in the collection if any. Otherwise <i>undefined</i></td></tr>
 </table>
 
 ### Return Value
