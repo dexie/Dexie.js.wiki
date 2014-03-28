@@ -14,12 +14,13 @@
 ### Defition Syntax
 
 <table>
-<tr><th colspan="2">Primary Key</th></tr>
+<tr><th colspan="2" style="text-align: left;">Primary Key</th></tr>
 <tr><td>++</td><td>Autoincrement</td></tr>
-<tr><th colspan="2">Indexes</th></tr>
+<tr><th colspan="2" style="text-align: left;">Indexes</th></tr>
 <tr><td>&amp;</td><td>Unique</td></tr>
 <tr><td>*</td><td>Multi-valued</td></tr>
 </table>
+
 ### Sample
 
 This sample shows how to define the schema of a given version:
