@@ -13,7 +13,7 @@
 
 ### Callback Parameters
 <table>
-<tr><td>table : <a href="Table">Table</a> or <a href="WriteableTable">WriteableTable</a></td><td>Transaction-based Table to work on. If mode == "rw", the instance will be <a href="WriteableTable">WriteableTable</a>, otherwise <a href="Table">Table</a>.</td></tr>
+<tr><td>table : <a href="Table">Table</a> or <a href="WriteableTable">WriteableTable</a></td><td>Transaction-based Table to work on.<br/>If mode == "r", instance will be <a href="Table">Table</a><br/>If mode == "rw", instance will be <a href="WriteableTable">WriteableTable</a></td></tr>
 <tr><td>table2 </td><td> -- " -- </td></tr>
 <tr><td>tableN, ... </td><td> -- " -- </td></tr>
 <tr><td>transaction : <a href="Transaction">Transaction</a></td><td></td></tr>
