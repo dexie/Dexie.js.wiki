@@ -14,3 +14,34 @@ Collection constructor is private. Instances are returned from the [WhereClause]
 
 ### Methods
 
+#### and
+
+#### count
+
+#### desc
+
+#### distinct
+
+#### each
+
+#### eachKey
+
+#### eachUniqueKey
+
+#### first
+
+#### keys
+
+#### last
+
+#### limit
+
+#### offset
+
+#### or
+
+#### sortBy
+
+#### toArray
+
+#### uniqueKeys
