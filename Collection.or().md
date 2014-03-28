@@ -11,3 +11,9 @@
 
 [WhereClause](WhereClause)
 
+### Sample
+
+     db.friends.where("name").equalsIgnoreCase("david").or("shoeSize").above(40)
+
+
+
