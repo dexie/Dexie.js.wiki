@@ -57,7 +57,7 @@ In case you are going to do more than a single operation on your database, you s
 
 * If modifying database and any error occur, every modification will be rolled back!
 * You may do all write operations synchonically without the need to wait for it to finish before starting the next one.
-* Not a single error will just slip away - you catch all in the final catch() method - both error events and ordinary exceptions of any kind.
+* You may catch any error event or exception of any kind in one single catch() method of the transaction, making sure no exception what so ever will make your app just stall. Even "runtime" exceptions like miss-spelled variables will be catched also if it happens in the callback of a callback of your transaction callback.
 
 Here is how you enter a transaction block:
 
