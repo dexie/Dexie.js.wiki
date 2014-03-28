@@ -3,7 +3,7 @@ The WriteableTable class represents an IDBObjectStore opened from an "rw" transa
 ### Inheritance Hierarchy
 
 * [Table](Table)
-  * [WriteableTable](WriteableTable)
+  * WriteableTable
 
 ### Methods
 
