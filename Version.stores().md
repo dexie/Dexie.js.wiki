@@ -11,10 +11,11 @@
 
 <table>
 <tr><td colspan="3"><i>Primary Key</i></td></tr>
-<tr><td>++[name]</td><td>Autoincrement</td><td>Means that the primary key will be auto-incremented. Primary key must always be unique.</td></tr>
+<tr><td>++[keyPath]</td><td>Autoincrement</td><td>Means that the primary key will be auto-incremented. Primary key must always be unique.</td></tr>
 <tr><td colspan="3"><i>Indexes</i></td></tr>
-<tr><td>&amp;name</td><td>Unique</td><td>Means that keys must be unique.</td></tr>
-<tr><td>*name</td><td>Multi-valued</td><td>Means that if key is an array, each array value will be regarded as a key to the object.</td></tr>
+<tr><td>&amp;keyPath</td><td>Unique</td><td>Means that keys must be unique.</td></tr>
+<tr><td>*keyPath</td><td>Multi-valued</td><td>Means that if key is an array, each array value will be regarded as a key to the object.</td></tr>
+<tr><td>[keyPath1+keyPath2]</td><td>Compound</td><td>Defining a compound index for keyPath1 and keyPath2</td></tr>
 </table>
 
 
