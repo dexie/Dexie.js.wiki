@@ -14,34 +14,34 @@ Collection constructor is private. Instances are returned from the [WhereClause]
 
 ### Methods
 
-#### and
+#### [and()](Collection.and())
 
-#### count
+#### [count()](Collection.count())
 
-#### desc
+#### [desc()](Collection.desc())
 
-#### distinct
+#### [distinct()](Collection.distinct)
 
-#### each
+#### [each()](Collection.each())
 
-#### eachKey
+#### [eachKey()](Collection.())
 
-#### eachUniqueKey
+#### [eachUniqueKey()](Collection.())
 
-#### first
+#### [first()](Collection.first())
 
-#### keys
+#### [keys()](Collection.keys())
 
-#### last
+#### [last()](Collection.last())
 
-#### limit
+#### [limit()](Collection.limit())
 
-#### offset
+#### [offset()](Collection.offset())
 
-#### or
+#### [or()](Collection.or())
 
-#### sortBy
+#### [sortBy()](Collection.sortBy())
 
-#### toArray
+#### [toArray()](Collection.toArray())
 
-#### uniqueKeys
+#### [uniqueKeys()](Collection.uniqueKeys())
