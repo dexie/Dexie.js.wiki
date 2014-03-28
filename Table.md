@@ -1,6 +1,6 @@
 The Table class represents an IDBObjectStore.
 
-### Known subclasses
+### Known Subclasses
 
 #### [WriteableTable](WriteableTable)
 
