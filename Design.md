@@ -23,7 +23,11 @@ Dexie also supports queing operations, meaning you can start using the database 
 [Table](Table) and its subclass [WriteableTable](WriteableTable) represents an object store. Table instances can be transactional or non-transactional. On your Dexie instance you will have direct access to non-transactional instances of WriteableTable for each object store you have defined on `db.version(x).stores(objectStores)`.
 
     var db = new Dexie("FriendsAndPetsDB");
-    db.version(1).stores({friends: "id++,name,isCloseFriend", pets: "id++,name,kind"});
+    
+    db.version(1).stores({
+        friends: "id++,name,isCloseFriend",
+        pets: "id++,name,kind"
+    });
     db.open();
     db.friends.add({name: "Ingemar Bergman", isCloseFriend: false});
     db.pets.add({name: "Josephina", kind: "dog", fur: "too long right now"});
