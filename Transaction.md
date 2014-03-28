@@ -1,5 +1,13 @@
 Represents a database transaction (IDBTransaction)
 
+### Construction
+
+A Transaction instance is sent as a callback parameter in the following methods:
+
+* [Dexie.transaction()](Dexie.transaction())
+* [Dexie.on.populate](Dexie.on.populate)
+* [Version.upgrade()](Version.upgrade())
+
 ### Methods
 
 #### [on()](Transaction.on)
@@ -16,4 +24,9 @@ Shortcut for accessing your [Table](Table) or [WriteableTable](WriteableTable) i
 
 ### See Also
 
-#### 
+#### [Dexie.transaction()](Dexie.transaction())
+
+#### [Dexie.on.populate](Dexie.on.populate)
+
+#### [Version.upgrade()](Version.upgrade())
+
