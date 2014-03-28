@@ -15,7 +15,7 @@ where db is an instance of [Dexie](Dexie)
 
 ### Callback Parameters
 <table>
-<tr><td>table : <a href="Table">Table</a> or <a href="WriteableTable">WriteableTable</a></td><td>Transaction-based Table to work on. If mode == "rw", the instance will be <a href="WriteableTable">WriteableTable</a></td></tr>
+<tr><td>table : <a href="Table">Table</a> or <a href="WriteableTable">WriteableTable</a></td><td>Transaction-based Table to work on. If mode == "rw", the instance will be <a href="WriteableTable">WriteableTable</a>, otherwise <a href="Table">Table</a>.</td></tr>
 <tr><td>table2 : <a href="Table">Table</a> or <a href="WriteableTable">WriteableTable</a></td><td> -- " -- </td></tr>
 <tr><td>tableN, ... : <a href="Table">Table</a> or <a href="WriteableTable">WriteableTable</a></td><td> -- " -- </td></tr>
 <tr><td>transaction : <a href="Transaction">Transaction</a></td><td></td></tr>
