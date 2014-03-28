@@ -1,0 +1,21 @@
+Adds new or updates existing object in the object store.
+
+### Syntax
+
+    table.put(item)
+
+### Parameters
+<table>
+<tr><td>item</td><td>Object to add</td></tr>
+</table>
+
+### Return Value
+
+[Promise](Promise)
+
+### Remarks
+
+If an object with the same primary already exist, it will be updated with given object. If it does not exist, it will be added.
+
+### See Also
+[WriteableTable.add()](WriteableTable.add())
