@@ -31,4 +31,4 @@ If operation fails, returned promise will reject, calling any [Promise.catch()](
 
 ### See Also
 
-[Table.orderBy](Table.orderBy)
+[Table.orderBy()](Table.orderBy())
