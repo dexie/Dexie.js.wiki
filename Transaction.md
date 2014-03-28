@@ -1,12 +1,6 @@
 #### [on()](Transaction.on)
 Subscribe to events
 
-#### [complete()](Transaction.complete)
-Subscribe to the complete event
-
-#### [error()](Transaction.error)
-Subscribe to the error event
-
 #### [abort()](Transaction.abort)
 Abort transaction
 
