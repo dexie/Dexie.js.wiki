@@ -4,7 +4,7 @@
 
 ### Parameters
 <table>
-<tr><td>callback: Function</td><td>function (key) { }</td></tr>
+<tr><td>callback: Function</td><td>function (key, cursor) { }</td></tr>
 </table>
 
 ### Callback Parameters
