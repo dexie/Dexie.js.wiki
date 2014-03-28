@@ -1,13 +1,5 @@
 Represents a filter on an index or primary key.
 
-### Syntax
-
-See [Table.where()](Table.where())
-
-### Construction
-
-WhereClause constructor is private. Instances are returned from the [Table.where()](Table.where()) method and the [Collection.or()](Collection.or()) method.
-
 ### Sample
 
     db.friends.where("shoeSize").between(40, 45).count(function(count) {
