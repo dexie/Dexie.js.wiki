@@ -1,6 +1,6 @@
 ### Syntax
 
-    collection.first(callback)
+    collection.last(callback)
 
 ### Parameters
 <table>
@@ -9,7 +9,7 @@
 
 ### Callback Parameters
 <table>
-<tr><td>item: Object</td><td>First item in the collection if any. Otherwise _undefined_</td></tr>
+<tr><td>item: Object</td><td>Last item in the collection if any. Otherwise _undefined_</td></tr>
 </table>
 
 ### Return Value
