@@ -4,10 +4,23 @@
 
 ### Parameters
 <table>
-<tr><td>callback: Function</td><td>function (count) { }</td></tr>
+<tr><td>callback: Function</td><td>[optional] function (count) { }</td></tr>
+</table>
+
+### Callback Parameters
+<table>
+<tr><td>count: Number</td><td>Number of items in the collection</td></tr>
 </table>
 
 ### Return Value
 
 [Promise](Promise)
+
+### Remarks
+
+If callback is omitted and operation succeeds, returned Promise will resolve with the result of the operation.
+
+If callback is specified and operation succeeds, given callback will be called and the returned Promise will resolve with the return value of given callback.
+
+If operation fails, returned promise will reject, calling any [Promise.catch()](Promise.catch()) callback.
 
