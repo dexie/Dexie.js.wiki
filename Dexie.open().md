@@ -1,5 +1,5 @@
 ### Syntax
-Let db be an instance of [Dexie](Dexie):
+Let _db_ be an instance of [Dexie](Dexie):
 
     db.open();
 
