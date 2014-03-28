@@ -1,5 +1,4 @@
 ### Syntax
-Let _db_ be an instance of [Dexie](Dexie):
 
     db.open();
 
