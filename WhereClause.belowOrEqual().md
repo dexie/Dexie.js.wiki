@@ -1,11 +1,11 @@
 ### Syntax
 
-    table.where(indexOrPrimKey).XXXX(YYYY)
+    table.where(indexOrPrimKey).belowOrEqyal(upperBound)
 
 ### Parameters
 <table>
 <tr><td>indexOrPrimKey: String</td><td>Name of an index or primary key registered in <a href="Version.stores()">Version.stores()</a></td></tr>
-<tr><td>YYYY</td><td></td></tr>
+<tr><td>upperBound</td><td>Upper bound</td></tr>
 </table>
 
 ### Return Value
