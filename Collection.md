@@ -28,7 +28,7 @@ Get the number of items in the collection
 #### [desc()](Collection.desc())
 Sort in descending order
 
-#### [distinct()](Collection.distinct)
+#### [distinct()](Collection.distinct())
 Remove duplicates of items with same primary key
 
 #### [each()](Collection.each())
