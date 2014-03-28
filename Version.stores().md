@@ -11,10 +11,10 @@
 
 <table>
 <tr><td colspan="3"><i>Primary Key</i></td></tr>
-<tr><td>++[name]</td><td>Autoincrement</td><td>Means that the primary key will be auto-incremented. To omit primary key totally, use ++ without a name</td></tr>
+<tr><td>++[name]</td><td>Autoincrement</td><td>Means that the primary key will be auto-incremented. Primary key must always be unique.</td></tr>
 <tr><td colspan="3"><i>Indexes</i></td></tr>
-<tr><td>&amp;name</td><td>Unique</td><td></td></tr>
-<tr><td>*name</td><td>Multi-valued</td><td></td></tr>
+<tr><td>&amp;name</td><td>Unique</td><td>Means that keys must be unique.</td></tr>
+<tr><td>*name</td><td>Multi-valued</td><td>Means that if key is an array, each array value will be regarded as a key to the object.</td></tr>
 </table>
 
 
