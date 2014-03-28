@@ -16,7 +16,7 @@
 <tr><td>table : <a href="Table">Table</a> or <a href="WriteableTable">WriteableTable</a></td><td>Transaction-based Table to work on.<br/>If mode == "r", instance will be <a href="Table">Table</a><br/>If mode == "rw", instance will be <a href="WriteableTable">WriteableTable</a></td></tr>
 <tr><td>table2 </td><td> -- " -- </td></tr>
 <tr><td>tableN, ... </td><td> -- " -- </td></tr>
-<tr><td>transaction : <a href="Transaction">Transaction</a> or <a href="WriteableTransaction">WriteableTransaction</a></td><td></td></tr>
+<tr><td>transaction : <a href="Transaction">Transaction</a></td><td></td></tr>
 </table>
 
 
