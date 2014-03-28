@@ -8,7 +8,7 @@ where db is an instance of [Dexie](Dexie)
 <table>
 <tr><td>mode : String</td><td>"r" = readonly or "rw" = readwrite</td></tr>
 <tr><td>table : <a href="Table">Table</a></td><td>Object store to include in transaction</td></tr>
-<tr><td>table2</td><td> -- " -- </td></tr>
+<tr><td>table2 : <a href="Table">Table</a></td></td><td> -- " -- </td></tr>
 <tr><td>tableN, ... : <a href="Table">Table</a></td><td> -- " -- </td></tr>
 <tr><td>callback : Function</td><td>function (table, table2, tableN, ..., transaction) {...}</td></tr>
 </table>
@@ -16,7 +16,7 @@ where db is an instance of [Dexie](Dexie)
 ### Callback Parameters
 <table>
 <tr><td>table : <a href="Table">Table</a> or <a href="WriteableTable">WriteableTable</a></td><td>Transaction-based Table to work on. If mode == "rw", the instance will be <a href="WriteableTable">WriteableTable</a>, otherwise <a href="Table">Table</a>.</td></tr>
-<tr><td>table2 : <a href="Table">Table</a> or <a href="WriteableTable">WriteableTable</a></td><td> -- " -- </td></tr>
+<tr><td>table2 </td><td> -- " -- </td></tr>
 <tr><td>tableN, ... </td><td> -- " -- </td></tr>
 <tr><td>transaction : <a href="Transaction">Transaction</a></td><td></td></tr>
 </table>
