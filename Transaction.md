@@ -1,3 +1,7 @@
+Represents a database transaction (IDBTransaction)
+
+### Methods
+
 #### [on()](Transaction.on)
 Subscribe to events
 
@@ -9,3 +13,7 @@ Get a [Table](Table) or [WriteableTable](WriteableTable) instance representing o
 
 #### [transaction.&lt;table-name&gt;](Transaction.table-shortcut)
 Shortcut for accessing your [Table](Table) or [WriteableTable](WriteableTable) instance with current transaction.
+
+### See Also
+
+#### 
