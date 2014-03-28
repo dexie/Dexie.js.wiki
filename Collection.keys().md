@@ -4,7 +4,7 @@
 
 ### Parameters
 <table>
-<tr><td>callback: Function</td><td><i>optional</i>  function (keysArray) { }</td></tr>
+<tr><td><i>optional</i> callback: Function</td><td>function (keysArray) { }</td></tr>
 </table>
 
 ### Callback Parameters
