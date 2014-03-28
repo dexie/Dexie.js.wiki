@@ -7,7 +7,7 @@ Represents a collection of database objects with posibility to modify or delete 
 
 ### Construction
 
-Collection constructor is private. Instances are returned from the [WhereClause](WhereClause) methods and some of the [WriteableTable](WriteableTable) methods.
+WriteableCollection constructor is private. Instances are returned from the [WhereClause](WhereClause) methods and some of the [WriteableTable](WriteableTable) methods.
 
 ### Sample
 
