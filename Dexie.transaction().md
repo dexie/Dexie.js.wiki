@@ -36,10 +36,16 @@ where db is an instance of [Dexie](Dexie)
     db.open(); 
 
     db.transaction("rw", db.friends, db.pets, function(friends, pets, transaction) {
+        // Since mode is "rw", we can add objects to the object stores
         friends.add({name: "Måns", isCloseFriend: true});
         friends.add({name: "Nils", isCloseFriend: true});
         friends.add({name: "Jon", isCloseFriend: true});
         pets.add({name: "Josephina", kind: "dog"});
+
+        // In case you need to access the transaction object, here's an example of that:
+        transaction.on("abort", function() {
+            console.log("Transaction aborted");
+        });
 
         // Since we are in a transaction, we can query the table right away.
         // If this was not in a transaction, we would have to wait for all three add() operations
@@ -51,4 +57,5 @@ where db is an instance of [Dexie](Dexie)
         });
     }).catch(function (error) {
         // Log or display the error
+        console.error(error.stack || error);
     });
