@@ -5,3 +5,6 @@
 ## Samples
 
 [DexieAlgorithmsSamples.html](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/samples/DexieAlgorithmsSamples.html)
+
+## Earlier Versions
+[Earlier Versions](https://github.com/dfahlander/Dexie.js/tree/master/dist)
