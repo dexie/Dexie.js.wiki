@@ -2,7 +2,7 @@ Represents a filter on an index or primary key.
 
 ### Syntax
 
-See [Table.where())[Table.where()]
+See [Table.where())(Table.where())
 
 ### Construction
 
