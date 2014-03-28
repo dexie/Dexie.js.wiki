@@ -10,11 +10,11 @@
 ##### Detailed Syntax
 
 <table>
-<tr><td colspan="2"><i>Primary Key</i></td></tr>
-<tr><td>++</td><td>Autoincrement</td></tr>
-<tr><td colspan="2"><i>Indexes</i></td></tr>
-<tr><td>&amp;</td><td>Unique</td></tr>
-<tr><td>*</td><td>Multi-valued</td></tr>
+<tr><td colspan="3"><i>Primary Key</i></td></tr>
+<tr><td>++[name]</td><td>Autoincrement</td><td>Means that the primary key will be auto-incremented. To omit primary key totally, use ++ without a name</td></tr>
+<tr><td colspan="3"><i>Indexes</i></td></tr>
+<tr><td>&amp;name</td><td>Unique</td><td></td></tr>
+<tr><td>*name</td><td>Multi-valued</td><td></td></tr>
 </table>
 
 
