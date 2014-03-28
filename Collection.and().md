@@ -9,5 +9,5 @@
 
 ### Return Value
 
-this
+this Collection instance
 
