@@ -6,7 +6,7 @@ Define a javascript constructor that will be mapped to this object store.
 
 ### Parameters
 <table>
-<tr><td>structure: Object</td><td>Definition of the properties available on instances of the class</td><td></td></tr>
+<tr><td>structure: Object</td><td>Definition of the properties available on instances of the class and their types.</td><td></td></tr>
 </table>
 
 ### Return Value
