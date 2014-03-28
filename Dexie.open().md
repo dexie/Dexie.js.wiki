@@ -1,8 +1,7 @@
 ### Syntax
+Let db be an instance of [Dexie](Dexie):
 
     db.open();
-
-where db is an instance of [Dexie](Dexie)
 
 ### Return Value
 
