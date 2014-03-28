@@ -21,10 +21,6 @@ If calling this method before db.open() call, intelligent javascript editors lik
 
 ### Sample
 
-    function Car() {
-        // Just an example class that will be used in an array-property of the Friend class.
-    }
-
     var db = new Dexie("FriendsDB");
 
     // The stores() method just specify primary key and indexes
@@ -43,6 +39,8 @@ If calling this method before db.open() call, intelligent javascript editors lik
             country: String
         }        
     });
+
+    function Car() {}
 
     Friend.prototype.log = function () {
         console.log(JSON.stringify(this));
