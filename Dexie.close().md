@@ -4,7 +4,7 @@
 
 ### Description
 
-Closes the database
+Closes the database. This operation completes immediately and there is no returned Promise.
 
 #### Remarks
 
