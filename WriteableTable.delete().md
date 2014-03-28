@@ -22,5 +22,5 @@ Deletes the object and resolves or rejects the returned promise when done.
 
 [WriteableTable.clear()](WriteableTable.clear())
 
-[Dexie.delete()](Dexie.delete()]
+[Dexie.delete()](Dexie.delete())
 
