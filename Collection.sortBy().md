@@ -2,7 +2,7 @@ Same as [toArray()](Collection.toArray()) but with manual sorting applied to the
 
 ### Syntax
 
-    collection.sortBy(keyPath)
+    collection.sortBy(keyPath, callback)
 
 ### Parameters
 <table>
