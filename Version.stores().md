@@ -15,7 +15,7 @@
 <tr><td>++</td><td>No primary key</td><td>Means that we do put the primary key on our object.</td></tr>
 <tr><td>keyPath</td><td>Dont autoincrement primary key</td><td>Means that primary key can be any type and we have to provide it ourself</td></tr>
 <tr><td colspan="3"><i><b>Indexes</b></i></td></tr>
-<tr><td>keyPath</td><td>Unique</td><td>Means that keyPath is indexed</td></tr>
+<tr><td>keyPath</td><td></td><td>Means that keyPath is indexed</td></tr>
 <tr><td>&amp;keyPath</td><td>Unique</td><td>Means that keyPath is indexed and keys must be unique</td></tr>
 <tr><td>*keyPath</td><td>Multi-valued</td><td>Means that if key is an array, each array value will be regarded as a key to the object.</td></tr>
 <tr><td>[keyPath1+keyPath2]</td><td>Compound</td><td>Defining a compound index for keyPath1 and keyPath2</td></tr>
