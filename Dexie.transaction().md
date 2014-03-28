@@ -2,8 +2,6 @@
 
     db.transaction(mode, table, [table2], [tableN], ..., callback)
 
-where db is an instance of [Dexie](Dexie)
-
 ### Parameters
 <table>
 <tr><td>mode : String</td><td>"r" = readonly or "rw" = readwrite</td></tr>
