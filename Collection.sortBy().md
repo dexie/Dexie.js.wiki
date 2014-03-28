@@ -7,6 +7,12 @@ Same as [toArray()](Collection.toArray()) but with manual sorting applied to the
 ### Parameters
 <table>
 <tr><td>keyPath: String</td><td>Name of a property or sub property to use for sorting.</td></tr>
+<tr><td>callback: Function</td><td>function (array) { }</td><td><i>optional</i></td></tr>
+</table>
+
+### Callback Parameters
+<table>
+<tr><td>array: Array</td><td>Array containing the found objects</td></tr>
 </table>
 
 ### Return Value
@@ -23,3 +29,6 @@ If callback is specified and operation succeeds, given callback will be called a
 
 If operation fails, returned promise will reject, calling any [Promise.catch()](Promise.catch()) callback.
 
+### See Also
+
+[Table.orderBy](Table.orderBy)
