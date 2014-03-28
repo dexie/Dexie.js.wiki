@@ -23,7 +23,7 @@ Applies given changes to all objects in the collection. For all keys in given ch
         // Mark bigfoots:
         friends.where("shoeSize").aboveOrEqual(47).modify({isBigfoot: true});
     
-        // Log all bigfoots. (This operation will be stalled until above operation completes)
+        // Log all bigfoots. (Since in transaction, this operation will be stalled until above operation completes)
         friends.where("bigfoot").equals(true).each(function(friend) {
             console.log(friend.name);
         });
