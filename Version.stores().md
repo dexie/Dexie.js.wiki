@@ -14,9 +14,9 @@
 ### Defition Syntax
 
 <table>
-<tr><th colspan="2" style="text-align: left;">Primary Key</th></tr>
+<tr><td colspan="2"><i>Primary Key</i></td></tr>
 <tr><td>++</td><td>Autoincrement</td></tr>
-<tr><th colspan="2" style="text-align: left;">Indexes</th></tr>
+<tr><td colspan="2"><i>Indexes</i></td></tr>
 <tr><td>&amp;</td><td>Unique</td></tr>
 <tr><td>*</td><td>Multi-valued</td></tr>
 </table>
