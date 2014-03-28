@@ -20,10 +20,10 @@ When open is called, your Dexie instance start interacting with the backend inde
     db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
     db.open();
     
-    // Even though open() is asynchronic, you can already now start interact with the database
+    // Even though open() is asynchronic, you can already now start interact with the database.
     // The operations will be pending until open() completes. If open() succeeds, the operations below 
-    // will resume. If open() fails, the below operations below will also resume but their Promise will
-    // also fail.
+    // will resume. If open() fails, the below operations below will fail and their catch() blocks be
+    // called.
     db.friends.add({name: "Josephine", age: 21, isCloseFriend: true}).then(function(){
         db.friends.where("name").equalsIgnoreCase("josephine").each(function(friend) {
             console.log("Found close friend: " + JSON.stringify(friend));
