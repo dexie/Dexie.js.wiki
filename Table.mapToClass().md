@@ -22,7 +22,8 @@ If calling this method before db.open() call, intelligent javascript editors lik
 
 ### Sample
 
-    function Car() {}
+    function Car() {
+    }
 
     function Friend() {
     }
@@ -31,6 +32,14 @@ If calling this method before db.open() call, intelligent javascript editors lik
         console.log(JSON.stringify(this));
     }
 
+    var db = new Dexie("FriendsDB");
+
+    // The stores() method just specify primary key and indexes
+    db.version(1).stores({
+        friends: "++id,name,shoeSize"
+    });
+
+    // Using a structure, you may specify non-indexed properties as well and their types
     db.friends.mapToClass (Friend, {
         name: String,
         shoeSize: Number,
@@ -40,6 +49,14 @@ If calling this method before db.open() call, intelligent javascript editors lik
             city: String,
             country: String
         }        
+    });
+
+    db.open();
+
+    db.friends.where("name").startsWithIgnoreCase("d").each(function(friend) {
+        friend.log();
+    }).catch(function (e) {
+        console.error(e);
     });
 
 ### See Also
