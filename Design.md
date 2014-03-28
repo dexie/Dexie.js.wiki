@@ -25,8 +25,8 @@ Dexie also supports queing operations, meaning you can start using the database 
     var db = new Dexie("FriendsAndPetsDB");
     
     db.version(1).stores({
-        friends: "id++,name,isCloseFriend",
-        pets: "id++,name,kind"
+        friends: "++id,name,isCloseFriend",
+        pets: "++id,name,kind"
     });
     db.open();
     db.friends.add({name: "Ingemar Bergman", isCloseFriend: false});
