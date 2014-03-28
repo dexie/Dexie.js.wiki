@@ -8,4 +8,4 @@
 
 ****
 
-[All Pages]()
+[All Pages](_pages)
