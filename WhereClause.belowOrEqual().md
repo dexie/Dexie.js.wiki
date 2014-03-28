@@ -1,0 +1,13 @@
+### Syntax
+
+    table.where(indexOrPrimKey).XXXX(YYYY)
+
+### Parameters
+<table>
+<tr><td>indexOrPrimKey: String</td><td>Name of an index or primary key registered in <a href="Version.stores()">Version.stores()</a></td></tr>
+<tr><td>YYYY</td><td></td></tr>
+</table>
+
+### Return Value
+
+[Collection](Collection) or [WriteableCollection](WriteableCollection) depending on table type
