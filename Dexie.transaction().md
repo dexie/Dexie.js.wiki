@@ -28,27 +28,27 @@ where db is an instance of [Dexie](Dexie)
 
 ### Sample
 
-var db = new Dexie("FriendsAndPetsDatabase");
-db.version(1).stores({
-    friends: "++id,name,isCloseFriend",
-    pets: "++id,name,kind"
-});
-db.open(); 
-
-db.transaction("rw", db.friends, db.pets, function(friends, pets, transaction) {
-    friends.add({name: "Måns", isCloseFriend: true});
-    friends.add({name: "Nils", isCloseFriend: true});
-    friends.add({name: "Jon", isCloseFriend: true});
-    pets.add({name: "Josephina", kind: "dog"});
-
-    // Since we are in a transaction, we can query the table right away.
-    // If this was not in a transaction, we would have to wait for all three add() operations
-    // to complete before querying it if we would like to get the latest added data.
-    friends.where("isCloseFriend").equals(true).each(function(friend){
-        console.log("Found close friend: " + JSON.stringify(friend);
-        // Any database error event that occur will abort transaction and be sent to the catch() method below.
-        // The exact same rule if any exception is thrown what so ever.
+    var db = new Dexie("FriendsAndPetsDatabase");
+    db.version(1).stores({
+        friends: "++id,name,isCloseFriend",
+        pets: "++id,name,kind"
     });
-}).catch(function (error) {
-    // Log or display the error
-});
+    db.open(); 
+
+    db.transaction("rw", db.friends, db.pets, function(friends, pets, transaction) {
+        friends.add({name: "Måns", isCloseFriend: true});
+        friends.add({name: "Nils", isCloseFriend: true});
+        friends.add({name: "Jon", isCloseFriend: true});
+        pets.add({name: "Josephina", kind: "dog"});
+
+        // Since we are in a transaction, we can query the table right away.
+        // If this was not in a transaction, we would have to wait for all three add() operations
+        // to complete before querying it if we would like to get the latest added data.
+        friends.where("isCloseFriend").equals(true).each(function(friend){
+            console.log("Found close friend: " + JSON.stringify(friend);
+            // Any database error event that occur will abort transaction and be sent to the catch() method below.
+            // The exact same rule if any exception is thrown what so ever.
+        });
+    }).catch(function (error) {
+        // Log or display the error
+    });
