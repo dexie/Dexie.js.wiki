@@ -43,7 +43,7 @@ Iterate all objects in store.
 Get an array containing all objects in store.
 
 #### [orderBy()](WriteableTable.orderBy()) _(overridden)_
-Return a Collection instance ordered by given index.
+Return a WriteableCollection instance ordered by given index.
 
 #### [mapToClass()](Table.mapToClass())
 Map this table to javascript constructor function.
