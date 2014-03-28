@@ -42,7 +42,9 @@ This sample shows how to define the schema of a given version:
         ]
     });
 
-    // ...
+    db.users.where("email").startsWith("zlatan").distinct().each(function (user) {
+        console.log("Found user: " + user.name);
+    });
 
 The schema explained:
 * Table "users" has an auto-incremented primary key named **id**
