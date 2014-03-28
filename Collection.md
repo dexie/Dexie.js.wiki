@@ -1,5 +1,10 @@
 Represents a collection of database objects. Note that it will not contain any objects by itself. The contained object can only be accessable by calling methods like [toArray()](Collection.toArray()) or [each()](Collection.each())
 
+### Inheritance Hierarchy
+
+* Collection
+  * [WriteableCollection](WriteableCollection)
+
 ### Construction
 
 Collection constructor is private. Instances are returned from the [WhereClause](WhereClause) methods and some of the [Table](Table) methods.
