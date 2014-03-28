@@ -7,42 +7,42 @@ The WriteableTable class represents an IDBObjectStore opened from an "rw" transa
 
 ### Methods
 
-#### [add()](WriteableTable.add)
+#### [add()](WriteableTable.add())
 Insert an object into store.
 
-#### [put()](WriteableTable.put)
+#### [put()](WriteableTable.put())
 Update or insert an object into store.
 
-#### [delete()](WriteableTable.delete)
+#### [delete()](WriteableTable.delete())
 Delete an object from store.
 
-#### [clear()](WriteableTable.clear)
+#### [clear()](WriteableTable.clear())
 Clear store.
 
-#### [modify()](WriteableTable.modify)
+#### [modify()](WriteableTable.modify())
 Apply given changes on each object in store.
 
 ### Methods derived from [Table](Table)
 
-#### [get()](Table.get)
+#### [get()](Table.get())
 Retrieve object by primary key.
 
-#### [where()](WriteableTable.where)
+#### [where()](WriteableTable.where())
 Retrieve objects using a query.
 
-#### [count()](Table.count)
+#### [count()](Table.count())
 Count all objects.
 
-#### [limit()](Table.limit)
+#### [limit()](Table.limit())
 Get the first N objects in store.
 
-#### [each()](Table.each)
+#### [each()](Table.each())
 Iterate all objects in store.
 
-#### [toArray()](Table.toArray)
+#### [toArray()](Table.toArray())
 Get an array containing all objects in store.
 
-#### [orderBy()](Table.orderBy)
+#### [orderBy()](WriteableTable.orderBy()) _(overridden)_
 Return a Collection instance ordered by given index.
 
 #### [mapToClass()](Table.mapToClass())
