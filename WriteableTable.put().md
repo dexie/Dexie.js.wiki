@@ -19,3 +19,5 @@ If an object with the same primary already exist, it will be updated with given 
 
 ### See Also
 [WriteableTable.add()](WriteableTable.add())
+
+[WriteableCollection.modify()](WriteableCollection.modify())
