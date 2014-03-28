@@ -1,6 +1,6 @@
 ### Syntax
 
-    db.table(storeName) // where db is an instance of Dexie
+    db.table(storeName)
 
 ### Parameters
 <table>
