@@ -8,7 +8,6 @@
 * [WhereClause](WhereClause)
 * [WriteableCollection](WriteableCollection) extends [Collection](Collection)
 * [WriteableTable](WriteableTable) extends [Table](Table)
-* [WriteableTransaction](WriteableTransaction) extends [Transaction](Transaction)
 
 ### Tutorials
 
