@@ -51,7 +51,7 @@ where db is an instance of [Dexie](Dexie)
         // If this was not in a transaction, we would have to wait for all three add() operations
         // to complete before querying it if we would like to get the latest added data.
         friends.where("isCloseFriend").equals(true).each(function(friend){
-            console.log("Found close friend: " + JSON.stringify(friend);
+            console.log("Found close friend: " + friend.name);
             // Any database error event that occur will abort transaction and be sent to the catch() method below.
             // The exact same rule if any exception is thrown what so ever.
         });
