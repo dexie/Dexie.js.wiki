@@ -9,7 +9,7 @@
 
 ### Type
 
-[ObjectMappableTable](ObjectMappableTable)
+[WriteableTable](WriteableTable)
 
 ### Sample
 
