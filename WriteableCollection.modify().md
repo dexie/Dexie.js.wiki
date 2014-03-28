@@ -24,7 +24,7 @@ Applies given changes to all objects in the collection. For all keys in given ch
         friends.where("shoeSize").aboveOrEqual(47).modify({isBigfoot: true});
     
         // Log all bigfoots.
-        // Since in transaction, and prev operation is a modify operation, the below operation will be
+        // Since in transaction, and prev operation is a write-operation, the below operation will be
         // stalled until above operation completes, ensuring we get the result after the modification.
         friends.where("bigfoot").equals(true).each(function(friend) {
             console.log(friend.name);
