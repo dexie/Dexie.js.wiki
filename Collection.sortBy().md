@@ -1,4 +1,4 @@
-Same as [toArray()](Collection.toArray()) but with manual sorting applied to the array.
+Same as [toArray()](Collection.toArray()) but with manual sorting applied to the array. Similar to [Table.orderBy()](Table.orderBy()) but does sorting on the resulting array rather than letting the backend implementation do the sorting.
 
 ### Syntax
 
