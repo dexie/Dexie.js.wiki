@@ -1,15 +1,15 @@
 ### Syntax
 
-    collection.first(callback)
+    collection.keys(callback)
 
 ### Parameters
 <table>
-<tr><td>callback: Function</td><td>[optional] function (item) { }</td></tr>
+<tr><td>callback: Function</td><td>[optional] function (keysArray) { }</td></tr>
 </table>
 
 ### Callback Parameters
 <table>
-<tr><td>item: Object</td><td>First item in the collection if any. Otherwise _undefined_</td></tr>
+<tr><td>keysArray: Array</td><td>Array of keys</td></tr>
 </table>
 
 ### Return Value
