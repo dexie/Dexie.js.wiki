@@ -33,6 +33,17 @@ This sample shows how to define the schema of a given version:
     });
     db.open(); 
 
+    db.users.add({
+        name: "Zlatan",
+        username: "ibra",
+        email: [
+            "zlatan@ibrahimovic.se",
+            "zlatan.ibrahimovic@gmail.com"
+        ]
+    });
+
+    // ...
+
 The schema explained:
 * Table "users" has an auto-incremented primary key named **id**
 * Table "users" has an index on the **name** property which could be of any type.
