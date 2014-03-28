@@ -1,8 +1,9 @@
 The Table class represents an IDBObjectStore.
 
-### Known Subclasses
+### Inheritance Hierarchy
 
-#### [WriteableTable](WriteableTable)
+* [Table](Table)
+  * [WriteableTable](WriteableTable)
 
 ### Methods
 
