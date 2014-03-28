@@ -34,10 +34,10 @@ Remove duplicates of items with same primary key
 #### [each()](Collection.each())
 Execute query and call a function for each item
 
-#### [eachKey()](Collection.())
+#### [eachKey()](Collection.eachKey())
 Execute query on the index or primary key being used and call a function for each key
 
-#### [eachUniqueKey()](Collection.())
+#### [eachUniqueKey()](Collection.eachUniqueKey())
 Execute query on the index or primary key being used and call a function for each unique key
 
 #### [first()](Collection.first())
