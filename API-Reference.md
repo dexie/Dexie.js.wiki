@@ -103,8 +103,8 @@ Notes:
 Conclusions:
 
 1. Like any DB, transactions enables atomic changes to the DB.
-2. If an error occur, transaction is aborted and the errorwill propagate to your catch() clause of transaction.
+2. If an error occur, transaction is aborted and the error will propagate to your catch() clause of transaction.
 3. Both error events and exceptions of any kind within the scope or sub scopes aborts the transaction and propagates to the outer catch.
-4. If you want to accept an error and not abort the transaction, you must catch that error specificly.
-  * To catch exceptions, use standard try...catch around the part you would accept to fail
+4. If you want to accept an error and not abort the transaction, you must catch that error specifically.
+  * To catch exceptions, use standard try...catch around the part you would accept to fail.
   * To catch error events, call .catch() on the returned Promise() instance of the operation you would want to accept to fail.
