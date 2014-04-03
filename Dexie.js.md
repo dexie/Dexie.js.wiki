@@ -56,7 +56,7 @@ IndexedDB is a well architectured API. However, IndexedDB is designed for implem
 * Marvellous code completion with VS2012, IntelliJ and other modern IDEs
 * Simpler API --> Your code will be less error-prone.
 * Robust and well thought-through error handling
-* Transactions are safer because they abort also when normal exceptions occur, not only DB exceptions. For example, miss-spelling a variable in the middle of your transaction would normally make the transaction commit automatically. With Dexie, it will abort.
+* Transactions are safer because they abort also when normal exceptions occur, not only DB exceptions.
 * Uses an ECMAScript 6 compliant Promise/A+ implemetation
 * Minimalistic schema syntax. See [Version.stores()](Version.stores())
 * Automatically upgrades your schema between versions - no need to createIndex() or createObjectStore().
