@@ -11,4 +11,5 @@ Called if the promise wasnt catched.
 
 Result:
 
-Since p.catch() wasn't called, the alert would be fired.
+Since neither then(x, f), catch(f) or finally(f) was called with valid function f, the alert would be fired.
+
