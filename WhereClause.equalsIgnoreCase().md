@@ -11,3 +11,7 @@
 ### Return Value
 
 [Collection](Collection) or [WriteableCollection](WriteableCollection) depending on table type
+
+### Implementation Details
+
+This is implemented using an algorithm invented by [David Fahlander](https://github.com/dfahlander/). For more details, please read [this article](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB)
