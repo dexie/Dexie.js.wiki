@@ -2,9 +2,9 @@
 
 [Tutorial](Tutorial)
 
-[API Reference](API Reference)
-
 [About](Dexie.js)
+
+[API Reference](API Reference)
 
 ***
 
