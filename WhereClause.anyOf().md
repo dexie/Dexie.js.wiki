@@ -13,3 +13,7 @@
 ### Return Value
 
 [Collection](Collection) or [WriteableCollection](WriteableCollection) depending on table type
+
+### Implementation Details
+
+This method is an extension to the standard indexedDB API and is implemented using an algorithm invented by [David Fahlander](https://github.com/dfahlander/). For more details, please read [this article](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB)
