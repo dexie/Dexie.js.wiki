@@ -43,7 +43,7 @@ This implementation is a fork of promise-light (<https://github.com/taylorhakes/
 
 Modified by David Fahlander to be indexedDB compliant (See discussion: <https://github.com/promises-aplus/promises-spec/issues/45>).
 
-This implementation will resolve/reject the promise directly without going throw setTimeout(fn, 0) when it's not needed. The use of setTimeout(fn,0) is only needed if resolve() / reject() was called in same tick as the constructor. The behavior is still 100% Promise/A+ compliant and the caller of new Promise() can be certain that the promise wont be triggered the lines after constructing the promise. 
+This implementation will resolve/reject the promise directly without going through setTimeout(fn, 0) when it's not needed. The use of setTimeout(fn,0) is only needed if resolve() / reject() was called in same tick as the constructor. The behavior is still 100% Promise/A+ compliant and the caller of new Promise() can be certain that the promise wont be triggered the lines after constructing the promise. 
 
 This topic was also discussed in the following thread: <https://github.com/promises-aplus/promises-spec/issues/45> and this implementation solves that issue.
 
