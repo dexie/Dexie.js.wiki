@@ -9,7 +9,7 @@
 * [WriteableCollection](WriteableCollection) extends [Collection](Collection)
 * [WriteableTable](WriteableTable) extends [Table](Table)
 
-### Tutorials
+### Quick Reference 
 
 #### Instantiation
     var db = new Dexie("MyDatabase");
