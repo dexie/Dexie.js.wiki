@@ -102,8 +102,8 @@ Notes:
 
 Conclusions:
 
-1. Transactions make the code easier to read
-2. Transactions blocks catches not only Dexie errors but any exception that may occur in the block
+1. Transaction blocks make the code easier to read
+2. Transaction blocks catches not only Dexie errors but any exception that may occur in the block
 3. Even nested asynchronic database callbacks within the block propagates any error to the outer catch.
 3. Whenever an error occur, the transaction is aborted (unless you add .catch() to the result of a specific operation.
 
