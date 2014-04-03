@@ -59,7 +59,7 @@ IndexedDB is a well architectured API. However, IndexedDB is designed for implem
 * Transactions are bullet proof since they abort also when normal exceptions occur, not only DB exceptions.
 * Uses an ECMAScript 6 compliant Promise/A+ implemetation
 * Minimalistic schema syntax. See [Version.stores()](Version.stores())
-* Robust and well thought-through upgrade handling. See [Version.upgrade()](Version.upgrade())
+* Automatically upgrades your schema between versions - no need to createIndex() or createObjectStore().
 * Dexie can work with "real classes" - you may map a constructor function (class) to an objectStore (table) so that any objects retrieved from DB becomes `instanceof` your class - meaning that you can extend your persisted objects with methods by extending the prototype of your constructor.
 * Dexie doesnt hide the backend indexedDB objects from the caller.
 * Built with extendability in mind
