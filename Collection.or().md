@@ -15,5 +15,6 @@
 
      db.friends.where("name").equalsIgnoreCase("david").or("shoeSize").above(40)
 
+### Implementation Info
 
-
+This is implemented using parallell query execution and duplicate removals. For details, read [this article](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB)
