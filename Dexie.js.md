@@ -56,7 +56,7 @@ IndexedDB is a well architectured API. However, IndexedDB is designed for implem
 * Marvellous code completion with VS2012, IntelliJ and other modern IDEs
 * Simpler API --> Your code will be less error-prone.
 * Robust and well thought-through error handling
-* Transactions are bullet proof since they abort also when normal exceptions occur, not only DB exceptions.
+* Transactions are safer because they abort also when normal exceptions occur, not only DB exceptions. For example, miss-spelling a variable in the middle of your transaction would normally make the transaction commit automatically. With Dexie, it will abort.
 * Uses an ECMAScript 6 compliant Promise/A+ implemetation
 * Minimalistic schema syntax. See [Version.stores()](Version.stores())
 * Automatically upgrades your schema between versions - no need to createIndex() or createObjectStore().
@@ -68,7 +68,7 @@ IndexedDB is a well architectured API. However, IndexedDB is designed for implem
 #### How Dexie differs from the native indexedDB API
 1. Dexie uses Promises instead of error events making error handling more robust
 2. Less lines of code are needed to interact with your database
-3. Dexie transactions are safer since it aborts the transaction also of any normal exception occur in your code - not just when a DB error occur.
+3. Dexie transactions are safer since it aborts the transaction also of any normal exception occur in your code - not just when a DB error occur. For example, miss-spelling a variable in the middle of your transaction would normally make the transaction commit automatically. With Dexie, it will abort.
 3. Dexie can work with "real classes" - you may map a constructor function (class) to an objectStore (table) and let all objects that are returned be real instances of that class. The class may have methods that you can call on objects that are retrieved from the database.
 4. Using our own invented algorithms on top of the limited indexedDB API, Dexie supports functionality such as case insensitive search, prefix matching, set matching and more. See [WhereClause](WhereClause)
 5. Dexie supports logical OR between queries
