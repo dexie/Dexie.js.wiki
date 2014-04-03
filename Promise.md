@@ -37,7 +37,7 @@ Implementation of a Promise/A+ documented at <https://developer.mozilla.org/en-U
 
 #### [onuncatched](Promise.onuncatched)
 
-### Implementation details
+### Implementation Details
 
 This implementation is a fork of promise-light (<https://github.com/taylorhakes/promise-light>) by <https://github.com/taylorhakes> - an A+ and ECMASCRIPT 6 compliant Promise implementation.
 
