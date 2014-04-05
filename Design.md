@@ -51,7 +51,7 @@ This goes on also for Promise callbacks where your IDE will know the type of you
 
 Why is this so important? It's because the chance of miss-spelling your objects become significally lower! You will code faster and better.
 
-### The Transaction Classes
+### Transactions
 
 In case you are going to do more than a single operation on your database, you should always use transactions. [Transaction](Transaction) represents database transactions. When working with transactions you get the following benefits:
 
