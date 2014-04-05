@@ -37,15 +37,16 @@ Dont hide your Dexie instance in a function scope and pass it along. There's no 
 Once db.open() has been called you can start using it. Any operation will be queued until the database becomes open or fails. If open() fails, your db operation will fail with the same error - so you wont miss it!
 
 ### 5. Use transaction() blocks wherever you gonna make more than one operation
-In case you are going to do more than a single operation on your database, you should always use transactions. When working with transactions you get the following benefits:
+Whenever you are going to do more than a single operation on your database in a sequence, use a transaction. When working with transactions you get the following benefits:
 
 * Robustness: If any error occur, transaction will be rolled back!
 * Simpler code: You may do all operations sequencially - they get queued on the transaction.
 * One single line to catch them all - exceptions, errors wherever they occur.
+* Remember that a browser can close down at any moment. Think about what would happen if the user closes the browser somewhere between your operations. Would that lead to an invalid state? If so, use a transaction - that will make all operations abort if browser is closed between operations.
 
 Here is how you enter a transaction block:
 
-    db.transaction("rw", [db.friends, db.pets], function(friends, pets) {
+    db.transaction("rw", db.friends, db.pets, function(friends, pets) {
         friends.add({name: "Måns", isCloseFriend: true});
         friends.add({name: "Nils", isCloseFriend: true});
         friends.add({name: "Jon", isCloseFriend: true});
