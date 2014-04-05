@@ -53,7 +53,7 @@ Why is this so important? It's because the chance of miss-spelling your objects 
 
 ### Transactions
 
-In case you are going to do more than a single operation on your database, you should always use transactions. [Transaction](Transaction) represents database transactions. When working with transactions you get the following benefits:
+Whenever you are going to do more than a single operation on your database in a sequence, you would normally use a transaction. [Transaction](Transaction) represents database transactions. When working with transactions you get the following benefits:
 
 * If modifying database and any error occur, every modification will be rolled back!
 * You may do all write operations synchonically without the need to wait for it to finish before starting the next one.
