@@ -39,12 +39,9 @@ Applies given changes to all objects in the collection. For all keys in given ch
 ### Sample using Function
 
     // Convert all shoeSize from european to american size:
-    db.friends.modify({
-        shoeSize: function (friend) {
-            return friend.shoeSize * 0.31; // (incorrect formula, but anyway...)
-        }
+    db.friends.modify(function(friend) {
+        friend.shoeSize *= 0.31; // (very approximate formula...., but anyway...)
     });
-
 
 ### Sample using Nested Key
  
