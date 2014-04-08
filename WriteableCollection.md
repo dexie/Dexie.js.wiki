@@ -1,4 +1,4 @@
-Represents a collection of database objects with posibility to modify or delete all objects in the collection. Note that this instance will not contain any objects by itself. The contained object can only be accessable by calling methods like [toArray()](Collection.toArray()), [each()](Collection.each()), [modify()](WriteableCollection.modify()] or [delete()](WriteableCollection.delete()].
+Represents a collection of database objects with posibility to modify or delete all objects in the collection. Note that this instance will not contain any objects by itself. The contained object can only be accessable by calling methods like [toArray()](Collection.toArray()), [each()](Collection.each()), [modify()](WriteableCollection.modify()) or [delete()](WriteableCollection.delete()).
 
 ### Inheritance Hierarchy
 
@@ -20,7 +20,7 @@ WriteableCollection constructor is private. Instances are returned from the [Whe
 Delete all objects in the collection
 
 #### [modify()](WriteableCollection.modify())
-Modify all objects in the collection with given properties
+Modify all objects in the collection with given properties or function.
 
 ### Methods derived from [Collection](Collection)
 
