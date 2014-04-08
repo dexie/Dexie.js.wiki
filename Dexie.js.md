@@ -16,7 +16,7 @@ minimalistic and bullet proof indexedDB library.
 Dexie.js is a wrapper library for indexedDB.
 
 #### Why is Dexie.js needed?
-IndexedDB is a well architectured API. However, IndexedDB is designed for implementors on first hand. It is hard to write qualitative code towards indexedDB without a wrapper library. There are other wrapper libraries for indexedDB as well but Dexie.js aims to be the first-hand choice due to its well thought-through API design, robust error handling, extendability and its extended KeyRange support (case insensitive search, set matches and more).
+IndexedDB is a well architectured API. However, IndexedDB is designed for implementors first. It is hard to write qualitative code towards indexedDB without a wrapper library. There are other wrapper libraries for indexedDB as well but Dexie.js aims to be the first-hand choice due to its well thought-through API design, robust error handling, extendability and its extended KeyRange support (case insensitive search, set matches and more).
 
 #### Please Show me a Hello World Example
     var db = new Dexie("FriendDatabase");
@@ -51,23 +51,23 @@ IndexedDB is a well architectured API. However, IndexedDB is designed for implem
 
 #### Compared to other indexedDB wrappers, what does Dexie.js do different?
 * Dexie.js is the first to support __case insensitive__ search, __set matching__ and logical __OR__ operations using own invented algorithms
-* Dexie doesnt store any metadata - it just works towars standard indexedDB stores as is, and can still do case insensitive searches, set matching and OR operations with excellent performance.
-* Performance fokused - API only provides query methods that perform well with indexedDB (no iteration of entire tables just to make a query work)
+* Dexie doesn't store any metadata - it just works towards standard indexedDB stores as is, and can still do case insensitive searches, set matching and OR operations with excellent performance.
+* Performance focused - the API only provides query methods that perform well with indexedDB (no iteration of entire tables just to make a query work)
 * Marvellous code completion with VS2012, IntelliJ and other modern IDEs
 * Simpler API --> Your code will be less error-prone.
 * Robust and well thought-through error handling
 * Transactions are safer because they abort also when normal exceptions occur, not only DB exceptions.
-* Uses an ECMAScript 6 compliant Promise/A+ implemetation
+* Promise/A+ implementation (ECMAScript 6 compliant)
 * Minimalistic schema syntax. See [Version.stores()](Version.stores())
 * Automatically upgrades your schema between versions - no need to createIndex() or createObjectStore().
 * Dexie can work with "real classes" - you may map a constructor function (class) to an objectStore (table) so that any objects retrieved from DB becomes `instanceof` your class - meaning that you can extend your persisted objects with methods by extending the prototype of your constructor.
-* Dexie doesnt hide the backend indexedDB objects from the caller.
+* Dexie doesn't hide the backend indexedDB objects from the caller.
 * Built with extendability in mind
 
 
 #### How Dexie differs from the native indexedDB API
 1. Dexie uses Promises instead of error events making error handling more robust
 2. Less lines of code are needed to interact with your database
-3. Safer Transactions: Dexie will abort a transaction if any exception occur in your transaction closures - not just when a DB error occur. For example, miss-spelling a variable in the middle of your transaction would normally make the transaction commit automatically. Dexie makes sure this wont happen.
-4. Using our own invented algorithms on top of the limited indexedDB API, Dexie supports functionality such as case insensitive search, prefix matching, set matching, logical OR operations and more. See [WhereClause](WhereClause) and [Collection.or()](Collection.or())
-5. Dexie can work with "real classes" - you may map a constructor function (class) to an objectStore (table) and let all objects that are returned be real instances of that class. The class may have methods that you can call on objects that are retrieved from the database.
+3. Safer Transactions: Dexie will abort a transaction if any exception occur in your transaction closures - not just when a DB error occur. For example, misspelling a variable in the middle of your transaction would normally make the transaction commit automatically. Dexie makes sure this wouldn't happen.
+4. By using our own invented algorithms on top of the limited indexedDB API, Dexie supports functionality such as case insensitive search, prefix matching, set matching, logical OR operations and more. See [WhereClause](WhereClause) and [Collection.or()](Collection.or())
+5. Dexie can work with "real classes" - you can map a constructor function (class) to an objectStore (table) and let all objects that are returned be real instances of that class. The class may have methods that you can call on objects that are retrieved from the database.
