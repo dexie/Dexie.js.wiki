@@ -58,7 +58,7 @@ Whenever you want to do more than a single operation, you simplify your code by 
 
 Here is how you enter a transaction block:
 
-    db.transaction("rw", db.friends, db.pets).try(function(friends, pets){
+    db.transaction("rw", db.friends, db.pets, function(friends, pets) {
         // Use the WriteableTable instances friends and pets as you wish
         // Any database error event that occur will abort transaction and be sent to the catch() method below.
         // The exact same rule if any exception is thrown what so ever.
@@ -90,7 +90,7 @@ Notes:
         });
 
 ##### Same Code Example With Transaction
-    db.transaction("rw", db.friends).try(function (friends) {
+    db.transaction("rw", db.friends, function (friends) {
         friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: false });
         friends.add({ name: "Elna", age: 99, isCloseFriend: true });
         friends.where("age").above(65).each(function (friend) {
