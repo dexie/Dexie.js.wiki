@@ -32,7 +32,6 @@
         pets: "++id,name,kind"
     });
     db.open(); 
-
     db.transaction("rw", db.friends, db.pets, function(friends, pets, transaction) {
         // Since mode is "rw", we can add objects to the object stores
         friends.add({name: "Måns", isCloseFriend: true});
