@@ -14,9 +14,9 @@ Dexie is the only 'public' class. In a browser environment this means that Dexie
     // Open the database
     db.open();
 
-Dexie, as its backend indexedDB implementaion, is an asynchronic database, meaning that any operation that requires a result wont be returned directly. Instead all such operations will return a [Promise](http://www.html5rocks.com/en/tutorials/es6/promises/).
+Dexie, as its backend indexedDB implementation, is an asynchronous database, meaning that any operation that requires a result won't be returned directly. Instead all such operations will return a [Promise](http://www.html5rocks.com/en/tutorials/es6/promises/).
 
-Dexie also supports queing operations, meaning you can start using the database directly after db.open() has been called even if open() has not finished yet. In case open() fails, queued operations will immediately fail with the error event from the open request. This means that you dont need to do catch() on db.open() since the error will be catched by any request towards the database.
+Dexie also supports queueing operations, meaning you can start using the database directly after db.open() has been called even if open() has not finished yet. In case open() fails, queued operations will immediately fail with the error event from the open request. This means that you don't need to do catch() on db.open() since the error will be catched by any request towards the database.
 
 ### The Table Classes
 
@@ -47,17 +47,17 @@ And when typing ahead to friends, the IDE will guide you further:
 
 ![Code completion in VS2012 IDE](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion2.png)
 
-This goes on also for Promise callbacks where your IDE will know the type of your input arguments to your callbacks.
+This also goes for Promise callbacks where your IDE will know the type of your input arguments to your callbacks.
 
-Why is this so important? It's because the chance of miss-spelling your objects become significally lower! You will code faster and better.
+Why is this so important? It's because the chance of misspelling your objects become significantly lower! You will code faster and better.
 
 ### Transactions
 
 Whenever you are going to do more than a single operation on your database in a sequence, you would normally use a transaction. [Transaction](Transaction) represents database transactions. When working with transactions you get the following benefits:
 
 * If modifying database and any error occur, every modification will be rolled back!
-* You may do all write operations synchonically without the need to wait for it to finish before starting the next one.
-* You may catch any error event or exception of any kind in one single catch() method of the transaction, making sure no exception what so ever will make your app just stall. Even "runtime" exceptions like miss-spelled variables will be catched also if it happens in the callback of a callback of your transaction callback.
+* You may do all write operations synchronously without the need to wait for it to finish before starting the next one.
+* You may catch any error event or exception of any kind in one single catch() method of the transaction, making sure no exception what so ever will make your app just stall. Even "runtime" exceptions like misspelled variables will be caught even if it happens in the callback of a callback of your transaction callback.
 * Remember that a browser can close down at any moment. Think about what would happen if the user closes the browser somewhere between your operations. Would that lead to an invalid state? If so, use a transaction - that will make all operations abort if browser is closed between operations.
 
 Here is how you enter a transaction block:
@@ -65,7 +65,7 @@ Here is how you enter a transaction block:
     db.transaction("rw", db.friends, db.pets, function(friends, pets) {
         // Use the WriteableTable instances friends and pets as you wish
         // Any database error event that occur will abort transaction and be sent to the catch() method below.
-        // The exact same rule if any exception is thrown what so ever.
+        // The exact same rule if any exception is thrown whatsoever.
     }).catch(function (error) {
         // Log or display the error
     });
@@ -79,9 +79,9 @@ Notes:
 #### Transaction Lifetime
 IndexedDB transactions are short-lived. Remember that! :) A transaction is auto-committed once you do not do anything with it within a javascript tick. So, if you do setTimeout(cb, 0) anywhere, don't expect your transaction to live! The only way of keeping a transaction alive between ticks is to perform a database operation on it. Then it will live until that operation fails (catch()) or succeeds (then()). You can then do another operation to keep it alive some more time, etc.
 
-There is no commit() method on transactions, because it is not needed since it will auto-commit if not any error occur. You can abort() it however.
+There is no commit() method on transactions, because it is not needed since it will auto-commit if no errors occur. You can abort() it however.
 
-#### Prohib Transactions from being Aborted
+#### Prohibit Transactions from being Aborted
 If you do not want your transaction to be aborted when errors occur, make sure to both do `try`...`catch` in every function scope, and `catch()` on every returned Promise where you have a plan on how to handle the error and continue committing the transaction. <i>(Dexie believes you must prove yourself that you know what you are doing if we should let the transaction live :))</i>
 
 ### Database Versioning
@@ -99,7 +99,7 @@ Your app then stores friends with lots of properties, like `phone`, `email` etc:
 
 Then you publish your app and people starts using it. Now your user requests a new feature - to be able to search on shoeSize. But you have not indexed shoeSize in your schema. Here is how you add an index to an already published app:
 
-1. Keep the line `db.version(1).stores({friends: "id++,name"});` - **Never touch it once you have release your app!**
+1. Keep the line `db.version(1).stores({friends: "id++,name"});` - **Never touch it once you have released your app!**
 2. Instead, add a new line to your code: `db.version(2).stores({friends: "id++,name,shoeSize"});`.
 
 Voila, that's it.
@@ -117,11 +117,11 @@ So what if need to change the data architecture of your app? Let's say you want 
         });
     });
 
-<i>Note: The upgrade() method will always supply the upgrade transaction as the first argument to the callback, `trans`. The upgrade transaction is an instance of [WriteableTransaction](WriteableTransaction) opened with all available object stores in your current and previous version.</i>
+<i>Note: The `upgrade()` method will always supply the upgrade transaction as the first argument to the callback, `trans`. The upgrade transaction is an instance of [WriteableTransaction](WriteableTransaction) opened with all available object stores in your current and previous version.</i>
 
 So how is this upgrade framework of Dexie implemented?
 
-1. indexedDB's onupgradeneeded event is fired
+1. indexedDB's `onupgradeneeded` event is fired
 2. Dexie inspects what version is currently used. If no database present, Dexie initializes the last version directly by parsing the stores schema syntax and adding stores and indexes accordingly.
 3. If a previous version is installed, Dexie will filter out the diff between each version and add/remove stores and indexes sequencially. So also with any regiesterd upgrader function.
 
@@ -165,10 +165,10 @@ But Dexie gives you a little shortcut in all methods returning a promise with a 
         console.error(err);
     });
 
-<i>Note: Promises are returned from all methods in Dexie that perform asynchronic work. Also, most methods that has a value result, such as toArray(), does also provide a shortcut for `then()` - you can pass in your callback directly to the method instead of calling then().
+<i>Note: Promises are returned from all methods in Dexie that perform asynchronous work. Also, most methods that has a value result, such as `toArray()`, also provide a shortcut for `then()` - you can pass in your callback directly to the method instead of calling then().
 </i>
 
-Supplementary info: With Dexies implementation of Promise.catch() you may utilize an overloaded version that makes it possible to catch only certain error types. Example:
+Supplementary info: With Dexie's implementation of Promise.catch() you may utilize an overloaded version that makes it possible to catch only certain error types. Example:
 
     db.friends.where('name').startsWithIgnoreCase('arnold').toArray(function(a) {
         console.log(a.length);
@@ -231,8 +231,8 @@ Native indexedDB has no support for logical AND or OR operations. Dexie implemen
 But Dexie can also do case insensitive search, set matching etc. base on some algorithms and the IDBCursor interface. Dexie can also perform logical OR by executing two different requests simultaniously and act on the union of these request (more about this in [this article](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB) ).
 
 The `or()` method takes a string argument and then works the same as `where()`, whereas the `and()` method takes a function argument (a filter) and filters the results in an iteration sequence. So how come we do it so differently? The reason is that:
-* Logical OR _cannot_ be done by filtering - we must query the database with two querys to get it.
-* We would gain no performance by letting the database handle Logical AND (launching two separate queries and the filter away entries that dont exist in both collections). The best pick for AND is undoubtly a plain javascript filter. It also makes it obvious for the caller that it is important to pick a good index in the `where()` method and filter out the rest in the `and()` filter.
+* Logical OR _cannot_ be done by filtering - we must query the database with two queries to get it.
+* We would gain no performance by letting the database handle Logical AND (launching two separate queries and the filter away entries that don't exist in both collections). The best pick for AND is undoubtedly a plain javascript filter. It also makes it obvious for the caller that it is important to pick a good index in the `where()` method and filter out the rest in the `and()` filter.
 
 #### No Soft Brackets?
 There is no support for soft brackets in the logical operations so far. It might be in a future version in case users find it useful. For now, logical OR operations work as an old calculator:
