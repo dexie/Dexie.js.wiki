@@ -14,7 +14,7 @@
 #### Instantiation
     var db = new Dexie("MyDatabase");
     db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
-    db.open(); // At this point, the interaction with indexedDB starts happening.
+    db.open(); // After this line, database is ready to use.
 
 #### Add Items
     db.friends.add({name: "Josephine", age: 21, isCloseFriend: true});
