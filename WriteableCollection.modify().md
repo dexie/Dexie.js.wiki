@@ -6,7 +6,10 @@ Modifies all objets in the collection
 
 ### Parameters
 <table>
-<tr><td>changes : Object</td><td>Changes to apply on all objects in the collection</td></tr>
+<tr><td>changes : Object or Function</td><td>Changes to apply on all objects in the collection.
+<ul><li>If Object is supplied, each key is the path to a property to change and each value is the new value to set</li>
+<li>If Function is supplied, the given function gets the object to modify as argument. When function has returned, the framework will update the given object to database with the changes made on it.
+</td></tr>
 </table>
 
 ### Return Value
