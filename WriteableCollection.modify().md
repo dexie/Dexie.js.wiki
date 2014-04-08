@@ -6,7 +6,7 @@ Modifies all objets in the collection
 
 ### Parameters
 <table>
-<tr><td>changes : Object or Function</td><td>Changes to apply on all objects in the collection.
+<tr><td>changes</td><td>Object containing changes to apply on all objects in the collection. Caller can supply a Function instead of Object.
 <ul><li>If Object is supplied, each key is the path to a property to change and each value is the new value to set</li>
 <li>If Function is supplied, the given function gets the object to modify as argument. When function has returned, the framework will update the given object to database with the changes made on it.
 </td></tr>
@@ -29,14 +29,14 @@ Applies given changes to all objects in the collection. For all keys in given ch
         // Log all bigfoots.
         // Since in transaction, and prev operation is a write-operation, the below operation will be
         // stalled until above operation completes, ensuring we get the result after the modification.
-        friends.where("bigfoot").equals(true).each(function(friend) {
+        friends.where("isBigfoot").equals(true).each(function(friend) {
             console.log(friend.name);
         });
     }).catch (function (e) {
         console.error(e);
     });
 
-### Another Sample
+### Sample using Function
 
     // Convert all shoeSize from european to american size:
     db.friends.modify({
@@ -44,4 +44,38 @@ Applies given changes to all objects in the collection. For all keys in given ch
             return friend.shoeSize * 0.31; // (incorrect formula, but anyway...)
         }
     });
+
+
+### Sample using Nested Key
+ 
+    In this sample, we modify a property that is a nested key (a key in a nested object).
+    We include the schema and an example object in this example just to clarify how nested objects are used.
+
+    var db = new Dexie("FriendsDB");
+    db.version(1).stores({ friends: "++id,name,props.shoeSize,props.bigfoot"});
+    db.on("populate", function (trans) {
+        trans.friends.add({
+            name: "Zlatan",
+            props: {
+                shoeSize: 47,
+                bigfoot: false // Will be changed later ;)
+            }
+        });
+    });
+    db.open();
+
+    db.transaction("rw", db.friends, function (friend) {
+        // Mark bigfoots:
+        friends.where("props.shoeSize").aboveOrEqual(47).modify({"props.bigfoot": true});
+    
+        // Log all bigfoots.
+        // Since in transaction, and prev operation is a write-operation, the below operation will be
+        // stalled until above operation completes, ensuring we get the result after the modification.
+        friends.where("props.bigfoot").equals(true).each(function(friend) {
+            console.log("Found bigfoot: " + friend.name);
+        });
+    }).catch (function (e) {
+        console.error(e);
+    });
+
 
