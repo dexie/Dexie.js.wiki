@@ -46,10 +46,9 @@ Then you realise "age" was not a good thing to store because it will change as t
         pets: "++id,name,kind"
     }).upgrade (function (trans) {
         var YEAR = 365 * 24 * 60 * 60 * 1000;
-        trans.friends.each (function (friend, cursor) {
+        trans.friends.modify (function (friend) {
             friend.birthdate = new Date(Date.now() - (friend.age * YEAR));
             delete friend.age;
-            cursor.update (friend);
         });
     });
     // Always keep the declarations previous versions as long as there might be users having them running.
