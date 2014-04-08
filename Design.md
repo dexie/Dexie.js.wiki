@@ -110,11 +110,10 @@ So what if need to change the data architecture of your app? Let's say you want 
     db.version(1).stores({friends: "id++,name"});
     db.version(2).stores({friends: "id++,name,shoeSize"};
     db.version(3).stores({friends: "id++,shoeSize,firstName,lastName"}).upgrade(function(trans) {
-        trans.friends.each(function(friend, cursor) {
+        trans.friends.modify(function(friend) {
             friend.firstName = friend.name.split(' ')[0];
             friend.lastName = friend.name.split(' ')[1];
             delete friend.name;
-            cursor.update(friend);
         });
     });
 
