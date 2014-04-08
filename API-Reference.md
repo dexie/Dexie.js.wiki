@@ -32,7 +32,7 @@
         console.log("Found Josephine: " + JSON.stringify(friend));
     });
 #####
-    db.friends.where("name").anyOf(["Josephine", "Ylva"]).each(function(friend) {
+    db.friends.where("name").anyOf("Josephine", "Ylva").each(function(friend) {
         console.log("Found: " + JSON.stringify(friend));
     });
 
