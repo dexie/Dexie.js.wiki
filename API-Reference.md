@@ -13,9 +13,7 @@
 
 #### Instantiation
     var db = new Dexie("MyDatabase");
-    db.version(1).stores({
-        friends: "++id,name,age,isCloseFriend"
-    });
+    db.version(1).stores({ friends: "++id,name,age,isCloseFriend" });
     db.open(); // After this line, database is ready to use.
 
 #### Add Items
