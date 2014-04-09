@@ -10,7 +10,7 @@ Deletes all objects in the query.
 
 ### Sample
 
-    db.orders.where("state").equals("finished").delete();
+    db.orders.where("state").anyOf("finished", "discarded").delete();
 
 ### Remarks
 
