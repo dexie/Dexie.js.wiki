@@ -1,4 +1,4 @@
-Deletes all objects in the collection.
+Deletes all objects in the query.
 
 ### Syntax
 
