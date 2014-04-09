@@ -8,6 +8,10 @@ Deletes all objects in the query.
 
 [Promise](Promise)
 
+### Sample
+
+    db.orders.where("state").equals("finished").delete();
+
 ### Remarks
 
 This method is equivalent to the following:
