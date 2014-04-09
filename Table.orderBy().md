@@ -16,7 +16,8 @@ Return a collection of all items in table ordered by given index.
 
 ### Remarks
 
-Returns an unfiltered collection sorted by the index or primary key that is specified in given argument.
+Returns an unfiltered collection sorted by the index or primary key that is specified in given argument. Note that you can only specify an indexed property here or the primary key. If you want 
+to sort by an unindexed proptery, use [Collection.sortBy()](Collection.sortBy()) instead.
 
 ### See Also
 
