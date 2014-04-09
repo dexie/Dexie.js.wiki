@@ -6,7 +6,7 @@ Return a collection of all items in table ordered by given index.
 
 ### Parameters
 <table>
-<tr><td>keyPath: String</td><td>Name of a property or sub property to use for sorting.</td></tr>
+<tr><td>index: String</td><td>Name of a property or sub property to use for sorting. Special string ":id" will always represent the primary key.</td></tr>
 <tr><td>callback: Function</td><td>function (array) { }</td><td><i>optional</i></td></tr>
 </table>
 
