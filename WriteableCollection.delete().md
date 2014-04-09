@@ -10,7 +10,8 @@ Deletes all objects in the query.
 
 ### Sample
 
-    db.orders.where("state").anyOf("finished", "discarded").or("date").below("2014-02-01").delete();
+    db.orders.where("state").anyOf("finished", "discarded").or("date").below("2014-02-01").delete()
+             .then(function(deletedOrders) { console.log(JSON.stringify(deletedOrders)});
 
 ### Remarks
 
