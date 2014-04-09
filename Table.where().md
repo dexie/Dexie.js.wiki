@@ -6,7 +6,7 @@ Start filtering the object store by creating a [WhereClause](WhereClause) instan
 
 ### Parameters
 <table>
-<tr><td>indexOrPrimaryKey: String</td><td>Name of an index or primary key registered in <a href="Version.stores()">Version.stores()</a></td></tr>
+<tr><td>indexOrPrimaryKey: String</td><td>Name of an index or primary key registered in <a href="Version.stores()">Version.stores()</a>. Special string ":id" will always represent the primary key.</td></tr>
 </table>
 
 ### Return Value
