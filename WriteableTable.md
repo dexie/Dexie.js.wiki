@@ -11,16 +11,16 @@ The WriteableTable class represents an IDBObjectStore opened from an "rw" transa
 Insert an object into store.
 
 #### [update()](WriteableTable.update())
-Update existing object with given changes
+Apply given changes to an existing object.
 
 #### [put()](WriteableTable.put())
-Replace or insert an object into store.
+Replace or insert object.
 
 #### [delete()](WriteableTable.delete())
 Delete an object from store.
 
 #### [clear()](WriteableTable.clear())
-Clear store.
+Clear all objects in store.
 
 #### [modify()](WriteableTable.modify())
 Apply given changes on each object in store.
