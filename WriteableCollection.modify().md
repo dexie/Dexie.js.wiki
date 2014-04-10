@@ -24,6 +24,19 @@ If given changes is an Object, each key in the object represents a keyPath and e
 
 If the value is a function, the function will be called for each object so that the function may modify or delete any properties on the object. A function may also replace the object with another object by using this.value = otherObject. See samples below.
 
+### Error Handling
+If any object fails to be modified or an exception occur in a callback function, entire operation will fail and transaction will be aborted.
+
+If you catch the returned Promise, transaction will not abort, and you recieve an Error object containing the following properties:
+<table>
+<tr><td>failures</td><td>Array of Error objects of all errors that have occurred</td></tr>
+<tr><td>successCount</td><td>Number of successfully modified objects</td></tr>
+</table>
+
+If you do NOT catch the returned Promise, and an error occur, the transaction will be aborted.
+
+If you want to log the error but still abort the transaction, you must encapsulate the operation in a transaction() block and catch the transaction instead. It is also possible to catch the operation and call transaction.abort() in the catch() clause.
+
 ### Sample
 
     db.transaction("rw", db.friends, function (friend) {
