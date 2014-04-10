@@ -18,7 +18,11 @@ Modifies all objets in the collection
 
 ### Remarks
 
-Applies given changes to all objects in the collection. For all keys in given changes, its value will be set or added to all objects. If the value is a function, the function will be called for each object so that the function may modify or delete any properties on the object. A function may also replace the object with another object by using this.value = otherObject. See samples below.
+Applies given changes to all objects in the collection.
+
+If given changes is an Object, each key in the object represents a keyPath and each value the new value to set. A key path can be the name of a property or if containing periods (.) act as a path to a property in a nested object.
+
+If the value is a function, the function will be called for each object so that the function may modify or delete any properties on the object. A function may also replace the object with another object by using this.value = otherObject. See samples below.
 
 ### Sample
 
