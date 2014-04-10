@@ -19,6 +19,8 @@ Adds new or updates existing object in the object store.
 If an object with the same primary already exist, it will be replaced with given object. If it does not exist, it will be added.
 
 ### See Also
+[WriteableTable.update()](WriteableTable.update())
+
 [WriteableTable.add()](WriteableTable.add())
 
 [WriteableCollection.modify()](WriteableCollection.modify())
