@@ -14,7 +14,7 @@ Modifies all objets in the collection
 
 ### Return Value
 
-[Promise](Promise) where resolved value is the number of modified objects. If any object fails to be updated, the entire operation will fail and Promise will reject. To catch the error, call Promise.catch() on the returned Promise, else the error will bubble to transaction and finally to db.on("error").
+[Promise](Promise) where resolved value is the number of modified objects. If any object fails to be updated, the entire operation will fail and Promise will reject. To catch the error, call Promise.catch() on the returned Promise, else the error will bubble to the aborted transaction and if not catched there, finally bubble to db.on("error").
 
 ### Remarks
 
