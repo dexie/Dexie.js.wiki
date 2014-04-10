@@ -6,7 +6,7 @@ Deletes all objects in the query.
 
 ### Return Value
 
-[Promise](Promise) where result is an array of [key, value] of all deleted objects.
+[Promise](Promise) where result is an array of arrays [key, value] of all deleted objects.
 
 ### Sample
 
