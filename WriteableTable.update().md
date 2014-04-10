@@ -1,8 +1,8 @@
-Adds new or updates existing object in the object store.
+Updates existing object in the object store with given changes
 
 ### Syntax
 
-    table.put(item, [key])
+    table.update(key, changes)
 
 ### Parameters
 <table>
@@ -12,7 +12,7 @@ Adds new or updates existing object in the object store.
 
 ### Return Value
 
-[Promise](Promise)
+[Promise](Promise) with value 1 (= key was found and object updated) or 0 (key was not found and nothing was updated)
 
 ### Remarks
 
