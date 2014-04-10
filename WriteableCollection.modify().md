@@ -43,6 +43,13 @@ Applies given changes to all objects in the collection. For all keys in given ch
         friend.shoeSize *= 0.31; // (very approximate formula...., but anyway...)
     });
 
+### Sample Replacing Object
+
+    // Replace friend with another friend:
+    db.friends.modify(function() {
+        this.value = anotherFriend;
+    });
+
 ### Sample using Nested Key
  
     In this sample, we modify a property that is a nested key (a key in a nested object).
