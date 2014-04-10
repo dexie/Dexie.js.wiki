@@ -1,4 +1,4 @@
-Adds new or replace existing object in the object store.
+Adds new or replaces existing object in the object store.
 
 ### Syntax
 
