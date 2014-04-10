@@ -44,9 +44,10 @@ Applies given changes to all objects in the collection. For all keys in given ch
     });
 
 ### Sample Replacing Object
+Use <i>this</i> pointer points to an object containing the property <i>value</i>. This is the same value as being sent as the first argument. To replace the object entirely you cannot use the value from the argument since it is not <i>"by ref"</i>. Instead, use the <i>this</i>.value = otherObj to change the reference, as sample code below shows:
 
     // Replace friend with another friend:
-    db.friends.modify(function() {
+    db.friends.modify(function(value) {
         this.value = anotherFriend;
     });
 
