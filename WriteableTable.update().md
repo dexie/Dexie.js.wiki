@@ -6,8 +6,8 @@ Updates existing object in the object store with given changes
 
 ### Parameters
 <table>
-<tr><td>item</td><td>Object to add</td><td></td></tr>
-<tr><td>key</td><td>Primary key</td><td><i>optional</i></td></tr>
+<tr><td>key</td><td>Primary key</td></tr>
+<tr><td>changes</td><td>Object containing the key paths to each property you want to change.</td><td></td></tr>
 </table>
 
 ### Return Value
@@ -16,11 +16,15 @@ Updates existing object in the object store with given changes
 
 ### Remarks
 
-If an object with the same primary already exist, it will be replaced with given object. If it does not exist, it will be added.
+Similar to SQL UPDATE. The difference between _update()_ and _put()_ is that _update()_ will only apply given changes to the object while _put()_ will replace the entire object. Another difference is that in case key is not found, _put()_ would create a new object while _update()_ wont change anything. The returned Promise will NOT fail if key was not found but resolve with value 0.
+
+Equivalent to ´WriteableTable.where(":id").equals(key).modify(changes);´
+
+### Sample
+
+    db.friends.update(2, {}
 
 ### See Also
-[WriteableTable.update()](WriteableTable.update())
+[WriteableCollection.modify()](WriteableCollection.modify())
 
-[WriteableTable.add()](WriteableTable.add())
-
-[WriteableTable.modify()](WriteableTable.modify())
+[WriteableTable.put()](WriteableTable.put())
