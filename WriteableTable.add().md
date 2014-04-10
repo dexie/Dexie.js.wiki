@@ -6,7 +6,7 @@ Adds an object to the object store.
 
 ### Parameters
 <table>
-<tr><td>item</td><td>Object to add</td></tr>
+<tr><td>item</td><td>Object to add</td><td></td></tr>
 <tr><td>key</td><td>Primary key</td><td><i>optional</i></td></tr>
 </table>
 
