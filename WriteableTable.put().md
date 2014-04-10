@@ -16,7 +16,7 @@ Adds new or updates existing object in the object store.
 
 ### Remarks
 
-If an object with the same primary already exist, it will be updated with given object. If it does not exist, it will be added.
+If an object with the same primary already exist, it will be replaced with given object. If it does not exist, it will be added.
 
 ### See Also
 [WriteableTable.add()](WriteableTable.add())
