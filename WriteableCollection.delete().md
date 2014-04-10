@@ -19,7 +19,11 @@ Deletes all objects in the query.
 
 This method is equivalent to the following:
 
+    var deletedRecords = [];
     collection.each(function (item, cursor) {
+        deletedRecords.push([cursor.key, cursor.value]);
         cursor.delete();
+    }).then (function () {
+        return deletedRecords;
     });
 
