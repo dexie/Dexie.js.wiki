@@ -2,11 +2,12 @@ Adds an object to the object store.
 
 ### Syntax
 
-    table.add(item)
+    table.add(item, [key])
 
 ### Parameters
 <table>
 <tr><td>item</td><td>Object to add</td></tr>
+<tr><td>key</td><td>Primary key</td><td><i>optional</i></td></tr>
 </table>
 
 ### Return Value
