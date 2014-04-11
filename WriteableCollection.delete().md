@@ -11,10 +11,9 @@ Deletes all objects in the query.
 ### Error Handling
 If any object fails to delete, entire operation will fail and transaction will be aborted.
 
-If you catch the returned Promise, transaction will not abort, and you recieve an Error object containing the following properties:
+If you catch the returned Promise, transaction will not abort, and you recieve an instance of Dexie.MultiDeleteError containing the following properties:
 <table>
 <tr><td>failures</td><td>Array of Error objects of all errors that have occurred</td></tr>
-<tr><td>failedRecords</td><td>Array of failed records. Each record is an array of [key, object]</td></tr>
 <tr><td>deletedRecords</td><td>Array of successfully deleted records. Each record is an array of [key, object]</td></tr>
 </table>
 
