@@ -1,3 +1,8 @@
+### Inheritance Hierarchy
+
+* [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error)
+  * Dexie.MultiDeleteError
+
 ### Properies
 
 <table>
@@ -7,11 +12,7 @@
 
 ### Properties derived from Error
 
-description : String
+#### [message](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/message)
 
-message : String
-
-name : String ("MultiDeleteError")
-
-number : Number
+#### [name](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/name)
 
