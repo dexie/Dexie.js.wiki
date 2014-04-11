@@ -27,7 +27,12 @@ If the value is a function, the function will be called for each object so that 
 ### Error Handling
 If any object fails to be modified or an exception occur in a callback function, entire operation will fail and transaction will be aborted.
 
-If you catch the returned Promise, transaction will not abort, and you recieve a [Dexie.MultiModifyError](Dexie.MultiModifyError) error object.
+If you catch the returned Promise, transaction will not abort, and you recieve a [Dexie.MultiModifyError](Dexie.MultiModifyError) error object containing the following properties:
+
+<table>
+<tr><td>failures</td><td>Array of Error objects of all errors that have occurred</td></tr>
+<tr><td>successCount</td><td>Number of successful modifications made.</td></tr>
+</table>
 
 If you do NOT catch the returned Promise, and an error occur, the transaction will be aborted.
 
