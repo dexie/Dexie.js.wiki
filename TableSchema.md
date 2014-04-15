@@ -14,7 +14,9 @@ Specification of primary key.
 List of indexes properties.
 
 #### instanceTemplate : Object
-Object populated with indexed properties. Used for helping out IDE with code completion.
+Object populated with indexed properties. In case [Table.defineClass()](Table.defineClass()) or [Table.mapToClass()](Table.mapToClass()) has been used, also non-indexed properties will be part of the template.
+
+This property is used internally by Dexoe to help out IDE with code completion.
 
 #### mappedClass : Function
 In case [Table.defineClass()](Table.defineClass()) or [Table.mapToClass()](Table.mapToClass()) has been used, the mapped constructor function will be stored in this property.
