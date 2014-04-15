@@ -42,3 +42,5 @@ Map this table to javascript constructor function.
 #### [defineClass()](Table.defineClass())
 Define a javascript constructor function and map to this table.
 
+### See Also
+[Collection](Collection)
