@@ -20,7 +20,7 @@ The populate event is fired during an onupgradeneeded event and before db.open()
     var db = new Dexie("MyDB");
     db.version(1).stores({friends: "id++,name,gender"});
     db.on("populate", function(trans) {
-        trans.friends.add({name: "Josephina", gender: "unisex"});
+        trans.table("friends").add({name: "Josephina", gender: "unisex"});
     };
     db.open();
 
