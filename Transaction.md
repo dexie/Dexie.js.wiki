@@ -19,7 +19,7 @@ Array of object store names that the Transaction can access. The list depends on
 #### idbtrans : IDBTransaction
 Backend IDB transaction object.
 
-#### [abort()](Transaction.abort)
+#### [abort()](Transaction.abort())
 Abort the transaction.
 
 #### [table()](Transaction.table)
