@@ -1,6 +1,6 @@
 ### Syntax
 
-    db.schema
+    db.table(tableName).schema
 
 ### Type
 
