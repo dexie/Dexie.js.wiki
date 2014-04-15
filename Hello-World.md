@@ -1,4 +1,3 @@
-### Without Transaction
     var db = new Dexie("FriendDatabase");
     db.version(1).stores({
         friends: "++id,name,age,isCloseFriend"
@@ -10,7 +9,7 @@
         });
     });
 
-### Using Transaction
+### Hello World Using Transaction
     var db = new Dexie("FriendDatabase");
     db.version(1).stores({
         friends: "++id,name,age,isCloseFriend"
@@ -22,4 +21,3 @@
             console.log("Found close friend: " + JSON.stringify(friend));
         });
     });
-
