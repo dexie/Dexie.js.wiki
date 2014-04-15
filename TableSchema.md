@@ -4,15 +4,20 @@
 
 ### Properties
 
-name : String
+#### name : String
+The name of the object store.
 
-primKey : IndexSpec
+#### primKey : IndexSpec
+Specification of primary key.
 
-indexes : Array&lt;IndexSpec&gt;
+#### indexes : Array&lt;IndexSpec&gt;
+List of indexes properties.
 
-instanceTemplate : Object
+#### instanceTemplate : Object
+Object populated with indexed properties. Used for helping out IDE with code completion.
 
-mappedClass : Function
+#### mappedClass : Function
+In case [Table.defineClass()](Table.defineClass()) or [Table.mapToClass()](Table.mapToClass()) has been used, the mapped constructor function will be stored in this property.
 
 ### Description
 
