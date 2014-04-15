@@ -4,15 +4,15 @@
 
 ### Properties
 
-#### name : String
+name : String
 
-#### primKey : IndexSpec
+primKey : IndexSpec
 
-#### indexes : Array&lt;IndexSpec&gt;
+indexes : Array&lt;IndexSpec&gt;
 
-#### instanceTemplate : Object
+instanceTemplate : Object
 
-#### mappedClass : Function
+mappedClass : Function
 
 ### Description
 
