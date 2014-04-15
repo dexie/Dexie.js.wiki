@@ -9,6 +9,6 @@
 ### Sample
 
     var db = new Dexie("MyDB");
-    db.version(1).stores({friends: "++id,name,gender", pets: "++id,name,kind"});
+    db.version(1).stores({friends: "++id"});
 
     alert (db.friends.name); // Will alert ("friends");
