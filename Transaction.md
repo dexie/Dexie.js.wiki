@@ -8,10 +8,23 @@ A Transaction instance is sent as a callback parameter in the following methods:
 * [Dexie.on.populate](Dexie.on.populate)
 * [Version.upgrade()](Version.upgrade())
 
-### Methods
+### Properties
+
+#### mode : String
+"readonly" or "readwrite"
+
+#### storeNames : Array<String>
+Array of object store names that the Transaction can access. The list depends on which tables where given to [Dexie.transaction()](Dexie.transaction()) when starting the transaction. For upgrade transactions, all object stores will be present in this list.
+
+#### idbtrans : IDBTransaction
+Backend IDB transaction object.
+
+### Events
 
 #### [on()](Transaction.on)
 Subscribe to events
+
+### Methods
 
 #### [abort()](Transaction.abort)
 Abort transaction
