@@ -10,6 +10,9 @@ The Table class represents an IDBObjectStore.
 #### [name](Table.name)
 The name of the object store represented by this Table instance.
 
+#### [schema](Table.schema)
+The table schema of this object store.
+
 ### Methods
 
 #### [get()](Table.get())
