@@ -15,7 +15,9 @@ You dont need to wait for DOMReady or jQuery(document).ready() before creating y
 
 ### 3. Use Dedicated JS-File for your db Instance
 
-Have a JS file where you create your Dexie instance at global scope, define its schema and call db.open().
+Have a JS file where you create your Dexie instance at global scope, define its schema and call db.open(). 
+
+This file will serve as the schema definition of your database.
 
 `appdb.js:`
 
@@ -26,10 +28,7 @@ Have a JS file where you create your Dexie instance at global scope, define its 
     });
     db.open();
 
-If you are concerned about namespaces, choose a longer name, such as `appdb` or put it in a common environment object for the app:
-
-    env.appDB = new Dexie("MyAppDB");
-    ...
+In case you want to specify schema in more detail, use [Table.defineClass()] to specify all properties including non-indexed ones.
 
 Dont hide your Dexie instance in a function scope and pass it along. There's no need for it. Look at the db instance as a global symbol that your app relies on. This will give you better code completion since your IDE will be able to read tables and methods.
 
