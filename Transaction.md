@@ -19,25 +19,6 @@ Array of object store names that the Transaction can access. The list depends on
 #### idbtrans : IDBTransaction
 Backend IDB transaction object.
 
-### Events
-
-#### [complete()](Transaction.on("complete"))
-Shortcut to [on("complete")](Transaction.on("complete"))
-
-#### [error()](Transaction.on("error"))
-Shortcut to [on("error")](Transaction.on("error"))
-
-#### [on("abort")](Transaction.on("abort"))
-Triggered when transaction is aborted.
-
-#### [on("complete")](Transaction.on("complete"))
-Triggered when transaction has been committed.
-
-#### [on("error")](Transaction.on("error"))
-Triggered when transaction has failed.
-
-### Methods
-
 #### [abort()](Transaction.abort)
 Abort the transaction.
 
