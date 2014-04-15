@@ -4,12 +4,6 @@
 
 ### Properties
 
-#### name : String
-The name of the object store.
-
-#### primKey : [IndexSpec](IndexSpec)
-Specification of primary key.
-
 #### indexes : Array&lt;[IndexSpec](IndexSpec)&gt;
 List of indexes properties.
 
@@ -20,6 +14,12 @@ This property is used internally by Dexoe to help out IDE with code completion.
 
 #### mappedClass : Function
 In case [Table.defineClass()](Table.defineClass()) or [Table.mapToClass()](Table.mapToClass()) has been used, the mapped constructor function will be stored in this property.
+
+#### name : String
+The name of the object store.
+
+#### primKey : [IndexSpec](IndexSpec)
+Specification of primary key.
 
 ### Description
 
