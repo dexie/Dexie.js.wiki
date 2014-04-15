@@ -21,7 +21,11 @@ Backend IDB transaction object.
 
 ### Events
 
-#### [on()](Transaction.on)
+#### [on("complete")](Transaction.on("complete"))
+
+#### [on("error")](Transaction.on("error"))
+
+#### [on("abort")](Transaction.on("abort"))
 
 ### Methods
 
