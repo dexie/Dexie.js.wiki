@@ -11,7 +11,7 @@ By using a good IDE with intelligent autocomplete for javascript, you wont missp
     db.version(1).stores({...});
     db.open();
 
-You dont need to wait for jQuery(document).ready(), DOMReady or document.onload event before creating your db instance. It's simply not needed.
+You dont need to wait for DOMReady or jQuery(document).ready() before creating your db instance. It's simply not needed.
 
 ### 3. Use Dedicated JS-File for your db Instance
 
