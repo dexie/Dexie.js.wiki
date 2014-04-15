@@ -8,7 +8,7 @@ Modifies all objets in the collection
 <table>
 <tr><td>changes</td><td>Object containing changes to apply on all objects in the collection. Caller can supply a Function instead of Object.
 <ul><li>If Object is supplied, each key is the path to a property to change and each value is the new value to set</li>
-<li>If Function is supplied, the given function gets the object to modify as argument. When function has returned, the framework will update the given object to database with the changes made on it.
+<li>If Function is supplied, the given function will be called for each matched object in Collection. Function retrieves the object as first argument. Function may then modify, add or delete properties of the object. When function has returned, the framework will update the given object to database with the changes made on it.
 </td></tr>
 </table>
 
