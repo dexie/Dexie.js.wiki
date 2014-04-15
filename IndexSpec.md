@@ -42,4 +42,4 @@ Specification of an index or primary key.
     var db = new Dexie("MyDB");
     db.version(1).stores({friends: "++id,name"});
 
-    alert ("Primary key: " + db.friends.schema.primKey.keyPath); // Will alert ("id");
+    alert ("Primary key: " + db.friends.schema.primKey.auto); // Will alert (true);
