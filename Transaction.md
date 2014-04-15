@@ -22,7 +22,6 @@ Backend IDB transaction object.
 ### Events
 
 #### [on()](Transaction.on)
-Subscribe to events
 
 ### Methods
 
