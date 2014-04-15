@@ -8,7 +8,7 @@
 Only applies to primary keys. If true, the primary key will be auto-incremented.
 
 #### compound : Boolean
-True if the index is a compound index. In that case, keyPath is an array of strings. _Note: This property is not supported by IE_
+True if the index or primary key is a combination of two or more properties. In that case, keyPath is an array of strings. _Note: This property is not supported by IE_
 
 #### name : String
 The name of the index. Unless this is a compound index, name will always equal keyPath.
