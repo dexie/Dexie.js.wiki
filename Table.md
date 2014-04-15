@@ -5,6 +5,11 @@ The Table class represents an IDBObjectStore.
 * Table
   * [WriteableTable](WriteableTable)
 
+### Properties
+
+#### [name](Table.name)
+The name of the object store represented by this Table instance.
+
 ### Methods
 
 #### [get()](Table.get())
