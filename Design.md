@@ -110,7 +110,7 @@ So what if need to change the data architecture of your app? Let's say you want 
     db.version(1).stores({friends: "id++,name"});
     db.version(2).stores({friends: "id++,name,shoeSize"};
     db.version(3).stores({friends: "id++,shoeSize,firstName,lastName"}).upgrade(function(trans) {
-        trans.friends.modify(function(friend) {
+        trans.table("friends").modify(function(friend) {
             friend.firstName = friend.name.split(' ')[0];
             friend.lastName = friend.name.split(' ')[1];
             delete friend.name;
@@ -142,10 +142,11 @@ In case your database need initial data in order to work - data that must only b
 
     db.on("populate", function(trans) {
         // Init your DB with some default statuses:
-        trans.statuses.add({id: 1, name: "opened", openess: true});
-        trans.statuses.add({id: 2, name: "closed", openess: false});
-        trans.statuses.add({id: 3, name: "resolved", openess: false});
-        trans.statuses.add({id: 4, name: "wontfix", openess: false});
+        var statuses = trans.table("statuses");
+        statuses.add({id: 1, name: "opened", openess: true});
+        statuses.add({id: 2, name: "closed", openess: false});
+        statuses.add({id: 3, name: "resolved", openess: false});
+        statuses.add({id: 4, name: "wontfix", openess: false});
     }
 
 ### Promises
