@@ -5,7 +5,7 @@
 ### Properties
 
 #### auto : Boolean
-Only applies to primary keys. If true, the primary key will be auto-incremented.
+This property only applies to primary keys. If true, the primary key will be auto-incremented.
 
 #### compound : Boolean
 True if the index or primary key is a combination of two or more properties. In that case, keyPath is an array of strings. _Note: This property is not supported by IE_
