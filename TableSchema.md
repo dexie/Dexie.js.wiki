@@ -7,10 +7,10 @@
 #### name : String
 The name of the object store.
 
-#### primKey : IndexSpec
+#### primKey : [IndexSpec](IndexSpec)
 Specification of primary key.
 
-#### indexes : Array&lt;IndexSpec&gt;
+#### indexes : Array&lt;[IndexSpec](IndexSpec)&gt;
 List of indexes properties.
 
 #### instanceTemplate : Object
