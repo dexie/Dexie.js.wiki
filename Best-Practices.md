@@ -125,7 +125,7 @@ Whichever method you use, your database will return real instances of your mappe
         filename: String,
         extension: String,
         folderId: Number,
-        fileContent: [Number]
+        tags: [String]
     });
     
     db.open();
