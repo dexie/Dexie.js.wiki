@@ -43,4 +43,4 @@ Map this table to javascript constructor function.
 Define a javascript constructor function and map to this table.
 
 ### See Also
-[Collection](Collection)
+#### [Collection](Collection)
