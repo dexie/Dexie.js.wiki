@@ -5,6 +5,14 @@ The WriteableTable class represents an IDBObjectStore opened from an "rw" transa
 * [Table](Table)
   * WriteableTable
 
+### Properties
+
+#### [name](Table.name)
+The name of the object store represented by this Table instance.
+
+#### [schema](Table.schema)
+The table schema of this object store.
+
 ### Methods
 
 #### [add()](WriteableTable.add())
