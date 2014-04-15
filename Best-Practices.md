@@ -28,7 +28,7 @@ This file will serve as the schema definition of your database.
     });
     db.open();
 
-In case you want to specify schema in more detail, use [Table.defineClass()] to specify all properties including non-indexed ones.
+In case you want to specify schema in more detail, use [Table.defineClass()](Table.defineClass()) to specify all properties including non-indexed ones.
 
 Dont hide your Dexie instance in a function scope and pass it along. There's no need for it. Look at the db instance as a global symbol that your app relies on. This will give you better code completion since your IDE will be able to read tables and methods.
 
