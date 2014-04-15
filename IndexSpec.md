@@ -4,6 +4,12 @@
 
 ### Properties
 
+#### auto : Boolean
+Only applies to primary keys. If true, the primary key will be auto-incremented.
+
+#### compound : Boolean
+True if the index is a compound index. In that case, keyPath is an array of strings. _Note: This property is not supported by IE_
+
 #### name : String
 The name of the index. Unless this is a compound index, name will always equal keyPath.
 
@@ -18,6 +24,14 @@ Key path of the index. For direct properties, keyPath is the property name. For 
     }
 
 For compound indexes, ´keyPath´ is an array of the keyPaths of the compound indexes while ´name´ is the String as it was defined in [Version.stores()](Version.stores()).
+
+#### unique : Boolean
+True if index must be unique. Does not apply to primary keys since they are always unique in their nature.
+
+#### multi : Boolean
+If true and keyPath points out an array, each item in the array will be indexed. _Note: This property is not supported by IE_.
+
+
 
 ### Description
 
