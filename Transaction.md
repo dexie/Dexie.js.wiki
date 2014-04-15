@@ -10,6 +10,9 @@ A Transaction instance is sent as a callback parameter in the following methods:
 
 ### Properties
 
+#### active : Boolean
+True if transaction has not been committed or aborted yet. Otherwise false.
+
 #### mode : String
 "readonly" or "readwrite"
 
