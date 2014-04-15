@@ -28,10 +28,13 @@ Shortcut to [on("complete")](Transaction.on("complete"))
 Shortcut to [on("error")](Transaction.on("error"))
 
 #### [on("abort")](Transaction.on("abort"))
+Triggered when transaction is aborted.
 
 #### [on("complete")](Transaction.on("complete"))
+Triggered when transaction has been committed.
 
 #### [on("error")](Transaction.on("error"))
+Triggered when transaction has failed.
 
 ### Methods
 
