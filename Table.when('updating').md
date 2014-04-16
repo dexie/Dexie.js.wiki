@@ -11,7 +11,7 @@
 <tr><td>modifications</td><td>Object of keyPaths and values that is about to be applied as a patch to the existing object. This object MUST NOT be changed because that would affect also modifications to other objects. Instead, clone the modification object and modify the clone, then return the clone.</td></tr>
 <tr><td>primKey</td><td>The primary key of the object being updated</td></tr>
 <tr><td>obj</td><td>Object that is about to be updated. Modifications made to this object will affect the stored result unless given <i>modifications</i> object will override them.</td></tr>
-<tr><td>trans</td><td><a href="Transaction">Transaction</a> instance.</td></tr>
+<tr><td>transaction</td><td><a href="Transaction">Transaction</a> instance.</td></tr>
 </table>
 
 ### Return Value
