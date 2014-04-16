@@ -38,7 +38,7 @@ Dexie CRUD events can be used to implement several addons to Dexie such as:
 * Full-text search or other custom indexes
 * etc.
 
-Internally the when('reading') event is used by the methods [Table.mapToClass()](Table.mapToClass()) and [Table.mapToClass()](Table.mapToClass()) in order to make all objects retrieved from database inherit a given class using prototypal inheritance.
+Internally the `when('reading')` event is used by the methods [Table.defineClass()](Table.defineClass()) and [Table.mapToClass()](Table.mapToClass()) in order to make all objects retrieved from database inherit a given class using prototypal inheritance.
 
 ### See Also
 
