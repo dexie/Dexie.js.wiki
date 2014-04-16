@@ -53,7 +53,10 @@ Iterate all objects in store.
 #### [toArray()](Table.toArray())
 Get an array containing all objects in store.
 
-#### [orderBy()](WriteableTable.orderBy()) _(overridden)_
+#### [toCollection()](WriteableTable.toCollection())
+Get a [WriteableCollection](WriteableCollection) containing all objects in store.
+
+#### [orderBy()](WriteableTable.orderBy())
 Return a WriteableCollection instance ordered by given index.
 
 #### [mapToClass()](Table.mapToClass())
