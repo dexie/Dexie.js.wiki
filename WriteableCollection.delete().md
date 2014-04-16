@@ -9,12 +9,13 @@ Deletes all objects in the query.
 [Promise](Promise) where result is an array of arrays [key, value] of all deleted objects. 
 
 ### Error Handling
-If any object fails to delete, entire operation will fail and transaction will be aborted.
+If any object fails to be deleted or an exception occur in a callback function, entire operation will fail and transaction will be aborted.
 
-If you catch the returned Promise, transaction will not abort, and you recieve an instance of [Dexie.MultiDeleteError](Dexie.MultiDeleteError) containing the following properties:
+If you catch the returned Promise, transaction will not abort, and you recieve a [Dexie.MultiModifyError](Dexie.MultiModifyError) error object containing the following properties:
+
 <table>
 <tr><td>failures</td><td>Array of Error objects of all errors that have occurred</td></tr>
-<tr><td>deletedRecords</td><td>Array of successfully deleted records. Each record is an array of [key, object]</td></tr>
+<tr><td>successCount</td><td>Number of successful deletions made.</td></tr>
 </table>
 
 If you do NOT catch the returned Promise, and an error occur, the transaction will be aborted.
@@ -24,19 +25,13 @@ If you want to log the error but still abort the transaction, you must encapsula
 ### Sample
 
     db.orders.where("state").anyOf("finished", "discarded").or("date").below("2014-02-01").delete()
-             .then(function (deletedOrders) {
-                 console.log( JSON.stringify(deletedOrders) ):
+             .then(function (deleteCount) {
+                 console.log( "Deleted " + deleteCount + " objects"):
              });
 
 ### Remarks
 
-This method is equivalent to the following:
+delete() method is equivalent to:
 
-    var deletedRecords = [];
-    collection.each(function (item, cursor) {
-        deletedRecords.push([cursor.key, cursor.value]);
-        cursor.delete();
-    }).then (function () {
-        return deletedRecords;
-    });
+    collection.modify(function () {delete this.value;});
 
