@@ -39,5 +39,7 @@ Internally the when('reading') event is used by the methods [Table.mapToClass()]
 ### See Also
 
 [Table.when('creating')](Table.when('creating'))
+
 [Table.when('reading')](Table.when('reading'))
+
 [Table.when('deleting')](Table.when('deleting'))
