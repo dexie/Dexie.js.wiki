@@ -1,7 +1,7 @@
 ### Syntax
 
     db.[tableName].when('deleting', function (primKey, obj, transaction) {
-        // You may do additional database operations using given trans object.
+        // You may do additional database operations using given transaction object.
         // Any modification to obj is ignored.
         // Any return value is ignored.
     });
@@ -21,7 +21,7 @@ Any return value of given subscriber is ignored.
 
 This event is called whenever an object is about to be deleted from the database no matter which method is used. Methods that may delete objects are WriteableTable.delete(), WriteableTable.clear(), WriteableCollection.delete() but also WriteableTable.put() and WriteableCollection.modify() since they might replace existing objects resulting in a ´deleting´ event followed by a ´creating´ event.
 
-A subscriber may use the given `trans` object to do additional operations on the database. The chain of operations can be considered atomic since the subscriber can work on the same transaction as being used for creating the object. 
+A subscriber may use the given `transaction` object to do additional operations on the database. The chain of operations can be considered atomic since the subscriber can work on the same transaction as being used for creating the object. 
 
 ### Error Handling
 
