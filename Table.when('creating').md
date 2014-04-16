@@ -1,8 +1,26 @@
 ### Syntax
 
-    db.[tableName].when('creating', function (primKey, obj) {});
+    db.[tableName].when('creating', function (trans, primKey, obj) {});
+
+### Parameters
+<table>
+<tr><td>trans</td><td><a href="Transaction">Transaction</a> instance.</td></tr>
+<tr><td>primKey</td><td>The primary key of the object being added, or undefined in case primary key will be created by the system.</td></tr>
+<tr><td>obj</td><td>Object that is about to be created. Modification of obj will affect what will be added to the database.</td></tr>
+</table>
+
+### Return Value
+
+If return value of given subscriber is other than _undefined_, the return value will be used as the primary key. Implentors may use this to provide extended methods of auto-generation primary keys other than the built-in autoIncrement (++) method.
 
 ### Description
 
 This event is called whenever an object is being added into the database no matter which method is used. When calling [WriteableTable.add()](WriteableTable.add()), it will always be called. But when calling [WriteableTable.put()](WriteableTable.put()) it will only be called if the operation results in an object creation. If it would result in replacing an existing object, a sequence of when('deleting') and when('creating') will be triggered.
+
+The CRUD events can be used to implement several addons to Dexie such as:
+* Server Synchronization
+* Views
+* Custom indexes (for example implementing full-text search)
+* MapReduce patterns
+* Observation patterns.
 
