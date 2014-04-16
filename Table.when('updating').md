@@ -22,7 +22,7 @@ If return value of given subscriber is other than _undefined_, the return value 
 
 This event is called whenever an existing database object is being updated (through any of the [WriteableTable.update()](WriteableTable.update()) or [WriteableCollection.modify()](WriteableCollection.modify()) methods. Calling [WriteableCollection.modify()](WriteableCollection.modify()) will not only result in this event being triggered if the parameter _changes_ is an object and not a function. If it is a function it could replace the object or delete it and the corresponding events would be triggered ("deleted" and/or "created").
 
-A subscriber may use the given `trans` object to do additional operations on the database. The chain of operations can be considered atomic since the subscriber can work on the same transaction as being used for updating the object. If any exception or database error event occur, the entire transaction will abort.
+A subscriber may use the given `transaction` object to do additional operations on the database. The chain of operations can be considered atomic since the subscriber can work on the same transaction as being used for updating the object. If any exception or database error event occur, the entire transaction will abort.
 
 ### Error Handling
 
