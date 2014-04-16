@@ -44,7 +44,7 @@ The name of the index. Unless this is a compound index, name will always equal k
 For compound indexes, ´name´ is the String as it was defined in [Version.stores()](Version.stores()) while´keyPath´ is an array of the keyPaths of the compound indexes while.
 
 #### src : String
-Canonical syntax generating this indexSpec. Since this property is canonical, it can be used for comparing index specs with each other.
+Canonical syntax generating this indexSpec. Since this property is canonical, we use it internally to compare index specifications in different versions to notice when they change. This is used in the upgrade framework.
 
 #### unique : Boolean
 True if index must be unique. Does not apply to primary keys since they are always unique in their nature.
