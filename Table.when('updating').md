@@ -2,7 +2,8 @@
 
     db.[tableName].when('updating', function (modifications, primKey, obj, transaction) {
         // You may use transaction to modify database additionally
-        // If you want to do additional modifications, clone the modifications object, modify the clone and return the modified clone.
+        // If you want to do additional modifications, clone the modifications
+        // object, modify the clone and return the modified clone.
     });
 
 ### Parameters
