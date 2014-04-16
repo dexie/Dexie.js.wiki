@@ -13,6 +13,16 @@ The name of the object store represented by this Table instance.
 #### [schema](Table.schema)
 The table schema of this object store.
 
+### Events
+
+#### [when("creating")](Table.when("creating"))
+
+#### [when("reading")](Table.when("reading"))
+
+#### [when("updating")](Table.when("updating"))
+
+#### [when("deleting")](Table.when("deleting"))
+
 ### Methods
 
 #### [get()](Table.get())
