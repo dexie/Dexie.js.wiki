@@ -16,7 +16,7 @@
 
 ### Return Value
 
-_undefined_ or given _modifications_ instance. If _modifications_ instance is changed, function MUST return the modified _modifications_ instance. Else, return nothing (_undefined_). Any other return value will result in non-deterministic behavior. If modifying the _modificatoins_ argument and returning it, this will affect what will be modified in database. The rule of returning either _undefined_ or the _modifications_ instance is due to that the implementation will need to clone the _modifications_ when it has been changed but otherwise not. If you do not want to change any modification, you should not return any value.
+The subscriber function must either return nothing (_undefined_) or the given _modifications_ instance. If _modifications_ instance is changed, function MUST return the modified _modifications_ instance. Else, return nothing (_undefined_). Any other return value will result in non-deterministic behavior. If modifying the _modificatoins_ argument and returning it, this will affect what will be modified in database. The rule of returning either _undefined_ or the _modifications_ instance is due to that the implementation will need to clone the _modifications_ when it has been changed but otherwise not. If you do not want to change any modification, you should not return any value.
 
 ### Description
 
