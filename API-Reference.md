@@ -1,8 +1,10 @@
 ### All Classes
 * [Dexie](Dexie)
 * [Collection](Collection)
+* [IndexSpec](IndexSpec)
 * [Promise](Promise)
 * [Table](Table)
+* [TableSchema](TableSchema)
 * [Transaction](Transaction)
 * [Version](Version)
 * [WhereClause](WhereClause)
