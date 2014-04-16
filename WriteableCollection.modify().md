@@ -22,7 +22,7 @@ Applies given changes to all objects in the collection.
 
 If given changes is an Object, each key in the object represents a keyPath and each value the new value to set. A key path can be the name of a property or if containing periods (.) act as a path to a property in a nested object.
 
-If the value is a function, the function will be called for each object so that the function may modify or delete any properties on the object. A function may also replace the object with another object by using this.value = otherObject. See samples below.
+If the value is a function, the function will be called for each object so that the function may modify or delete any properties on the object. A function may also replace the object with another object by using this.value = otherObject. Finally, the funcation may also delete the object by doing `delete this.value;` See samples below.
 
 ### Error Handling
 If any object fails to be modified or an exception occur in a callback function, entire operation will fail and transaction will be aborted.
@@ -65,9 +65,20 @@ If you want to log the error but still abort the transaction, you must encapsula
 The <i>this</i> pointer points to an object containing the property <i>value</i>. This is the same value as being sent as the first argument. To replace the object entirely you cannot use the value from the argument since <i>"by ref"</i> is not possible with javascript. Instead, use <i>this</i>.value = otherObj to change the reference, as sample code below shows:
 
     // Replace friend with another friend:
-    db.friends.modify(function(value) {
-        this.value = anotherFriend;
+    db.friends.where("isKindToMe").equals(false).modify(function(value) {
+        this.value = new Friend({name: "Another Friend"});
     });
+
+### Sample Deleting Object
+
+    // Delete all old none close friends:
+    db.friends.where("isCloseFriend").equals(false).modify(function(value) {
+        delete this.value;
+    });
+
+_NOTE_: The sample above is equivalent to:
+
+    db.friends.where("isCloseFriend").equals(false).delete();
 
 ### Sample using Nested Key
  
