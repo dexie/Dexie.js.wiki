@@ -1,0 +1,41 @@
+### Syntax
+
+    db.[tableName].when('reading', function (obj) {
+        // You may return another object or modify existing object.
+    });
+
+### Parameters
+<table>
+<tr><td>obj</td><td>Object that is about to be returned from database to caller</td></tr>
+</table>
+
+### Return Value
+
+If return value of given subscriber is other than _undefined_, the return value will be used as a replacement of the object.
+
+### Description
+
+This event is called whenever an object is about to be returned from database to the caller of Table.get() or any [Collection](Collection) method that results in a query execution.
+
+### Error Handling
+
+If subscriber throws an exception, the read operation will fail and the caller of the read operation will get the failure as a Promise rejection that may be catched/handled or not. If the caller of the read operation does not catch the excetion using Promise.catch(), the transaction will be aborted.
+
+### Use Cases of the CRUD events
+
+Dexie CRUD events can be used to implement several addons to Dexie such as:
+* Server Synchronization
+* Automatic primary key generation
+* Views
+* Full-text search or other custom indexes
+* etc.
+
+Internally the when('reading') event is used by the methods [Table.defineClass()](Table.defineClass()) and [Table.mapToClass()](Table.mapToClass()) in order to make all objects retrieved from database inherit a given class using prototypal inheritance.
+
+### See Also
+
+[Table.when('creating')](Table.when('creating'))
+
+[Table.when('updating')](Table.when('updating'))
+
+[Table.when('deleting')](Table.when('deleting'))
