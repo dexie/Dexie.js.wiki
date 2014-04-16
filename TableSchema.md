@@ -6,8 +6,8 @@
         /// <param name="indexes" type="Array" elementType="IndexSpec"></param>
         /// <param name="instanceTemplate" type="Object"></param>
         this.name = name;
-        this.primKey = primKey || new IndexSpec();
-        this.indexes = indexes || [new IndexSpec()];
+        this.primKey = primKey;
+        this.indexes = indexes;
         this.instanceTemplate = instanceTemplate;
         this.mappedClass = null;
     }
