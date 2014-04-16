@@ -76,7 +76,7 @@ The <i>this</i> pointer points to an object containing the property <i>value</i>
         delete this.value;
     });
 
-_NOTE_: The sample above is equivalent to:
+The sample above is equivalent to:
 
     db.friends.where("isCloseFriend").equals(false).delete();
 
