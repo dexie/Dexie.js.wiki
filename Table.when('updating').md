@@ -1,7 +1,7 @@
 ### Syntax
 
     db.[tableName].when('updating', function (modifications, primKey, obj, transaction) {
-        // You may use transaction to modify database additionally
+        // You may use transaction to do additional database operations.
         // If you want to do additional modifications, clone the modifications
         // object, modify the clone and return the modified clone.
     });
