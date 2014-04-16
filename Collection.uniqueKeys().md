@@ -16,6 +16,17 @@
 
 [Promise](Promise)
 
+### Description
+
+Retrieves an array of all unique indexes in the collection.
+
+### Sample
+
+    db.friends.orderBy('firstName').uniqueKeys(function (keysArray) {
+        // keysArray is now all firstNames without duplicates even if having multiple
+        // friends with same name.
+    });
+
 ### Remarks
 
 If callback is omitted and operation succeeds, returned Promise will resolve with the result of the operation, calling any [Promise.then()](Promise.then()) callback.
