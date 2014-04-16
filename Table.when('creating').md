@@ -17,10 +17,13 @@ If return value of given subscriber is other than _undefined_, the return value 
 
 This event is called whenever an object is being added into the database no matter which method is used. When calling [WriteableTable.add()](WriteableTable.add()), it will always be called. But when calling [WriteableTable.put()](WriteableTable.put()) it will only be called if the operation results in an object creation. If it would result in replacing an existing object, a sequence of when('deleting') and when('creating') will be triggered.
 
+A subscriber may use the given `trans` object to do additional operations on the database. The chain of operations can be considered atomic since the subscriber can work on the same transaction as being used for creating the object. If any exception or database error event occur, the entire transaction will abort.
+
 ### Use Cases of the CRUD events
 
 Dexie CRUD events can be used to implement several addons to Dexie such as:
 * Server Synchronization
+* Automatic primary key generation
 * Views
 * Full-text search or other custom indexes
 * Foreign-key awareness
