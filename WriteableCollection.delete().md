@@ -31,7 +31,7 @@ If you want to log the error but still abort the transaction, you must encapsula
 
 ### Remarks
 
-delete() method is equivalent to:
+WriteableCollection.delete() is equivalent to:
 
-    collection.modify(function () {delete this.value;});
+    WriteableCollection.modify(function () {delete this.value;});
 
