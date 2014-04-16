@@ -17,11 +17,11 @@ The table schema of this object store.
 
 #### [when('creating')](Table.when('creating'))
 
-#### [reading](Table.when("reading"))
+#### [when('reading')](Table.when('reading'))
 
-#### [updating](Table.when("updating"))
+#### [when('updating')](Table.when('updating'))
 
-#### [deleting](Table.when("deleting"))
+#### [when('deleting')](Table.when('deleting'))
 
 ### Methods
 
