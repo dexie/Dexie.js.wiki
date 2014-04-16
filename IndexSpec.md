@@ -1,6 +1,21 @@
 ### Syntax
 
-    db.table(tableName).schema.indexes[0]
+    function IndexSpec(name, keyPath, unique, multi, auto, compound) {
+        /// <param name="name" type="String"></param>
+        /// <param name="keyPath" type="String"></param>
+        /// <param name="unique" type="Boolean"></param>
+        /// <param name="multi" type="Boolean"></param>
+        /// <param name="auto" type="Boolean"></param>
+        /// <param name="compound" type="Boolean"></param>
+        /// <param name="dotted" type="Boolean"></param>
+        this.name = name;
+        this.keyPath = keyPath;
+        this.unique = unique;
+        this.multi = multi;
+        this.auto = auto;
+        this.compound = compound;
+        this.src = (unique ? '&' : '') + (multi ? '*' : '') + (auto ? "++" : "") + keyPath;
+    }
 
 ### Properties
 
@@ -28,9 +43,11 @@ The name of the index. Unless this is a compound index, name will always equal k
 
 For compound indexes, ´name´ is the String as it was defined in [Version.stores()](Version.stores()) while´keyPath´ is an array of the keyPaths of the compound indexes while.
 
+#### src : String
+Canonical syntax generating this indexSpec. Since this property is canonical, it can be used for comparing index specs with each other.
+
 #### unique : Boolean
 True if index must be unique. Does not apply to primary keys since they are always unique in their nature.
-
 
 
 ### Description
