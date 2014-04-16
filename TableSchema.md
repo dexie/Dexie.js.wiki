@@ -1,6 +1,16 @@
 ### Syntax
 
-    db.table(tableName).schema
+    function TableSchema(name, primKey, indexes, instanceTemplate) {
+        /// <param name="name" type="String"></param>
+        /// <param name="primKey" type="IndexSpec"></param>
+        /// <param name="indexes" type="Array" elementType="IndexSpec"></param>
+        /// <param name="instanceTemplate" type="Object"></param>
+        this.name = name;
+        this.primKey = primKey || new IndexSpec();
+        this.indexes = indexes || [new IndexSpec()];
+        this.instanceTemplate = instanceTemplate;
+        this.mappedClass = null;
+    }
 
 ### Properties
 
