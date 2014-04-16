@@ -2,21 +2,21 @@
 
     db.[tableName].when('updating', function (modifications, primKey, obj, transaction) {
         // You may use transaction to do additional database operations.
-        // If you want to change given modifications set, clone the modifications
-        // object, modify the clone and return the modified clone.
+        // If you make changes to given modifications set, make sure to return the changed
+        // modification instance. Otherwise do not return any value.
     });
 
 ### Parameters
 <table>
-<tr><td>modifications</td><td>Object of keyPaths and values that is about to be applied as a patch to the existing object. This object MUST NOT be changed because that would affect also modifications to other objects. Instead, clone the modification object and modify the clone, then return the clone.</td></tr>
+<tr><td>modifications</td><td>Object of keyPaths and values that is about to be applied as a patch to the existing object. Changes made to this object will not affect the update operation unless the object is also returned as return value.</td></tr>
 <tr><td>primKey</td><td>The primary key of the object being updated</td></tr>
-<tr><td>obj</td><td>Object that is about to be updated. Modifications made to this object will affect the stored result unless given <i>modifications</i> object will override them.</td></tr>
+<tr><td>obj</td><td>Object that is about to be updated. This object MUST NOT be modified. Instead modify the _modifications_ object by setting your desired keyPath as key and your desired value as value and then return the modified modifications object.</td></tr>
 <tr><td>transaction</td><td><a href="Transaction">Transaction</a> instance.</td></tr>
 </table>
 
 ### Return Value
 
-If return value of given subscriber is other than _undefined_, the return value will be used as a replacement of the _modification_ object.
+If return value of given subscriber is other than _undefined_, the return value will be used as a replacement of the _modification_ object. You may either return the same instance as was given to you (modified), or you may return an entirely new _modifications_ object. If you do not want to change any modification, you should not return any value.
 
 ### Description
 
