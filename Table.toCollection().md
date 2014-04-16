@@ -2,7 +2,7 @@ Return a collection of all items in table.
 
 ### Syntax
 
-    table.orderBy(index)
+    table.toCollection()
 
 ### Return Value
 
