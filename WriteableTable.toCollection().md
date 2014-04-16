@@ -1,4 +1,4 @@
-Return a collection of all items in table ordered by given index.
+Return a collection of all items in table.
 
 ### Syntax
 
