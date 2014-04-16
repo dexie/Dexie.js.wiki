@@ -59,3 +59,9 @@ Specification of an index or primary key.
     db.version(1).stores({friends: "++id,name"});
 
     alert ("Primary key: " + db.friends.schema.primKey.auto); // Will alert (true);
+
+### See Also
+
+[TableSchema](TableSchema)
+
+[Version.stores()](Version.stores())
