@@ -15,7 +15,7 @@ The table schema of this object store.
 
 ### Events
 
-#### [creating](Table.when("creating"))
+#### [on('create')](Table.when("creating"))
 
 #### [reading](Table.when("reading"))
 
