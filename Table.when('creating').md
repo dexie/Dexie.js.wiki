@@ -1,12 +1,16 @@
 ### Syntax
 
-    db.[tableName].when('creating', function (trans, primKey, obj) {});
+    db.[tableName].when('creating', function (primKey, obj, transaction) {
+        // You may do additional database operations using given trans object.
+        // You may also modify given obj
+        // If returning any value other than undefined, the returned value will be used as primary key
+    });
 
 ### Parameters
 <table>
-<tr><td>trans</td><td><a href="Transaction">Transaction</a> instance.</td></tr>
 <tr><td>primKey</td><td>The primary key of the object being added, or undefined in case primary key will be created by the system.</td></tr>
 <tr><td>obj</td><td>Object that is about to be created. Modification of obj will affect what will be added to the database.</td></tr>
+<tr><td>transaction</td><td><a href="Transaction">Transaction</a> instance.</td></tr>
 </table>
 
 ### Return Value
@@ -33,7 +37,7 @@ Internally the when('reading') event is used by the methods [Table.mapToClass()]
 
 ### See Also
 
-[Table.when('reading')](Table.when('creating'))
+[Table.when('reading')](Table.when('reading'))
 [Table.when('updating')](Table.when('updating'))
 [Table.when('deleting')](Table.when('deleting'))
 
