@@ -15,13 +15,13 @@ The table schema of this object store.
 
 ### Events
 
-#### [creating](Table.when("creating"))
+#### [when('creating')](Table.when("creating"))
 
-#### [when("reading")](Table.when("reading"))
+#### [when('reading')](Table.when("reading"))
 
-#### [when("updating")](Table.when("updating"))
+#### [when('updating')](Table.when("updating"))
 
-#### [when("deleting")](Table.when("deleting"))
+#### [when('deleting')](Table.when("deleting"))
 
 ### Methods
 
