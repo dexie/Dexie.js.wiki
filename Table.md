@@ -33,6 +33,9 @@ Iterate all objects in store.
 #### [toArray()](Table.toArray())
 Get an array containing all objects in store.
 
+#### [toCollection()](Table.toCollection())
+Get a [Collection](Collection) or [WriteableCollection](WriteableCollection) containing all objects in store.
+
 #### [orderBy()](Table.orderBy())
 Return a Collection instance ordered by given index.
 
