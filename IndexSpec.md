@@ -7,7 +7,6 @@
         /// <param name="multi" type="Boolean"></param>
         /// <param name="auto" type="Boolean"></param>
         /// <param name="compound" type="Boolean"></param>
-        /// <param name="dotted" type="Boolean"></param>
         this.name = name;
         this.keyPath = keyPath;
         this.unique = unique;
