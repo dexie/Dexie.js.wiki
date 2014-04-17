@@ -1,6 +1,6 @@
 ### Syntax
 
-    db.[tableName].when('updating', function (modifications, primKey, obj, transaction) {
+    db.[tableName].hook('updating', function (modifications, primKey, obj, transaction) {
         // You may use transaction to do additional database operations.
         // If you make changes to given modifications set, make sure to return the changed
         // modification instance. Otherwise do not return any value.
@@ -39,12 +39,12 @@ Dexie CRUD events can be used to implement several addons to Dexie such as:
 * Full-text search or other custom indexes
 * etc.
 
-Internally the `when('reading')` event is used by the methods [Table.defineClass()](Table.defineClass()) and [Table.mapToClass()](Table.mapToClass()) in order to make all objects retrieved from database inherit a given class using prototypal inheritance.
+Internally the `hook('reading')` event is used by the methods [Table.defineClass()](Table.defineClass()) and [Table.mapToClass()](Table.mapToClass()) in order to make all objects retrieved from database inherit a given class using prototypal inheritance.
 
 ### See Also
 
-[Table.when('creating')](Table.when('creating'))
+[Table.hook('creating')](Table.hook('creating'))
 
-[Table.when('reading')](Table.when('reading'))
+[Table.hook('reading')](Table.hook('reading'))
 
-[Table.when('deleting')](Table.when('deleting'))
+[Table.hook('deleting')](Table.hook('deleting'))
