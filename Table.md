@@ -15,13 +15,17 @@ The table schema of this object store.
 
 ### Events
 
-#### [when('creating')](Table.when('creating'))
+#### [hook('creating')](Table.hook('creating'))
+Atomic CRUD hook called when object is about to be created in db.
 
-#### [when('reading')](Table.when('reading'))
+#### [hook('reading')](Table.hook('reading'))
+Atomic CRUD hook called when object has been read from db and is about to be delivered to caller.
 
-#### [when('updating')](Table.when('updating'))
+#### [hook('updating')](Table.hook('updating'))
+Atomic CRUD hook called when object is about to be modified in db.
 
-#### [when('deleting')](Table.when('deleting'))
+#### [hook('deleting')](Table.hook('deleting'))
+Atomic CRUD hook called when object is about to be deleted from db.
 
 ### Methods
 
