@@ -15,7 +15,7 @@
 
 ### Return Value
 
-If return value of given subscriber is other than _undefined_, the return value will be used as the primary key. Implentors may use this to provide extended methods of auto-generation primary keys other than the built-in autoIncrement (++) method.
+If return value of given subscriber is other than _undefined_, the return value will be used as the primary key. Implentors may use this to provide extended methods of auto-generation primary keys other than the built-in autoIncrement (++) method. Return value is only handled in case given primKey was undefined. If primKey was set, any return value will be ignored since it is not allowed.
 
 ### Description
 
