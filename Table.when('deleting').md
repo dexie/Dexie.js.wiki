@@ -4,6 +4,7 @@
         // You may do additional database operations using given transaction object.
         // Any modification to obj is ignored.
         // Any return value is ignored.
+        // throwing exception will make the db operation fail.
     });
 
 ### Parameters
