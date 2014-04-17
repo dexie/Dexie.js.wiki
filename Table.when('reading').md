@@ -11,7 +11,7 @@
 
 ### Return Value
 
-If return value of given subscriber is other than _undefined_, the return value will be used as a replacement of the object.
+The subscriber must return the resulting object. If not modifying the object, subscriber must return the given obj instance. If modifying or replacing object, return the new object or modified existing object.
 
 ### Description
 
