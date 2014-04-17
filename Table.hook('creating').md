@@ -1,6 +1,6 @@
 ### Syntax
 
-    db.[tableName].when('creating', function (primKey, obj, transaction) {
+    db.[tableName].hook('creating', function (primKey, obj, transaction) {
         // You may do additional database operations using given transaction object.
         // You may also modify given obj
         // If returning any value other than undefined, the returned value will be used as primary key
@@ -19,7 +19,7 @@ If return value of given subscriber is other than _undefined_, the return value 
 
 ### Description
 
-This event is called whenever an object is being added into the database no matter which method is used. When calling [WriteableTable.add()](WriteableTable.add()), it will always be called. But when calling [WriteableTable.put()](WriteableTable.put()) it will only be called if the operation results in an object creation. If it would result in replacing an existing object, a sequence of when('deleting') and when('creating') will be triggered.
+This event is called whenever an object is being added into the database no matter which method is used. When calling [WriteableTable.add()](WriteableTable.add()), it will always be called. But when calling [WriteableTable.put()](WriteableTable.put()) it will only be called if the operation results in an object creation. If it would result in replacing an existing object, a sequence of hook('deleting') and hook('creating') will be triggered.
 
 A subscriber may use the given `transaction` object to do additional operations on the database. The chain of operations can be considered atomic since the subscriber can work on the same transaction as being used for creating the object. If any exception or database error event occur, the entire transaction will abort.
 
@@ -38,13 +38,13 @@ Dexie CRUD events can be used to implement several addons to Dexie such as:
 * Full-text search or other custom indexes
 * etc.
 
-Internally the `when('reading')` event is used by the methods [Table.defineClass()](Table.defineClass()) and [Table.mapToClass()](Table.mapToClass()) in order to make all objects retrieved from database inherit a given class using prototypal inheritance.
+Internally the `hook('reading')` event is used by the methods [Table.defineClass()](Table.defineClass()) and [Table.mapToClass()](Table.mapToClass()) in order to make all objects retrieved from database inherit a given class using prototypal inheritance.
 
 ### See Also
 
-[Table.when('reading')](Table.when('reading'))
+[Table.hook('reading')](Table.hook('reading'))
 
-[Table.when('updating')](Table.when('updating'))
+[Table.hook('updating')](Table.hook('updating'))
 
-[Table.when('deleting')](Table.when('deleting'))
+[Table.hook('deleting')](Table.hook('deleting'))
 
