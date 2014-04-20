@@ -2,8 +2,10 @@
 
     db.[tableName].hook('updating', function (modifications, primKey, obj, transaction) {
         // You may use transaction to do additional database operations.
-        // If you make changes to given modifications set, make sure to return the changed
-        // modification instance. Otherwise do not return any value.
+        // You may not do any modifications on any of the given arguments.
+        // If you want to make additional modifications, return another modifications object
+        // containing the additional or overridden modifications to make. Any returned
+        // object will be merged to the given modifications object.
     });
 
 ### Parameters
@@ -16,11 +18,11 @@
 
 ### Return Value
 
-The subscriber function must either return nothing (_undefined_) or the given _modifications_ instance. If _modifications_ instance is changed, function MUST return the modified _modifications_ instance. Else, return nothing (_undefined_). Any other return value will result in non-deterministic behavior. If modifying the _modificatoins_ argument and returning it, this will affect what will be modified in database. The rule of returning either _undefined_ or the _modifications_ instance is due to that the implementation will need to clone the _modifications_ when it has been changed but otherwise not. If you do not want to change any modification, you should not return any value.
+If you do not want to change any modification, dont return any value (return undefined). If you want to add additional modifications or change any of the modifications in the given _modifications_ argument, you should return another object containing the additional or overridden modifications to make.
 
 ### Description
 
-This event is called whenever an existing database object is being updated (through any of the [WriteableTable.update()](WriteableTable.update()) or [WriteableCollection.modify()](WriteableCollection.modify()) methods. Calling [WriteableCollection.modify()](WriteableCollection.modify()) will not only result in this event being triggered if the parameter _changes_ is an object and not a function. If it is a function it could replace the object or delete it and the corresponding events would be triggered ("deleted" and/or "created").
+This event is called whenever an existing database object is being updated (through any of the [WriteableTable.update()](WriteableTable.update()) or [WriteableCollection.modify()](WriteableCollection.modify()) methods.
 
 A subscriber may use the given `transaction` object to do additional operations on the database. The chain of operations can be considered atomic since the subscriber can work on the same transaction as being used for updating the object. If any exception or database error event occur, the entire transaction will abort.
 
@@ -40,6 +42,12 @@ Dexie CRUD events can be used to implement several addons to Dexie such as:
 * etc.
 
 Internally the `hook('reading')` event is used by the methods [Table.defineClass()](Table.defineClass()) and [Table.mapToClass()](Table.mapToClass()) in order to make all objects retrieved from database inherit a given class using prototypal inheritance.
+
+### Sample
+
+The following sample shows how to implement support for document text search:
+
+
 
 ### See Also
 
