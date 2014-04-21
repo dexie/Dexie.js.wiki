@@ -2,6 +2,8 @@
 
     db.[tableName].hook('deleting', function (primKey, obj, transaction) {
         // You may do additional database operations using given transaction object.
+        // You may set this.onsuccess = callback when delete operation completes.
+        // You may set this.onerror = callback if delete operation fails.
         // Any modification to obj is ignored.
         // Any return value is ignored.
         // throwing exception will make the db operation fail.
@@ -12,6 +14,7 @@
 <tr><td>primKey</td><td>The primary key of the object being deleted</td></tr>
 <tr><td>obj</td><td>Object that is about to be deleted. Modification of obj will NOT affect the operation.</td></tr>
 <tr><td>transaction</td><td><a href="Transaction">Transaction</a> instance.</td></tr>
+<tr><td>&lt;<i>this</i> context&gt;</td><td>Possibility to be notified when the delete operation succeeds or fails. Done by setting this.onsuccess = function(){} or this.onerror = function(){}</td></tr>
 </table>
 
 ### Return Value
@@ -29,6 +32,8 @@ A subscriber may use the given `transaction` object to do additional operations 
 If subscriber throws an exception, the delete operation will fail and the caller of the delete operation will get the failure as a Promise rejection that may be catched/handled or not. If the caller of the delete operation does not catch the excetion using Promise.catch(), the transaction will be aborted.
 
 If a database operation initiated by the subscriber, results in a failure the transaction will be aborted no matter if the origin caller of the delete operation calls catch() or not. However, the origin caller will recieve your error if catching transaction failures. If you as the implementor of the subscriber want to ignore errors resulting from your operations, you may catch() your database operations to prohibit transaction from being aborted. However, it is normally better to let the transaction abort in case a failure of your database operation would impinge database consistancy.
+
+If setting this.onsuccess or this.onerror, those callback functions are responsible of not throwing any exception. Any code within that callback must either be bullet proof or surrounded by try/catch.
 
 ### Use Cases of the CRUD events
 
