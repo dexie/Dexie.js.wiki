@@ -50,7 +50,7 @@ To see an example that works with IE, see [FullTextSearch2.js](https://github.co
 
     db.version(1).stores({emails: "++id,subject,from,*to,*cc,*bcc,message,*messageWords"});
 
-    // To explain the structure of an email, let's not declare it as a class (optional!)
+    // To explain the structure of an email, let's declare it as a class (optional!)
     var Email = db.emails.defineClass({
         id: Number,
         subject: String,
