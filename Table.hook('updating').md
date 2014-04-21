@@ -16,7 +16,7 @@
 <tr><td>primKey</td><td>The primary key of the object being updated</td></tr>
 <tr><td>obj</td><td>Object that is about to be updated. This object MUST NOT be modified. Instead modify the _modifications_ object by setting your desired keyPath as key and your desired value as value and then return the modified modifications object.</td></tr>
 <tr><td>transaction</td><td><a href="Transaction">Transaction</a> instance.</td></tr>
-<tr><td>&lt;<i>this</i> context&gt;</td><td>Possibility to listen for onsuccess and onerror by setting this.onsuccess = function(){} or this.onerror = function(){}</td></tr>
+<tr><td>&lt;<i>this</i> context&gt;</td><td>Possibility to be notified when the update operation succeeds or fails. Done by setting this.onsuccess = function(){} or this.onerror = function(){}</td></tr>
 </table>
 
 ### Return Value
