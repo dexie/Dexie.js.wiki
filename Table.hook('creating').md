@@ -3,6 +3,8 @@
     db.[tableName].hook('creating', function (primKey, obj, transaction) {
         // You may do additional database operations using given transaction object.
         // You may also modify given obj
+        // You may set this.onsuccess = function (primKey){}. Called when autoincremented key is known.
+        // You may set this.onerror = callback if create operation fails.
         // If returning any value other than undefined, the returned value will be used as primary key
     });
 
@@ -11,6 +13,7 @@
 <tr><td>primKey</td><td>The primary key of the object being added, or undefined in case primary key will be created by the system.</td></tr>
 <tr><td>obj</td><td>Object that is about to be created. Modification of obj will affect what will be added to the database.</td></tr>
 <tr><td>transaction</td><td><a href="Transaction">Transaction</a> instance.</td></tr>
+<tr><td>&lt;<i>this</i> context&gt;</td><td>Possibility to be notified when the create operation succeeds or fails. Done by setting this.onsuccess = function(){} or this.onerror = function(){}</td></tr>
 </table>
 
 ### Return Value
@@ -28,6 +31,8 @@ A subscriber may use the given `transaction` object to do additional operations 
 If subscriber throws an exception, the create operation will fail and the caller of the create operation will get the failure as a Promise rejection that may be catched/handled or not. If the caller of the create operation does not catch the excetion using Promise.catch(), the transaction will be aborted.
 
 If a database operation initiated by the subscriber, results in a failure, the transaction will be aborted no matter if the origin caller of the delete operation calls catch() or not. However, the origin caller will recieve your error if catching transaction failures, but then the transaction has already aborted. If you as the implementor of the subscriber want to ignore errors resulting from your operations, you may catch() your database operations to prohibit transaction from being aborted. However, it is normally better to let the transaction abort in case a failure of your database operation would impinge database consistancy.
+
+If setting this.onsuccess or this.onerror, those callback functions are responsible of not throwing any exception. Any code within that callback must either be bullet proof or surrounded by try/catch.
 
 ### Use Cases of the CRUD events
 
