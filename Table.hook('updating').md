@@ -29,6 +29,11 @@ This event is called whenever an existing database object is about to be updated
 
 A subscriber may use the given `transaction` object to do additional operations on the database. The chain of operations can be considered atomic since the subscriber can work on the same transaction as being used for updating the object. If any exception or database error event occur, the entire transaction will abort.
 
+If it is desired to make additional modifications, the subscriber may return its own modifications object containing any additional modifications to make.
+
+If it is desired to know whether the modification will succeed or not, use `this.onsuccess = function(){}` or `this.onerror = function(){}` to be called <i>after</i> the object has been updated. NOTE: 
+Transaction may still be aborted after the onsuccess callback has been called. To execute code after successful update and transaction commit, you may use transaction.on('complete', ...).
+
 ### Error Handling
 
 If subscriber throws an exception, the update operation will fail and the caller of the update operation will get the failure as a Promise rejection that may be catched/handled or not. If the caller of the update operation does not catch the excetion using Promise.catch(), the transaction will be aborted.
