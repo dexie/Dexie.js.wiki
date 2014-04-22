@@ -57,8 +57,6 @@ The `hook('reading')` is used internally by Dexie.js by the methods [Table.defin
 ### Sample
 
 This example is a simple implementation of full-text search based on multi-valued indexes and Dexie hooks.
-NOTE: Multi-valued indexes are only supported in Opera, Firefox and Chrome. Does not work with IE so far.
-However, it is also possible to implement it using custom views, which is implemented in samples/FullTextSearch2.js.
 
     var db = new Dexie("FullTextSample");
 
@@ -126,6 +124,9 @@ However, it is also possible to implement it using custom views, which is implem
     }).catch(function (e) {
         alert(e.stack || e);
     });
+
+NOTE: Multi-valued indexes are only supported in Opera, Firefox and Chrome. Does not work with IE so far.
+However, it is also possible to implement it using custom views, which is implemented in samples/FullTextSearch2.js.
 
 ### See Also
 
