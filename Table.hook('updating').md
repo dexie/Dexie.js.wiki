@@ -14,7 +14,7 @@
 <table>
 <tr><td>modifications</td><td>An <i>Object</i> where property names are the key-paths to the properties being modified and values are the new values being set. Deletions of properties are represented by a value of <i>undefined</i>, i.e. modifications.hasOwnPropert(propName) will be true, but the value will be <i>undefined</i>. You must not make changes to this object. Instead, you can return a new modifications object containing the additional modifications you want to apply.</td></tr>
 <tr><td>primKey</td><td>The primary key of the object being updated</td></tr>
-<tr><td>obj</td><td>Object that is about to be updated. This object MUST NOT be modified. Instead modify the _modifications_ object by setting your desired keyPath as key and your desired value as value and then return the modified modifications object.</td></tr>
+<tr><td>obj</td><td>Object that is about to be updated. This object must not be modified. Instead return a new modification object containing additional or replaced modifications to make.</td></tr>
 <tr><td>transaction</td><td><a href="Transaction">Transaction</a> instance.</td></tr>
 <tr><td>&lt;<i>this</i> context&gt;</td><td>Possibility to be notified when the update operation succeeds or fails. Done by setting this.onsuccess = function(){} or this.onerror = function(){}</td></tr>
 </table>
