@@ -62,18 +62,6 @@ This example is a simple implementation of full-text search index based on multi
 
     db.version(1).stores({emails: "++id,subject,from,*to,*cc,*bcc,message,*messageWords"});
 
-    // To explain the structure of an email, let's not declare it as a class (optional!)
-    var Email = db.emails.defineClass({
-        id: Number,
-        subject: String,
-        from: String,
-        to: [String],
-        cc: [String],
-        bcc: [String],
-        message: String,
-        messageWords: [String]
-    });
-
     // Add hooks that will index "message" for full-text search:
     db.emails.hook("creating", function (primKey, obj, trans) {
         if (typeof obj.message == 'string') obj.messageWords = getAllWords(obj.message);
@@ -110,12 +98,12 @@ This example is a simple implementation of full-text search index based on multi
 
     db.transaction('rw', db.emails, function (emails) {
         // Add an email:
-        emails.add(new Email({
+        emails.add({
             subject: "Testing full-text search",
             from: "david@abc.com",
             to: ["test@abc.com"],
             message: "Here is my very long message that I want to write"
-        }));
+        });
 
         // Search for emails:
         emails.where("messageWords").startsWithIgnoreCase("v").distinct().toArray(function (a) {
