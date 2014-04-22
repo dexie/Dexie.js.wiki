@@ -39,43 +39,36 @@ If setting this.onsuccess or this.onerror, those callback functions are responsi
 Dexie CRUD events can be used to implement several addons to Dexie such as:
 * Server Synchronization
 * Automatic primary key generation
-* Views
-* Full-text search or other custom indexes
-* etc.
+* Full-text search or other custom ways of indexing properties
+* Manipulation of returned objects
 
-Internally the `hook('reading')` event is used by the methods [Table.defineClass()](Table.defineClass()) and [Table.mapToClass()](Table.mapToClass()) in order to make all objects retrieved from database inherit a given class using prototypal inheritance.
+The add-on _Dexie.Syncable.js_ uses `hook('creating')`, `hook('updating')` and `hook('deleting')` to make the database locally observable as well as syncable with a remote server.
 
-### Sample
+The `hook('reading')` is used internally by Dexie.js by the methods [Table.defineClass()](Table.defineClass()) and [Table.mapToClass()](Table.mapToClass()) in order to make all objects retrieved from database inherit a given class using prototypal inheritance.
 
-This example is a simple implementation of full-text search based on multi-valued indexes and Dexie hooks.
-NOTE: Multi-valued indexes are only supported in Opera, Firefox and Chrome. Does not work with IE so far.
-To see an example that works with IE, see [FullTextSearch2.js](https://github.com/dfahlander/Dexie.js/blob/master/samples/FullTextSearch2.js)
+### Sample: Full-text search
+
+This example is a simple implementation of full-text search index based on multi-valued indexes and Dexie hooks.
 
     var db = new Dexie("FullTextSample");
 
     db.version(1).stores({emails: "++id,subject,from,*to,*cc,*bcc,message,*messageWords"});
-
-    // To explain the structure of an email, let's declare it as a class (optional!)
-    var Email = db.emails.defineClass({
-        id: Number,
-        subject: String,
-        from: String,
-        to: [String],
-        cc: [String],
-        bcc: [String],
-        message: String,
-        messageWords: [String]
-    });
 
     // Add hooks that will index "message" for full-text search:
     db.emails.hook("creating", function (primKey, obj, trans) {
         if (typeof obj.message == 'string') obj.messageWords = getAllWords(obj.message);
     });
     db.emails.hook("updating", function (mods, primKey, obj, trans) {
-        if (typeof mods.message == 'string')
-            return { messageWords: getAllWords(mods.message) };
-        else
-            return { messageWords: []};
+        if (mods.hasOwnProperty("message")) {
+            // "message" property is being updated
+            if (typeof mods.message == 'string')
+                // "message" property was updated to another valid value. Re-index messageWords:
+                return { messageWords: getAllWords(mods.message) };
+            else
+                // "message" property was deleted (typeof mods.message === 'undefined') or changed to an unknown type. Remove indexes:
+                return { messageWords: [] };
+        }
+
     });
     function getAllWords(text) {
         /// <param name="text" type="String"></param>
@@ -97,12 +90,12 @@ To see an example that works with IE, see [FullTextSearch2.js](https://github.co
 
     db.transaction('rw', db.emails, function (emails) {
         // Add an email:
-        emails.add(new Email({
+        emails.add({
             subject: "Testing full-text search",
             from: "david@abc.com",
             to: ["test@abc.com"],
             message: "Here is my very long message that I want to write"
-        }));
+        });
 
         // Search for emails:
         emails.where("messageWords").startsWithIgnoreCase("v").distinct().toArray(function (a) {
@@ -112,7 +105,8 @@ To see an example that works with IE, see [FullTextSearch2.js](https://github.co
         alert(e.stack || e);
     });
 
-
+NOTE: Multi-valued indexes are only supported in Opera, Firefox and Chrome. Does not work with IE so far.
+However, it is also possible to implement it using custom views, which is implemented in samples/FullTextSearch2.js.
 
 ### See Also
 
