@@ -40,11 +40,12 @@ If setting this.onsuccess or this.onerror, those callback functions are responsi
 Dexie CRUD events can be used to implement several addons to Dexie such as:
 * Server Synchronization
 * Automatic primary key generation
-* Views
-* Full-text search or other custom indexes
-* etc.
+* Full-text search or other custom ways of indexing properties
+* Manipulation of returned objects
 
-Internally the `hook('reading')` event is used by the methods [Table.defineClass()](Table.defineClass()) and [Table.mapToClass()](Table.mapToClass()) in order to make all objects retrieved from database inherit a given class using prototypal inheritance.
+The add-on _Dexie.Syncable.js_ uses `hook('creating')`, `hook('updating')` and `hook('deleting')` to make the database locally observable as well as syncable with a remote server.
+
+The `hook('reading')` is used internally by Dexie.js by the methods [Table.defineClass()](Table.defineClass()) and [Table.mapToClass()](Table.mapToClass()) in order to make all objects retrieved from database inherit a given class using prototypal inheritance.
 
 ### See Also
 
