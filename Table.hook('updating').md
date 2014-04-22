@@ -63,7 +63,7 @@ To see an example that works with IE, see [FullTextSearch2.js](https://github.co
 
     db.version(1).stores({emails: "++id,subject,from,*to,*cc,*bcc,message,*messageWords"});
 
-    // To explain the structure of an email, let's declare it as a class (optional!)
+    // To explain the structure of an email, let's not declare it as a class (optional!)
     var Email = db.emails.defineClass({
         id: Number,
         subject: String,
@@ -80,10 +80,16 @@ To see an example that works with IE, see [FullTextSearch2.js](https://github.co
         if (typeof obj.message == 'string') obj.messageWords = getAllWords(obj.message);
     });
     db.emails.hook("updating", function (mods, primKey, obj, trans) {
-        if (typeof mods.message == 'string')
-            return { messageWords: getAllWords(mods.message) };
-        else
-            return { messageWords: []};
+        if (mods.hasOwnProperty("message")) {
+            // "message" property is being updated
+            if (typeof mods.message == 'string')
+                // "message" property was updated to another valid value. Re-index messageWords:
+                return { messageWords: getAllWords(mods.message) };
+            else
+                // "message" property was deleted (typeof mods.message === 'undefined') or changed to an unknown type. Remove indexes:
+                return { messageWords: [] };
+        }
+
     });
     function getAllWords(text) {
         /// <param name="text" type="String"></param>
