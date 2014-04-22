@@ -25,7 +25,7 @@ If you do not want to change any modification, dont return any value (return und
 
 ### Description
 
-This event is called whenever an existing database object is being updated (through any of the [WriteableTable.update()](WriteableTable.update()) or [WriteableCollection.modify()](WriteableCollection.modify()) methods.
+This event is called whenever an existing database object is about to be updated (through any of the [WriteableTable.put()](WriteableTable.put()), [WriteableTable.update()](WriteableTable.update()) or [WriteableCollection.modify()](WriteableCollection.modify()) methods. Calling [put()](WriteableTable.put()) will only result in an <i>updating</i> event in case it results in replacing an existing object, otherwise, if [put()](WriteableTable.put()) results in an object creation, the <i>creating</i> event will be triggered
 
 A subscriber may use the given `transaction` object to do additional operations on the database. The chain of operations can be considered atomic since the subscriber can work on the same transaction as being used for updating the object. If any exception or database error event occur, the entire transaction will abort.
 
