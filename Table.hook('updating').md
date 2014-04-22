@@ -54,9 +54,9 @@ The add-on _Dexie.Syncable.js_ uses `hook('creating')`, `hook('updating')` and `
 
 The `hook('reading')` is used internally by Dexie.js by the methods [Table.defineClass()](Table.defineClass()) and [Table.mapToClass()](Table.mapToClass()) in order to make all objects retrieved from database inherit a given class using prototypal inheritance.
 
-### Sample
+### Sample: Full-text search
 
-This example is a simple implementation of full-text search based on multi-valued indexes and Dexie hooks.
+This example is a simple implementation of full-text search index based on multi-valued indexes and Dexie hooks.
 
     var db = new Dexie("FullTextSample");
 
