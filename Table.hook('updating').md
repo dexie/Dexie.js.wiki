@@ -31,7 +31,7 @@ A subscriber may use the given `transaction` object to do additional operations 
 
 If it is desired to make additional modifications, the subscriber may return its own modifications object containing any additional modifications to make.
 
-If it is desired to know whether the modification will succeed or not, use `this.onsuccess = function(){}` or `this.onerror = function(){}` to be called <i>after</i> the object has been updated. NOTE: 
+If it is desired to know whether the modification will succeed or not, use `this.onsuccess = function(updatedObj){}` or `this.onerror = function(error){}` to be called <i>after</i> the object has been updated. NOTE: 
 Transaction may still be aborted after the onsuccess callback has been called. To execute code after successful update and transaction commit, you may use transaction.on('complete', ...).
 
 ### Error Handling
