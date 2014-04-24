@@ -46,7 +46,7 @@ Then you realise "age" was not a good thing to store because it will change as t
         pets: "++id,name,kind"
     }).upgrade (function (trans) {
         var YEAR = 365 * 24 * 60 * 60 * 1000;
-        trans.friends.modify (function (friend) {
+        trans.table("friends").toCollection().modify (function (friend) {
             friend.birthdate = new Date(Date.now() - (friend.age * YEAR));
             delete friend.age;
         });
