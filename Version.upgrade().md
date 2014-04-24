@@ -22,10 +22,9 @@
         friends: "++id,name,birthdate,sex"
     }).upgrade (function (trans) {
         var YEAR = 365 * 24 * 60 * 60 * 1000;
-        trans.friends.each (function (friend, cursor) {
+        trans.friends.toCollection().modify (function (friend) {
             friend.birthdate = new Date(Date.now() - (friend.age * YEAR));
             delete friend.age;
-            cursor.update (friend);
         });
     });
 
