@@ -24,9 +24,6 @@ Apply given changes to an existing object.
 #### [put()](WriteableTable.put())
 Replace or insert object.
 
-#### [modify()](WriteableTable.modify())
-Apply given changes on each object in store.
-
 #### [delete()](WriteableTable.delete())
 Delete an object from store.
 
