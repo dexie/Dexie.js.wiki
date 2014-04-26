@@ -57,7 +57,17 @@ Close the database
 #### [delete()](Dexie.delete())
 Delete the database
 
+#### [isOpen()](Dexie.isOpen())
+Returns true if database is open.
+
+#### [hasFailed()](Dexie.hasFailed())
+Returns true if database failed to open.
+
 ### Properties
+
+#### [name](Dexie.name)
+The database name.
 
 #### [&#91;table&#93;](Dexie.[table])
 Each object store defined in [version().stores()](Version.stores()) gets a [WriteableTable](WriteableTable) instance named by the object store.
+
