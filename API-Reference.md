@@ -75,7 +75,7 @@ Notes:
 * It is possible to prohibit the transaction from being aborted if you also catch specific errors. (See [Dexie.transaction](Dexie.transaction) ).
 
 ##### Code Example Without Transaction
-    db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: false })
+    db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: 0 })
         .then(function () {
             db.friends.add({ name: "Elna", age: 99, isCloseFriend: 1 })
                 .then(function () {
@@ -93,7 +93,7 @@ Notes:
 
 ##### Same Code Example With Transaction
     db.transaction("rw", db.friends, function (friends) {
-        friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: false });
+        friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: 0 });
         friends.add({ name: "Elna", age: 99, isCloseFriend: 1 });
         friends.where("age").above(65).each(function (friend) {
             console.log("Retired friend: " + friend.name);
