@@ -19,10 +19,10 @@
     db.open(); // After this line, database is ready to use.
 
 #### Add Items
-    db.friends.add({name: "Josephine", age: 21, isCloseFriend: true});
+    db.friends.add({name: "Josephine", age: 21, isCloseFriend: 1});
 
 #### Query Items
-    db.friends.where("isCloseFriend").equals(true).each(function(friend) {
+    db.friends.where("isCloseFriend").equals(1).each(function(friend) {
         console.log("Found close friend: " + JSON.stringify(friend));
     });
 #####
@@ -77,7 +77,7 @@ Notes:
 ##### Code Example Without Transaction
     db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: false })
         .then(function () {
-            db.friends.add({ name: "Elna", age: 99, isCloseFriend: true })
+            db.friends.add({ name: "Elna", age: 99, isCloseFriend: 1 })
                 .then(function () {
                     db.friends.where("age").above(65).each(function (friend) {
                         console.log("Retired friend: " + friend.name);
@@ -94,7 +94,7 @@ Notes:
 ##### Same Code Example With Transaction
     db.transaction("rw", db.friends, function (friends) {
         friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: false });
-        friends.add({ name: "Elna", age: 99, isCloseFriend: true });
+        friends.add({ name: "Elna", age: 99, isCloseFriend: 1 });
         friends.where("age").above(65).each(function (friend) {
             console.log("Retired friend: " + friend.name);
         });
