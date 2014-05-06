@@ -8,3 +8,54 @@ Dexie.Observable can be used for observing changes in the database and updating 
 
 Dexie.Observable is also the base of [Dexie.Syncable.js](Dexie.Syncable.js) - an add-on that enables two-way replication with a remote server.
 
+### Extended Methods, Properties and Events
+
+#### UUID key generator
+When defining your stores in [Version.stores()](Version.stores()) you may use the $$ (double dollar) prefix to your primary key. This will make it auto-generated to a UUID string. See sample below.
+
+#### db.on('changes') event
+Subscribe to any database changes no matter if they occur locally or in other browser window.
+
+Parameters to your callback
+
+#### Example:
+
+    <html>
+      <head>
+        <script src="Dexie.js"></script>
+        <script src="Dexie.Observable.js"></script>
+        <script>
+            var db = new Dexie("Observable-test");
+            db.version(1).stores({
+              friends: "$$uuid,name"
+            });
+            db.on('changes', function (changes) {
+                changes.forEach(function (change) {
+                    switch (change.type) {
+                        case 1: // CREATED
+                            console.log('An object was created: ' + JSON.stringify(change.obj);
+                            break;
+                        case 2: // UPDATED
+                            console.log('An object with key ' + change.key + ' was updated with modifications: ' + JSON.stringify(change.mods));
+                            break;
+                        case 3: // DELETED
+                            console.log('An object was deleted: ' + JSON.stringify(change.oldObj);
+                            break;
+                });
+            });
+            db.open();
+            db.friends.put({name: "Kalle"}).then(function(primKey) {
+                db.friends.put({uuid: primKey, name: "Olle"}).then (function () {
+                    db.friends.delete(primKey);
+                });
+            });
+
+            // Result that will be logged:
+            // An object was created: {"uuid": "23bada36-d27a-4e78-a978-1ab3c4129cd0", name: "Kalle"}
+            // An object with key: 23bada36-d27a-4e78-a978-1ab3c4129cd0 was updated with modifications: {"name": "Olle"}
+            // An object was deleted: {"uuid": "23bada36-d27a-4e78-a978-1ab3c4129cd0", name: "Olle"}
+        </script>
+      </head>
+      <body>
+      </body>
+    </html>
