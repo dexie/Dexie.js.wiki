@@ -13,11 +13,17 @@ Fixes the prototype chain for OOP inheritance.
     }
     
     Dexie.derive(Car).from(Vehicle).extend(function() {
+        //
         // Private closure scope for private methods
+        //
         function privFunc() {
             alert ("The wheels are rolling");
         }
         return {
+            //
+            //  Public methods here (are put on Car.prototype)
+            //
+
             move: function() {
                 privFunc();
             }
