@@ -30,7 +30,7 @@
 <tr><td>[A+B]</td><td>Compound indexes</td></tr>
 </table>
 
-[Complete Syntax Explanation](Version.stores())
+[Complete Syntax Documentation](Version.stores())
 
 #### Add Items
     db.friends.add({name: "Josephine", age: 21, isCloseFriend: 1});
