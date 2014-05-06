@@ -119,3 +119,6 @@ Sample Source Locations:
 [Table.hook('updating')](Table.hook('updating'))
 
 [Table.hook('deleting')](Table.hook('deleting'))
+
+[Dexie.Observable.js](Dexie.Observable.js)
+
