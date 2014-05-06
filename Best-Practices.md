@@ -105,7 +105,7 @@ Whichever method you use, your database will return real instances of your mappe
     
     db.open();
 
-##### Method 2: Use [Table.defineClass()](Table.defineClass())
+##### Method 2: Use [defineClass()](Table.defineClass())
 
     var db = new Dexie("MyAppDB");
 
