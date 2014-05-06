@@ -40,3 +40,5 @@ The `hook('reading')` is used internally by Dexie.js by the methods [Table.defin
 [Table.hook('updating')](Table.hook('updating'))
 
 [Table.hook('deleting')](Table.hook('deleting'))
+
+[Dexie.Observable.js](Dexie.Observable.js)
