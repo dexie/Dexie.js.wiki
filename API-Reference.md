@@ -1,4 +1,5 @@
 ### All Classes
+* [Addons](Addons)
 * [Dexie](Dexie)
 * [Collection](Collection)
 * [IndexSpec](IndexSpec)
