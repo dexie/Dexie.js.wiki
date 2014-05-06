@@ -8,7 +8,7 @@
 </table>
 
 ##### Detailed Syntax
-_NOTE: keyPath below is the name of the index as well as the path to the property being indexed._
+_NOTE: keyPath below represents an arbritary name that should be a property name or a dotted path to a nestled property._
 <table>
 <tr><td colspan="3"><i><b>Primary Key</b></i></td></tr>
 <tr><td>++keyPath</td><td>Autoincrement primary key</td><td>Means that the primary key will be auto-incremented. Primary key must always be unique.</td></tr>
