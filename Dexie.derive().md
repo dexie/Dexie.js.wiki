@@ -22,7 +22,7 @@ Fixes the prototype chain for OOP inheritance.
 
         return {
             //
-            //  Public methods here (are put on Car.prototype)
+            //  Public methods here (all methods are put on Car.prototype)
             //
 
             move: function() {
