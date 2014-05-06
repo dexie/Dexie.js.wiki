@@ -106,7 +106,7 @@ This example is a simple implementation of full-text search index based on multi
     });
 
 NOTE: Multi-valued indexes are only supported in Opera, Firefox and Chrome. Does not work with IE so far.
-However, it is also possible to implement it using custom views, which is implemented in samples/FullTextSearch2.js.
+However, it is also possible to implement it using custom views, which is implemented in [samples/full-text-search/FullTextSearch2.js](https://github.com/dfahlander/Dexie.js/blob/master/samples/full-text-search/FullTextSearch2.js).
 
 ### See Also
 
