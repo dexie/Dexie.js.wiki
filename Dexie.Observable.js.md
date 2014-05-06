@@ -4,7 +4,7 @@ Enables immediate reaction to database changes - local from other browser window
 
 Dexie.Observable is an add-on to Dexie.js that provides a new event: ´db.on('changes')´. In contrary to the Dexie CRUD hooks, this event reacts not only on changes made on the current db instance but also on changes occurring on other db instances in other browser windows! This enables a Web Apps to react to database changes and update their views accordingly.
 
-Another difference from the hooks is that is triggered after the changes are done and transaction has committed. I third difference is that if lots of changes takes place on a short time, this event wont be triggered until no changes has taken place during the last 25 milliseconds.
+Another difference from the hooks is that is triggered after the changes are done and transaction has committed. I third difference is that if lots of changes takes place on a short time, this event wont be triggered until there have been no changes taking place during the last 25 milliseconds.
 
 Dexie.Observable is also the base of [Dexie.Syncable.js](Dexie.Syncable.js) - an add-on that enables two-way replication with a remote server.
 
