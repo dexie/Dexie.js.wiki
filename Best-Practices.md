@@ -73,7 +73,7 @@ When you declare your object stores (`db.version(1).stores({...})`), you only sp
 
 There are two different methods available to accomplish this. Use whichever you prefer:
 
-1. [mapToClass()](Table.mapToClass) - map an existing class to an objectStore
+1. [mapToClass()](Table.mapToClass()) - map an existing class to an objectStore
 2. [defineClass()](Table.defineClass()) - let Dexie declare a class for you
 
 Whichever method you use, your database will return real instances of your mapped class, so that the expression `(obj instanceof Class)` will return true, and you may use any methods declared via `Class.prototype.method = function(){}`.
