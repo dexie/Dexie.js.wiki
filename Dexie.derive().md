@@ -1,0 +1,33 @@
+Fixes the prototype chain for OOP inheritance.
+
+### Sample
+
+    function Vehicle () {
+    }
+    
+    Vehicle.prototype.move = function() {
+    }
+    
+    function Car() {
+    }
+    
+    Dexie.derive(Car).from(Vehicle).extend(function() {
+        // Private closure scope for private methods
+        function privFunc() {
+            alert ("The wheels are rolling");
+        }
+        return {
+            move: function() {
+                privFunc();
+            }
+        }
+    });
+
+    var car = new Car();
+    alert (car instanceof Vehicle);// alerts 'true'
+    car.move();
+
+
+        
+    
+    
