@@ -22,7 +22,14 @@
     db.open(); // After this line, database is ready to use.
 
 #### Schema Syntax
-[See doco of Version.stores()](Version.stores())
+
+<table>
+<tr><td>++</td><td>Auto-incremented primary key</td></tr>
+<tr><td>&amp;</td><td>Unique</td></tr>
+<tr><td>*</td><td>Multi-valued index</td></tr>
+</table>
+
+[Complete Syntax Explanation](Version.stores())
 
 #### Add Items
     db.friends.add({name: "Josephine", age: 21, isCloseFriend: 1});
