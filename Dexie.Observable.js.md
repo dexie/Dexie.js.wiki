@@ -1,4 +1,4 @@
-An add-on that enables observing database changes.
+Enables immediate reaction to database changes - local from other browser window.
 
 ### Description
 
