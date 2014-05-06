@@ -127,3 +127,6 @@ However, it is also possible to implement it using custom views, which is implem
 [Table.hook('reading')](Table.hook('reading'))
 
 [Table.hook('deleting')](Table.hook('deleting'))
+
+[Dexie.Observable.js](Dexie.Observable.js)
+
