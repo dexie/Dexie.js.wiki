@@ -56,6 +56,7 @@ IndexedDB is a well architectured API. However, IndexedDB is designed for implem
 * Dexie doesn't store any metadata - it just works towards standard indexedDB stores as is, and can still do case insensitive searches, set matching and OR operations with excellent performance.
 * Performance focused - the API only provides query methods that perform well with indexedDB (no iteration of entire tables just to make a query work)
 * Marvellous code completion with VS2012, IntelliJ and other modern IDEs
+* Water-proof CRUD hooks - a base for syncronization extensions
 * Simpler API --> Your code will be less error-prone.
 * Robust and well thought-through error handling
 * Transactions are safer because they abort also when normal exceptions occur, not only DB exceptions.
@@ -73,3 +74,4 @@ IndexedDB is a well architectured API. However, IndexedDB is designed for implem
 3. Safer Transactions: Dexie will abort a transaction if any exception occur in your transaction closures - not just when a DB error occur. For example, misspelling a variable in the middle of your transaction would normally make the transaction commit automatically. Dexie makes sure this wouldn't happen.
 4. By using our own invented algorithms on top of the limited indexedDB API, Dexie supports functionality such as case insensitive search, prefix matching, set matching, logical OR operations and more. See [WhereClause](WhereClause) and [Collection.or()](Collection.or())
 5. Dexie can work with "real classes" - you can map a constructor function (class) to an objectStore (table) and let all objects that are returned be real instances of that class. The class may have methods that you can call on objects that are retrieved from the database.
+6. Dexie knows whether a put() operation results in object creation or an update. Its CRUD hooks enables you to monitor and gain full control over what is happening in the database.
