@@ -71,6 +71,44 @@ The database name.
 #### [&#91;table&#93;](Dexie.[table])
 Each object store defined in [version().stores()](Version.stores()) gets a [WriteableTable](WriteableTable) instance named by the object store.
 
+#### Static Methods
+
+#### [Dexie.defineClass()](Dexie.defineClass())
+Creates a function and populates its prototype with given structure.
+
+#### [Dexie.delete()](Dexie.delete())
+Delete a database.
+
+#### [Dexie.derive()](Dexie.derive())
+Fixes the prototype chain for OOP inheritance.
+
+#### [Dexie.extend()](Dexie.extend())
+Set given additional properties into given object.
+
+#### [Dexie.override()](Dexie.override())
+Override existing method and be able to call the original method.
+
+#### [Dexie.events()](Dexie.events())
+Create a set of events to subscribe to and fire.
+
+#### [Dexie.getByKeyPath()](Dexie.getByKeyPath())
+Retrieve a property from an object given a key path.
+
+#### [Dexie.setByKeyPath()](Dexie.setByKeyPath())
+Modify a property in an object given a key path and value.
+
+#### [Dexie.delByKeyPath()](Dexie.delByKeyPath())
+Delete a property from an object given a key path.
+
+#### [Dexie.shallowClone()](Dexie.shallowClone())
+Shallow clones an object.
+
+#### [Dexie.deepClone()](Dexie.deepClone())
+Deep clones an object.
+
+#### [Dexie.fakeAutoComplete()](Dexie.fakeAutoComplete())
+Helps IDE know how you will call your callback.
+
 ### Static Properties
 
 #### [addons](Dexie.addons)
