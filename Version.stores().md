@@ -21,7 +21,7 @@
 <tr><td>[keyPath1+keyPath2]</td><td>Compound</td><td>Defining a compound index for keyPath1 and keyPath2</td></tr>
 </table>
 
-_NOTE: keyPath represents an arbritary name that should be a property name or a dotted path to a nestled property._
+_NOTE: keyPath represents an arbritary name that should be a property name or a dotted path to a nestled property. Look at the samples and you will understand._
 
 ### Return Value
 
