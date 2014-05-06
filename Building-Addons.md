@@ -30,7 +30,7 @@ To override an existing method on any class, you can just change its current val
     });
 
 #### Protected methods
-The API Reference does not document the protected methods and properties of Dexie. You may however look into the code and find lots of methods and properties with a leading underscore. Your addon may then override protected methods to change the behaviour of the database engine. To see an example of this, look at how [Dexie.Observable.js]() is implemented.
+The API Reference does not document the protected methods and properties of Dexie. You may however look into the code and find lots of methods and properties with a leading underscore. Your addon may then override protected methods to change the behaviour of the database engine. To see an example of this, look at how [Dexie.Observable.js](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Observable/Dexie.Observable.js) is implemented.
 
 
 
