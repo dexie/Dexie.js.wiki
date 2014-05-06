@@ -2,7 +2,7 @@
 
 [Hello World Example](Hello World)
 
-[The syntax of db.version(X).stores(...)](Version.stores())
+[Schema Definition Syntax](Version.stores())
 
 [Best Practices](Best Practices)
 
