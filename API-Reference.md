@@ -1,5 +1,4 @@
 ### All Classes
-* [Addons](Addons)
 * [Dexie](Dexie)
 * [Collection](Collection)
 * [IndexSpec](IndexSpec)
@@ -11,6 +10,9 @@
 * [WhereClause](WhereClause)
 * [WriteableCollection](WriteableCollection) extends [Collection](Collection)
 * [WriteableTable](WriteableTable) extends [Table](Table)
+
+### Add-ons
+* [Dexie.Observable.js](Dexie.Observable.js)
 
 ### Quick Reference 
 
