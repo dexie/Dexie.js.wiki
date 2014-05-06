@@ -65,12 +65,14 @@ Returns true if database failed to open.
 
 ### Properties
 
-#### [addons](Dexie.addons)
-Array of extended constructors.
-
 #### [name](Dexie.name)
 The database name.
 
 #### [&#91;table&#93;](Dexie.[table])
 Each object store defined in [version().stores()](Version.stores()) gets a [WriteableTable](WriteableTable) instance named by the object store.
+
+### Static Properties
+
+#### [addons](Dexie.addons)
+Array of extended constructors.
 
