@@ -16,7 +16,12 @@ When defining your stores in [Version.stores()](Version.stores()) you may use th
 #### db.on('changes') event
 Subscribe to any database changes no matter if they occur locally or in other browser window.
 
-Parameters to your callback
+Parameters to your callback:
+
+<table>
+<tr><td>changes : Array&lt;<a href="Dexie.Observable.DatabaseChange">DatabaseChange</a></td><td>Array of changes that have occured in database (locally or in other window) since the time of starting subscribing to changes</td></tr>
+<tr><td>partial: Boolean</td><td>True in case the array does not contain all changes. In this case, your callback will soon be called again with the additional changes and partial=false when all changes are delivered.</td></tr>
+</table>
 
 #### Example:
 
