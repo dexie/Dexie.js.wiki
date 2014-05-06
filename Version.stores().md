@@ -8,7 +8,6 @@
 </table>
 
 ##### Detailed Syntax
-_NOTE: keyPath below represents an arbritary name that should be a property name or a dotted path to a nestled property._
 <table>
 <tr><td colspan="3"><i><b>Primary Key</b></i></td></tr>
 <tr><td>++keyPath</td><td>Autoincrement primary key</td><td>Means that the primary key will be auto-incremented. Primary key must always be unique.</td></tr>
@@ -22,6 +21,7 @@ _NOTE: keyPath below represents an arbritary name that should be a property name
 <tr><td>[keyPath1+keyPath2]</td><td>Compound</td><td>Defining a compound index for keyPath1 and keyPath2</td></tr>
 </table>
 
+_NOTE: keyPath represents an arbritary name that should be a property name or a dotted path to a nestled property._
 
 ### Return Value
 
