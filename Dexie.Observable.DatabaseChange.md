@@ -2,7 +2,7 @@ Structure of database change object.
 
 #### Properties
 <table>
-<tr><td width=200>rev : Number</td><td>The revision of this change</td></tr>
+<tr><td width=150>rev : Number</td><td>The revision of this change</td></tr>
 <tr><td>source : any</td><td>Optional. Source of the modification. If the ´source´ property of the <a href="Transaction">Transaction</a> object was set to a value while performing a database operation, this value will be put in the change object. Can be used to ignore certain changes that origin from self.</td></tr>
 <tr><td>table : String</td><td>Name of table</td></tr>
 <tr><td>key : any</td><td>Primary key of changed object</td></tr>
