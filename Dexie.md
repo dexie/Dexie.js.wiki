@@ -76,3 +76,5 @@ Each object store defined in [version().stores()](Version.stores()) gets a [Writ
 #### [addons](Dexie.addons)
 Array of extended constructors.
 
+#### [version](Dexie.version)
+Contains the version number of Dexie.
