@@ -4,7 +4,7 @@
 
 ## Samples
 
-[DexieAlgorithmsSamples.html](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/samples/DexieAlgorithmsSamples.html)
+[DexieAlgorithmsSamples.html](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/samples/codeproject-article/DexieAlgorithmsSamples.html)
 
 ## Earlier Versions
 [Earlier Versions](https://github.com/dfahlander/Dexie.js/tree/master/dist)
