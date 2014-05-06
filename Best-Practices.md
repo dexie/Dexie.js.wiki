@@ -78,7 +78,7 @@ There are two different methods available to accomplish this. Use whichever you 
 
 Whichever method you use, your database will return real instances of your mapped class, so that the expression `(obj instanceof Class)` will return true, and you may use any methods declared via `Class.prototype.method = function(){}`.
 
-##### Method 1: Use [mapToClass()](WriteableTable.mapToClass) (map existing class)
+##### Method 1: Use [mapToClass()](Table.mapToClass()) (map existing class)
 
     var db = new Dexie("MyAppDB");
 
@@ -105,7 +105,7 @@ Whichever method you use, your database will return real instances of your mappe
     
     db.open();
 
-##### Method 2: Use [declareClass()](WriteableTable.declareClass)
+##### Method 2: Use [Table.defineClass()](Table.defineClass())
 
     var db = new Dexie("MyAppDB");
 
