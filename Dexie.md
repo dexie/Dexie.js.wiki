@@ -65,6 +65,9 @@ Returns true if database failed to open.
 
 ### Properties
 
+#### [addons](Dexie.addons)
+Array of extended constructors.
+
 #### [name](Dexie.name)
 The database name.
 
