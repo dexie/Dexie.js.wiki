@@ -56,8 +56,11 @@ Parameters to your callback:
                 });
             });
             db.open();
+            // Make an initial put() - will result in a CREATE-change:
             db.friends.put({name: "Kalle"}).then(function(primKey) {
+                // Call put() with existing primary key - will result in an UPDATE-change:
                 db.friends.put({uuid: primKey, name: "Olle"}).then (function () {
+                    // Call delete() will result in a DELETE-change:
                     db.friends.delete(primKey);
                 });
             });
