@@ -13,7 +13,14 @@
         alert ("Hi, my name is " + this.name);
     }
 
+    var db = new Dexie("FriendsDB");
+    db.version(1).stores({friends: "++id,name"});
+    db.friends.mapToClass (Friend);
+
+
 ### See Also
 
 [Table.defineClass()](Table.defineClass())
+
+[Table.mapToClass()](Table.mapToClass())
 
