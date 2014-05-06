@@ -4,4 +4,4 @@
 
 [Best Practices](Best Practices)
 
-[Building addons](Building addons)
+[Building Addons](Building Addons)
