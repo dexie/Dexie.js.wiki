@@ -6,6 +6,7 @@ Fixes the prototype chain for OOP inheritance.
     }
     
     Vehicle.prototype.move = function() {
+        throw new Error ("Don't know how to move");
     }
     
     function Car() {
