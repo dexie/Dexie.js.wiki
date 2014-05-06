@@ -11,3 +11,9 @@ Structure of database change object.
 <tr><td>oldObj: Object</td><td>Contains the object as it was before the change. Provided only if type=2 (UPDATED) or 3 (DELETED).</td></tr>
 <tr><td>source : any</td><td>Optional. Source of the modification. If the ´source´ property of the <a href="Transaction">Transaction</a> object was set to a value while performing a database operation, this value will be put in the change object. Can be used to ignore certain changes that origin from self.</td></tr>
 </table>
+
+#### See Also
+
+##### [Dexie.Observable.js](Dexie.Observable.js)
+
+
