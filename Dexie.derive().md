@@ -19,6 +19,7 @@ Fixes the prototype chain for OOP inheritance.
         function privFunc() {
             alert ("The wheels are rolling");
         }
+
         return {
             //
             //  Public methods here (are put on Car.prototype)
