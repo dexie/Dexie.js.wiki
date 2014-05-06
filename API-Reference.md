@@ -21,6 +21,9 @@
     db.version(1).stores({ friends: "++id,name,age,isCloseFriend" }); // Schema definition of "friends" table
     db.open(); // After this line, database is ready to use.
 
+#### Schema Syntax
+[See doco of Version.stores()](Version.stores())
+
 #### Add Items
     db.friends.add({name: "Josephine", age: 21, isCloseFriend: 1});
 
