@@ -35,9 +35,9 @@ Parameters to your callback:
     <html>
       <head>
         <script src="Dexie.js"></script>
-        <script src="Dexie.Observable.js"></script>
+        <script src="Dexie.Observable.js"></script> <!-- Enable DB observation -->
         <script>
-            var db = new Dexie("Observable-test");
+            var db = new Dexie("Observable-test"); // Still using new Dexie() to create db instance.
             db.version(1).stores({
               friends: "$$uuid,name"
             });
