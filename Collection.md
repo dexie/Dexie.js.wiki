@@ -58,6 +58,9 @@ Ignore N items before given offset and return the rest
 #### [or()](Collection.or())
 Logical OR operation
 
+#### [reverse()](Collection.reverse())
+Reverse the order of items.
+
 #### [sortBy()](Collection.sortBy())
 Execute query and get an array with the results sorted by given property
 
