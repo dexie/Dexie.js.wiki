@@ -12,3 +12,5 @@ No matter if using [sortBy()](Collection.sortBy()) or natural sort order ([order
 
 If called twice, the sort order will reset to ascending again.
 
+reverse() replaces deprecated [desc()](Collection.desc()) method. Behaviour is equivalent to the [desc()](Collection.desc()) method.
+
