@@ -29,7 +29,6 @@ If operation fails, returned promise will reject, calling any [Promise.catch()](
 If executed on simple queries, the native IDB count() method will be called (fast execution). If advanced queries are used, the implementation have to execute a query to iterate all items and count them manually.
 
 #### Examples where count() will be fast
-Queries where count() will be fast to execute:
 
 * db.[table].count()
 * db.[table].where(index).equals(value).count()
