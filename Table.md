@@ -39,10 +39,10 @@ Retrieve objects using a query.
 Count all objects.
 
 #### [offset()](Table.offset())
-Return a collection where the first N items are ignored.
+Return a Collection ordered by primary key, where the first N items in the table are ignored.
 
 #### [limit()](Table.limit())
-Return a collection limited to N items.
+Return a Collection ordered by primary key, limited to N items.
 
 #### [each()](Table.each())
 Iterate all objects in store.
