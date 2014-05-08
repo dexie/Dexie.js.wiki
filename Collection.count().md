@@ -28,7 +28,8 @@ If operation fails, returned promise will reject, calling any [Promise.catch()](
 
 If executed on simple queries, the native IDB count() method will be called (fast execution). If advanced queries are used, the implementation have to execute a query to iterate all items and count them manually.
 
-#### Examples of simple queries (where count() will be fast to execute)
+#### Examples of simple queries
+Queries where count() will be fast to execute:
 
 * db.[table].count()
 * db.[table].where(index).equals(value).count()
@@ -37,7 +38,8 @@ If executed on simple queries, the native IDB count() method will be called (fas
 * db.[table].where(index).between(value).count()
 * db.[table].where(index).startsWith(value).count()
 
-#### Examples of advanced queries (where count() will have to count manually)
+#### Examples of advanced queries
+Queries where count() will have to count manually:
 
 * db.[table].where(index).equalsIgnoreCase(value).count()
 * db.[table].where(index).startsWithIgnoreCase(value).count()
