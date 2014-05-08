@@ -17,3 +17,10 @@ This method is equivalent to:
 or:
 
     db.[table].orderBy(':id').limit(N)
+
+### See Also
+
+#### [Table.offset()](Table.offset())
+
+#### [Collection.limit()](Collection.limit())
+
