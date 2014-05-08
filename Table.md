@@ -70,3 +70,5 @@ Define a javascript constructor function and map to this table.
 
 ### See Also
 #### [Collection](Collection)
+
+#### [WriteableTable](WriteableTable)
