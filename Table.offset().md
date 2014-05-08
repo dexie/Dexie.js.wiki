@@ -2,9 +2,18 @@ Returns a Collection (ordered by primary key), where the first N items in the ob
 
 ### Syntax
 
-    table.offset(N)
+    db.[table].offset(N)
 
 ### Return Value
 
 [Collection](Collection)
 
+### Remarks
+
+This method is equivalent to
+
+    db.[table].toCollection().offset(N)
+
+or
+
+    db.[table].orderBy(':id').offset(N)
