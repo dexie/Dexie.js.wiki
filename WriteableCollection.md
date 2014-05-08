@@ -1,4 +1,4 @@
-Represents a collection of database objects with posibility to modify or delete all objects in the collection. Note that this instance will not contain any objects by itself. The contained object can only be accessable by calling methods like [toArray()](Collection.toArray()), [each()](Collection.each()), [modify()](WriteableCollection.modify()) or [delete()](WriteableCollection.delete()).
+Represents a writeable collection of database objects. Note that it will not contain any objects by itself. Instead, it yields a preparation for how to execute a DB query. A query will be executed when calling methods like [toArray()](Collection.toArray()), [each()](Collection.each()), [eachKey](Collection.eachKey()), [eachUniqueKey()](Collection.eachUniqueKey()), [keys()](Collection.keys()) and [uniqueKeys()](Collection.uniqueKeys()).
 
 ### Inheritance Hierarchy
 
