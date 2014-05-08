@@ -15,6 +15,8 @@ Returns the native IndexedDB database instance.
     var db = new Dexie("MyDB");
     db.version(1).stores({items: "++id"});
     db.open().then(function(){
+        // Now when database is opened, the native DB instance is on place.
+        // Lets play with the native interface here:
         var idb = db.backendDB();
         var idbtrans = idb.transaction (['items'], 'readonly');
         var itemsStore = idbtrans.objectStore('items');
