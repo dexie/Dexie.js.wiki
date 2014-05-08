@@ -13,4 +13,6 @@ This Collection instance (**this**)
 
 ### See Also
 
+#### [Collection.offset()](Collection.offset())
+
 #### [Collection.until()](Collection.until())
