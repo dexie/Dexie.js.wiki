@@ -1,5 +1,5 @@
-### Deprecation
-This method is deprecated and will be removed in a future version. Method is replaced by the reverse() method.
+### Deprecated
+This is replaced with the [reverse()](Collection.reverse()) method but will remain a few versions ahead.
 
 ### Syntax
 
