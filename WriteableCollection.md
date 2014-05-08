@@ -74,3 +74,6 @@ Execute query and get an array with the results sorted by the index used in the 
 
 #### [uniqueKeys()](Collection.uniqueKeys())
 Retrieve an array containing all unique keys of the collection (index or primary key depending on where() clause)
+
+#### [until()](Collection.until())
+Ignores items occurring after given filter returns true.
