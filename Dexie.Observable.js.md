@@ -10,7 +10,7 @@ Dexie.Observable is also the base of [Dexie.Syncable.js](Dexie.Syncable.js) - an
 
 Another difference from the CRUD hooks is that the changes event is triggered after the changes are done and transaction has committed.
 
-I third difference is that if lots of changes takes place on a short time, this event wont be triggered until there have been no changes taking place during the last 25 milliseconds.
+A third difference is that if lots of changes takes place on a short time, this event wont be triggered until there have been no changes taking place during the last 25 milliseconds.
 
 ### Extended Methods, Properties and Events
 
