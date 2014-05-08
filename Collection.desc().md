@@ -1,5 +1,5 @@
 ### Deprecated
-This is replaced with the [reverse()](Collection.reverse()) method but will remain a few versions ahead.
+Method is replaced with the [reverse()](Collection.reverse()) method but will remain a few versions ahead.
 
 ### Syntax
 
