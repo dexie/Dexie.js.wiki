@@ -43,4 +43,4 @@ If executed on simple queries, the native IDB count() method will be called (fas
 * db.[table].where(index).startsWithIgnoreCase(value).count()
 * db.[table].where(index).anyOf(valueArray).count()
 * db.[table].where(index).above(value).and(filterFunction).count()
-
+* db.[table].where(index1).above(value1).or(index2).below(value2).count()
