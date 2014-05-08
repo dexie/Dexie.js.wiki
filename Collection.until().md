@@ -1,4 +1,4 @@
-Remove items occurring after given filter returns true.
+Ignores items occurring after given filter returns true.
 
 ### Syntax
 
