@@ -15,6 +15,12 @@ This Collection instance (**this**)
 
 Skips the first N entries from the resulting Collection. In case skipping the last N entries is requested, this method can be used in combination with the [Collection.reverse()](Collection.reverse()) method.
 
+### Sample
+This sample will sort friends by lastName and include the last 15th to 10th friend.
+
+    db.friends.orderBy('lastName').reverse().offset(10).limit(5);
+
+
 ### Limitations
 
 In combination with the [or()](Collection.or()) method, the offset() method makes no sense since the sort order of the result will be undefined ([or()](Collection.or()) is working on multuple different indexes in parallell). Instead, use [sortBy()](Collection.sortBy()) and then slice the resulting array from requested offset.
