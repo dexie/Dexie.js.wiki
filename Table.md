@@ -35,6 +35,9 @@ Retrieve object by primary key.
 #### [where()](Table.where())
 Retrieve objects using a query.
 
+#### [filter()](Table.filter())
+Apply javascript filter on all items in the object store
+
 #### [count()](Table.count())
 Count all objects.
 
