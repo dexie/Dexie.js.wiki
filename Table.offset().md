@@ -15,6 +15,8 @@ Returns a Collection (ordered by primary key), where the first N items in the ob
 
 ### Remarks
 
+Return a collection when the first N entries in the object store are ignored. If it is requested to skip the LAST N entires rather than the first, this method can be used in combination with the [Collection.reverse()](Collection.reverse()) method.
+
 This method is equivalent to:
 
     db.[table].toCollection().offset(N)
@@ -22,6 +24,11 @@ This method is equivalent to:
 or:
 
     db.[table].orderBy(':id').offset(N)
+
+### Sample
+This sample will sort friends by lastName and include the last 15th to 10th friend.
+
+    db.friends.orderBy('lastName').reverse().offset(10).limit(5);
 
 ### Limitations
 
