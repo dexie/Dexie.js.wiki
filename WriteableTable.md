@@ -57,7 +57,7 @@ Iterate all objects in store.
 Get an array containing all objects in store.
 
 #### [toCollection()](Table.toCollection())
-Get a [WriteableCollection](WriteableCollection) containing all objects in store.
+Get a [Collection](WriteableCollection) containing all objects in store.
 
 #### [orderBy()](Table.orderBy())
 Returns a Collection instance ordered by given index.
