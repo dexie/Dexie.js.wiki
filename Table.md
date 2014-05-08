@@ -38,8 +38,11 @@ Retrieve objects using a query.
 #### [count()](Table.count())
 Count all objects.
 
+#### [offset()](Table.offset())
+Return a collection where the first N items are ignored.
+
 #### [limit()](Table.limit())
-Get the first N objects in store.
+Return a collection limited to N items.
 
 #### [each()](Table.each())
 Iterate all objects in store.
