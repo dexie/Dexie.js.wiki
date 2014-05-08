@@ -1,0 +1,1 @@
+Remove items occurring after given filter returns true.
