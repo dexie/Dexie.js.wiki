@@ -1,4 +1,4 @@
-Represents a collection of database objects. Note that it will not contain any objects by itself. Instead, it yields a preparation for how to execute a DB query. A query will be executed when calling methods like [toArray()](Collection.toArray()) or [each()](Collection.each()).
+Represents a collection of database objects. Note that it will not contain any objects by itself. Instead, it yields a preparation for how to execute a DB query. A query will be executed when calling methods like [toArray()](Collection.toArray()), [each()](Collection.each()), [eachKey](Collection.eachKey()), [eachUniqueKey()](Collection.eachUniqueKey()), [keys()](Collection.keys()) and [uniqueKeys()](Collection.uniqueKeys()).
 
 ### Inheritance Hierarchy
 
