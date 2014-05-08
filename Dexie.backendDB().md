@@ -20,7 +20,10 @@ Returns the native IndexedDB database instance.
         var itemsStore = idbtrans.objectStore('items');
         var req = itemsStore.get(2);
         req.onsuccess = function () {
-            alert ("Got item " + JSON.stringify(req.result));
+            if (req.result)
+                alert ("Got item " + JSON.stringify(req.result));
+            else
+                alert ("Item 2 not found");
         };
     });
 
