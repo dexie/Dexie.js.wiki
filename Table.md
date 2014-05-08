@@ -57,7 +57,10 @@ Get an array containing all objects in store.
 Get a [Collection](Collection) containing all objects in store.
 
 #### [orderBy()](Table.orderBy())
-Return a Collection instance ordered by given index.
+Returns a Collection instance ordered by given index.
+
+#### [reverse()](Table.reverse())
+Returns a Collection instance with reversed order of the primary key.
 
 #### [mapToClass()](Table.mapToClass())
 Map this table to javascript constructor function.
