@@ -4,7 +4,7 @@
 
 ### Parameters
 <table>
-<tr><td>count: Number</td><td>Number of entries to skip</td></tr>
+<tr><td>count: Number</td><td>Number of entries to skip. Must be &gt;= 0</td></tr>
 </table>
 
 ### Return Value
