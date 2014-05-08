@@ -1,8 +1,8 @@
-Returns a Collection (ordered by primary key), where the first N items in the obsject store are ignored.
+Returns a Collection limited to N items.
 
 ### Syntax
 
-    db.[table].offset(N)
+    db.[table].limit(N)
 
 ### Return Value
 
@@ -12,8 +12,8 @@ Returns a Collection (ordered by primary key), where the first N items in the ob
 
 This method is equivalent to:
 
-    db.[table].toCollection().offset(N)
+    db.[table].toCollection().limit(N)
 
 or:
 
-    db.[table].orderBy(':id').offset(N)
+    db.[table].orderBy(':id').limit(N)
