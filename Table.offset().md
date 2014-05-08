@@ -39,7 +39,7 @@ If executed on simple queries, the native IDBCursor.advance() method will be use
 * db.[table].where(index).between(value).offset(N)
 * db.[table].where(index).startsWith(value).offset(N)
 
-#### Examples where count() will have to count manually:
+#### Examples where offset() will have to iterate the collection:
 
 * db.[table].where(index).equalsIgnoreCase(value).offset(N)
 * db.[table].where(index).startsWithIgnoreCase(value).offset(N)
