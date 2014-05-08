@@ -33,16 +33,16 @@ Get the number of items in the collection
 #### [desc()](Collection.desc())
 Sort in descending order
 
-#### [distinct()](Collection.distinct)
+#### [distinct()](Collection.distinct())
 Remove duplicates of items with same primary key
 
 #### [each()](Collection.each())
 Execute query and call a function for each item
 
-#### [eachKey()](Collection.())
+#### [eachKey()](Collection.eachKey())
 Execute query on the index or primary key being used and call a function for each key
 
-#### [eachUniqueKey()](Collection.())
+#### [eachUniqueKey()](Collection.eachUniqueKey())
 Execute query on the index or primary key being used and call a function for each unique key
 
 #### [first()](Collection.first())
@@ -62,6 +62,9 @@ Ignore N items before given offset and return the rest
 
 #### [or()](Collection.or())
 Logical OR operation
+
+#### [reverse()](Collection.reverse())
+Reverse the order of items.
 
 #### [sortBy()](Collection.sortBy())
 Execute query and get an array with the results sorted by given property
