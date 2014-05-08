@@ -1,3 +1,5 @@
+Apply javascript filter on all items in the object store
+
 ### Syntax
 
     table.filter(filterFunction)
