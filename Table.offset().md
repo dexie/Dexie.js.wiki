@@ -10,10 +10,10 @@ Returns a Collection (ordered by primary key), where the first N items in the ob
 
 ### Remarks
 
-This method is equivalent to
+This method is equivalent to:
 
     db.[table].toCollection().offset(N)
 
-or
+or:
 
     db.[table].orderBy(':id').offset(N)
