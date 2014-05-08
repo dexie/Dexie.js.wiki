@@ -22,3 +22,10 @@
 When iteration finish, returned Promise will resolve with _undefined_, calling any [Promise.then()](Promise.then()) callback.
 
 If operation fails, returned promise will reject, calling any [Promise.catch()](Promise.catch()) callback.
+
+### Sample
+
+    db.friends.orderBy('firstName').eachUniqueKey(function (firstName) {
+        // This callback will be called once for each unique firstName in DB no matter
+        // if having multiple friends with same name.
+    });
