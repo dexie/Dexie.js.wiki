@@ -11,6 +11,8 @@
 * [WriteableCollection](WriteableCollection) extends [Collection](Collection)
 * [WriteableTable](WriteableTable) extends [Table](Table)
 
+### All Methods
+
 ### Addons
 * [Dexie.Observable.js](Dexie.Observable.js)
 
