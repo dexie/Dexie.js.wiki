@@ -24,7 +24,7 @@ or:
 
 ### Limitations
 
-In combination with the [or()](Collection.or()) method, the offset() method insensical for [or()](Collection.or()):ed collections since the sort order of the result will be undefined ([or()](Collection.or()) is working on multuple different indexes in parallell). Instead, use [sortBy()](Collection.sortBy()) and then slice the resulting array from requested offset.
+In combination with the [or()](Collection.or()) method, the offset() method makes no sense since the sort order of the result will be undefined ([or()](Collection.or()) is working on multuple different indexes in parallell). Instead, use [sortBy()](Collection.sortBy()) and then slice the resulting array from requested offset.
 
 ### Performance Notes
 
