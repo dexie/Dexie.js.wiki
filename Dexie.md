@@ -63,6 +63,9 @@ Returns true if database is open.
 #### [hasFailed()](Dexie.hasFailed())
 Returns true if database failed to open.
 
+#### [backendDB()](Dexie.backendDB())
+Returns the native IDBDatabase instance.
+
 ### Properties
 
 #### [name](Dexie.name)
