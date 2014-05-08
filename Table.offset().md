@@ -8,6 +8,7 @@ Returns a Collection (ordered by primary key), where the first N items in the ob
 <table>
 <tr><td>N: Number</td><td>A positive (or zero) Number specifying how many records to ignore</td></tr>
 </table>
+
 ### Return Value
 
 [Collection](Collection)
