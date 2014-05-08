@@ -1,13 +1,10 @@
-Return a collection of all items in table.
+Returns a Collection (ordered by primary key), where the first N items in the obsject store are ignored.
 
 ### Syntax
 
-    table.toCollection()
+    table.offset(N)
 
 ### Return Value
 
 [Collection](Collection)
 
-### Remarks
-
-Returns an unfiltered Collection instance containing all objects in the store.
