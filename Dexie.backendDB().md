@@ -21,7 +21,7 @@ Returns the native IndexedDB database instance.
         var req = itemsStore.get(2);
         req.onsuccess = function () {
             if (req.result)
-                alert ("Got item " + JSON.stringify(req.result));
+                alert ("Got item 2: " + JSON.stringify(req.result));
             else
                 alert ("Item 2 not found");
         };
