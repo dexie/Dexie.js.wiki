@@ -4,12 +4,16 @@
 
 ### Parameters
 <table>
-<tr><td>count: Number</td><td>Number of entries to skip. Must be &gt;= 0</td></tr>
+<tr><td>count: Number</td><td>Number of entries to skip. Must be &gt;= 0.</td></tr>
 </table>
 
 ### Return Value
 
 This Collection instance (**this**)
+
+### Remarks
+
+Skips the first N entries from the resulting Collection. In case skipping the last N entries is requested, this method can be used in combination with the [Collection.reverse()](Collection.reverse()) method.
 
 ### Limitations
 
