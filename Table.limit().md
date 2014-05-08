@@ -20,7 +20,6 @@ or:
 
 ### See Also
 
-#### [Table.offset()](Table.offset())
-
 #### [Collection.limit()](Collection.limit())
 
+#### [Table.offset()](Table.offset())
