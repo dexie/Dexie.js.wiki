@@ -11,7 +11,7 @@
 * [WriteableCollection](WriteableCollection) extends [Collection](Collection)
 * [WriteableTable](WriteableTable) extends [Table](Table)
 
-### All Documentation Pages
+### All Methods
 [All Pages](_pages)
 
 ### Addons
