@@ -13,7 +13,8 @@
 
 ### Sample
 
-     db.friends.where("name").equalsIgnoreCase("david").or("shoeSize").above(40).sortBy("soeSize")
+     db.friends.where("name").equalsIgnoreCase("david").or("shoeSize").above(40)
+     .sortBy("soeSize")
 
 ### Implementation Details
 
