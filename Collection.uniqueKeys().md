@@ -27,6 +27,10 @@ Retrieves an array of all unique indexes in the collection.
         // friends with same name.
     });
 
+    // Not possible to use keys(), uniqueKeys(), eachKey() or eachUniqueKey() when
+    // Collection instance is based on the primary key:
+    db.friends.orderBy(':id').uniqueKeys() // Will fail!
+
 ### Remarks
 
 If callback is omitted and operation succeeds, returned Promise will resolve with the result of the operation, calling any [Promise.then()](Promise.then()) callback.
