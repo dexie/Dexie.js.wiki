@@ -26,6 +26,10 @@ If callback is specified and operation succeeds, given callback will be called a
 
 If operation fails, returned promise will reject, calling any [Promise.catch()](Promise.catch()) callback.
 
+### Limitation
+
+It is not possible to call keys() on collections ordered by primary key.
+
 ### Sample
 
     // List all the first name of all my friends:
@@ -37,4 +41,8 @@ If operation fails, returned promise will reject, calling any [Promise.catch()](
     db.friends.orderBy('shoeSize').uniqueKeys(function (shoeSizes) {
         alert ("My friends have the following shoe sizes: " + shoeSizes.join(','));
     });
+
+    // Not possible to use keys(), uniqueKeys(), eachKey() or eachUniqueKey() when
+    // Collection instance is based on the primary key:
+    db.friends.orderBy(':id').keys() // Will fail!
 
