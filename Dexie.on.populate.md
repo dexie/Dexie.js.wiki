@@ -24,6 +24,61 @@ The populate event is fired during an onupgradeneeded event and before db.open()
     };
     db.open();
 
+### Limitations
+
+The transaction instance given to callback is an upgrade transaction and will commit as soon as you stop using it. This means that if you call other async APIs, such as ajax calls or setTimeout(), the transaction object will automatically commit and you cannot continue populate data using that transaction.
+
+However, a subscriber must NOT use the Transaction instance to populate data. It can create new transactions as well, or use [db.table()](Dexie.table()) method to access the database. HOWEVER! (And this is important), if doing that, the framework wont wait for your code to finish - instead it will continue opening the database and then execute your callback code AFTER database has successfully opened and the given transaction object is already committed.
+
+#### Ajax Populate Sample
+
+    var db = new Dexie('someDB');
+    db.version(1).stores({someTable: "++id,someIndex"});
+
+    db.on('populate', function (transaction) {
+
+        // Instead of using given transaction, let's subscribe
+        // to the on('ready') event where it's legal to call other asynchronic API:s
+        // and still let the framework wait for those calls to complete.
+
+        db.on('ready', function() {
+            // on('ready') event will fire when database is open but before any other queued operations
+            // start executing.
+            // By returning a Promise in this event,
+            // the framework will wait until promise completes before
+            // resuming any queued database operations.
+            return new Dexie.Promise(function (resolve, reject) {
+                $.ajax(url, {
+                    type: 'get',
+                    dataType: 'json',
+                    error: function (xhr, textStatus) {
+                        // If error occur, reject our promise. 
+                        // This will make callers of db.open() fail.
+                        reject(textStatus);
+                        // Also delete the database since it would otherwise
+                        // just contain an empty database with no populated data.
+                        // If not deleting DB here, on('populate') would never fire again.
+                        db.delete(); 
+                    },
+                    success: function (data) {
+                        db.transaction('rw', db.someTable, function (someTable) {
+                            data.someInitArrayOfObjects.forEach(function (item) {
+                                someTable.add(item);
+                            });
+                        });
+                    }
+                });
+            });
+        });
+    });
+
+    db.open(); // Will resolve when data is fully populated (or fail if error)
+
+    // Following operation will be queued until we're finished populating data:
+    db.someTable.each(function (obj) {
+        // When we come here, data is fully populated and we can log all objects.
+        console.log(JSON.stringify(obj));
+    });
 
 ### See Also
 
