@@ -16,6 +16,7 @@
 
 ### Addons
 * [Dexie.Observable.js](Dexie.Observable.js)
+* [Dexie.Syncable.js](Dexie.Syncable.js)
 
 ### Quick Reference 
 
