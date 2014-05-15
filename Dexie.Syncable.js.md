@@ -15,4 +15,10 @@ Enables two-way synchronization with remote database of any kind.
 
 Dexie.Syncable enables syncronization with a remote database of any kind. It 
 
-### ISyncProtocol API
+### Sample ISyncProtocol Implementations
+ * [WebSocketSyncProtocol.js](https://github.com/dfahlander/Dexie.js/blob/master/samples/remote-sync/websocket/WebSocketSyncProtocol.js)
+ * [AjaxSyncProtocol.js](https://github.com/dfahlander/Dexie.js/blob/master/samples/remote-sync/ajax/AjaxSyncProtocol.js)
+
+### Sample Sync Servers
+ * [WebSocketSyncServer.js](https://github.com/dfahlander/Dexie.js/blob/master/samples/remote-sync/websocket/WebSocketSyncServer.js)
+
