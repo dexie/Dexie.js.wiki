@@ -26,7 +26,7 @@ The populate event is fired during an onupgradeneeded event and before db.open()
 
 ### Limitations
 
-The transaction instance given to callback is an upgrade transaction and will commit as soon as you stop using it. This means that if you call other async APIs, such as ajax calls or setTimeout(), the transaction object will automatically commit and you cannot continue populate data using that transaction.
+The transaction instance given to callback is an upgrade transaction and as all IndexedDB transactions, it will commit as soon as you stop using it. This means that if you call other async APIs, such as ajax calls or setTimeout(), the transaction object will automatically commit and you cannot continue populate data using that transaction.
 
 However, a subscriber must NOT use the Transaction instance to populate data. It can create new transactions as well, or use [db.table()](Dexie.table()) method to access the database. HOWEVER! (And this is important), if doing that, the framework wont wait for your code to finish - instead it will continue opening the database and then execute your callback code AFTER database has successfully opened and the given transaction object is already committed.
 
