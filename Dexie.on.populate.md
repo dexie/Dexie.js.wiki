@@ -53,7 +53,8 @@ However, a subscriber may work around this by subscribing to the on('ready') eve
                     dataType: 'json',
                     error: function (xhr, textStatus) {
                         // If error occur, reject our promise. 
-                        // This will make callers of db.open() fail.
+                        // This will make db.open() fail as well as any
+                        // queued db operation.
                         reject(textStatus);
                         // Also delete the database since it would otherwise
                         // just contain an empty database with no populated data.
