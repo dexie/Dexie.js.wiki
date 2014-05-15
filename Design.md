@@ -224,22 +224,18 @@ Example of an advanced where() query:
 
 ### [AND](Collection.and) and [OR](Collection.or)
 
-Native indexedDB has no support for logical AND or OR operations. Dexie implements this in two different manner, which makes sense for their different purpuses in regard to performance. IndexedDB API only let us do four search types:
+Native indexedDB has no support for logical AND or OR operations. Dexie implements this in two different manner, which makes sense for their different purpuses in regard to performance. Dexie implements logical OR by executing two different requests simultaniously and act on the union of these request (more about this in [this article](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB) ).
 
-* upperBound (= below)
-* lowerBound (= above)
-* bound (= between)
-* only (= equals)
+The `or()` method takes a string argument and then works the same as `where()`, whereas the `and()` method takes a function argument (a filter) and filters the results in an iteration sequence.
 
-But Dexie can also do case insensitive search, set matching etc. base on some algorithms and the IDBCursor interface. Dexie can also perform logical OR by executing two different requests simultaniously and act on the union of these request (more about this in [this article](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB) ).
+So why is and() and or() implemented differently? The reason is that:
 
-The `or()` method takes a string argument and then works the same as `where()`, whereas the `and()` method takes a function argument (a filter) and filters the results in an iteration sequence. So how come we do it so differently? The reason is that:
 * Logical OR _cannot_ be done by filtering - we must query the database with two queries to get it.
 * We would gain no performance by letting the database handle Logical AND (launching two separate queries and the filter away entries that don't exist in both collections). The best pick for AND is undoubtedly a plain javascript filter. It also makes it obvious for the caller that it is important to pick a good index in the `where()` method and filter out the rest in the `and()` filter.
 
-#### No Soft Brackets?
-There is no support for soft brackets in the logical operations so far. It might be in a future version in case users find it useful. For now, logical OR operations work as an old calculator:
+### Change Tracking
 
-    a.and(b).or(c)              is equivalent to (a AND b) or c
-    a.and(b).or(c).and(d)       is equivalent to ((a AND b) or c) and d
-    a.and(b).or(c).and(d).or(e) is equivalent to (((a AND b) or c) and d) or e
+Dexie comes with CRUD hooks that enables application code or addons to get involved in any of the Create/Read/Update/Delete operations taking place underhood. Whenever an object is being created in database, no matter if using put() or add(), the [Table.hook('creating')](Table.hook('creating')) will be called, allowing the hook implementation to modify or react on the creation. This is also possible for Read, Update and Delete.
+
+The CRUD hooks are very powerful when it comes to writing Dexie addons. Possible addons include synchronization, observation, custom advanced indexes, foreignKey implementations, views etc.
+
