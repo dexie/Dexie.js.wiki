@@ -17,7 +17,7 @@ True if transaction has not been committed or aborted yet. Otherwise false.
 "readonly" or "readwrite"
 
 #### storeNames : Array<String>
-Array of object store names that the Transaction can access. The list depends on which tables where given to [Dexie.transaction()](Dexie.transaction()) when starting the transaction. For upgrade transactions, all object stores will be present in this list.
+Array of object store names that the Transaction can access. The list depends on which tables were given to [Dexie.transaction()](Dexie.transaction()) when starting the transaction. For upgrade transactions, all object stores will be present in this list.
 
 #### [abort()](Transaction.abort())
 Abort the transaction.
