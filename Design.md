@@ -149,6 +149,8 @@ In case your database need initial data in order to work - data that must only b
         statuses.add({id: 4, name: "wontfix", openess: false});
     }
 
+Here's also an example of how to populate data from an ajax call: [Ajax Populate Sample](Dexie.on.populate#Ajax Populate Sample) 
+
 ### Promises
 Dexie comes with its own implementation of [Promise](Promise) based on [promise-light](https://github.com/taylorhakes/promise-light) by [Taylor Hakes](https://github.com/taylorhakes) that is Promise/A+ and ECMAScript 6 compliant. A Promise has a then() method which is called when operation completes or fails. The first argument to the then() method is the `complete` callback and the second is the `fail` callback. In ECMAScript 6, a catch() method is added as a shortcut for then(null, fn) - catching failures - this makes it possible to utilize then() as a success-method only and catch() as an error method only, making your code more readable. Dexie's implementation of Promise also has a finally() method that is called whether or not the opration fails or completes. All asynchronic methods in Dexie returns a Promise instance and this makes the API way more easy to use and makes error handling more robust.
 
