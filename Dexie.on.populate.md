@@ -83,8 +83,9 @@ However, a subscriber may work around this by subscribing to the on('ready') eve
         // When we come here, data is fully populated and we can log all objects.
         console.log(JSON.stringify(obj));
     }).catch (function (error) {
-        // In case db.open() fails due to any reason, including our ajax call failed,
-        // this operation will fail and we will get the error here!
+        // In our each() callback above fails, OR db.open() fails due to any reason,
+        // including our ajax call failed, this operation will fail and we will get
+        // the error here!
         alert (error.stack || error);
         // Note that we could also have catched it on db.open() but in this sample,
         // we show it here.
