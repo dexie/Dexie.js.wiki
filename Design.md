@@ -245,3 +245,8 @@ The CRUD hooks are very powerful when it comes to writing Dexie addons. Possible
 * ['updating'](Table.hook('updating'))
 * ['deleting'](Table.hook('deleting'))
 
+#### Hook-based Addons
+
+##### [Dexie.Observable.js](Dexie.Observable.js)
+
+##### [Dexie.Syncable.js](Dexie.Syncable.js)
