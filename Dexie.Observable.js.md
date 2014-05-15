@@ -2,7 +2,7 @@ Enables immediate reaction to database changes - local from other browser window
 
 ### Source
 
-#### [Dexie.Observable.js](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Observable/Dexie.Observable.js)
+[Dexie.Observable.js](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Observable/Dexie.Observable.js)
 
 ### Description
 
