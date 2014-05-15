@@ -104,7 +104,7 @@ Then you publish your app and people starts using it. Now your user requests a n
 
 Voila, that's it.
 
-So what if need to change the data architecture of your app? Let's say you want to split name into firstName and lastName. Here's how you do it. (I present the entire code now so you can see it in it's whole):
+So what if you'd need to change the data architecture of your app? Let's say you want to split name into firstName and lastName. Here's how you do it. (I present the entire code now so you can see it in it's whole):
 
     var db = new Dexie("FriendsDB");
     db.version(1).stores({friends: "id++,name"});
