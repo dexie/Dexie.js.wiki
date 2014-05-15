@@ -13,7 +13,7 @@ Enables two-way synchronization with remote database of any kind.
  
 ### Description
 
-Dexie.Syncable enables syncronization with a remote database (of almost any kind). It has it's own API ISyncProtocol. That API is very simple and easy to implement. The implementation of that API defines how client- and server- changes are transported between local and remote nodes. The API support both poll-patterns (such as ajax calls) and direct reaction pattern (such as WebSocket or long-polling methods). See samples below for each pattern.
+Dexie.Syncable enables syncronization with a remote database (of almost any kind). It has it's own API ISyncProtocol. The ISyncProtocol API is pretty straight-forward to implement. The implementation of that API defines how client- and server- changes are transported between local and remote nodes. The API support both poll-patterns (such as ajax calls) and direct reaction pattern (such as WebSocket or long-polling methods). See samples below for each pattern.
 
 ### Sample ISyncProtocol Implementations
  * [WebSocketSyncProtocol.js](https://github.com/dfahlander/Dexie.js/blob/master/samples/remote-sync/websocket/WebSocketSyncProtocol.js)
