@@ -42,8 +42,8 @@ However, a subscriber may work around this by subscribing to the on('ready') eve
         // and still let the framework wait for those calls to complete.
 
         db.on('ready', function onReady() {
-            // on('ready') event will fire when database is open but before any other queued operations
-            // start executing.
+            // on('ready') event will fire when database is open but before any
+            // other queued operations start executing.
             // By returning a Promise in this event,
             // the framework will wait until promise completes before
             // resuming any queued database operations.
