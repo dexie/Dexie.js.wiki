@@ -235,7 +235,14 @@ So why is and() and or() implemented differently? The reason is that:
 
 ### Change Tracking
 
-Dexie comes with CRUD hooks that enables application code or addons to get involved in any of the Create/Read/Update/Delete operations taking place underhood. Whenever an object is being created in database, no matter if using put() or add(), the [Table.hook('creating')](Table.hook('creating')) will be called, allowing the hook implementation to modify or react on the creation. This is also possible for Read, Update and Delete.
+Dexie comes with CRUD hooks that enables application code or addons to get involved in any of the CREATE / READ / UPDATE / DELETE operations taking place underhood. Whenever an object is being created in database, no matter if using put() or add(), the [Table.hook('creating')](Table.hook('creating')) will be called, allowing the hook implementation to modify or react on the creation. This is also possible for Read, Update and Delete.
 
 The CRUD hooks are very powerful when it comes to writing Dexie addons. Possible addons include synchronization, observation, custom advanced indexes, foreignKey implementations, views etc.
 
+#### [Table.hook('creating')](Table.hook('creating'))
+
+#### [Table.hook('reading')](Table.hook('reading'))
+
+#### [Table.hook('updating')](Table.hook('updating'))
+
+#### [Table.hook('deleting')](Table.hook('deleting'))
