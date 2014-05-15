@@ -28,7 +28,7 @@ The populate event is fired during an onupgradeneeded event and before db.open()
 
 The transaction instance given to callback is an upgrade transaction and as all IndexedDB transactions, it will commit as soon as you stop using it. This means that if you call other async APIs, such as ajax calls or setTimeout(), the transaction object will automatically commit and you cannot continue populate data using that transaction.
 
-However, a subscriber must NOT use the Transaction instance to populate data. It can create new transactions as well, or use [db.table()](Dexie.table()) method to access the database. HOWEVER! (And this is important), if doing that, the framework wont wait for your code to finish - instead it will continue opening the database and then execute your callback code AFTER database has successfully opened and the given transaction object is already committed.
+However, a subscriber may work around this by subscribing to the on('ready') event in which it is possible to execute async code and still make the framework wait for it to finish.
 
 #### Ajax Populate Sample
 
@@ -41,7 +41,7 @@ However, a subscriber must NOT use the Transaction instance to populate data. It
         // to the on('ready') event where it's legal to call other asynchronic API:s
         // and still let the framework wait for those calls to complete.
 
-        db.on('ready', function() {
+        db.on('ready', function onReady() {
             // on('ready') event will fire when database is open but before any other queued operations
             // start executing.
             // By returning a Promise in this event,
@@ -67,6 +67,10 @@ However, a subscriber must NOT use the Transaction instance to populate data. It
                             });
                         });
                     }
+                }).finally(function() {
+                    // Make sure to remove us in case db fails and same instance
+                    // is being used again to open DB.
+                    db.on('ready').unsubscribe(onReady);
                 });
             });
         });
