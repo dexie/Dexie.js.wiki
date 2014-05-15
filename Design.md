@@ -125,7 +125,7 @@ So how is this upgrade framework of Dexie implemented?
 2. Dexie inspects what version is currently used. If no database present, Dexie initializes the last version directly by parsing the stores schema syntax and adding stores and indexes accordingly.
 3. If a previous version is installed, Dexie will filter out the diff between each version and add/remove stores and indexes sequencially. So also with any regiesterd upgrader function.
 
-So how can Dexie know when an upgrader function is finished? It doesnt need to call back when finished. Well, Dexie will work similary to indexedDB spec, and automatically find out when no more database requests are pending before launching the next upgrader function.
+So how can Dexie know when an upgrader function has finished executing? It doesnt need to call back when finished. Well, Dexie will work similary to indexedDB spec, and automatically find out when no more database requests are pending before launching the next upgrader function.
 
 Error handling: If any error occur in any upgrade function in the sequence, the upgrade transaction will roll back and db.open() will fail. This means that data will under no cicumbstances be left half-upgraded.
 
