@@ -1,8 +1,8 @@
+[API Reference](API Reference)
+
 [About](Dexie.js)
 
 [Tutorial](Tutorial)
-
-[API Reference](API Reference)
 
 ****
 
