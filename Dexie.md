@@ -15,18 +15,32 @@ Dexie is the only class that are exported to the window object. Using an instanc
 
 ### Sample
 
+    // Define Database
     var db = new Dexie("MyDatabase");
-    db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
+    db.version(1).stores({
+        friends: "++id,name,age,isCloseFriend",
+        notes: "++id,title,date"
+    });
+
+    // Open Database
     db.open(); 
 
-    // Now you can start interacting with the database. Don't need wait for open() to complete.
-    db.friends.add({name: "Josephine", age: 21, isCloseFriend: 1 });
-    db.friends.where("isCloseFriend").equals(1).each(function(friend) {
-        console.log("Found close friend: " + JSON.stringify(friend));
-    }).then(function(){
-        console.log("Successfully finished searching for close friends");
-    }).catch(function(e) {
-        console.error(e);
+    // Interact With Database
+    db.transaction('rw', db.friends, db.notes, function (friends, notes) {
+        // Let's add some data to db:
+        friends.add({name: 'Camilla', age: 25, isCloseFriend: 1 });
+        friends.add({name: 'Ban Ki-moon', age: 70, isCloseFriend: 0 });
+        notes.add({title: 'Shop tomorrow', date: new Date(), items: ['milk', 'butter']});
+
+        // Let's query the db
+        friends.where('isCloseFriend").equals(1).each(function(friend) {
+            console.log("Found close friend: " + JSON.stringify(friend));
+        });
+        notes.where('title').startsWithIgnoreCase ('shop').each (function(note) {
+            console.log("Found shopping note: " + JSON.stringify(note));
+        });
+    }).catch(function(err) {
+        console.error(err.stack || err);
     });
 
 ### Methods
