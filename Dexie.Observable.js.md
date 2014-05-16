@@ -1,4 +1,4 @@
-Observer changes to database - even when they happen in another browser window.
+Observe changes to database - even when they happen in another browser window.
 
 ### Source
 
