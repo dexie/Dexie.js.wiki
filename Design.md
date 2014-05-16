@@ -114,13 +114,15 @@ Ok, that's nice. But what if you'd need to change the **data architecture**? Let
     var db = new Dexie("FriendsDB");
     db.version(1).stores({friends: "id++,name"});
     db.version(2).stores({friends: "id++,name,shoeSize"};
-    db.version(3).stores({friends: "id++,shoeSize,firstName,lastName"}).upgrade(function(trans) {
-        trans.table("friends").toCollection().modify(function(friend) {
-            friend.firstName = friend.name.split(' ')[0];
-            friend.lastName = friend.name.split(' ')[1];
-            delete friend.name;
+    db.version(3)
+        .stores({friends: "id++,shoeSize,firstName,lastName"})
+        .upgrade(function(trans) {
+            trans.table("friends").toCollection().modify(function(friend) {
+                friend.firstName = friend.name.split(' ')[0];
+                friend.lastName = friend.name.split(' ')[1];
+                delete friend.name;
+            });
         });
-    });
 
 That's it. Your data will automatically upgrade for existing users. And new users will always get the latest version.
 
