@@ -6,9 +6,10 @@ Dexie is designed for being extended by addons.
 This array contains functions that extends Dexie. An addon may register itself in Dexie.addons by using `Dexie.addons.push(fn)`. Example:
 
     (function(){
-
+        //
+        // This addon will enable operations like db.friends.where("age").notEqualTo(37)
+        //
         function NequalAddon (db) {
-            // Will enable operations like db.friends.where("age").notEqualTo(37)
             db.WhereClause.prototype.notEqualTo = function (value) {
                return this.below(value).or(this._ctx.index).above(value);
             };
