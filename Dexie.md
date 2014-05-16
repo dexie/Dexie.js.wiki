@@ -40,6 +40,7 @@ Dexie is the only class that are exported to the window object. Using an instanc
             console.log("Found shopping note: " + JSON.stringify(note));
         });
     }).catch(function(err) {
+        // Catch any error event or exception and log it:
         console.error(err.stack || err);
     });
 
