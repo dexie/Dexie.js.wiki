@@ -16,7 +16,7 @@ This array contains functions that extends Dexie. An addon may register itself i
             };
         }
     
-        Dexie.addons.push(NequalAddon );
+        Dexie.addons.push(NequalAddon);
     })();
 
 #### Understanding where Dexie classes reside
