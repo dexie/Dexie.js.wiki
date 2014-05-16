@@ -39,7 +39,9 @@ To override an existing method on any class, you can just change its current val
 The API Reference does not document the protected methods and properties of Dexie. You may however look into the code and find lots of methods and properties with a leading underscore. Your addon may then override protected methods to change the behaviour of the database engine. To see an example of this, look at how [Dexie.Observable.js](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Observable/Dexie.Observable.js) is implemented.
 
 #### When to use prototype and not
-The Dexie class itself does not use prototype for now. So to extend or override Dexie methods, you should change the property on the db instance. For all other internal classes, such as Collection, WhereClause, Table, etc, all methods are prototyped, so you can override the prototype of it.
+All inner classes (Collection, WhereClause, Table, Transaction, etc) use prototype for all its methods. This is because it will optimize instance creations. But the main Dexie class itself does not use prototype for now since instance creation is more rare with the main class which is a typical singleton. Avoiding prototyped methods can simplify the code a little, and that's why it doesnt use prototyped methods.
+
+So to extend or override methods on the main class (Dexie), you should change the property on the given db instance that your addon retrieves in its first argument. For all other internal classes, such as Collection, WhereClause, Table, etc, all methods are prototyped, so you can override the prototype of it.
 
 #### Creating Subclasses
 Another way to extend dexie is to derive from it or make your extension create new classes that derives from existing ones. For example, you could derive from Table or WriteableTable and then override the protected method db._tableFactory() method and create your instance there.
@@ -50,13 +52,10 @@ Instead of registering into Dexie.addons, you could instead create a derived cla
     function MyDerivedDexie (dbname) {
         Dexie.call(this, dbname);
         this.anotherProperty = "other prop";
-    }
-
-    Dexie.derive(MyDerivedDexie).from(Dexie).extend({
-        anotherMethod: function () {
+        this.anotherMethod = function () {
             // Do something more
-        }
-    });
+        };
+    }
 
 To use the addon:
 
