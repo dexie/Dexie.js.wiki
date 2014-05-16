@@ -1,5 +1,3 @@
-***
-
 [About](Dexie.js)
 
 [Tutorial](Tutorial)
