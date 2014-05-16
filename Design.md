@@ -58,7 +58,7 @@ Whenever you are going to do more than a single operation on your database in a 
 * If modifying database and any error occur, every modification will be rolled back!
 * You may do all write operations synchronously without the need to wait for it to finish before starting the next one.
 * You may catch any error event or exception of any kind in one single catch() method of the transaction, making sure no exception what so ever will make your app just stall. Even "runtime" exceptions like misspelled variables will be caught even if it happens in the callback of a callback of your transaction callback.
-* Remember that a browser can close down at any moment. Think about what would happen if the user closes the browser somewhere between your operations. Would that lead to an invalid state? If so, use a transaction - that will make all operations abort if browser is closed between operations.
+* Remember that a browser can close down at any moment. Think about what would happen if the user closes the browser somewhere between your operations. Would that lead to an invalid state? If so, use a transaction - that will make its operations abort if browser is closed between operations.
 
 Here is how you enter a transaction block:
 
