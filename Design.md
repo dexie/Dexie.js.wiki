@@ -253,10 +253,10 @@ CRUD hooks that enables application code or addons to get involved in any of the
 The CRUD hooks could be quite powerful. It is possible to write Dexie addons that performs synchronization, observation, custom advanced indexes, foreignKey implementations, views etc.
 
 #### Hooks Documentation
-* ['creating'](Table.hook('creating'))
-* ['reading'](Table.hook('reading'))
-* ['updating'](Table.hook('updating'))
-* ['deleting'](Table.hook('deleting'))
+* [hook('creating')](Table.hook('creating'))
+* [hook('reading')](Table.hook('reading'))
+* [hook('updating')](Table.hook('updating'))
+* [hook('deleting')](Table.hook('deleting'))
 
 #### Existing Change Tracking Addons
 
