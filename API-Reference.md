@@ -12,7 +12,7 @@
 * [WriteableTable](WriteableTable) extends [Table](Table)
 
 ### All Methods
-* [All Pages](_pages)
+[All Pages](_pages)
 
 ### Addons
 * [Dexie.Observable.js](Dexie.Observable.js)
