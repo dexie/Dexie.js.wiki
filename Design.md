@@ -124,7 +124,7 @@ Ok, that's nice. But what if you'd need to change the **data architecture**? Let
         });
     });
 
-That's it. Your data will automatically upgrade for existing users. And new users will always get the latest version.
+That's it. Your data will automatically upgrade for existing users.
 
 <i>Note: The `upgrade()` method will always supply the upgrade transaction as the first argument to the callback, `t`. The upgrade transaction is an instance of [Transaction](Transaction) opened with all available object stores in your current and previous version.</i>
 
