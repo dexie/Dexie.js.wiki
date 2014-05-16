@@ -117,7 +117,7 @@ So what if you'd need to change the data architecture of your app? Let's say you
         });
     });
 
-<i>Note: The `upgrade()` method will always supply the upgrade transaction as the first argument to the callback, `trans`. The upgrade transaction is an instance of [WriteableTransaction](WriteableTransaction) opened with all available object stores in your current and previous version.</i>
+<i>Note: The `upgrade()` method will always supply the upgrade transaction as the first argument to the callback, `trans`. The upgrade transaction is an instance of [Transaction](Transaction) opened with all available object stores in your current and previous version.</i>
 
 So how is this upgrade framework of Dexie implemented?
 
