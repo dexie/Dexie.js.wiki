@@ -116,7 +116,7 @@ Ok, that's nice. But what if you'd need to change the **data architecture**? Let
     db.version(2).stores({friends: "id++,name,shoeSize"};
     db.version(3).stores({friends: "id++,shoeSize,firstName,lastName"}).upgrade(function(t) {
         // An upgrade function for version 3 will upgrade data based on version 2.
-        transaction.friends.toCollection().modify(function(friend) {
+        t.friends.toCollection().modify(function(friend) {
             // Split name on all friends in database:
             friend.firstName = friend.name.split(' ')[0];
             friend.lastName = friend.name.split(' ')[1];
@@ -126,7 +126,7 @@ Ok, that's nice. But what if you'd need to change the **data architecture**? Let
 
 That's it. Your data will automatically upgrade for existing users. And new users will always get the latest version.
 
-<i>Note: The `upgrade()` method will always supply the upgrade transaction as the first argument to the callback, `transaction`. The upgrade transaction is an instance of [Transaction](Transaction) opened with all available object stores in your current and previous version.</i>
+<i>Note: The `upgrade()` method will always supply the upgrade transaction as the first argument to the callback, `t`. The upgrade transaction is an instance of [Transaction](Transaction) opened with all available object stores in your current and previous version.</i>
 
 So how is this upgrade framework of Dexie implemented?
 
