@@ -7,12 +7,14 @@ This array contains functions that extends Dexie. An addon may register itself i
 
     (function(){
 
-        function ForEachAddon (db) {
-            // Makes it possible to use forEach() instead of each() on collections.
-            db.Collection.prototype.forEach = db.Collection.prototype.each;
+        function NequalAddon (db) {
+            // Will enable operations like db.friends.where("age").notEqualTo(37)
+            db.WhereClause.prototype.notEqualTo = function (value) {
+               return this.below(value).or(this._ctx.index).above(value);
+            };
         }
     
-        Dexie.addons.push(ForEachAddon);
+        Dexie.addons.push(NequalAddon );
     })();
 
 #### Understanding where Dexie classes reside
