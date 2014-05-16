@@ -17,16 +17,11 @@ Dexie is the only class that are exported to the window object. Using an instanc
 
     var db = new Dexie("MyDatabase");
     db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
-    db.on("populate", function(transaction){
-        // In case database needs to be created, populate it with ground data:
-        transaction.friends.add({name: "Josephine", age: 21, isCloseFriend: true});
-    });
-    db.open().catch(function(e){
-        console.error(e);
-    }); 
+    db.open(); 
 
     // Now you can start interacting with the database. Don't need wait for open() to complete.
-    db.friends.where("isCloseFriend").equals(true).each(function(friend) {
+    db.friends.add({name: "Josephine", age: 21, isCloseFriend: 1 });
+    db.friends.where("isCloseFriend").equals(1).each(function(friend) {
         console.log("Found close friend: " + JSON.stringify(friend));
     }).then(function(){
         console.log("Successfully finished searching for close friends");
