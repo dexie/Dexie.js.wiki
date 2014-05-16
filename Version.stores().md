@@ -2,6 +2,13 @@
 
     version.stores(schemaDefinition);
 
+<table>
+<tr><td>++</td><td>Auto-incremented primary key</td></tr>
+<tr><td>&amp;</td><td>Unique</td></tr>
+<tr><td>*</td><td>Multi-valued index</td></tr>
+<tr><td>[A+B]</td><td>Compound indexes</td></tr>
+</table>
+
 ### Parameters
 <table>
 <tr><td width=200>schemaDefinition : Object</td><td>Object where all keys are table names and all values are strings with the following syntax:<br/>"[++] [primKey] , [&] [*] index1 , [&] [*] index1 , ..."</td></tr>
