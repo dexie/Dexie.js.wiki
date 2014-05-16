@@ -93,18 +93,23 @@ Lets say you initially have the following database schema:
     var db = new Dexie("FriendsDB");
     db.version(1).stores({friends: "id++,name"});
 
-Your app then stores friends with lots of properties, like `phone`, `email` etc:
+This schema only specifies a primary key "id" that is auto-incremented, and an index on the property "name". App may store other properties as well, such as `phone`, `email` etc but it will not be indexed:
 
-    db.friends.put({name: "Arnold", phone: "123456", email: "arnold@abc.com", shoeSize: 88});
+    db.friends.put({
+        name: "Arnold",
+        phone: "123456",
+        email: "arnold@abc.com",
+        shoeSize: 88
+    });
 
-Then you publish your app and people starts using it. Now your user requests a new feature - to be able to search on shoeSize. But you have not indexed shoeSize in your schema. Here is how you add an index to an already published app:
+Let's say that you publish your app and people starts using it. After a while, your user requests a new feature - to be able to search for friends with a certian shoeSize. But you have not indexed shoeSize in your schema, so how do you add that index to the next version of your app? Here's how:
 
 1. Keep the line `db.version(1).stores({friends: "id++,name"});` - **Never touch it once you have released your app!**
 2. Instead, add a new line to your code: `db.version(2).stores({friends: "id++,name,shoeSize"});`.
 
-Voila, that's it.
+Voila, that's it. Your code can now do stuff like db.friends.where('shoeSize').between(37,39), which would fail in version 1.
 
-So what if you'd need to change the data architecture of your app? Let's say you want to split name into firstName and lastName. Here's how you do it. (I present the entire code now so you can see it in it's whole):
+Ok, that's nice. But what if you'd need to change the **data architecture**? Let's say you want to split ´name´ into ´firstName´ and ´lastName´ and index those separate. Here's how you do it. (This time I present the entire code containing all versions, so you can see it in it's whole):
 
     var db = new Dexie("FriendsDB");
     db.version(1).stores({friends: "id++,name"});
@@ -116,6 +121,8 @@ So what if you'd need to change the data architecture of your app? Let's say you
             delete friend.name;
         });
     });
+
+That's it. Your data will automatically upgrade for existing users. And new users will always get the latest version.
 
 <i>Note: The `upgrade()` method will always supply the upgrade transaction as the first argument to the callback, `trans`. The upgrade transaction is an instance of [Transaction](Transaction) opened with all available object stores in your current and previous version.</i>
 
