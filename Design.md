@@ -248,9 +248,9 @@ With Dexie it's possible control and monitor each database change. No matter whi
 
 #### The CRUD Hooks ([CREATE](Table.hook('creating')), [READ](Table.hook('reading')), [UPDATE](Table.hook('updating')), [DELETE](Table.hook('deleting')))
 
-CRUD hooks that enables application code or addons to get involved in any of the CREATE / READ / UPDATE / DELETE operations taking place underhood. Whenever an object is being created in database, no matter if using put() or add(), the [Table.hook('creating')](Table.hook('creating')) will be called, allowing the hook implementation to modify or react on the creation. This is also possible for Read, Update and Delete.
+CRUD hooks that enables application code or addons to get involved in any of the CRUD operations taking place underhood. Whenever database is about to be read from or modified, they allow hook implementation to modify what will happen, or just react on the event.
 
-The CRUD hooks are very powerful when it comes to writing Dexie addons. Possible addons include synchronization, observation, custom advanced indexes, foreignKey implementations, views etc.
+The CRUD hooks could be quite powerful. It is possible to write Dexie addons that performs synchronization, observation, custom advanced indexes, foreignKey implementations, views etc.
 
 #### Hooks Documentation
 * ['creating'](Table.hook('creating'))
@@ -258,7 +258,7 @@ The CRUD hooks are very powerful when it comes to writing Dexie addons. Possible
 * ['updating'](Table.hook('updating'))
 * ['deleting'](Table.hook('deleting'))
 
-#### Change Tracking Addons
+#### Existing Change Tracking Addons
 
 ##### [Dexie.Observable.js](Dexie.Observable.js)
 
