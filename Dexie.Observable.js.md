@@ -1,4 +1,4 @@
-Enables immediate reaction to database changes - local from other browser window.
+Observer changes to database - even when they happen in another browser window.
 
 ### Source
 
