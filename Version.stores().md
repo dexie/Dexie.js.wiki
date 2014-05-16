@@ -16,7 +16,7 @@
 <tr><td>[A+B]</td><td>Compound indexes</td></tr>
 </table>
 
-##### Detailed Syntax
+### Detailed Syntax
 <table>
 <tr><td colspan="3"><i><b>Primary Key</b></i></td></tr>
 <tr><td>++keyPath</td><td>Autoincrement primary key</td><td>Means that the primary key will be auto-incremented. Primary key must always be unique.</td></tr>
