@@ -31,7 +31,7 @@ The server must also be revision- and changes aware. This is something that for 
 Implementors of ISyncProtocol may be independant on any framework. There are no dependencies to Dexie.js or Dexie.Syncable.js. Likewise, consumers of ISyncProtocol instance must not be just Dexie.Syncable, but could be used in other frameworks as well.
 
 Some assumptions are made upon how the database is structured though. We assume that:
- * Databases has 1..N tables. (For NOSQL databases without tables, this also works since it could be considered a db with a single table.)
+ * Databases has 1..N tables. (For NOSQL databases without tables, tables can be emulated using one DB per table)
  * Each table has a primary key.
  * The primary key is a UUID of some kind since auto-incremented primary keys are not suitable for syncronization (auto-incremented key would work but changes of conflicts would increase on create).
  * A database record is a JSON compatible object. For SQL databases, this can be accomplished using server-side JSON serializers to map between SQL columns and JSON properties.
