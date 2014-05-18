@@ -1,3 +1,5 @@
+### Interface
+
 interface **ISyncProtocol** {<br/>
 &emsp;sync (<br/>
 &emsp;&emsp;**[IPersistedContext](Dexie.Syncable.IPersistedContext)** [context](#context--ipersistedcontext),<br/>
