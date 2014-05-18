@@ -11,7 +11,7 @@ interface **IDatabaseCreateChange** : **IDatabaseChange** {<br/>
 };
 
 interface **IDatabaseUpdateChange** : **IDatabaseChange** {<br/>
-&emsp;**Object** mods; // Set of keyPaths and values <br/>
+&emsp;**Object** mods; // Set of keyPaths and their altered values <br/>
 };
 
 interface **IDatabaseDeleteChange** : **IDatabaseChange** {<br/>
