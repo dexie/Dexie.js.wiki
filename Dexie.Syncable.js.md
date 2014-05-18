@@ -1,5 +1,29 @@
 Enables two-way synchronization with remote database of any kind.
 
+### API Reference
+
+#### [Dexie.Syncable.registerSyncProtocol()](Dexie.Syncable.registerSyncProtocol())
+Define how to replicate changes with your type of server.
+
+#### [db.syncable.connect()](db.syncable.connect())
+Create a presistend a two-way sync connection with given URL.
+
+#### [db.syncable.disconnect](db.syncable.disconnect)
+Stop syncing with given URL but keep revision states until next connect.
+
+#### [db.syncable.delete()](db.syncable.delete())
+Delete all states and change queue for given URL 
+
+#### [db.syncable.on('statusChanged')](db.syncable.on('statusChanged'))
+Event triggered when sync status changes.
+
+#### [db.syncable.setFilter()](db.syncable.setFilter())
+Ignore certain objects from being synced defined by given filter.
+
+#### [db.syncable.getStatus()](db.syncable.getStatus())
+Get sync status for given URL.
+
+
 ### Source
 
 [Dexie.Syncable.js](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Syncable/Dexie.Syncable.js)
