@@ -5,9 +5,9 @@ interface **ISyncProtocol** {<br/>
 &emsp;&emsp;**[IPersistedContext](Dexie.Syncable.IPersistedContext)** [context](#context--ipersistedcontext),<br/>
 &emsp;&emsp;**String** url,<br/>
 &emsp;&emsp;**Object** options,<br/>
-&emsp;&emsp;**_any_** baseRevision,<br/>
-&emsp;&emsp;**_any_** syncedRevision,<br/>
-&emsp;&emsp;**Array&lt;[IDatabaseChange](Dexie.Syncable.IDatabaseChange)&gt;** changes,<br/>
+&emsp;&emsp;**_any_** [baseRevision](#baseRevision),<br/>
+&emsp;&emsp;**_any_** [syncedRevision](#syncedRevision),<br/>
+&emsp;&emsp;**Array&lt;[IDatabaseChange](Dexie.Syncable.IDatabaseChange)&gt;** [changes](#changes--arrayidatabasechange),<br/>
 &emsp;&emsp;**Boolean** [partial](#partial),<br/>
 &emsp;&emsp;**Function** [applyRemoteChanges](#applyremotechanges--function-changes-lastrevision-partial-clear),<br/>
 &emsp;&emsp;**Function** [onChangesAccepted](#onchangesaccepted--function-),<br/>
