@@ -89,7 +89,7 @@ Call this function when all changes you got from the server has been sent to app
  * Sample when using a poll strategy: onSuccess({again: 1000});
  * Sample when using an immediate reaction strategy:
 
-    `onSuccess({
+        onSuccess({
         react: function (changes, baseRevision, partial, onChangesAccepted) {
             // Send changes, baseRevisoin and partial to server
             // When server acks, call onChangesAccepted();
@@ -97,7 +97,7 @@ Call this function when all changes you got from the server has been sent to app
         disconnect: function () {
             // Disconnect from server!
         }
-    });`
+        });
 
 The given continuation object tells the framework how to continue syncing. Possible values are:
  * { again: milliseconds } - tells the framework to call sync() again in given milliseconds.
