@@ -5,8 +5,8 @@ interface **ISyncProtocol** {<br/>
 &emsp;&emsp;**[IPersistedContext](Dexie.Syncable.IPersistedContext)** [context](#context--ipersistedcontext),<br/>
 &emsp;&emsp;**String** url,<br/>
 &emsp;&emsp;**Object** options,<br/>
-&emsp;&emsp;**any** baseRevision,<br/>
-&emsp;&emsp;**any** syncedRevision,<br/>
+&emsp;&emsp;**_any_** baseRevision,<br/>
+&emsp;&emsp;**_any_** syncedRevision,<br/>
 &emsp;&emsp;**Array&lt;[IDatabaseChange](Dexie.Syncable.IDatabaseChange)&gt;** changes,<br/>
 &emsp;&emsp;**Boolean** partial,<br/>
 &emsp;&emsp;**Function** applyRemoteChanges,<br/>
