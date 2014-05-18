@@ -1,4 +1,4 @@
-_&lt;-- back to [ISyncProtocol](Dexie.Syncable.ISyncProtocol)_
+_[ISyncProtocol](&lt;-- back to Dexie.Syncable.ISyncProtocol)_
 ### Interface
 
 interface **IDatabaseChange** {<br/>
