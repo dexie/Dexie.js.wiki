@@ -11,5 +11,5 @@ interface **ISyncProtocol** {<br/>
 &emsp;&emsp;**Function** onChangesAccepted,<br/>
 &emsp;&emsp;**Function** onSuccess,<br/>
 &emsp;&emsp;**Function** onError,<br/>
-&emsp;);
+&emsp;);<br/>
 };
