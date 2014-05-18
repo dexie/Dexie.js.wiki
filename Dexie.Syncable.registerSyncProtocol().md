@@ -5,8 +5,8 @@
 ### Parameters
 
 <table>
-<tr>name : String<td></td><td>Name of your protocol</td></tr>
-<tr>protocolInstance : <a href="Dexie.Syncable.ISyncProtocol">ISyncProtocol</a><td></td><td>Protocol Implementation</td></tr>
+<tr><td>name : String</td><td>Name of your protocol</td></tr>
+<tr><td>protocolInstance : <a href="Dexie.Syncable.ISyncProtocol">ISyncProtocol</a></td><td>Protocol Implementation</td></tr>
 </table>
 
 ### Remarks
