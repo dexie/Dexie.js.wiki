@@ -9,7 +9,7 @@ interface **ISyncProtocol** {<br/>
 &emsp;&emsp;**_any_** syncedRevision,<br/>
 &emsp;&emsp;**Array&lt;[IDatabaseChange](Dexie.Syncable.IDatabaseChange)&gt;** changes,<br/>
 &emsp;&emsp;**Boolean** partial,<br/>
-&emsp;&emsp;**Function** applyRemoteChanges,<br/>
+&emsp;&emsp;**Function** [applyRemoteChanges](#applyremotechanges--function-changes-lastrevision-partial-clear),<br/>
 &emsp;&emsp;**Function** onChangesAccepted,<br/>
 &emsp;&emsp;**Function** onSuccess,<br/>
 &emsp;&emsp;**Function** onError,<br/>
@@ -113,4 +113,3 @@ Note that onSuccess() must only be called once. If continuing using the 'react' 
 Call this function if an error occur. Provide the error object (exception or other toStringable object such as a String instance) as well as the again value that should be number of milliseconds until trying to call sync() again. For repairable errors, such as network down, provide a value for again so that the framework may try again later. If the error is non-repairable (wouldnt be fixed if trying again later), you should provide Infinity, null or undefined as value for the again parameter.
 
 If an error occur while listening for server changes after having gone over to the 'react' pattern, you may also call onError() to inform the framework that the remote node has gone down. If doing so, your sync call will be terminated and you will no longer recieve any local changes to your 'react' callback. Instead you inform the framework about the number of milliseconds until it should call sync() again to reestablish the connection.
-
