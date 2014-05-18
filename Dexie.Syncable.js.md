@@ -7,30 +7,61 @@ _NOTE: This addon is still under development and API is not yet implemented full
 #### 1. Include Required Sources
 In your HTML, make sure to include Dexie.js, Dexie.Observable.js, Dexie.Syncable.js and an implementation of ISyncProtocol
 
-    <html>
-    </html>
+    <html><head>
+        <script src="Dexie.js"></script>
+        <script src="Dexie.Observable.js"></script>
+        <script src="Dexie.Syncable.js"></script>
+        <script src="WebSocketSyncProtocol.js"></script> <!-- Example implementation of ISyncProtocol -->
+        ...
+    </head><body>
+    </body></html>
+
+#### 2. Use UUID based Primary Keys ($$)
+Two way replication requires not to use auto-incremented keys if any sync node should be able to create objects no matter offline or online. Dexie.Syncable comes with a new syntax when defining your store schemas: the double-dollar prefix ($$). Similary to the ++ prefix in Dexie (meaining auto-incremented primary key), the double-dollar prefix means that the key will be given a universally unique identifier (UUID), in string format (For example "9cc6768c-358b-4d21-ac4d-58cc0fddd2d6").
+
+    var db = new Dexie("MySyncedDB");
+    db.version(1).stores({friends: "$$oid,name,shoeSize", pets: "$$oid,name,kind"});
+
+#### 3. Connect to Server
+You must specify the URL of the server you want to keep in-sync with. This has to be done once in the entire database life-time, but doing it on every startup is ok as well, since it wont affect already connected URLs.
+
+    // This example uses the WebSocketSyncProtocol included in earlier steps.
+    db.syncable.connect ("websocket", "https://syncserver.com/sync");
+    db.syncable.on('statusChanged', function (url, newStatus) {
+        console.log ("Sync Status changed: " + Dexie.Syncable.StatusTexts[newStatus]);
+    });
 
 ### API Reference
 
-#### [Dexie.Syncable.registerSyncProtocol()](Dexie.Syncable.registerSyncProtocol())
+#### Static Members
+
+##### [Dexie.Syncable.registerSyncProtocol()](Dexie.Syncable.registerSyncProtocol())
 Define how to replicate changes with your type of server.
 
-#### [db.syncable.connect()](db.syncable.connect())
+##### [Dexie.Syncable.Statuses](Dexie.Syncable.Statuses)
+Enum of possible sync statuses, such as OFFLINE, CONNECTING, ONLINE and ERROR.
+
+##### [Dexie.Syncable.StatusTexts](Dexie.Syncable.StatusTexts)
+Text lookup for status numbers
+
+#### Non-Static Members
+
+##### [db.syncable.connect()](db.syncable.connect())
 Create a presistend a two-way sync connection with given URL.
 
-#### [db.syncable.disconnect](db.syncable.disconnect)
+##### [db.syncable.disconnect](db.syncable.disconnect)
 Stop syncing with given URL but keep revision states until next connect.
 
-#### [db.syncable.delete()](db.syncable.delete())
+##### [db.syncable.delete()](db.syncable.delete())
 Delete all states and change queue for given URL 
 
-#### [db.syncable.on('statusChanged')](db.syncable.on('statusChanged'))
+##### [db.syncable.on('statusChanged')](db.syncable.on('statusChanged'))
 Event triggered when sync status changes.
 
-#### [db.syncable.setFilter()](db.syncable.setFilter())
+##### [db.syncable.setFilter()](db.syncable.setFilter())
 Ignore certain objects from being synced defined by given filter.
 
-#### [db.syncable.getStatus()](db.syncable.getStatus())
+##### [db.syncable.getStatus()](db.syncable.getStatus())
 Get sync status for given URL.
 
 
