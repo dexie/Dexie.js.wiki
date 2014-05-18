@@ -1,5 +1,15 @@
 Enables two-way synchronization with remote database of any kind.
 
+_NOTE: This addon is still under development and API is not yet implemented fully (as of 2014-05-18)_
+
+### Tutorial
+
+#### 1. Include Required Sources
+In your HTML, make sure to include Dexie.js, Dexie.Observable.js, Dexie.Syncable.js and an implementation of ISyncProtocol
+
+    <html>
+    </html>
+
 ### API Reference
 
 #### [Dexie.Syncable.registerSyncProtocol()](Dexie.Syncable.registerSyncProtocol())
