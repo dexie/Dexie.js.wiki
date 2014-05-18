@@ -1,5 +1,3 @@
-### WebIDL
-
 interface **ISyncProtocol** {<br/>
 &emsp;**sync** (<br/>
 &emsp;&emsp;**[IPersistedContext](IPersistedContext)** context,<br/>
