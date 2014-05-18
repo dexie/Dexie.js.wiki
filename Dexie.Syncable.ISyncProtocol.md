@@ -22,9 +22,11 @@ Interface to implement for enabling syncronization with a remote database server
 
 The server must also be revision- and changes aware. This is something that for many databases needs to be implemented by a REST- or WebSocket gateway between the client and the backend database. 
 
-Two examples of a ISyncProtocol instances are found in:
+### Sample Implementations
  * [AjaxSyncProtocol.js](https://github.com/dfahlander/Dexie.js/tree/master/samples/remote-sync/ajax/AjaxSyncProtocol.js)
  * [WebSocketSyncProtocol.js](https://github.com/dfahlander/Dexie.js/tree/master/samples/remote-sync/websocket/WebSocketSyncProtocol.js)
+
+### Remarks
 
 Implementors of ISyncProtocol may be independant on any framework. There are no dependencies to Dexie.js or Dexie.Syncable.js. Likewise, consumers of ISyncProtocol instance must not be just Dexie.Syncable, but could be used in other frameworks as well.
 
