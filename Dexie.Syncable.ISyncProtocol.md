@@ -74,11 +74,32 @@ If true, the changes only contains a part of the changes. The part might be cut 
 Call this function whenever the response stream from the remote node contains new changes to apply. Provide the array of IDatabaseChange objects as well as the revision of the last change in the change set. If there are enormous amount of changes (would take too much RAM memory to put in a single array), you may call this function several times with 'partial' set to true until the last set of changes arrive. The framework will not commit the changes until method is called with partial = false or undefined. The 'clear' argument is another optional Boolean. If set, the framework will clear all existing data before applying changes. This flag can be useful in case the given baseRevision was too old for the server. Server may have cleared out old revisions to save space and if clients come in with a baseRevision older than the earliest revision known by server server may set this flag and provide a changes array of CREATEs only for all objects in the database. Again, if the amount of data is very big, server may send the changes in chunks setting partial to true for all chunks but the last one.
 
 ##### Parameters to applyRemoteChanges()
- * changes : Array&lt;[IDatabaseChange](IDatabaseChange)&gt;
- * lastRevision : **_any_**
- * partial : Boolean
- * clear : Boolean
+ * changes : Array&lt;[IDatabaseChange](IDatabaseChange)&gt; - Remote changes to apply locally
+ * lastRevision : **_any_** - Revision of last change in given changes.
+ * partial : Boolean - If true, framework wont commit these changes yet
+ * clear : Boolean - If true, framework will clear all local data prior to applying changes
 
-#### context
+#### onChangesAccepted : function ()
+Call this function when you get an ack from the server that the changes has been recieved. Must be called no matter if changes were partial or not partial. This will mark the changes as handled so that they need not to be sent again to the particular remote node being synced.
 
-#### context
+#### onSuccess : function (continuation)
+
+Call this function when all changes you got from the server has been sent to applyRemoteChanges(). Note that not all changes from client has to be sent or acked yet (nescessarily).
+
+ * Sample when using a poll strategy: onSuccess({again: 1000});
+ * Sample when using an immediate reaction strategy:
+    onSuccess({
+        react: function (changes, baseRevision, partial, onChangesAccepted) {
+            // Send changes, baseRevisoin and partial to server
+            // When server acks, call onChangesAccepted();
+        },
+        disconnect: function () {
+            // Disconnect from server!
+        }
+    });
+
+The given continuation object tells the framework how to continue syncing. Possible values are:
+ * { again: milliseconds } - tells the framework to call sync() again in given milliseconds.
+ * { react: onLocalChanges, disconnect: disconnectFunction } - tells the framework that you will continue listening on both client- and server changes simultanously. When you get changes from server, you will once again call applyRemoteChanges() and when client changes arrive, you will get notified in your 'react' function: function onLocalChanges(changes, baseRevision, partial, onChangesAccepted). When the framework want to close down your provider, it will call your provided disconnect function. Note that the disconnect function is only required when using the 'react' pattern. This is because the 'again' pattern is always initiated by the framework.
+
+Note that onSuccess() must only be called once. If continuing using the 'react' pattern, you will no more call onSuccess(). (If using the 'again' pattern, the next call will be to sync() again and thus the same implementation as initial sync and therefore you must call onSuccess() again).
