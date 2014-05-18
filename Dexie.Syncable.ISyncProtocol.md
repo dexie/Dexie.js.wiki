@@ -52,24 +52,32 @@ Server revision that the changes are based on. Should be used when resolving con
 
 A revision can be of any JS type (such as Number, String, Array, Date or Object). Remote node should use this value to know if there are conflicts. If changes on the remote node was made after this revision, and any of those changes modified the same properties on the same objects, it must be considered a conflict and the remote node should resolve that conflict by choosing the remote node's version of the conflicting properties unless it is a conflict where client has deleted an object that server has updated - then the deletion should win over the update. An implementation of this rule is defined in WebSocketSyncServer.js: function resolveConflicts().
 
-The difference between baseRevision and syncedRevision is:
- * baseRevision: revision that given 'changes' array are based upon. Should be used by remote node when resolving conflicts.
- * syncedRevision: revision that local node has already applied. Should be used by remote node when filtering which changes to send to local node.
-
 #### syncedRevision
 
 Server revision that local database is in sync with already. On initial sync, this value will be null. If having synced before, this will be the same value that were previously sent by the sync implementor to applyRemoteChanges(). syncedRevision is persisted so even after a reboot, the last value will be remembered. A revision can be of any JS type (such as Number, String, Array, Date or Object).
 
 Server should use this value to know which changes to send to client. Server should only send changes occurring after given syncedRevision. If changes on the remote node was made after this revision.
 
+The difference between baseRevision and syncedRevision is:
+ * baseRevision: revision that given 'changes' array are based upon. Should be used by remote node when resolving conflicts.
+ * syncedRevision: revision that local node has already applied. Should be used by remote node when filtering which changes to send to local node.
+
 #### changes : Array&lt;[IDatabaseChange](Dexie.Syncable.IDatabaseChange)&gt;
 Local changes to sync to remote node. This array will contain changes that has occured locally since last sync. If this is the initial sync, framework will want to upload the entire local database to the server. If initial sync or if having been offline for a while, local database might contain much changes to send. Of those reasons, it is not guaranteed that ALL client changes are delivered in this first call to sync(). If number of changes are 'enormous', the framework may choose to only apply a first chunk of changes and when onSuccess() is called by your implementation, framework will send the remaining changes by calling sync() again, or continuation.react depending on the continuation method given in the call to onSuccess().
 
 The argument 'partial' will tell whether all changes are sent or if it is only a partial change set. See parameter 'partial'. Note that if partial = true, your server should queue the changes and not commit them yet but wait until all changes have been sent (partial = false).
 
-#### context
+#### partial
+If true, the changes only contains a part of the changes. The part might be cut in the middle of a transaction so the changes must not be applied until another request comes in from same client with partial = false. A sync server should store partial changes into a temporary storage until the same client sends a new request with partial = false. For an example of how to hande this, see WebSocketSyncServer.js under samples/remote-sync/websocket.
 
-#### context
+#### applyRemoteChanges : function (changes, lastRevision, partial, clear) {}
+Call this function whenever the response stream from the remote node contains new changes to apply. Provide the array of IDatabaseChange objects as well as the revision of the last change in the change set. If there are enormous amount of changes (would take too much RAM memory to put in a single array), you may call this function several times with 'partial' set to true until the last set of changes arrive. The framework will not commit the changes until method is called with partial = false or undefined. The 'clear' argument is another optional Boolean. If set, the framework will clear all existing data before applying changes. This flag can be useful in case the given baseRevision was too old for the server. Server may have cleared out old revisions to save space and if clients come in with a baseRevision older than the earliest revision known by server server may set this flag and provide a changes array of CREATEs only for all objects in the database. Again, if the amount of data is very big, server may send the changes in chunks setting partial to true for all chunks but the last one.
+
+##### Parameters to applyRemoteChanges()
+ * changes : Array&lt;[IDatabaseChange](IDatabaseChange)&gt;
+ * lastRevision : **_any_**
+ * partial : Boolean
+ * clear : Boolean
 
 #### context
 
