@@ -7,7 +7,7 @@ interface **IPersistedContext** {<br/>
 ### Description
 Context that the [ISyncProtocol](Dexie.Syncable.ISyncProtocol) implementor may use to store persistant state info within.
 
-ISyncProtocol may store any custom properties on the persistedContext and call save() to persist them.
+[ISyncProtocol](Dexie.Syncable.ISyncProtocol) may store any custom properties on the persistedContext and call save() to persist them.
 
 Typically, this context could be used to save an identifyer for this particular local node agains the remote node. The remote node may then mark the changes applied by this node so that those changes are ignored when sending back its changes to you. In case the local database is deleted, 
 
