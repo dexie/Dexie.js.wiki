@@ -34,7 +34,7 @@ Some assumptions are made upon how the database is structured though. We assume 
  * Databases has 1..N tables. (For NOSQL databases without tables, this also works since it could be considered a db with a single table.)
  * Each table has a primary key.
  * The primary key is a UUID of some kind since auto-incremented primary keys are not suitable for syncronization (auto-incremented key would work but changes of conflicts would increase on create).
- * A database record is a JSON compatible object.
+ * A database record is a JSON compatible object. For SQL databases, this can be accomplished using server-side JSON serializers to map between SQL columns and JSON properties.
  * Always assume that the client may send the same set of changes twice. For example if client sent changes that server stored, but network went down before client got the ack from server, the client may try resending same set of changes again. This means that the same Object Create change may be sent twice etc.
  * The implementation must not fail if trying to create an object with the same key twice, or delete an object with a key that does not exist.
  * Client and server must resolve conflicts in such way that the result on both sides are equal.
