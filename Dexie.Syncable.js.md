@@ -64,7 +64,7 @@ Text lookup for status numbers
 ##### [db.syncable.connect()](db.syncable.connect())
 Create a presistend a two-way sync connection with given URL.
 
-##### [db.syncable.disconnect](db.syncable.disconnect)
+##### [db.syncable.disconnect()](db.syncable.disconnect())
 Stop syncing with given URL but keep revision states until next connect.
 
 ##### [db.syncable.delete()](db.syncable.delete())
