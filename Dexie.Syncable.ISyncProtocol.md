@@ -49,7 +49,7 @@ A context that the implementation may use for storing persistent state bound to 
 URL of the remote node to establish a continous sync with.
 
 #### options : Object
-Information needed in order to interact with server. Example of options are timeout settings, poll intervals, authentication credentials, etc. The options are implementation specific.
+Additional information from caller. Example of options could be timeout settings, poll intervals, authentication credentials, etc. The options are optional and implementation specific.
 
 #### baseRevision
 Server revision that the changes are based on. Should be used when resolving conflicts. On initial sync, this value will be null. If having synced before, this will one of the values that has been sent previously to applyRemoteChanges(), but not nescessarily the last value. baseRevision is persisted so it will survive a reboot.
