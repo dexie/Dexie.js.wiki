@@ -52,13 +52,13 @@ URL of the remote node to establish a continous sync with.
 Additional information from caller. Example of options could be timeout settings, poll intervals, authentication credentials, etc. The options are optional and implementation specific. Options maps to the 'options' parameter in [db.syncable.connect()](db.syncable.connect())
 
 #### baseRevision
-Server revision that the changes are based on. Should be used when resolving conflicts. On initial sync, this value will be null. If having synced before, this will one of the values that has been sent previously to applyRemoteChanges(), but not nescessarily the last value. baseRevision is persisted so it will survive a reboot.
+Server revision that the changes are based on. Should be used when resolving conflicts. On initial sync, this value will be null. If having synced before, this will one of the values that has been sent previously to [applyRemoteChanges](#applyremotechanges--function-changes-lastrevision-partial-clear), but not nescessarily the last value. baseRevision is persisted so it will survive a reboot.
 
 A revision can be of any JS type (such as Number, String, Array, Date or Object). Remote node should use this value to know if there are conflicts. If changes on the remote node was made after this revision, and any of those changes modified the same properties on the same objects, it must be considered a conflict and the remote node should resolve that conflict by choosing the remote node's version of the conflicting properties unless it is a conflict where client has deleted an object that server has updated - then the deletion should win over the update. An implementation of this rule is defined in WebSocketSyncServer.js: function resolveConflicts().
 
 #### syncedRevision
 
-Server revision that local database is in sync with already. On initial sync, this value will be null. If having synced before, this will be the same value that were previously sent by the sync implementor to applyRemoteChanges(). syncedRevision is persisted so even after a reboot, the last value will be remembered. A revision can be of any JS type (such as Number, String, Array, Date or Object).
+Server revision that local database is in sync with already. On initial sync, this value will be null. If having synced before, this will be the same value that were previously sent by the sync implementor to [applyRemoteChanges](#applyremotechanges--function-changes-lastrevision-partial-clear). syncedRevision is persisted so even after a reboot, the last value will be remembered. A revision can be of any JS type (such as Number, String, Array, Date or Object).
 
 Server should use this value to know which changes to send to client. Server should only send changes occurring after given syncedRevision. If changes on the remote node was made after this revision.
 
