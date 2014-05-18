@@ -6,7 +6,7 @@ interface **ISyncProtocol** {<br/>
 &emsp;&emsp;**String** url,<br/>
 &emsp;&emsp;**Object** options,<br/>
 &emsp;&emsp;**_any_** [baseRevision](#baseRevision),<br/>
-&emsp;&emsp;**_any_** [syncedRevision](#syncedRevision),<br/>
+&emsp;&emsp;**_any_** [syncedRevision](#syncedrevision),<br/>
 &emsp;&emsp;**Array&lt;[IDatabaseChange](Dexie.Syncable.IDatabaseChange)&gt;** [changes](#changes--arrayidatabasechange),<br/>
 &emsp;&emsp;**Boolean** [partial](#partial),<br/>
 &emsp;&emsp;**Function** [applyRemoteChanges](#applyremotechanges--function-changes-lastrevision-partial-clear),<br/>
