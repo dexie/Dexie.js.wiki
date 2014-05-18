@@ -8,7 +8,7 @@ interface **ISyncProtocol** {<br/>
 &emsp;&emsp;**_any_** baseRevision,<br/>
 &emsp;&emsp;**_any_** syncedRevision,<br/>
 &emsp;&emsp;**Array&lt;[IDatabaseChange](Dexie.Syncable.IDatabaseChange)&gt;** changes,<br/>
-&emsp;&emsp;**Boolean** partial,<br/>
+&emsp;&emsp;**Boolean** [partial](#partial),<br/>
 &emsp;&emsp;**Function** [applyRemoteChanges](#applyremotechanges--function-changes-lastrevision-partial-clear),<br/>
 &emsp;&emsp;**Function** [onChangesAccepted](#onchangesaccepted--function-),<br/>
 &emsp;&emsp;**Function** [onSuccess](#onsuccess--function-continuation),<br/>
