@@ -5,7 +5,7 @@ _NOTE: This addon is still under development and API is not yet implemented full
 ### Tutorial
 
 #### 1. Include Required Sources
-In your HTML, make sure to include Dexie.js, Dexie.Observable.js, Dexie.Syncable.js and an implementation of ISyncProtocol
+In your HTML, make sure to include Dexie.js, Dexie.Observable.js, Dexie.Syncable.js and an implementation of [ISyncProtocol](Dexie.Syncable.ISyncProtocol).
 
     <html><head>
         <script src="Dexie.js"></script>
@@ -89,13 +89,13 @@ Get sync status for given URL.
  * Dexie.Syncable.js
    * [Dexie.Observable.js](Dexie.Observable.js)
      * [Dexie.js](Dexie.js)
-   * [ISyncProtocol](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Syncable/Dexie.Syncable.SyncProtocolAPI.js)
+   * Implementation of [ISyncProtocol](Dexie.Syncable.ISyncProtocol)
  
 ### Description
 
-Dexie.Syncable enables syncronization with a remote database (of almost any kind). It has it's own API [ISyncProtocol](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Syncable/Dexie.Syncable.SyncProtocolAPI.js). The [ISyncProtocol API](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Syncable/Dexie.Syncable.SyncProtocolAPI.js) is pretty straight-forward to implement. The implementation of that API defines how client- and server- changes are transported between local and remote nodes. The API support both poll-patterns (such as ajax calls) and direct reaction pattern (such as WebSocket or long-polling methods). See samples below for each pattern.
+Dexie.Syncable enables syncronization with a remote database (of almost any kind). It has it's own API [ISyncProtocol](Dexie.Syncable.ISyncProtocol). The [ISyncProtocol](Dexie.Syncable.ISyncProtocol) is pretty straight-forward to implement. The implementation of that API defines how client- and server- changes are transported between local and remote nodes. The API support both poll-patterns (such as ajax calls) and direct reaction pattern (such as WebSocket or long-polling methods). See samples below for each pattern.
 
-### Sample ISyncProtocol Implementations
+### Sample [ISyncProtocol](Dexie.Syncable.ISyncProtocol) Implementations
  * [WebSocketSyncProtocol.js](https://github.com/dfahlander/Dexie.js/blob/master/samples/remote-sync/websocket/WebSocketSyncProtocol.js)
  * [AjaxSyncProtocol.js](https://github.com/dfahlander/Dexie.js/blob/master/samples/remote-sync/ajax/AjaxSyncProtocol.js)
 
