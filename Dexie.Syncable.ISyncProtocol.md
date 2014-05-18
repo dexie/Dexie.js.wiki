@@ -1,8 +1,8 @@
 ### WebIDL
 
 interface ISyncProtocol {<br/>
-&emsp;sync ([IPersistedContext](IPersistedContext) context,<br/>
-&emsp;&emsp;[EnforceRange] optional unsigned long long version);
+&emsp;sync (&emsp;[IPersistedContext](IPersistedContext) context,<br/>
+&emsp;&emsp;&emsp;[EnforceRange] optional unsigned long long version);
   readonly    attribute any                                        result;
   attribute EventHandler                               onerror;
 };
