@@ -31,6 +31,18 @@ You must specify the URL of the server you want to keep in-sync with. This has t
         console.log ("Sync Status changed: " + Dexie.Syncable.StatusTexts[newStatus]);
     });
 
+#### 4. Use Your Database
+Query and modify your database as if it was a simple Dexie instance. Any changes will be replicated to server and and change on server or other window will replicate back to you.
+
+    db.transaction('rw', db.friends, function (friends) {
+        friends.add({name: "Arne", shoeSize: 47});
+        friends.where(shoeSize).above(40).each(function (friend) {
+            console.log("Friend with shoeSize over 40: " + friend.name);
+        });
+    });
+
+_NOTE: Transactions only provide the Atomicity part of the [ACID](http://en.wikipedia.org/wiki/ACID) properties when using 2-way syncronization._
+
 ### API Reference
 
 #### Static Members
