@@ -11,7 +11,7 @@ interface **ISyncProtocol** {<br/>
 &emsp;&emsp;**Boolean** partial,<br/>
 &emsp;&emsp;**Function** [applyRemoteChanges](#applyremotechanges--function-changes-lastrevision-partial-clear),<br/>
 &emsp;&emsp;**Function** [onChangesAccepted](#onchangesaccepted--function-),<br/>
-&emsp;&emsp;**Function** onSuccess,<br/>
+&emsp;&emsp;**Function** [onSuccess](#onsuccess--function-continuation),<br/>
 &emsp;&emsp;**Function** onError,<br/>
 &emsp;);<br/>
 };
