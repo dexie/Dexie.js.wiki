@@ -11,7 +11,7 @@ interface **IDatabaseCreateChange** : **IDatabaseChange** {<br/>
 };
 
 interface **IDatabaseUpdateChange** : **IDatabaseChange** {<br/>
-&emsp;**Object** mods;<br/> // Set of property paths and values
+&emsp;**Object** mods;<br/> // Modifications
 };
 
 interface **IDatabaseDeleteChange** : **IDatabaseChange** {<br/>
