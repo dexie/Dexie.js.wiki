@@ -7,11 +7,11 @@ interface **IDatabaseChange** {<br/>
 };
 
 interface **IDatabaseCreateChange** : **IDatabaseChange** {<br/>
-&emsp;**Object** obj;<br/> // Created Object
+&emsp;**Object** obj; // Created Object <br/> 
 };
 
 interface **IDatabaseUpdateChange** : **IDatabaseChange** {<br/>
-&emsp;**Object** mods;<br/> // Modifications
+&emsp;**Object** mods; // Set of keyPaths and values <br/>
 };
 
 interface **IDatabaseDeleteChange** : **IDatabaseChange** {<br/>
