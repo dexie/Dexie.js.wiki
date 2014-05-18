@@ -86,7 +86,10 @@ Call this function when you get an ack from the server that the changes has been
 
 Call this function when all changes you got from the server has been sent to applyRemoteChanges(). Note that not all changes from client has to be sent or acked yet (nescessarily).
 
- * Sample when using a poll strategy: onSuccess({again: 1000});
+ * Sample when using a poll strategy:
+
+        onSuccess({again: 1000});
+
  * Sample when using an immediate reaction strategy:
 
         onSuccess({
