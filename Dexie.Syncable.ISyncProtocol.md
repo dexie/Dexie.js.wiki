@@ -41,11 +41,16 @@ Some assumptions are made upon how the database is structured though. We assume 
 #### context : [IPersistedContext](Dexie.Syncable.IPersistedContext)
 A context that the implementation may use for storing persistent state bound to the local database. See IPersistedContext. The same context instance will be given for all calls to sync() as long as the URL is the same. If calling context.save(), all properties stored on the context will be persisted in an internal table contained by the same database that is being synced. Context instance is also cached in memory and will not be reloaded from database during the application session.
 
-#### context
+#### url : String
+URL of the remote node to establish a continous sync with.
 
-#### context
+#### options : Object
+Information needed in order to interact with server. Example of options are timeout settings, poll intervals, authentication credentials, etc. The options are implementation specific.
 
-#### context
+#### changes : Array&lt;[IDatabaseChange](Dexie.Syncable.IDatabaseChange)&gt;
+Local changes to sync to remote node. This array will contain changes that has occured locally since last sync. If this is the initial sync, framework will want to upload the entire local database to the server. If initial sync or if having been offline for a while, local database might contain much changes to send. Of those reasons, it is not guaranteed that ALL client changes are delivered in this first call to sync(). If number of changes are 'enormous', the framework may choose to only apply a first chunk of changes and when onSuccess() is called by your implementation, framework will send the remaining changes by calling sync() again, or continuation.react depending on the continuation method given in the call to onSuccess().
+
+The argument 'partial' will tell whether all changes are sent or if it is only a partial change set. See parameter 'partial'. Note that if partial = true, your server should queue the changes and not commit them yet but wait until all changes have been sent (partial = false).
 
 #### context
 
