@@ -4,7 +4,7 @@ interface **ISyncProtocol** {<br/>
 &emsp;sync (<br/>
 &emsp;&emsp;**[IPersistedContext](Dexie.Syncable.IPersistedContext)** [context](#context--ipersistedcontext),<br/>
 &emsp;&emsp;**String** url,<br/>
-&emsp;&emsp;**Object** options,<br/>
+&emsp;&emsp;**Object** [options](#options--object),<br/>
 &emsp;&emsp;**_any_** [baseRevision](#baserevision),<br/>
 &emsp;&emsp;**_any_** [syncedRevision](#syncedrevision),<br/>
 &emsp;&emsp;**Array&lt;[IDatabaseChange](Dexie.Syncable.IDatabaseChange)&gt;** [changes](#changes--arrayidatabasechange),<br/>
