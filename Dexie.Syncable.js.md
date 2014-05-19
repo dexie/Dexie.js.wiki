@@ -50,7 +50,7 @@ _NOTE: Transactions only provide the Atomicity part of the [ACID](http://en.wiki
 
 #### Static Members
 
-##### [Dexie.Syncable.registerSyncProtocol()](Dexie.Syncable.registerSyncProtocol())
+##### [Dexie.Syncable.registerSyncProtocol(name, syncProtocol)](Dexie.Syncable.registerSyncProtocol())
 Define how to replicate changes with your type of server.
 
 ##### [Dexie.Syncable.Statuses](Dexie.Syncable.Statuses)
