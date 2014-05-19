@@ -1,11 +1,11 @@
 ### Syntax
 
-    db.syncable.connect (protocolName, url, options);
+    db.syncable.connect (protocol, url, options);
 
 ### Parameters
 
 <table>
-<tr><td width=200>protocolName : String</td><td>Name of protocol. An Implementation of [ISyncProtocol](Dexie.Syncable.ISyncProtocol) must have been registered using [Dexie.Syncable.registerProtocol()](Dexie.Syncable.registerProtocol())</td></tr>
+<tr><td width=200>protocol : String</td><td>Name of protocol. An Implementation of [ISyncProtocol](Dexie.Syncable.ISyncProtocol) must have been registered using [Dexie.Syncable.registerProtocol()](Dexie.Syncable.registerProtocol())</td></tr>
 <tr><td>url : String</td><td>URL to connect to</td></tr>
 <tr><td>options : Object</td><td>Options that the registered protocol can handle. Options are specific to each ISyncProtocol implementation</td></tr>
 </table>
