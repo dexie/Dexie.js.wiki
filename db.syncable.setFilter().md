@@ -23,6 +23,13 @@ The filter will apply in the following scenarios:
  2. If server was out-of-sync and requests a local clear of all client data ([See clear flag in ISyncProtocol](Dexie.Syncable.ISyncProtocol#applyremotechanges--function-changes-lastrevision-partial-clear), objects where filter returns false wont be wiped out.
  3. Whenever an object is updated, it is tested against the filter before and after the change. If that results in that the filter outcome turns from false to true, an CREATE change will be triggered. If it results in that the filter outcome turns from true to false, a DELETE change will be triggered.
 
+Calling db.syncable.setFilter() twice with the same criteras will remove previous criterias and not add another criteria. For example if doing the following calls below, the first filter will only apply for all tables except the pets table:
+
+    db.syncable.setFilter(function(obj){return !obj.localOnly;});
+    db.syncable.setFilter({table: "pets"}, function(obj){return true);
+
+
+
 _NOTE: There are two implicit filters already defined that prohibit any table starting with underscore or dollar to be synced. The reason for this implicit rule is that Dexie.Syncable and Dexie.Observable stores its state in tables starting with underscore._
 
 ### Samples
