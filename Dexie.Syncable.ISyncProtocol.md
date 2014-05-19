@@ -1,7 +1,7 @@
 ### Interface
 
 interface **ISyncProtocol** {<br/>
-&emsp;sync (<br/>
+&emsp;**sync** (<br/>
 &emsp;&emsp;**[IPersistedContext](Dexie.Syncable.IPersistedContext)** [context](#context--ipersistedcontext),<br/>
 &emsp;&emsp;**String** [url](#url--string),<br/>
 &emsp;&emsp;**Object** [options](#options--object),<br/>
