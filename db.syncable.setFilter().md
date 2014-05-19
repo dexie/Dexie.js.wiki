@@ -1,0 +1,60 @@
+### Syntax
+
+    db.syncable.setFilter([criteria], filter);
+
+### Parameters
+
+
+
+### Description
+
+Specifies a filter that defines whether an object should be synced or not. This feature makes it possible to let part of the local data be considered offline-only and neither be sent to remote sync peers, or be wiped out in case a remote sync peer needs to re-sync the client using the clear flag in the ISyncProtocol specification.
+
+The filter will apply in the following scenarios:
+ 1. When sending changes to server, objects where filter returns false wont be sent.
+ 2. If server was out-of-sync and requests a local clear of all client data ([See clear flag in ISyncProtocol](Dexie.Syncable.ISyncProtocol), objects where filter returns false wont be wiped out.
+ 3. Whenever an object is updated, it is tested against the filter before and after the change. If that results in that the filter outcome turns from false to true, an CREATE change will be triggered. If it results in that the filter outcome turns from true to false, a DELETE change will be triggered.
+
+_NOTE: There are two implicit filters already defined that prohibit any table starting with underscore or dollar to be synced. The reason for this implicit rule is that Dexie.Syncable and Dexie.Observable stores its state in tables starting with underscore._
+
+### Samples
+
+    db.syncable.setFilter(function (obj) {
+        return !obj.offline;
+    });
+
+The above sample states that if an object has a property named ´offline´ that is truthy, then the object will be considered local only and never become synced to any remote server. If the object's offline property is changed from a truthy to a falsy value, the framework will generate a CREATE change for that object (since it will be considered a creation in the perspective of the remote sync peer). Vice versa, if the offline property is set to truthy value, the framework will generate a DELETE change for the object.
+
+    db.syncable.setFilter({tables: "friends"}, function (obj) {
+        return !obj.isCloseFriend;
+    });
+
+The above sample will only apply to the 'friends' table. Close friends will never be syncronized. Existing friends that turn into close friends will be deleted from remote nodes.
+
+    db.syncable.setFilter({tables: "friends,pets"}, function (obj) {
+        return !obj.isCloseFriend && obj.kind != "dog";
+    });
+
+Above example: Dogs and close friends will be kept locally.
+
+    db.syncable.setFilter({tables: "localSettings"}, false);
+
+Above example: The "localSettings" table will never be synced.
+
+    db.syncable.setFilter({tables: "local_*"}, false);
+
+Above example: Tables starting with "local_" will never be synced.
+
+    db.syncable.setFilter({url: "*"}, false);
+    db.syncable.setFilter({url: "https://*"}, true);
+
+Above example: Only allow sync towards URLs starting with "https://".
+
+    db.syncable.setFilter({
+        table: "friends",
+        protocol: "websocket"
+    }, function (obj) {
+        return !obj.isCloseFriend;
+    });
+
+Above example: For websocket protocol only, don't sync close friends.
