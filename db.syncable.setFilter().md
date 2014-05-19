@@ -28,10 +28,10 @@ _NOTE: There are two implicit filters already defined that prohibit any table st
 ### Samples
 
     db.syncable.setFilter(function (obj) {
-        return !obj.offline;
+        return !obj.keepLocal;
     });
 
-The above sample states that if an object has a property named ´offline´ that is truthy, then the object will be considered local only and never become synced to any remote server. If the object's offline property is changed from a truthy to a falsy value, the framework will generate a CREATE change for that object (since it will be considered a creation in the perspective of the remote sync peer). Vice versa, if the offline property is set to truthy value, the framework will generate a DELETE change for the object.
+The above sample states that if an object has a property named ´keepLocal´ that is truthy, then the object will be considered local only and never become synced to any remote server. If the object's offline property is changed from a truthy to a falsy value, the framework will generate a CREATE change for that object (since it will be considered a creation in the perspective of the remote sync peer). Vice versa, if the offline property is set to truthy value, the framework will generate a DELETE change for the object.
 
     db.syncable.setFilter({table: "friends"}, function (obj) {
         return !obj.isCloseFriend;
