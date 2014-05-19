@@ -33,6 +33,7 @@ _NOTE: There are two implicit filters already defined that prohibit any table st
 
 The above sample states that if an object has a property named ´keepLocal´ that is truthy, then the object will be considered local only and never become synced to any remote server. If the object's offline property is changed from a truthy to a falsy value, the framework will generate a CREATE change for that object (since it will be considered a creation in the perspective of the remote sync peer). Vice versa, if the offline property is set to truthy value, the framework will generate a DELETE change for the object.
 
+***
 
     db.syncable.setFilter({table: "friends"}, function (obj) {
         return !obj.isCloseFriend;
@@ -40,6 +41,7 @@ The above sample states that if an object has a property named ´keepLocal´ tha
 
 The above sample will only apply to the 'friends' table. Close friends will never be syncronized. Existing friends that turn into close friends will be deleted from remote nodes.
 
+***
 
     db.syncable.setFilter({table: "friends"}, function (obj) {
         return !obj.isCloseFriend;
@@ -50,17 +52,20 @@ The above sample will only apply to the 'friends' table. Close friends will neve
 
 Above example: Dogs and close friends will be kept locally.
 
+***
 
     db.syncable.setFilter({table: "localSettings"}, function () {return false;});
 
 Above example: The "localSettings" table will never be synced. _NOTE: For performance reasons, it is better to name a table with a leading underscore (_) or dollar sign ($) rather than applying the above filter. The reason for this is implicit rule in Dexie.Observable.js that makes sure that table names starting with _ or $ will neither be observed or synced. By neither observing or syncing the tables you will gain much performance benefits._
 
+***
 
     db.syncable.setFilter({url: "*"}, function(){return false;});
     db.syncable.setFilter({url: "https://*"}, function(){return true;});
 
 Above example: Only allow sync towards URLs starting with "https://".
 
+***
 
     db.syncable.setFilter({
         table: "friends",
