@@ -11,7 +11,7 @@ url: String (URL of sync server)<br/>
 protocol: String (protocol name)<br/>
 }
 </td></tr>
-<tr><td>filter: Function or Boolean</td><td>Filter function taking an object instance and returning true (allow sync) or false (no sync) for given object. Using a boolean directly is a shortcut for function(){return boolean;}</td></tr>
+<tr><td>filter: Function</td><td>Filter function taking an object instance and returning true (allow sync) or false (no sync) for given object.</td></tr>
 </table>
 
 ### Description
@@ -48,16 +48,12 @@ The above sample will only apply to the 'friends' table. Close friends will neve
 
 Above example: Dogs and close friends will be kept locally.
 
-    db.syncable.setFilter({table: "localSettings"}, false);
+    db.syncable.setFilter({table: "localSettings"}, function () {return false;});
 
-Above example: The "localSettings" table will never be synced.
+Above example: The "localSettings" table will never be synced. _NOTE: For performance reasons, it is better to name a table with a leading underscore (_) or dollar sign ($) rather than applying the above filter. The reason for this is implicit rule in Dexie.Observable.js that makes sure that table names starting with _ or $ will neither be observed or synced. By neither observing or syncing the tables you will gain much performance benefits._
 
-    db.syncable.setFilter({table: "local_*"}, false);
-
-Above example: Tables starting with "local_" will never be synced.
-
-    db.syncable.setFilter({url: "*"}, false);
-    db.syncable.setFilter({url: "https://*"}, true);
+    db.syncable.setFilter({url: "*"}, function(){return false;});
+    db.syncable.setFilter({url: "https://*"}, function(){return true;});
 
 Above example: Only allow sync towards URLs starting with "https://".
 
