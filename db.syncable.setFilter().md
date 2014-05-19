@@ -56,7 +56,7 @@ Above example: Dogs and close friends will be kept locally.
 
     db.syncable.setFilter({table: "localSettings"}, function () {return false;});
 
-Above example: The "localSettings" table will never be synced. _NOTE: For performance reasons, it is better to name a table with a leading underscore (_) or dollar sign ($) rather than applying the above filter. The reason for this is implicit rule in Dexie.Observable.js that makes sure that table names starting with _ or $ will neither be observed or synced. By neither observing or syncing the tables you will gain much performance benefits._
+Above example: The "localSettings" table will never be synced. _NOTE: For performance reasons, it is better to name a table with a leading underscore or dollar sign rather than applying the above filter. The reason for this is implicit rule in Dexie.Observable.js that makes sure that table names starting with _ or $ will neither be observed or synced. By neither observing or syncing the tables you will gain much performance benefits._
 
 ***
 
