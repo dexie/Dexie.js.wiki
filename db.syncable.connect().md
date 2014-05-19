@@ -18,3 +18,9 @@
 
 Connect to given URL using given protocol and options. Returned Promise will resolve when [sync-protocol](Dexie.Syncable.ISyncProtocol) has called its [onSuccess()](Dexie.Syncable.ISyncProtocol#onsuccess--function-continuation) callback.
 
+Once connected, you will never have to call connect() again. Not even after a reboot. The framework will keep in sync forever with this node until a call to disconnect(), delete() happens, or if an irrepairable error occur on the node (not network down, but a fatal error).
+
+Calling connect() when the node is already connected, will not generate any sync operation but result in an immediate resolve of returned Promise.
+
+
+
