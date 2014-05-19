@@ -50,7 +50,7 @@ _NOTE: Transactions only provide the Atomicity part of the [ACID](http://en.wiki
 
 #### Static Members
 
-##### [Dexie.Syncable.registerSyncProtocol(name, syncProtocol)](Dexie.Syncable.registerSyncProtocol())
+##### [Dexie.Syncable.registerSyncProtocol(name, protocolInstance)](Dexie.Syncable.registerSyncProtocol())
 Define how to replicate changes with your type of server.
 
 ##### [Dexie.Syncable.Statuses](Dexie.Syncable.Statuses)
@@ -61,22 +61,22 @@ Text lookup for status numbers
 
 #### Non-Static Members
 
-##### [db.syncable.connect()](db.syncable.connect())
+##### [db.syncable.connect(protocol, url, options)](db.syncable.connect())
 Create a presistend a two-way sync connection with given URL.
 
-##### [db.syncable.disconnect()](db.syncable.disconnect())
+##### [db.syncable.disconnect(url)](db.syncable.disconnect())
 Stop syncing with given URL but keep revision states until next connect.
 
-##### [db.syncable.delete()](db.syncable.delete())
+##### [db.syncable.delete(url)](db.syncable.delete())
 Delete all states and change queue for given URL 
 
 ##### [db.syncable.on('statusChanged')](db.syncable.on('statusChanged'))
 Event triggered when sync status changes.
 
-##### [db.syncable.setFilter()](db.syncable.setFilter())
+##### [db.syncable.setFilter([criteria], filter)](db.syncable.setFilter())
 Ignore certain objects from being synced defined by given filter.
 
-##### [db.syncable.getStatus()](db.syncable.getStatus())
+##### [db.syncable.getStatus(url)](db.syncable.getStatus())
 Get sync status for given URL.
 
 
