@@ -70,6 +70,9 @@ Stop syncing with given URL but keep revision states until next connect.
 ##### [db.syncable.delete(url)](db.syncable.delete())
 Delete all states and change queue for given URL 
 
+##### [db.syncable.list()](db.syncable.list())
+List the URLs of each remote node we have a state saved for.
+
 ##### [db.syncable.on('statusChanged')](db.syncable.on('statusChanged'))
 Event triggered when sync status changes.
 
