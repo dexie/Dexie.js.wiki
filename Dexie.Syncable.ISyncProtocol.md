@@ -13,8 +13,8 @@ interface **ISyncProtocol** {<br/>
 &emsp;&emsp;**Function** [onChangesAccepted](#onchangesaccepted--function-),<br/>
 &emsp;&emsp;**Function** [onSuccess](#onsuccess--function-continuation),<br/>
 &emsp;&emsp;**Function** [onError](#onerror--function-err-again),<br/>
-&emsp;);<br/>
-};
+&emsp;)<br/>
+}
 
 ### Description
 
