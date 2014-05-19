@@ -6,9 +6,9 @@
 
 <table>
 <tr><td width=200>critera: Object</td><td><i>optional</i> Criteria of which table, url and protocol that the filter should apply: {<br/>
-table: String (table name)<br/>
-url: String (URL of sync server)<br/>
-protocol: String (protocol name)<br/>
+&nbsp;&nbsp;table: String (table name)<br/>
+&nbsp;&nbsp;url: String (URL of sync server)<br/>
+&nbsp;&nbsp;protocol: String (protocol name)<br/>
 }
 </td></tr>
 <tr><td>filter: Function</td><td>Filter function taking an object instance and returning true (allow sync) or false (no sync) for given object.</td></tr>
