@@ -26,7 +26,7 @@ The filter will apply in the following scenarios:
 Calling db.syncable.setFilter() twice with the same criteras will remove previous criterias (not add another criteria). For example if doing the following calls below, the first filter will only apply for all tables except the pets table:
 
     db.syncable.setFilter(function(obj){return !obj.localOnly;});
-    db.syncable.setFilter({table: "pets"}, function(obj){return true);
+    db.syncable.setFilter({table: "pets"}, function(obj){return true;});
 
 
 
