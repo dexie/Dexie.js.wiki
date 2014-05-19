@@ -59,7 +59,7 @@ Enum of possible sync statuses, such as OFFLINE, CONNECTING, ONLINE and ERROR.
 ##### [Dexie.Syncable.StatusTexts](Dexie.Syncable.StatusTexts)
 Text lookup for status numbers
 
-#### Non-Static Members
+#### Non-Static Methods and Events
 
 ##### [db.syncable.connect (protocol, url, options)](db.syncable.connect())
 Create a presistend a two-way sync connection with given URL.
