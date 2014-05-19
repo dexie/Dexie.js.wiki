@@ -5,7 +5,12 @@
 ### Parameters
 
 <table>
-<tr><td width=200>critera: Object</td><td><i>optional</i> Criteria of which tables, urls and protocols that the filter should apply.</td></tr>
+<tr><td width=200>critera: Object</td><td><i>optional</i> Criteria of which table, url and protocol that the filter should apply: {<br/>
+table: String (table name)<br/>
+url: String (URL of sync server)<br/>
+protocol: String (protocol name)<br/>
+}
+</td></tr>
 <tr><td>filter: Function or Boolean</td><td>Filter function taking an object instance and returning true (allow sync) or false (no sync) for given object. Using a boolean directly is a shortcut for function(){return boolean;}</td></tr>
 </table>
 
@@ -28,23 +33,26 @@ _NOTE: There are two implicit filters already defined that prohibit any table st
 
 The above sample states that if an object has a property named ´offline´ that is truthy, then the object will be considered local only and never become synced to any remote server. If the object's offline property is changed from a truthy to a falsy value, the framework will generate a CREATE change for that object (since it will be considered a creation in the perspective of the remote sync peer). Vice versa, if the offline property is set to truthy value, the framework will generate a DELETE change for the object.
 
-    db.syncable.setFilter({tables: "friends"}, function (obj) {
+    db.syncable.setFilter({table: "friends"}, function (obj) {
         return !obj.isCloseFriend;
     });
 
 The above sample will only apply to the 'friends' table. Close friends will never be syncronized. Existing friends that turn into close friends will be deleted from remote nodes.
 
-    db.syncable.setFilter({tables: "friends,pets"}, function (obj) {
-        return !obj.isCloseFriend && obj.kind != "dog";
+    db.syncable.setFilter({table: "friends"}, function (obj) {
+        return !obj.isCloseFriend;
+    });
+    db.syncable.setFilter({table: "pets"}, function (obj) {
+        return obj.kind != "dog";
     });
 
 Above example: Dogs and close friends will be kept locally.
 
-    db.syncable.setFilter({tables: "localSettings"}, false);
+    db.syncable.setFilter({table: "localSettings"}, false);
 
 Above example: The "localSettings" table will never be synced.
 
-    db.syncable.setFilter({tables: "local_*"}, false);
+    db.syncable.setFilter({table: "local_*"}, false);
 
 Above example: Tables starting with "local_" will never be synced.
 
