@@ -4,7 +4,10 @@
 
 ### Parameters
 
-
+<table>
+<tr><td width=200>critera: Object</td><td><i>optional</i>Criteria of which tables, urls and protocols that the filter should apply.</td></tr>
+<tr><td>filter: Function or Boolean</td><td>Filter function taking an object instance and returning true (allow sync) or false (no sync) for given object. Using a boolean directly is a shortcut for function(){return boolean;}</td></tr>
+</table>
 
 ### Description
 
