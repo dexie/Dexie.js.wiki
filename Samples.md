@@ -10,8 +10,6 @@
 
 #### Full Text Search
 
-This sample uses compound indexes which are not supported by IE.
-
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/full-text-search/FullTextSearch.js)
 
 #### Full Text Search (IE compatible)
