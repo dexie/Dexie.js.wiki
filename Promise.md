@@ -36,7 +36,6 @@ Implementation of a Promise/A+ documented at <https://developer.mozilla.org/en-U
 ### Static Properties
 
 #### [PSD](Promise.PSD)
-Promise-specific Data
 
 ### Events
 
