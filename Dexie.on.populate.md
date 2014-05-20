@@ -120,7 +120,7 @@ Console Output when data is already populated:
     Found object: {"someIndex":"item2","id":2}
     Finished. 
 
-Watch this sample in a fully working [HTML file](https://github.com/dfahlander/Dexie.js/blob/master/samples/ajax-populate/populateFromAjaxCall.html), or run it in your browser using this [rawgit location](https://cdn.rawgit.com/dfahlander/Dexie.js/master/samples/ajax-populate/populateFromAjaxCall.html?version=2)
+Watch this sample in a fully working [HTML file](https://github.com/dfahlander/Dexie.js/blob/master/samples/ajax-populate/populateFromAjaxCall.html), or [view it in your browser](https://cdn.rawgit.com/dfahlander/Dexie.js/master/samples/ajax-populate/populateFromAjaxCall.html?version=2)
 
 ### See Also
 
