@@ -27,8 +27,8 @@ PSD is Dexie-proprietary invention and is not standardized in any Promise specif
 ### How To Use
 
     new Dexie.Promise(function() {
-        // In this function, we have a Dexie.Promise.PSD to work with that will derive
-        // to all promises we create in this scope.
+        // In this function, we have a Dexie.Promise.PSD to work with that will be
+        // the prototype base class for any promise created in this scope.
         
         var subPromise = new Dexie.Promise(function(resolve, reject){
             // In this scope, we have a PSD with a __proto__ pointing to parent scope's PSD.
