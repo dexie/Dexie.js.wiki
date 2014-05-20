@@ -56,10 +56,6 @@ However, a subscriber may work around this by subscribing to the on('ready') eve
                     success: resolve
                 });
 
-                // Make sure to remove us in case db fails and same instance
-                // is being used again to open DB.
-                db.on('ready').unsubscribe(onReady);
-
             }).then(function (data) {
                 // When ajax request resolves, start populating data and return
                 // the Transaction promise so that db.open() will resolve after this
@@ -80,6 +76,10 @@ However, a subscriber may work around this by subscribing to the on('ready') eve
                 db.delete();
                 return Dexie.Promise.reject(err);
             });
+
+            // ...also make sure to remove us in case db fails and same instance
+            // is being used again to open DB.
+            db.on('ready').unsubscribe(onReady);
         });
     });
 
