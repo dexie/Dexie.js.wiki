@@ -6,13 +6,13 @@ Run in browser: https://rawgit.com/dfahlander/Dexie.js/master/samples/codeprojec
 
 ### Full Text Search
 
-#### Using Compound Indexes (Chrome, Opera, Firefox)
+This sample uses compound indexes which are not supported by IE.
 
 Source: https://github.com/dfahlander/Dexie.js/blob/master/samples/full-text-search/FullTextSearch.js
 
 Run in browser: https://rawgit.com/dfahlander/Dexie.js/master/samples/full-text-search/FullTextSearch.js
 
-#### Using Custom Views (Chrome, Opera, Firefox and IE)
+### Full Text Search (IE compatible)
 
 Source: https://github.com/dfahlander/Dexie.js/blob/master/samples/full-text-search/FullTextSearch2.js
 
