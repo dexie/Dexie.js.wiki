@@ -28,7 +28,7 @@ The populate event is fired during an onupgradeneeded event and before db.open()
 
 The transaction instance given to callback is an upgrade transaction and as all IndexedDB transactions, it will commit as soon as you stop using it. This means that if you call other async APIs, such as ajax calls or setTimeout(), the transaction object will automatically commit and you cannot continue populate data using that transaction.
 
-If your aim is to populate the database from an ajax call, you can do so by using the on('ready') event rather than on('populate'). See a working (and fully tested) sample below:
+If your aim is to populate the database from an ajax- or other asyncronic request, you can do so by using the on('ready') event rather than on('populate'). See a working (and fully tested) sample below:
 
 #### Ajax Populate Sample
 This sample shows how to populate your database from an ajax call. Note that on('populate') is not suitable for that and instead we are using on('ready'):
