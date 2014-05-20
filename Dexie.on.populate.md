@@ -34,7 +34,7 @@ If your aim is to populate the database from an ajax call, you can do so by usin
 This sample shows how to populate your database from an ajax call. Note that on('populate') is not suitable for that and instead we are using on('ready'):
 
     var db = new Dexie('someDB');
-    db.version(3).stores({
+    db.version(1).stores({
         someTable: "++id,someIndex"
     });
 
