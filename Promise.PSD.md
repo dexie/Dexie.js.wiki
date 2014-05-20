@@ -19,6 +19,8 @@ Analogous to [Thread-specific data](http://en.wikipedia.org/wiki/Thread-Specific
 
 In the threading world, [reentrant mutexes / recursive locking](http://en.wikipedia.org/wiki/Reentrant_mutex) is an important pattern that enables one function to lock a mutex, then call other sub functions that also locks the same mutex without a deadlock arising. PSD makes that pattern possible in the Promise world.
 
+Other usage samples includes anything that [Thread-specific data](http://en.wikipedia.org/wiki/Thread-Specific_Data) is usable for.
+
 In Dexie, PSD is used for:
  * Enabling reentrant write-locks on transactions
  * Enabling subscribers to db.on('ready') work on db before db.open() completes.
