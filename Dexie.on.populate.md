@@ -33,53 +33,42 @@ However, a subscriber may work around this by subscribing to the on('ready') eve
 #### Ajax Populate Sample
 
     var db = new Dexie('someDB');
-    db.version(1).stores({ someTable: "++id,someIndex" });
+    db.version(1).stores({
+        someTable: "++id,someIndex",
+        _initState: "initialized"
+    });
 
-    db.on('populate', function (transaction) {
-        // Instead of using given transaction, let's subscribe
-        // to the on('ready') event where it's legal to call other asynchronic API:s
-        // and still let the framework wait for those calls to complete.
+    db.on('ready', function () {
+        // on('ready') event will fire when database is open but before any
+        // other queued operations start executing.
+        // By returning a Promise in this event,
+        // the framework will wait until promise completes before
+        // resuming any queued database operations.
+        return db._initState.count(function (initialized) {
+            if (!initialized) {
+                console.log("First time initialization");
+                return new Dexie.Promise(function (resolve, reject) {
+                    $.ajax(url, {
+                        type: 'get',
+                        dataType: 'json',
+                        error: function (xhr, textStatus) {
+                            reject(textStatus);
+                        },
+                        success: resolve
+                    });
 
-        db.on('ready', function onReady() {
-            // on('ready') event will fire when database is open but before any
-            // other queued operations start executing.
-            // By returning a Promise in this event,
-            // the framework will wait until promise completes before
-            // resuming any queued database operations.
-            return new Dexie.Promise(function (resolve, reject) {
-                $.ajax(url, {
-                    type: 'get',
-                    dataType: 'json',
-                    error: function (xhr, textStatus) {
-                        reject(textStatus);
-                    },
-                    success: resolve
-                });
-
-            }).then(function (data) {
-                // When ajax request resolves, start populating data.
-                // By returning the db.transaction() Promise, on('ready') will keep waiting
-                // for transaction to commit before resuming app.code's db operations.
-                return db.transaction('rw', db.someTable, function (someTable) {
-                    data.someInitArrayOfObjects.forEach(function (item) {
-                        someTable.add(item);
+                }).then(function (data) {
+                    // When ajax request resolves, start populating data.
+                    // By returning the db.transaction() Promise, on('ready') will keep waiting
+                    // for transaction to commit before resuming app.code's db operations.
+                    return db.transaction('rw', db.someTable, db._initState, function (someTable, initState) {
+                        data.someInitArrayOfObjects.forEach(function (item) {
+                            someTable.add(item);
+                        });
+                        initState.add({initialized: 1});
                     });
                 });
-            }).catch(function (err) {
-                // Ajax error or other error. Reject our promise! This will make db.open() 
-                // fail as well as any queued db operation.
-
-                // Also delete the database since it would otherwise
-                // just contain an empty database with no populated data.
-                // If not deleting DB here, on('populate') would never fire again.
-
-                db.delete();
-                return Dexie.Promise.reject(err);
-            });
-
-            // ...also make sure to remove us in case db fails and same instance
-            // is being used again to open DB.
-            db.on('ready').unsubscribe(onReady);
+            }
         });
     });
 
@@ -89,11 +78,16 @@ However, a subscriber may work around this by subscribing to the on('ready') eve
     db.someTable.each(function (obj) {
         // When we come here, data is fully populated and we can log all objects.
         console.log(JSON.stringify(obj));
+    }).then(function () {
+        console.log("Finished");
+        //db.delete();
     }).catch(function (error) {
         // In our each() callback above fails, OR db.open() fails due to any reason,
         // including our ajax call failed, this operation will fail and we will get
         // the error here!
         console.error(error.stack || error);
+        // Note that we could also have catched it on db.open() but in this sample,
+        // we show it here.
     });
 
 Click [here](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/samples/ajax-populate/populateFromAjaxCall.html) to download the complete working HTML page with this example code.
