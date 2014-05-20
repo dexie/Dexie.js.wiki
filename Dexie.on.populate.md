@@ -66,8 +66,7 @@ However, a subscriber may work around this by subscribing to the on('ready') eve
                             data.someInitArrayOfObjects.forEach(function (item) {
                                 someTable.add(item);
                             });
-                        });
-                        resolve();
+                        }).then(resolve, reject);
                     }
                 });
                 // Make sure to remove us in case db fails and same instance
