@@ -1,6 +1,6 @@
 ### Syntax
 
-    new Dexie.Promise (function (resolve, reject) {
+    new Dexie.Promise (function () {
 
         Dexie.Promise.PSD.promiseSpecificVariable = 3;
         
