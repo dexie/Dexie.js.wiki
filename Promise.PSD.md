@@ -15,7 +15,7 @@
 
 Analogous to [Thread-specific data](http://en.wikipedia.org/wiki/Thread-Specific_Data), Promise-specific data function as static data bound to the execution flow of a Promise.
 
-### What It Is Used For
+### Purpose
 
 In the threading world, [reentrant mutexes / recursive locking](http://en.wikipedia.org/wiki/Reentrant_mutex) is an important pattern that enables one function to lock a mutex, then call other sub functions that also locks the same mutex without a deadlock arising. PSD makes that pattern possible in the Promise world.
 
