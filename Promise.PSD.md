@@ -1,10 +1,10 @@
 ### Syntax
 
-    new Dexie.Promise (function () { // outer Promise only to create a PSD scope
+    new Dexie.Promise (function () { // Create a PSD scope
 
-        Dexie.Promise.PSD.promiseSpecificVariable = 3;
+        Dexie.Promise.PSD.promiseSpecificVariable = 3; // Put something in it.
         
-        new Dexie.Promise(function (resolve, reject) { // inner promise derive outer PSD
+        new Dexie.Promise(function (resolve, reject) { // Create sub-promise deriving it
             setTimeout(resolve, 1000);
         }).then (function () { // then() will have same PSD as Promise constructor
             assert (Dexie.Promise.PSD.promiseSpecificVariable == 3);
