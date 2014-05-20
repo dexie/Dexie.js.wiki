@@ -67,7 +67,6 @@ From the on('ready') event it is possible to execute async code and still make t
                     });
                 }).then(function (data) {
                     console.log("Got ajax response. We'll now add the objects.");
-                    // When ajax request resolves, start populating data.
                     // By returning the db.transaction() promise, framework will keep
                     // waiting for this transaction to commit before resuming other
                     // db-operations.
@@ -101,7 +100,25 @@ From the on('ready') event it is possible to execute async code and still make t
         // we show it here.
     });
 
-Click [here](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/samples/ajax-populate/populateFromAjaxCall.html) to download the complete working HTML page with this example code.
+Console Output on first run:
+
+    Database is empty. Populating from ajax call... populateFromAjaxCall.html:37
+    Got ajax response. We'll now add the objects. populateFromAjaxCall.html:52
+    Adding object: {"someIndex":"item1"} populateFromAjaxCall.html:59
+    Adding object: {"someIndex":"item2"} populateFromAjaxCall.html:59
+    Transaction committed populateFromAjaxCall.html:64
+    Found object: {"someIndex":"item1","id":1} populateFromAjaxCall.html:75
+    Found object: {"someIndex":"item2","id":2} populateFromAjaxCall.html:75
+    Finished. 
+
+Console Output when data is already populated:
+
+    Already populated populateFromAjaxCall.html:35
+    Found object: {"someIndex":"item1","id":1} populateFromAjaxCall.html:74
+    Found object: {"someIndex":"item2","id":2} populateFromAjaxCall.html:74
+    Finished. 
+
+Watch this sample in a fully working [HTML file](https://github.com/dfahlander/Dexie.js/blob/master/samples/ajax-populate/populateFromAjaxCall.html), or run it in your browser using this [rawgit location](https://cdn.rawgit.com/dfahlander/Dexie.js/master/samples/ajax-populate/populateFromAjaxCall.html?version=2)
 
 ### See Also
 
