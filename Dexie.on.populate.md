@@ -102,6 +102,8 @@ However, a subscriber may work around this by subscribing to the on('ready') eve
         // we show it here.
     });
 
+Click [here](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/samples/ajax-populate/populateFromAjaxCall.html) to download the complete working HTML page with this example code.
+
 ### See Also
 
 [The Populate Event](Design#the-populate-event)
