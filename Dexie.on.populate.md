@@ -30,8 +30,6 @@ The transaction instance given to callback is an upgrade transaction and as all 
 
 If your aim is to populate the database from an ajax call, you can do so by using the on('ready') event rather than on('populate'). See a working (and fully tested) sample below:
 
-From the on('ready') event it is possible to execute async code and still make the framework wait for it to finish.
-
 #### Ajax Populate Sample
 This sample shows how to populate your database from an ajax call. Note that on('populate') is not suitable for that and instead we are using on('ready'):
 
