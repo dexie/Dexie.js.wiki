@@ -47,7 +47,8 @@ This sample shows how to populate your database from an ajax call. Note that on(
         // By returning a Promise from this event,
         // the framework will wait until promise completes before
         // resuming any queued database operations.
-        // Let's start by counting the number of objects in our table.
+        // Let's start by using the count() method to detect if database has already been
+        // populated.
         return db.someTable.count(function (count) {
             if (count > 0) {
                 console.log("Already populated");
