@@ -57,9 +57,9 @@ However, a subscriber may work around this by subscribing to the on('ready') eve
                 });
 
             }).then(function (data) {
-                // When ajax request resolves, start populating data and return
-                // the Transaction promise so that db.open() will resolve after this
-                // transaction has committed.
+                // When ajax request resolves, start populating data.
+                // By returning the db.transaction() Promise, on('ready') will keep waiting
+                // for transaction to commit before resuming app.code's db operations.
                 return db.transaction('rw', db.someTable, function (someTable) {
                     data.someInitArrayOfObjects.forEach(function (item) {
                         someTable.add(item);
