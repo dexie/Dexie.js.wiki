@@ -6,7 +6,7 @@ Run in browser: https://rawgit.com/dfahlander/Dexie.js/master/samples/codeprojec
 
 ### Populate From Ajax
 
-Source: https://github.com/dfahlander/Dexie.js/blob/master/samples/ajax-populate/populateFromAjaxCall.html
+Source: [Dexie.on.populate#populate-from-ajax]
 
 Run in browser: https://rawgit.com/dfahlander/Dexie.js/master/samples/ajax-populate/populateFromAjaxCall.html
 
