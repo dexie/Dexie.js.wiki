@@ -36,6 +36,7 @@ PSD is Dexie-proprietary invention and is not standardized in any Promise specif
             // Here, we have the same PSD as in the subPromise constructor.
         });
     });
-    // Here, outside the Promise scope, we won't have access to the same instance of Dexie.Promise.PSD.
+    // Here, outside the Promise scope, we won't have access to the same instance
+    // of Dexie.Promise.PSD.
 
 
