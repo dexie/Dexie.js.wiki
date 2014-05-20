@@ -1,4 +1,4 @@
-#### Dexie Simple Demo (from codeproject article)
+#### Dexie Demo from codeproject article
 
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/codeproject-article/DexieAlgorithmsSamples.html)
  * [Run in browser](https://rawgit.com/dfahlander/Dexie.js/master/samples/codeproject-article/DexieAlgorithmsSamples.html)
