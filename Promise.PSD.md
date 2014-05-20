@@ -1,0 +1,41 @@
+### Syntax
+
+    new Dexie.Promise (function (resolve, reject) {
+
+        Dexie.Promise.PSD.promiseSpecificVariable = 3;
+        
+        new Dexie.Promise(function (resolve, reject) {
+            setTimeout(resolve, 1000);
+        }).then (function () {
+            assert (Dexie.Promise.PSD.promiseSpecificVariable == 3);
+        });
+    });
+
+### Description
+
+Analogous to [Thread-specific data](http://en.wikipedia.org/wiki/Thread-Specific_Data), Promise-specific data function as static data bound to the execution flow of a Promise.
+
+### What it's Used For
+
+In the threading world, [reentrant mutexes / recursive locking](http://en.wikipedia.org/wiki/Reentrant_mutex) is an important pattern that enables one function to lock a mutex, then call other sub functions that also locks the same mutex without a deadlock arising. PSD makes that pattern possible in the Promise world.
+
+### Non-Standard
+
+PSD is Dexie-proprietary invention and is not standardized in any Promise specificatotion.
+
+
+### How To Use
+
+    new Dexie.Promise(function() {
+        // In this function, we have a Dexie.Promise.PSD to work with that will derive
+        // to all promises we create in this scope.
+        
+        var subPromise = new Dexie.Promise(function(resolve, reject){
+            // In this scope, we have a PSD with a __proto__ pointing to parent scope's PSD.
+        }).then (function(){
+            // Here, we have the same PSD as in the subPromise constructor.
+        });
+    });
+    // Here, outside the Promise scope, we won't have access to the same instance of Dexie.Promise.PSD.
+
+
