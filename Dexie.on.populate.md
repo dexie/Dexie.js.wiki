@@ -28,45 +28,57 @@ The populate event is fired during an onupgradeneeded event and before db.open()
 
 The transaction instance given to callback is an upgrade transaction and as all IndexedDB transactions, it will commit as soon as you stop using it. This means that if you call other async APIs, such as ajax calls or setTimeout(), the transaction object will automatically commit and you cannot continue populate data using that transaction.
 
-However, a subscriber may work around this by subscribing to the on('ready') event in which it is possible to execute async code and still make the framework wait for it to finish.
+If your aim is to populate the database from an ajax call, you can do so by using the on('ready') event rather than on('populate'). See a working (and fully tested) sample below:
+
+From the on('ready') event it is possible to execute async code and still make the framework wait for it to finish.
 
 #### Ajax Populate Sample
 
     var db = new Dexie('someDB');
-    db.version(1).stores({
-        someTable: "++id,someIndex",
-        _initState: "initialized"
+    db.version(3).stores({
+        someTable: "++id,someIndex"
     });
 
+    // Populate from AJAX:
     db.on('ready', function () {
         // on('ready') event will fire when database is open but before any
         // other queued operations start executing.
-        // By returning a Promise in this event,
+        // By returning a Promise from this event,
         // the framework will wait until promise completes before
         // resuming any queued database operations.
-        return db._initState.count(function (initialized) {
-            if (!initialized) {
-                console.log("First time initialization");
+        // Let's start by counting the number of objects in our table.
+        return db.someTable.count(function (count) {
+            if (count > 0) {
+                console.log("Already populated");
+            } else {
+                console.log("Database is empty. Populating from ajax call...");
+                // We want framework to continue waiting, so we encapsulate the ajax call
+                // in a Dexie.Promise that we return here.
                 return new Dexie.Promise(function (resolve, reject) {
                     $.ajax(url, {
                         type: 'get',
                         dataType: 'json',
                         error: function (xhr, textStatus) {
-                            reject(textStatus);
+                            reject(textStatus); // Rejecting promise to make db.open() fail.
                         },
-                        success: resolve
+                        success: function (data) {
+                            resolve(data); // Resolving Promise will launch then() below.
+                        }
                     });
-
                 }).then(function (data) {
+                    console.log("Got ajax response. We'll now add the objects.");
                     // When ajax request resolves, start populating data.
-                    // By returning the db.transaction() Promise, on('ready') will keep waiting
-                    // for transaction to commit before resuming app.code's db operations.
-                    return db.transaction('rw', db.someTable, db._initState, function (someTable, initState) {
+                    // By returning the db.transaction() promise, framework will keep
+                    // waiting for this transaction to commit before resuming other
+                    // db-operations.
+                    return db.transaction('rw', db.someTable, function (someTable) {
                         data.someInitArrayOfObjects.forEach(function (item) {
+                            console.log("Adding object: " + JSON.stringify(item));
                             someTable.add(item);
                         });
-                        initState.add({initialized: 1});
                     });
+                }).then(function () {
+                    console.log ("Transaction committed");
                 });
             }
         });
@@ -77,10 +89,9 @@ However, a subscriber may work around this by subscribing to the on('ready') eve
     // Following operation will be queued until we're finished populating data:
     db.someTable.each(function (obj) {
         // When we come here, data is fully populated and we can log all objects.
-        console.log(JSON.stringify(obj));
+        console.log("Found object: " + JSON.stringify(obj));
     }).then(function () {
-        console.log("Finished");
-        //db.delete();
+        console.log("Finished.");
     }).catch(function (error) {
         // In our each() callback above fails, OR db.open() fails due to any reason,
         // including our ajax call failed, this operation will fail and we will get
