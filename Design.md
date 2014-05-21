@@ -53,18 +53,20 @@ Why is this so important? It's because the chance of misspelling your objects be
 
 ### Transactions
 
-Whenever you are going to do more than a single operation on your database in a sequence, you would normally use a transaction. [Transaction](Transaction) represents database transactions. When working with transactions you get the following benefits:
+Whenever you are going to do more than a single operation on your database in a sequence, you would normally use a transaction. [Transaction](Transaction) represents a full [ACID](http://en.wikipedia.org/wiki/ACID) transaction. When working with transactions you get the following benefits:
 
-* If modifying database and any error occur, every modification will be rolled back!
+* If modifying database and any error occur, every modification will be rolled back.
 * You may do all write operations synchronously without the need to wait for it to finish before starting the next one.
-* You may catch any error event or exception of any kind in one single catch() method of the transaction, making sure no exception what so ever will make your app just stall. Even "runtime" exceptions like misspelled variables will be caught even if it happens in the callback of a callback of your transaction callback.
+* You may catch any error event or exception of any kind in one single catch() method of the transaction, making sure no exception what so ever will make your app just stall. Even "runtime" exceptions like the use of a misspelled variable will be caught even if it happens in the _callback of a callback_ of your transaction callback...
 * Remember that a browser can close down at any moment. Think about what would happen if the user closes the browser somewhere between your operations. Would that lead to an invalid state? If so, use a transaction - that will make its operations abort if browser is closed between operations.
 
 Here is how you enter a transaction block:
 
     db.transaction("rw", db.friends, db.pets, function(friends, pets) {
-        // Use the WriteableTable instances friends and pets as you wish
-        // Any database error event that occur will abort transaction and be sent to the catch() method below.
+        // Within this block, use the [WriteableTable](WriteableTable) instances friends and pets rather
+        // than db.friends and db.pets.
+        // Any database error event that occur will abort transaction and be sent to
+        // the catch() method below.
         // The exact same rule if any exception is thrown whatsoever.
     }).catch(function (error) {
         // Log or display the error
@@ -72,21 +74,18 @@ Here is how you enter a transaction block:
 
 Notes:
 * 'friends' and 'pets' are objectStores registered using [version()](Dexie.version()) method.
-* Replace `"rw"` should be replaced with `"r"` if you are just going to read from database.
-* Also errors occurring in nested callbacks in the block will be catched by the catch() method as long as the nested callbacks are Dexie Promises (If doing a setTimeout() in the block, the callback of that will not be part of the block, but if doing `pets.where('fur').equals('black').toArray(function(a){...})`, and an exception is thrown within that inner callback, it will indeed be catched by the outer transaction catch!
-* It is possible to prohibit the transaction from being aborted if you also catch specific errors. (See [Dexie.transaction()](Dexie.transaction()) ).
+* Replace `"rw"` with `"r"` if you are just going to read from the stores.
+* Also errors occurring in nested callbacks in the block will be catched by the catch() method.
+* It is also possible to prohibit the transaction from being aborted by [catching](Promise#catch) specific errors. (See [Dexie.transaction()](Dexie.transaction()) ).
 
 #### Transaction Lifetime
-IndexedDB transactions are short-lived. Remember that! :) A transaction is auto-committed once you do not do anything with it within a javascript tick. So, if you do setTimeout(cb, 0) anywhere, don't expect your transaction to live! The only way of keeping a transaction alive between ticks is to perform a database operation on it. Then it will live until that operation fails (catch()) or succeeds (then()). You can then do another operation to keep it alive some more time, etc.
+IndexedDB transactions are short-lived. Remember that! :) A transaction is auto-committed once you do not do anything with it within a javascript tick. So, if you do setTimeout(cb, 0) anywhere, don't expect your transaction to live! The only way of keeping a transaction alive between ticks is to perform a database operation on it. Then it will live until that operation fails (catch()) or succeeds (then()). You can then do another operation to keep it alive some more time, etc. However, keeping a transaction alive like that is not a good coding practice. There might be situations where you would interact with an ajax server and wish to keep the transaction alive between the ajax calls. In that situation, it is better to emulate atomicity differently than in a transaction because keeping a transaction alive will block the database.
 
 There is no commit() method on transactions, because it is not needed since it will auto-commit if no errors occur. You can abort() it however.
 
-#### Prohibit Transactions from being Aborted
-If you do not want your transaction to be aborted when errors occur, make sure to both do `try`...`catch` in every function scope, and `catch()` on every returned Promise where you have a plan on how to handle the error and continue committing the transaction. <i>(Dexie believes you must prove yourself that you know what you are doing if we should let the transaction live :))</i>
-
 ### Database Versioning
 
-Thanks to the excellent backend architecture of indexedDB, database versioning is essential when working with indexedDB. With Dexie, you get an even easier upgrading framework built upon the indexedDB framework.
+Thanks to the backend architecture of indexedDB, database versioning is essential when working with indexedDB. With Dexie, you get an even easier upgrading framework built upon the indexedDB framework.
 
 Lets say you initially have the following database schema:
 
@@ -138,7 +137,24 @@ So how can Dexie know when an upgrader function has finished executing? It doesn
 
 Error handling: If any error occur in any upgrade function in the sequence, the upgrade transaction will roll back and db.open() will fail. This means that data will under no cicumbstances be left half-upgraded.
 
-#### The [populate](Dexie.on.populate) Event
+### Change Tracking
+
+With Dexie it's possible control and monitor each database change. No matter which method being used for data manipulation, Dexie may tell whether a CREATE, UPDATE or DELETE is about to happen and offer the hook callbacks to manipulate the change if requested. It is also possible to hook into READ operations; to provide a proxy function that will be called whenever an object has been read from database and is about to be delivered to caller.
+
+#### The CRUD Hooks ([CREATE](Table.hook('creating')), [READ](Table.hook('reading')), [UPDATE](Table.hook('updating')), [DELETE](Table.hook('deleting')))
+
+CRUD hooks that enables application code or addons to get involved in any of the CRUD operations taking place underhood. Whenever database is about to be read from or modified, they allow hook implementation to modify what will happen, or just react on the event.
+
+The CRUD hooks could be quite powerful. It is possible to write Dexie addons that performs synchronization, observation, custom advanced indexes, foreignKey implementations, views etc.
+
+#### Hooks Documentation
+* [hook('creating')](Table.hook('creating'))
+* [hook('reading')](Table.hook('reading'))
+* [hook('updating')](Table.hook('updating'))
+* [hook('deleting')](Table.hook('deleting'))
+
+
+### The [populate](Dexie.on.populate) Event
 
 In case your database need initial data in order to work - data that must only be populated on database creation and never more, you can subscribe to the populate event. This will only be called in case the database is initially created - not when it is upgraded.
 
@@ -177,10 +193,20 @@ But Dexie gives you a little shortcut in all methods returning a promise with a 
         console.error(err);
     });
 
-<i>Note: Promises are returned from all methods in Dexie that perform asynchronous work. Also, most methods that has a value result, such as `toArray()`, also provide a shortcut for `then()` - you can pass in your callback directly to the method instead of calling then().
+<i>Note: Promises are returned from all methods in Dexie that perform asynchronous work. Also, most methods that has a value result, such as `toArray()`, also provide a shortcut for `then()` - you can pass in your callback directly to the method instead of calling then():
 </i>
 
-Supplementary info: With Dexie's implementation of Promise.catch() you may utilize an overloaded version that makes it possible to catch only certain error types. Example:
+    db.friends.toArray().then (function (result) {
+    });
+
+is equivalent to:
+
+    db.friends.toArray(function (result) {
+    });
+
+### Catching Certain Exception Classes
+
+With Dexie's implementation of Promise.catch() enables you to catch certain exception classes as you would do on java or C#:
 
     db.friends.where('name').startsWithIgnoreCase('arnold').toArray(function(a) {
         console.log(a.length);
@@ -191,14 +217,13 @@ Supplementary info: With Dexie's implementation of Promise.catch() you may utili
     }).catch(function(err) {
         console.error("Unknown error occurred: " + err);
     }).finally(function(){
-        console.log("Query done.");
+        console.log("Finally the query succeeded or failed.");
     });
 
 ##### More about Promises
 * http://www.html5rocks.com/en/tutorials/es6/promises/
 * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
 * http://promises-aplus.github.io/promises-spec/
-
 
 ### WhereClause
 
@@ -213,7 +238,7 @@ Example of a get() query:
         console.log("Friend number 2: " + JSON.stringify(friend));
     }
 
-Example of a simle where() query:
+Example of a simple where() query:
 
     db.friends.where('shoeSize').above(37).count(function(count) {
         console.log("I have " + count + " friends with shoesize above 37!");
@@ -242,24 +267,3 @@ So why is and() and or() implemented differently? The reason is that:
 * Logical OR _cannot_ be done by filtering - we must query the database with two queries to get it.
 * We would gain no performance by letting the database handle Logical AND (launching two separate queries and the filter away entries that don't exist in both collections). The best pick for AND is undoubtedly a plain javascript filter. It also makes it obvious for the caller that it is important to pick a good index in the `where()` method and filter out the rest in the `and()` filter.
 
-### Change Tracking
-
-With Dexie it's possible control and monitor each database change. No matter which method being used for data manipulation, Dexie may tell whether a CREATE, UPDATE or DELETE is about to happen and offer the hook callbacks to manipulate the change if requested. It is also possible to hook into READ operations; to provide a proxy function that will be called whenever an object has been read from database and is about to be delivered to caller.
-
-#### The CRUD Hooks ([CREATE](Table.hook('creating')), [READ](Table.hook('reading')), [UPDATE](Table.hook('updating')), [DELETE](Table.hook('deleting')))
-
-CRUD hooks that enables application code or addons to get involved in any of the CRUD operations taking place underhood. Whenever database is about to be read from or modified, they allow hook implementation to modify what will happen, or just react on the event.
-
-The CRUD hooks could be quite powerful. It is possible to write Dexie addons that performs synchronization, observation, custom advanced indexes, foreignKey implementations, views etc.
-
-#### Hooks Documentation
-* [hook('creating')](Table.hook('creating'))
-* [hook('reading')](Table.hook('reading'))
-* [hook('updating')](Table.hook('updating'))
-* [hook('deleting')](Table.hook('deleting'))
-
-#### Existing Change Tracking Addons
-
-##### [Dexie.Observable.js](Dexie.Observable.js)
-
-##### [Dexie.Syncable.js](Dexie.Syncable.js)
