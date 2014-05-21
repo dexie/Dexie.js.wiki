@@ -50,7 +50,7 @@ This sample shows how to define the schema of a given version:
 
     var db = new Dexie("FriendsAndPetsDatabase");
     db.version(1).stores({
-        users: "++id,name,&username,*email",
+        users: "++id,name,&username,*email,address.city",
         relations: "++,userId1,userId2,[userId1+userId2],relation"
     });
     db.open(); 
@@ -61,7 +61,11 @@ This sample shows how to define the schema of a given version:
         email: [
             "zlatan@ibrahimovic.se",
             "zlatan.ibrahimovic@gmail.com"
-        ]
+        ],
+        address: {
+            city: "Malmö",
+            country: "Sweden"
+        }
     });
 
     db.users.where("email").startsWith("zlatan").distinct().each(function (user) {
@@ -69,10 +73,12 @@ This sample shows how to define the schema of a given version:
     });
 
 The schema explained:
-* Table "users" has an auto-incremented primary key named **id**
-* Table "users" has an index on the **name** property which could be of any type.
-* Table "users" has a unique index on the **username** property
-* Table "users" has a _multi_ index on the **email** proptery, meaning that it allow multiple emails and the possibility to index each of them and find the single user object. _NOTE! This feature lacks support in IE._
+* Table "users" has:
+  * an auto-incremented primary key named **id**
+  * an index on the **name** property which could be of any type.
+  * a unique index on the **username** property
+  * a _multi_ index on the **email** proptery, meaning that it allow multiple emails and the possibility to index each of them and find the single user object. _NOTE! This feature lacks support in IE._
+  * an index on the netsted property 'address.city'
 * Table "relations" doesnt have a "visible" primary key (however, it must have one autoincremented internally)
 * Table "relations" has index on the **userId1**, **userId2** and **relation** properties
 * Table "relations" has a compound index of the properties **userId1 and userId2 combined** _NOTE! This feature lacks support in IE._
@@ -83,6 +89,7 @@ Queries you could do with these indexes:
 * `db.users.where('name').startsWithIgnoreCase('da')` - will give you all users starting with "da"
 * `db.users.where('username').equals('usrname').first()` - will give you the user with username 'usrname'
 * `db.users.where('email').startsWith('david@').distinct()` - will give you the users that have any of their emails starting with 'david@'
+* `db.users.where('address.city').equalsIgnoreCase('malmö')` - will give you all users residing in Malmö.
 * `db.relations.where('userId1').equals(2)` - will give you all relations that user with id 2 has to other users
 * `db.relations.where('relation').anyOf('wife', 'husband', 'son', 'daughter')` - will give you all family relations.
 * `db.relations.where('userId1').equals(2).or('userId2').equals(2)` - will give you all relations that user with id 2 has to other users or other users have to user 2
