@@ -51,6 +51,22 @@ This also goes for Promise callbacks where your IDE will know the type of your i
 
 Why is this so important? It's because the chance of misspelling your objects become significantly lower! You will code faster and better.
 
+### Change Tracking
+
+With Dexie it's possible control and monitor each database change. No matter which method being used for data manipulation, Dexie may tell whether a CREATE, UPDATE or DELETE is about to happen and offer the hook callbacks to manipulate the change if requested. It is also possible to hook into READ operations; to provide a proxy function that will be called whenever an object has been read from database and is about to be delivered to caller.
+
+#### The CRUD Hooks ([CREATE](Table.hook('creating')), [READ](Table.hook('reading')), [UPDATE](Table.hook('updating')), [DELETE](Table.hook('deleting')))
+
+CRUD hooks that enables application code or addons to get involved in any of the CRUD operations taking place underhood. Whenever database is about to be read from or modified, they allow hook implementation to modify what will happen, or just react on the event.
+
+The CRUD hooks could be quite powerful. It is possible to write Dexie addons that performs synchronization, observation, custom advanced indexes, foreignKey implementations, views etc.
+
+#### Hooks Documentation
+* [hook('creating')](Table.hook('creating'))
+* [hook('reading')](Table.hook('reading'))
+* [hook('updating')](Table.hook('updating'))
+* [hook('deleting')](Table.hook('deleting'))
+
 ### Transactions
 
 Whenever you are going to do more than a single operation on your database in a sequence, you would normally use a transaction. [Transaction](Transaction) represents a full [ACID](http://en.wikipedia.org/wiki/ACID) transaction. When working with transactions you get the following benefits:
@@ -136,22 +152,6 @@ So how is this upgrade framework of Dexie implemented?
 So how can Dexie know when an upgrader function has finished executing? It doesnt need to call back when finished. Well, Dexie will work similary to indexedDB spec, and automatically find out when no more database requests are pending before launching the next upgrader function.
 
 Error handling: If any error occur in any upgrade function in the sequence, the upgrade transaction will roll back and db.open() will fail. This means that data will under no cicumbstances be left half-upgraded.
-
-### Change Tracking
-
-With Dexie it's possible control and monitor each database change. No matter which method being used for data manipulation, Dexie may tell whether a CREATE, UPDATE or DELETE is about to happen and offer the hook callbacks to manipulate the change if requested. It is also possible to hook into READ operations; to provide a proxy function that will be called whenever an object has been read from database and is about to be delivered to caller.
-
-#### The CRUD Hooks ([CREATE](Table.hook('creating')), [READ](Table.hook('reading')), [UPDATE](Table.hook('updating')), [DELETE](Table.hook('deleting')))
-
-CRUD hooks that enables application code or addons to get involved in any of the CRUD operations taking place underhood. Whenever database is about to be read from or modified, they allow hook implementation to modify what will happen, or just react on the event.
-
-The CRUD hooks could be quite powerful. It is possible to write Dexie addons that performs synchronization, observation, custom advanced indexes, foreignKey implementations, views etc.
-
-#### Hooks Documentation
-* [hook('creating')](Table.hook('creating'))
-* [hook('reading')](Table.hook('reading'))
-* [hook('updating')](Table.hook('updating'))
-* [hook('deleting')](Table.hook('deleting'))
 
 
 ### The [populate](Dexie.on.populate) Event
