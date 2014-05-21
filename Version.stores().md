@@ -44,7 +44,7 @@ _NOTE: keyPath represents a property name or a dotted path to a nestled property
 
 [Version](Version)
 
-### Sample Using All Syntaxes
+### Detailed Sample
 
 This sample shows how to define the schema of a given version:
 
@@ -72,7 +72,8 @@ This sample shows how to define the schema of a given version:
         console.log("Found user: " + user.name);
     });
 
-The schema explained:
+### Detailed Sample Explained
+
 * Table "users" has:
   * an auto-incremented primary key named **id**
   * an index on the **name** property which could be of any type.
