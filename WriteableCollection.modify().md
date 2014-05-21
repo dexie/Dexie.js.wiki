@@ -65,20 +65,20 @@ If you want to log the error but still abort the transaction, you must encapsula
 The <i>this</i> pointer points to an object containing the property <i>value</i>. This is the same value as being sent as the first argument. To replace the object entirely you cannot use the value from the argument since <i>"by ref"</i> is not possible with javascript. Instead, use <i>this</i>.value = otherObj to change the reference, as sample code below shows:
 
     // Replace friend with another friend:
-    db.friends.where("isKindToMe").equals(false).modify(function(value) {
+    db.friends.where("isKindToMe").equals("no").modify(function(value) {
         this.value = new Friend({name: "Another Friend"});
     });
 
 ### Sample Deleting Object
 
-    // Delete all old none close friends:
-    db.friends.where("isCloseFriend").equals(false).modify(function(value) {
+    // Delete all friends that have been mean.
+    db.friends.where("hasBeenMeanToMe").equals("yes").modify(function(value) {
         delete this.value;
     });
 
 The sample above is equivalent to:
 
-    db.friends.where("isCloseFriend").equals(false).delete();
+    db.friends.where("hasBeenMeanToMe").equals("yes").delete();
 
 ### Sample using Nested Key
  
@@ -92,7 +92,7 @@ The sample above is equivalent to:
             name: "Zlatan",
             props: {
                 shoeSize: 47,
-                bigfoot: false // Will be changed later ;)
+                bigfoot: "no" // Will be changed later ;)
             }
         });
     });
@@ -100,12 +100,12 @@ The sample above is equivalent to:
 
     db.transaction("rw", db.friends, function (friend) {
         // Mark bigfoots:
-        friends.where("props.shoeSize").aboveOrEqual(47).modify({"props.bigfoot": true});
+        friends.where("props.shoeSize").aboveOrEqual(47).modify({"props.bigfoot": "yes"});
     
         // Log all bigfoots.
         // Since in transaction, and prev operation is a write-operation, the below operation will be
         // stalled until above operation completes, ensuring we get the result after the modification.
-        friends.where("props.bigfoot").equals(true).each(function(friend) {
+        friends.where("props.bigfoot").equals("yes").each(function(friend) {
             console.log("Found bigfoot: " + friend.name);
         });
     }).catch (function (e) {
