@@ -1,4 +1,4 @@
-#### Dexie Demo from [Codeproject Article](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB)
+#### Simple Demo from [Codeproject Article](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB)
 
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/codeproject-article/DexieAlgorithmsSamples.html)
  * [Run in browser](https://rawgit.com/dfahlander/Dexie.js/master/samples/codeproject-article/DexieAlgorithmsSamples.html)
