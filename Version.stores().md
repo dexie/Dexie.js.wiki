@@ -7,6 +7,14 @@
 <tr><td width=200>schemaDefinition : Object</td><td>Object where all keys are table names and all values are strings with the following syntax:<br/>"[++] [primKey] , [&] [*] index1 , [&] [*] index1 , ..."</td></tr>
 </table>
 
+### Sample
+
+    var db = new Dexie('MyDatabase');
+    db.version(1).stores({
+        friends: '++id,name,shoeSize',
+        pets: '++id,name,kind'
+    });
+
 ### Prefixes
 
 <table>
@@ -36,7 +44,7 @@ _NOTE: keyPath represents a property name or a dotted path to a nestled property
 
 [Version](Version)
 
-### Sample
+### Sample Using All Syntaxes
 
 This sample shows how to define the schema of a given version:
 
