@@ -20,7 +20,7 @@ Dexie also supports queueing operations, meaning you can start using the databas
 
 ### The Table Classes
 
-[Table](Table) and its subclass [WriteableTable](WriteableTable) represents an object store. Table instances can be transactional or non-transactional. On your Dexie instance you will have direct access to non-transactional instances of WriteableTable for each object store you have defined on `db.version(x).stores(objectStores)`.
+[Table](Table) and its subclass [WriteableTable](WriteableTable) represents an object store. Table instances can be transactional or non-transactional. On your Dexie instance you will have direct access to non-transactional instances of WriteableTable for each object store you have [defined in your schema](Version.stores()).
 
     var db = new Dexie("FriendsAndPetsDB");
     
