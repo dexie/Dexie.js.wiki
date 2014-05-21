@@ -6,6 +6,8 @@ minimalistic and bullet proof indexedDB library.
 
 [API Reference](API Reference)
 
+[Samples](Samples)
+
 ***
 
 [Forum (google groups)](https://groups.google.com/forum/#!forum/dexiejs)
