@@ -113,7 +113,7 @@ Console Output on first run:
 
 Console Output when data is already populated:
 
-    Already populated populateFromAjaxCall.html:35
+    Already populated
     Found object: {"someIndex":"item1","id":1}
     Found object: {"someIndex":"item2","id":2}
     Finished. 
