@@ -7,6 +7,10 @@
 <tr><td width=200>schemaDefinition : Object</td><td>Object where all keys are table names and all values are strings with the following syntax:<br/>"[++] [primKey] , [&] [*] index1 , [&] [*] index1 , ..."</td></tr>
 </table>
 
+### Return Value
+
+[Version](Version)
+
 ### Sample
 
     var db = new Dexie('MyDatabase');
@@ -39,10 +43,6 @@
 </table>
 
 _NOTE: keyPath represents a property name or a dotted path to a nestled property._
-
-### Return Value
-
-[Version](Version)
 
 ### Detailed Sample
 
