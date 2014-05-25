@@ -22,7 +22,7 @@
 
 #### Instantiation
     var db = new Dexie("MyDatabase");
-    db.version(1).stores({ friends: "++id,name,age" }); // Schema definition of "friends" table
+    db.version(1).stores({friends: "++id,name,age"});
     db.open(); // After this line, database is ready to use.
 
 #### Schema Syntax
