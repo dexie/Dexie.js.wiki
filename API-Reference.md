@@ -22,7 +22,7 @@
 
 #### Instantiation
     var db = new Dexie("MyDatabase");
-    db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
+    db.version(1).stores({friends: "++id,name,age"});
     db.open(); // After this line, database is ready to use.
 
 #### Schema Syntax
@@ -37,13 +37,9 @@
 [Complete Syntax Documentation](Version.stores())
 
 #### Add Items
-    db.friends.add({name: "Josephine", age: 21, isCloseFriend: 1});
+    db.friends.add({name: "Josephine", age: 21});
 
 #### Query Items
-    db.friends.where("isCloseFriend").equals(1).each(function(friend) {
-        console.log("Found close friend: " + JSON.stringify(friend));
-    });
-#####
     db.friends.where("age").between(20, 25).each(function(friend) {
         console.log("Found young friend: " + JSON.stringify(friend));
     });
