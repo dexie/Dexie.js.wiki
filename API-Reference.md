@@ -74,12 +74,22 @@ Whenever you want to do more than a single operation, you simplify your code by 
 
 Here is how you enter a transaction block:
 
-    db.transaction("rw", db.friends, db.pets, function(friends, pets) {
-        // Use the WriteableTable instances friends and pets as you wish
-        // Any database error event that occur will abort transaction and be sent to the catch() method below.
+    db.transaction('rw', db.friends, db.pets, function(friends, pets) {
+        // Use given arguments 'friends' and 'pets' instead of db.friends
+        // and db.pets.  
+        // Any database error event that occur will abort transaction and
+        // be sent to the catch() method below.
         // The exact same rule if any exception is thrown what so ever.
+
+        pets.add({name: 'Bamse', kind: 'cat'}).then(function (petId) {
+            friends.add({name: 'Kate', age: 89, pets: [petId]});
+        });
+
     }).catch(function (error) {
         // Log or display the error
+
+        console.error (error.stack || error);
+
     });
 
 Notes:
