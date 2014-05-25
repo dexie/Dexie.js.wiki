@@ -98,22 +98,18 @@ Notes:
 * Also errors occurring in nested callbacks in the block will be catched by the catch() method as long as the nested callbacks are Dexie Promises.
 * It is possible to prohibit the transaction from being aborted if you also catch specific errors. (See [Dexie.transaction](Dexie.transaction) ).
 
+When working with transactions, you may query a recent add(), put(), update() or modify() operation on the next line without waiting for it to finish. The waiting is taken care of by the framework. See the difference below on how that may simplify your code to work with a transaction and not having to call .then() all the time.
+
 ##### Code Example Without Transaction
-    db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: 0 })
-        .then(function () {
-            db.friends.add({ name: "Elna", age: 99, isCloseFriend: 1 })
-                .then(function () {
-                    db.friends.where("age").above(65).each(function (friend) {
-                        console.log("Retired friend: " + friend.name);
-                    }).catch(function (error) {
-                        console.error(error);
-                    });
-                }).catch(function (error) {
-                    console.error(error);
-                });
-        }).catch(function (error) {
-            console.error(error);
+    db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: 0 }).then(function () {
+        return db.friends.add({ name: "Elna", age: 99, isCloseFriend: 1 });
+    }).then(function (){
+        return db.friends.where("age").above(65).each(function (friend) {
+            console.log("Retired friend: " + friend.name);
         });
+    }).catch(function (error) {
+        console.error(error);
+    })
 
 ##### Same Code Example With Transaction
     db.transaction("rw", db.friends, function (friends) {
