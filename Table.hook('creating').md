@@ -30,7 +30,7 @@ A subscriber may use the given `transaction` object to do additional operations 
 
 If subscriber throws an exception, the create operation will fail and the caller of the create operation will get the failure as a Promise rejection that may be catched/handled or not. If the caller of the create operation does not catch the excetion using Promise.catch(), the transaction will be aborted.
 
-If a database operation initiated by the subscriber, results in a failure, the transaction will be aborted no matter if the origin caller of the delete operation calls catch() or not. However, the origin caller will recieve your error if catching transaction failures, but then the transaction has already aborted. If you as the implementor of the subscriber want to ignore errors resulting from your operations, you may catch() your database operations to prohibit transaction from being aborted. However, it is normally better to let the transaction abort in case a failure of your database operation would impinge database consistancy.
+If a database operation initiated by the subscriber, results in a failure, the transaction will be aborted no matter if the origin caller of the create operation calls catch() or not. However, the origin caller will recieve your error if catching transaction failures, but then the transaction has already aborted. If you as the implementor of the subscriber want to ignore errors resulting from your operations, you may catch() your database operations to prohibit transaction from being aborted. However, it is normally better to let the transaction abort in case a failure of your database operation would impinge database consistancy.
 
 If setting this.onsuccess or this.onerror, those callback functions are responsible of not throwing any exception. Any code within that callback must either be bullet proof or surrounded by try/catch.
 
@@ -77,7 +77,7 @@ This example is a simple implementation of full-text search index based on multi
             prev[current] = true;
             return prev;
         }, {});
-        return Object.keys(set);
+        return Object.keys(wordSet);
     }
 
     // Open database to allow application code using it.
