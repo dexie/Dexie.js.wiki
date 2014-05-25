@@ -42,6 +42,7 @@ This sample shows how to populate your database from an ajax call. Note that on(
     db.on('ready', function () {
         return db.someTable.count(function (count) {
             if (count == 0) {
+                // DB empty. Populate.
                 return new Dexie.Promise(function (resolve, reject) {
                     $.ajax(url, {
                         type: 'get',
@@ -66,7 +67,7 @@ This sample shows how to populate your database from an ajax call. Note that on(
 
     db.open(); // Will resolve when data is fully populated (or fail if error)
 
-##### Full Sample (with comments)
+##### Same Sample with Comments And Logging
 
     var db = new Dexie('someDB');
     db.version(1).stores({
