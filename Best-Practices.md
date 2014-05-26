@@ -32,11 +32,11 @@ In case you want to specify schema in more detail, use [Table.defineClass()](Tab
 
 Dont hide your Dexie instance in a function scope and pass it along. There's no need for it. Look at the db instance as a global symbol that your app relies on. This will give you better code completion since your IDE will be able to read tables and methods.
 
-### 4. Don't wait for db.open() to complete.
+### 4. You don't have to wait for db.open() to complete.
 Once db.open() has been called you can start using it. Any operation will be queued until the database becomes open or fails. If open() fails, your db operation will fail with the same error - so you wont miss it!
 
 ### 5. Use transaction() blocks wherever you gonna make more than one operation
-Whenever you are going to do more than a single operation on your database in a sequence, use a transaction. When working with transactions you get the following benefits:
+Whenever you are going to do more than a single operation on your database in a sequence, use a transaction.  Internally, non-transactional operations also use a transaction but it is only used in the single operation, so there's no performance loss when using transactions. When working with transactions you get the following benefits:
 
 * Robustness: If any error occur, transaction will be rolled back!
 * Simpler code: You may do all operations sequencially - they get queued on the transaction.
