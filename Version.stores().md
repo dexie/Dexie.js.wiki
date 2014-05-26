@@ -17,8 +17,8 @@
     db.version(1).stores({
         friends: '++id,name,shoeSize', // Primary Key is auto-incremented and inbound
         pets: 'id,name,kind',          // Primary Key is not auto-incremented but inbound
-        cars: '++,name,kind',          // Primary Key is auto-incremented but not inbound
-        enemies: ',name'               // Primary key is neither inbound nor auto-incr.
+        cars: '++,name',               // Primary Key is auto-incremented but not inbound
+        enemies: ',name,*weaknesses'   // Primary key is neither inbound nor auto-incr.
     });
 
 ### Schema Syntax
