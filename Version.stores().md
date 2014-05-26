@@ -15,10 +15,11 @@
 
     var db = new Dexie('MyDatabase');
     db.version(1).stores({
-        friends: '++id,name,shoeSize', // Primary Key is auto-incremented and inbound
-        pets: 'id,name,kind',          // Primary Key is not auto-incremented but inbound
+        friends: '++id,name,shoeSize', // Primary Key is auto-incremented
+        pets: 'id,name,kind',          // Primary Key is not auto-incremented
         cars: '++,name',               // Primary Key is auto-incremented but not inbound
         enemies: ',name,*weaknesses'   // Primary key is neither inbound nor auto-incr.
+                                       // The index weaknesses contains an array of entries
     });
 
 ### Schema Syntax
