@@ -19,7 +19,7 @@
         pets: 'id,name,kind',          // Primary Key is not auto-incremented (id)
         cars: '++,name',               // Primary Key is auto-incremented but not inbound
         enemies: ',name,*weaknesses'   // Primary key is neither inbound nor auto-incr.
-                                       // The index weaknesses contains an array of entries
+                                       // 'weaknesses' contains an array of entries (*)
     });
 
 ### Schema Syntax
