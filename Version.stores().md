@@ -16,7 +16,8 @@
     var db = new Dexie('MyDatabase');
     db.version(1).stores({
         friends: '++id,name,shoeSize', // Auto-incremented id
-        pets: 'id,name,kind' // Non-auto-incremented id
+        pets: 'id,name,kind', // Non-auto-incremented id
+        enemies: ',name', // Primary key is neither inbound or auto-incremented
     });
 
 ### Schema Syntax
