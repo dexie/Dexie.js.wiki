@@ -49,6 +49,7 @@ Here is how you enter a transaction block:
         friends.add({name: "Måns", isCloseFriend: 1});
         friends.add({name: "Nils", isCloseFriend: 1});
         friends.add({name: "Jon", isCloseFriend: 1});
+        pets.add({name: "Josephina", kind: "dog"});
 
         // Since we are in a transaction, we can query the table right away.
         // If this was not in a transaction, we would have to wait for all three add() operations
