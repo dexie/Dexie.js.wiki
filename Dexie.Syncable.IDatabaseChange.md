@@ -6,19 +6,19 @@ interface **IDatabaseChange** {<br/>
 &emsp;**_any_** key;<br/>
 };
 
-##### Create
+##### Sub Interface for CREATE
 
 interface **IDatabaseCreateChange** : **IDatabaseChange** {<br/>
 &emsp;**Object** obj; // Created Object <br/> 
 };
 
-##### Update
+##### Sub Interface for UPDATE
 
 interface **IDatabaseUpdateChange** : **IDatabaseChange** {<br/>
 &emsp;**Object** mods; // Set of keyPaths and their altered values <br/>
 };
 
-##### Delete
+##### Sub Interface for DELETE
 
 interface **IDatabaseDeleteChange** : **IDatabaseChange** {<br/>
 };
