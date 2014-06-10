@@ -38,11 +38,11 @@ Given the following object:
 If street has been changed to "East 13:th Street", the IDatabaseUpdateChange would look like this:
 
     {
-        type: 2,
+        type: 2, // UPDATE
         table: "table",
-        key: "faec7477-aaff-4525-a2d8-b817f8197bf7",
+        key: "faec7477-aaff-4525-a2d8-b817f8197bf7", // Primary key
         mods: {
-            "address.street": "East 13:th Street"
+            "address.street": "East 13:th Street" // address.street was changed to "East 13:th street"
         }
     }
 
