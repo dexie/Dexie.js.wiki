@@ -57,7 +57,7 @@ IndexedDB is a well architectured API. However, IndexedDB is designed for implem
 
 #### Compared to other indexedDB wrappers, what does Dexie.js do different?
 * Dexie.js is the first to support __case insensitive__ search, __set matching__ and logical __OR__ operations using own invented algorithms
-* Dexie is an API on top of indexedDB only - it's not an abstraction layer
+* Dexie is an API on top of indexedDB only - it's not an abstraction layer towards various backends.
 * Dexie doesn't store any metadata - it just works towards standard indexedDB stores as is, and can still do case insensitive searches, set matching and OR operations with excellent performance.
 * Performance focused - the API only provides query methods that perform well with indexedDB (no iteration of entire tables just to make a query work)
 * Marvellous code completion with VS2012, IntelliJ and other modern IDEs
