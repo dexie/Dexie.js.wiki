@@ -40,6 +40,7 @@ Given the following object:
             city: "New York"
         }
     }
+_Assuming that 'id' is the primary key and the name of the table is "table"_
 
 If street has been changed to "East 13:th Street", the IDatabaseUpdateChange would look like this:
 
