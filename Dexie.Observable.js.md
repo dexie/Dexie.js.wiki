@@ -1,5 +1,11 @@
 Observe changes to database - even when they happen in another browser window.
 
+### Dependency Tree
+
+ * [Dexie.Syncable.js](Dexie.Syncable.js)
+   * **Dexie.Observable.js**
+     * [Dexie.js](Dexie.js)
+
 ### Source
 
 [Dexie.Observable.js](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Observable/Dexie.Observable.js)
