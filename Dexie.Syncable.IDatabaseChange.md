@@ -1,4 +1,4 @@
-### Interface
+### Abstract Base Interface
 
 interface **IDatabaseChange** {<br/>
 &emsp;**Number** type; // 1 = CREATE, 2 = UPDATE, 3 = DELETE <br/>
@@ -6,15 +6,19 @@ interface **IDatabaseChange** {<br/>
 &emsp;**_any_** key;<br/>
 };
 
-#### Sub Interfaces
+#### Create
 
 interface **IDatabaseCreateChange** : **IDatabaseChange** {<br/>
 &emsp;**Object** obj; // Created Object <br/> 
 };
 
+#### Update
+
 interface **IDatabaseUpdateChange** : **IDatabaseChange** {<br/>
 &emsp;**Object** mods; // Set of keyPaths and their altered values <br/>
 };
+
+#### Delete
 
 interface **IDatabaseDeleteChange** : **IDatabaseChange** {<br/>
 };
