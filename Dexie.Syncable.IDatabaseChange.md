@@ -40,7 +40,7 @@ If street has been changed to "East 13:th Street", the IDatabaseUpdateChange wou
     {
         type: 2, // UPDATE
         table: "table",
-        key: "faec7477-aaff-4525-a2d8-b817f8197bf7", // Primary key
+        key: "faec7477-aaff-4525-a2d8-b817f8197bf7",
         mods: {
             "address.street": "East 13:th Street"
         }
