@@ -1,4 +1,4 @@
-##### Abstract Base Interface
+##### Base Interface
 
 interface **IDatabaseChange** {<br/>
 &emsp;**Number** type; // 1 = CREATE, 2 = UPDATE, 3 = DELETE <br/>
