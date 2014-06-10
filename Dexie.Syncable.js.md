@@ -4,9 +4,10 @@ _NOTE: This addon is still under development and API is not yet implemented full
 
 ### Dependency Tree
 
- * Dexie.Syncable.js
+ * **Dexie.Syncable.js**
    * [Dexie.Observable.js](Dexie.Observable.js)
      * [Dexie.js](Dexie.js)
+       * [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)
    * Implementation of [ISyncProtocol](Dexie.Syncable.ISyncProtocol)
  
 ### Tutorial
@@ -104,4 +105,3 @@ Dexie.Syncable enables syncronization with a remote database (of almost any kind
 
 ### Sample Sync Servers
  * [WebSocketSyncServer.js](https://github.com/dfahlander/Dexie.js/blob/master/samples/remote-sync/websocket/WebSocketSyncServer.js)
-
