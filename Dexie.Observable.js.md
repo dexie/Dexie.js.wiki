@@ -5,6 +5,7 @@ Observe changes to database - even when they happen in another browser window.
  * [Dexie.Syncable.js](Dexie.Syncable.js)
    * **Dexie.Observable.js**
      * [Dexie.js](Dexie.js)
+       * indexedDB
 
 ### Source
 
