@@ -28,6 +28,7 @@ If change is an update, 'mods' will contain a set of property paths and their al
 Given the following object:
 
     {
+        id: "faec7477-aaff-4525-a2d8-b817f8197bf7",
         address: {
             street: "Elm Street",
             city: "New York"
@@ -37,7 +38,12 @@ Given the following object:
 If street has been changed to "East 13:th Street", the IDatabaseUpdateChange would look like this:
 
     {
-        "address.street": "East 13:th Street"
+        type: 2,
+        table: "table",
+        key: "faec7477-aaff-4525-a2d8-b817f8197bf7",
+        mods: {
+            "address.street": "East 13:th Street"
+        }
     }
 
 
