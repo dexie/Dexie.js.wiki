@@ -8,7 +8,7 @@ _NOTE: This addon is still under development and API is not yet implemented full
    * [Dexie.Observable.js](Dexie.Observable.js)
      * [Dexie.js](Dexie.js)
        * [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)
-   * Implementation of [ISyncProtocol](Dexie.Syncable.ISyncProtocol)
+   * _Implementation of [ISyncProtocol](Dexie.Syncable.ISyncProtocol)_
  
 ### Tutorial
 
