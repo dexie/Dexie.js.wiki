@@ -24,10 +24,11 @@ Sequence of Database Open:
 <table>
 <tr><td>1. Dexie.open() is called</td></tr>
 <tr><td>2. backend IDB opens DB</td></tr>
-<tr><td>3. on('ready') is firing</td></tr>
-<tr><td>4. Waiting for returned Promise from on('ready') subscriber</td></tr>
-<tr><td>5. All on('ready') subscribers' Promises are resolved</td></tr>
-<tr><td>6. The 'blocked' state is cleared and any pending requests are resumed.</td></tr>
+<tr><td>3. backend IDB.onsuccess is fired</td></tr>
+<tr><td>4. on('ready') is firing</td></tr>
+<tr><td>5. Waiting for returned Promise from on('ready') subscriber</td></tr>
+<tr><td>6. All on('ready') subscribers' Promises are resolved</td></tr>
+<tr><td>7. The 'blocked' state is cleared and any pending requests are resumed.</td></tr>
 </table>
 
 Note that this method is only useful for on('ready') subscribers that is returning a Promise from the event. If not using vip() the database could deadlock since it wont open until the returned Promise is resolved, and any non-VIPed operation started by the caller will not resolve until database is opened.
