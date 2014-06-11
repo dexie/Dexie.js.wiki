@@ -15,9 +15,34 @@
                 });
             }, 0);
         });
-
+    });
 ### Description
 
-Method to be used by subscribers to the on('ready') event. This will let caller through to access DB even when it is blocked while the db.ready() subscribers are firing. This would have worked automatically if we were certain that the Provider was using Dexie.Promise for all asyncronic operations. The promise PSD from the provider.connect() call would then be derived all the way to when provider would call localDatabase.applyChanges(). But since the provider more likely is using non-promise async APIs or other thenable implementations, we cannot assume that.
+Method to be used by subscribers to the on('ready') event. This will let caller through to access DB even when it is blocked while the db.ready() subscribers are firing. This would have worked automatically if we were certain that the Provider was using Dexie.Promise for all asyncronic operations.
 
 Note that this method is only useful for on('ready') subscribers that is returning a Promise from the event. If not using vip() the database could deadlock since it wont open until the returned Promise is resolved, and any non-VIPed operation started by the caller will not resolve until database is opened.
+
+Once the executing Promise is VIP:ed, any then() callbacks of that Promise will also become vipped. This does not mean that the VIP status is global - it is stored as a property in the Promise Specific Data structure, [Promise.PSD](Promise.PSD) which works the same way for promises as Thread-Specific-Data (TSD) does for threads.
+
+### Sample where vip() is not needed
+The following sample solves the deadlock issue without using the vip() method. Note that it does the same thing as the sample on the top of this page but since it surrounds the external setTimeout() call with a Promise, the VIP status will remain in the then() method of the Promise.
+
+    db.on('ready', function() {
+        return new Dexie.Promise(function (resolve, reject) {
+            // At this point we are still VIP:ed, but if we use an asyncronic
+            // api without encapsulating it in another Dexie.Promise, we will
+            // loose our VIP status. One example is when using setTimeout():
+            setTimeout(function(){
+                resolve();
+            }, 0);
+        }).then(function() {
+            // Since we are executing in the then() clause of an already VIP:ed
+            // Promise, we dont need to VIP ourselves here.
+            return db.friends.put({name: "Urban"});
+        });
+    });
+
+### Situations when vip() is required
+
+As shown in the above example, it was not required to call vip() in the setTimeout() sample since we could workaround it by letting the async callback call resolve() and then follow it up in the then() method instead. But there might be more complex situations where vip() can be needed.
+
