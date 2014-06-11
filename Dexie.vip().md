@@ -44,5 +44,5 @@ The following sample solves the deadlock issue without using the vip() method. N
 
 ### Situations when vip() is required
 
-As shown in the above example, it was not required to call vip() in the setTimeout() sample since we could workaround it by letting the async callback call resolve() and then follow it up in the then() method instead. But there might be more complex situations where vip() can be needed.
+As shown in the above example, it was not required to call vip() in the setTimeout() sample since we could workaround it by letting the async callback call resolve() and then follow it up in the then() method instead. But there might be more complex situations when working with various asyncronic API:s where vip() could be handy.
 
