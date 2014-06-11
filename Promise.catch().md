@@ -1,16 +1,29 @@
 ### Syntax
 
     promise.catch(function (error) {
-        ...
+        // Handle error
     });
+
+    promise.catch(ErrorType, function (error) {
+        // Handler error of ErrorType.
+    });
+
+    promise.catch("error-name-property", function (error) {
+        // Handler error where error.name === "error-name-property"
+    });
+
+### Parameters
+
 
 ### Return Value
 
 The method will return another [Promise](Promise) that will resolve with the return value of given callback.
 
-### Remarks
+### Description
 
-Supplying a callback to run if the promise fails. The return value of the catch callback will work as the resolve value for the returned promise.
+Promise/A+ compliant catch() method. Enables caller to supply a callback to run if the promise fails. The return value of the catch callback will work as the resolve value for the returned promise.
+
+This implementation also support to catch specific error types.
 
 ### Samples
 
@@ -76,3 +89,5 @@ Sometimes the error type doesnt tell exactly what error occurred. IndexedDB for 
     });
 
 ### See Also
+
+#### https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
