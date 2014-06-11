@@ -1,19 +1,24 @@
 ### Syntax
 
-    promise.catch(function (error) {
+    promise.catch(function callback (error) {
         // Handle error
     });
 
-    promise.catch(ErrorType, function (error) {
+    promise.catch(ErrorType, function callback (error) {
         // Handler error of ErrorType.
     });
 
-    promise.catch("error-name-property", function (error) {
-        // Handler error where error.name === "error-name-property"
+    promise.catch(name, function callback (error) {
+        // Handler error where error.name === name
     });
 
 ### Parameters
 
+<table>
+<tr><td>ErrorType</td><td>Constructor Function for the type of the error to catch</td></tr>
+<tr><td>name</td><td>Value of the name property of the error to catch</td></tr>
+<tr><td>callback</td><td>Callback to run when error occur</td></tr>
+</table>
 
 ### Return Value
 
