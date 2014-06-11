@@ -33,9 +33,9 @@ Sequence of Database Open:
 <tr><td>7. The 'blocked' state is cleared and any pending requests are resumed.</td></tr>
 </table>
 
-When the on('ready') event is fired, the subscriber will be VIP:ed initially, meaning that the 'blocked' state will be ignored if it needs to do any db operations. Any Promise that it creates directly or indirectly will also derive the VIP status. So will also any then() callback from the promise do. This means that it is normally not needed to use the vip() method.
+When the on('ready') event is fired, the subscriber will be VIP:ed initially, meaning that the 'blocked' state will be ignored if it needs to do any db operations. Any Promise that it creates directly or indirectly will also derive the VIP status. So will also any then() callback from the promise do. This means that it is normally not needed to use the vip() method. But if the subscriber calls an external API without encapsulating it in a Dexie [Promise](Promise), the callback will loose its VIP status.
 
-Once the executing Promise is VIP:ed, any then() callbacks of that Promise will also become vipped. This does not mean that the VIP status is global - it is stored as a property in the Promise Specific Data structure, [Promise.PSD](Promise.PSD) which works the same way for promises as Thread-Specific-Data (TSD) does for threads.
+The VIP state is maintained using a Promise Specific Data structure, [Promise.PSD](Promise.PSD) which works the same way for promises as Thread-Specific-Data (TSD) does for threads. The PSD will be derived by any Promise created and in any then(), catch() or finally() method called back from the [Promise](Promise).
 
 ### Solving Above Sample Without vip()
 The following sample solves the deadlock issue without using the vip() method. Note that it does the same thing as the sample on the top of this page but since it surrounds the external setTimeout() call with a Promise, the VIP status will remain in the then() method of the Promise.
