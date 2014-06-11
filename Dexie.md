@@ -116,6 +116,9 @@ Create a set of events to subscribe to and fire.
 #### [Dexie.getByKeyPath()](Dexie.getByKeyPath())
 Retrieve a property from an object given a key path.
 
+#### [Dexie.getDatabaseNames()](Dexie.getDatabaseNames())
+List all database names at current origin.
+
 #### [Dexie.setByKeyPath()](Dexie.setByKeyPath())
 Modify a property in an object given a key path and value.
 
