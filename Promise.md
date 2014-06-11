@@ -21,7 +21,7 @@ Implementation of a Promise/A+ documented at <https://developer.mozilla.org/en-U
 
 #### [then()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 
-#### [catch()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
+#### [catch()](Promise.catch())
 
 #### [finally()](Promise.finally())
 
