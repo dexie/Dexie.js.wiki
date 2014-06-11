@@ -1,10 +1,18 @@
 ### Syntax
 
-    Dexie.getDatabaseNames()
+    Dexie.getDatabaseNames(function callback(names){})
 
 ### Return Value
 
-Array<String>
+Promise
+
+### Parameters
+
+ * callback - callback to be called with the result.
+
+### Callback Arguments
+
+names: Array<String>
 
 ### Description
 
@@ -12,10 +20,11 @@ Returns an array of database names at current host.
 
 ### Sample
 
-    var databases = Dexie.getDatabaseNames();
-    for (var i=0; i<databases.length; ++i) {
-        console.log(databases[i]);
-    }
+    Dexie.getDatabaseNames(function (databases) {
+        for (var i=0; i<databases.length; ++i) {
+            console.log(databases[i]);
+        }
+    });
 
 ### Browser Specific Info
 
