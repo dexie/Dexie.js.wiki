@@ -33,7 +33,7 @@ Sequence of Database Open:
 <tr><td>7. The 'blocked' state is cleared and any pending requests are resumed.</td></tr>
 </table>
 
-The on('ready') subscriber is already VIP:ed when executed. Any Promise that it creates directly or indirectly will also derive the VIP status. So will also any then() callback from the promise do. This means that it is normally not needed to use the vip() method.
+The on('ready') subscriber is already VIP:ed when executed meaning that the 'blocked' state will be ignored if it needs to do any db operations. Any Promise that it creates directly or indirectly will also derive the VIP status. So will also any then() callback from the promise do. This means that it is normally not needed to use the vip() method.
 
 Once the executing Promise is VIP:ed, any then() callbacks of that Promise will also become vipped. This does not mean that the VIP status is global - it is stored as a property in the Promise Specific Data structure, [Promise.PSD](Promise.PSD) which works the same way for promises as Thread-Specific-Data (TSD) does for threads.
 
