@@ -43,3 +43,5 @@ To detect when a database is added or deleted using Dexie, it is possible to sub
             console.log("New list: " + event.newValue);
         }
     });
+
+Note that this sample will work also on Opera and Chrome since the localStorage key "Dexie.DatabaseNames" is maintained also there even though not used by Dexie.getDatabaseNames().
