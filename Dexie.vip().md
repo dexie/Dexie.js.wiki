@@ -20,6 +20,16 @@
 
 Method to be used by subscribers to the on('ready') event. This will let caller through to access DB even when it is blocked while the db.ready() subscribers are firing. 
 
+Sequence of Database Open:
+<table>
+<tr><td>1. Dexie.open() is called</td></tr>
+<tr><td>2. backend IDB opens DB</td></tr>
+<tr><td>3. on('ready') is firing</td></tr>
+<tr><td>4. Waiting for returned Promise from on('ready') subscriber</td></tr>
+<tr><td>5. All on('ready') subscribers' Promises are resolved</td></tr>
+<tr><td>6. The 'blocked' state is cleared and any pending requests are resumed.</td></tr>
+</table>
+
 Note that this method is only useful for on('ready') subscribers that is returning a Promise from the event. If not using vip() the database could deadlock since it wont open until the returned Promise is resolved, and any non-VIPed operation started by the caller will not resolve until database is opened.
 
 The on('ready') subscriber is already VIP:ed when executed. Any Promise that it creates directly or indirectly will also derive the VIP status. So will also any then() callback from the promise do. This means that it is normally not needed to use the vip() method.
