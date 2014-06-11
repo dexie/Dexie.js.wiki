@@ -15,7 +15,7 @@ If you catch the returned Promise, transaction will not abort, and you recieve a
 
 <table>
 <tr><td>failures</td><td>Array of Error objects of all errors that have occurred</td></tr>
-<tr><td>failedKeys</td><td>Array of the keys of the failed modifications. This array will have the same order as failures so that failures[i] will always represent the failure of failedKeys[i]</td></tr>
+<tr><td>failedKeys</td><td>Array of the keys of the failed deletions. This array will have the same order as failures so that failures[i] will always represent the failure of failedKeys[i]</td></tr>
 <tr><td>successCount</td><td>Number of successful deletions made.</td></tr>
 </table>
 
