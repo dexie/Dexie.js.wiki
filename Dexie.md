@@ -101,6 +101,9 @@ Creates a function and populates its prototype with given structure.
 #### [Dexie.delete()](Dexie.delete())
 Delete a database.
 
+#### [Dexie.getDatabaseNames()](Dexie.getDatabaseNames())
+List all database names at current origin.
+
 #### [Dexie.derive()](Dexie.derive())
 Fixes the prototype chain for OOP inheritance.
 
@@ -115,9 +118,6 @@ Create a set of events to subscribe to and fire.
 
 #### [Dexie.getByKeyPath()](Dexie.getByKeyPath())
 Retrieve a property from an object given a key path.
-
-#### [Dexie.getDatabaseNames()](Dexie.getDatabaseNames())
-List all database names at current origin.
 
 #### [Dexie.setByKeyPath()](Dexie.setByKeyPath())
 Modify a property in an object given a key path and value.
