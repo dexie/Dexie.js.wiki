@@ -30,6 +30,7 @@ To detect when a database is added or deleted using Dexie, it is possible to sub
     window.addEventListener('storage', function (event) {
         if (event.key === "Dexie.DatabaseNames") {
             console.log("A database was added or removed");
-            console.log(Dexie.getDatabaseNames().join(','));
+            console.log("Old list: " + event.oldValue);
+            console.log("New list: " + event.newValue);
         }
     });
