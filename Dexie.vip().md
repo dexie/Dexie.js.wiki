@@ -18,13 +18,15 @@
     });
 ### Description
 
-Method to be used by subscribers to the on('ready') event. This will let caller through to access DB even when it is blocked while the db.ready() subscribers are firing. This would have worked automatically if we were certain that the Provider was using Dexie.Promise for all asyncronic operations.
+Method to be used by subscribers to the on('ready') event. This will let caller through to access DB even when it is blocked while the db.ready() subscribers are firing. 
 
 Note that this method is only useful for on('ready') subscribers that is returning a Promise from the event. If not using vip() the database could deadlock since it wont open until the returned Promise is resolved, and any non-VIPed operation started by the caller will not resolve until database is opened.
 
+The on('ready') subscriber is already VIP:ed when executed. Any Promise that it creates directly or indirectly will also derive the VIP status. So will also any then() callback from the promise do. This means that it is normally not needed to use the vip() method.
+
 Once the executing Promise is VIP:ed, any then() callbacks of that Promise will also become vipped. This does not mean that the VIP status is global - it is stored as a property in the Promise Specific Data structure, [Promise.PSD](Promise.PSD) which works the same way for promises as Thread-Specific-Data (TSD) does for threads.
 
-### Sample where vip() is not needed
+### Solving Above Sample Without vip()
 The following sample solves the deadlock issue without using the vip() method. Note that it does the same thing as the sample on the top of this page but since it surrounds the external setTimeout() call with a Promise, the VIP status will remain in the then() method of the Promise.
 
     db.on('ready', function() {
