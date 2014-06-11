@@ -90,6 +90,9 @@ Each object store defined in [version().stores()](Version.stores()) gets a [Writ
 #### [tables](Dexie.tables)
 Javascript Array containing all Table instances.
 
+#### [verno](Dexie.verno)
+Version of current database
+
 #### Static Methods
 
 #### [Dexie.defineClass()](Dexie.defineClass())
