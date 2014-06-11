@@ -15,7 +15,7 @@
 ### Parameters
 
 <table>
-<tr><td>ErrorType</td><td>Constructor Function for the type of the error to catch</td></tr>
+<tr><td>ErrorType</td><td>Constructor function for the type of the error to catch</td></tr>
 <tr><td>name</td><td>Value of the name property of the error to catch</td></tr>
 <tr><td>callback</td><td>Callback to run when error occur</td></tr>
 </table>
