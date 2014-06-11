@@ -8,6 +8,11 @@
  * [Source](Dexie.on.populate#ajax-populate-sample)
  * [Run in browser](https://cdn.rawgit.com/dfahlander/Dexie.js/2446b378ccf28da657f68a9954a8e4227c3ebf3b/samples/ajax-populate/populateFromAjaxCall.html)
 
+#### Open Existing Databases
+
+ * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/open-existing-db/dump-databases.html)
+ * [Run in browser](https://cdn.rawgit.com/dfahlander/Dexie.js/2446b378ccf28da657f68a9954a8e4227c3ebf3b/samples/open-existing-db/dump-databases.html)
+
 #### Full Text Search
 
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/full-text-search/FullTextSearch.js)
