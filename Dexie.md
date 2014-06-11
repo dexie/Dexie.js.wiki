@@ -76,6 +76,9 @@ Returns true if database failed to open.
 #### [backendDB()](Dexie.backendDB())
 Returns the native IDBDatabase instance.
 
+#### [vip()](Dexie.vip())
+Enable on('ready') subscribers to use db before open() is complete.
+
 ### Properties
 
 #### [name](Dexie.name)
