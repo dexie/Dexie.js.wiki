@@ -48,15 +48,6 @@ Enter a database transaction.
             console.log("Transaction aborted");
         });
 
-        // Since we are in a transaction, we can query the table right away.
-        // If this was not in a transaction, we would have to wait for all three add() operations
-        // to complete before querying it if we would like to get the latest added data.
-        db.friends.where("isCloseFriend").equals(1).each(function(friend){
-            console.log("Found close friend: " + friend.name);
-            // Any database error event that occur will abort transaction and be sent to the catch() method below.
-            // The exact same rule if any exception is thrown what so ever.
-        });
-
         // Now add a pet and a car to a user:
         db.friends.where('name').equals("David").first(function (friend) {
             // Found "David". Now add a pet to him:
