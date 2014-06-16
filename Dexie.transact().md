@@ -8,7 +8,7 @@
 
 <table>
 <tr><td>mode</td><td>"rw" (readonly) or "r" (readwrite)</td></tr>
-<tr><td>table(s)</td><td>Table instances or table names to include in transaction. You may either provide multiple arguments after each other, or you may provide an array of tables. Each argument or array item must be either a [Table](Table) instance or a string.</td></tr>
+<tr><td>table(s)</td><td>Table instances or table names to include in transaction. You may either provide multiple arguments after each other, or you may provide an array of tables. Each argument or array item must be either a <a href="Table">Table</a> instance or a string.</td></tr>
 <tr><td>callback</td><td>Function to execute with the transaction. Note that since number of arguments may vary, the callback argument will always be the last argument provided to this method.</td></tr>
 </table>
 
