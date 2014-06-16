@@ -18,7 +18,7 @@
 
 ### Description
 
-Starts a transaction.
+Enter a database transaction.
 
 ### Sample
 
