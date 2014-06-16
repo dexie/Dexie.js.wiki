@@ -62,18 +62,28 @@ Here is a sample of how to launch three parallell transactions:
     var db = new Dexie("FriendsAndPetsDatabase");
     db.version(1).stores({
         friends: "++id,name,isCloseFriend",
-        pets: "++id,name,kind"
+        pets: "++id,name,kind",
+        cars: "++id,brand,model"
     });
     db.open(); 
 
     // Transaction 1: 
-    db.transact(function('rw', db.pets, function () {
-        db.pets.add({name: "Josephina", kind: "dog"});
+    db.transact(function('rw', db.friends, db.pets, function () {
+        // Add the dog "Josephina" to database.
+        db.pets.add({name: "Josephina", kind: "dog"}).then(function (petId) {
+            // Dog successfully added. Now add a friend that should own the dog:
+            db.friends.add({name: "David", isCloseFriend: 1, pets: [petId]}).then(function(friendId) {
+                // Successfully added friend. Now let's update the pet with a "daddy" member
+                db.pets.update(petId, {daddy: friendId});
+            });
+        });
     });
+
     // Transaction 2:
-    db.transact(function('rw', db.friends, function() {
-       db.friends.add({name: "Nils", isCloseFriend: 1});
+    db.transact(function('rw', db.cars, function() {
+       db.cars.add({brand: "Volvo", model: "V60"});
     });
+
     // Transaction 3:
     db.transact(function('r', db.friends, db.pets, function() {
         db.friends.toArray(function (friendsArray) {
@@ -82,4 +92,48 @@ Here is a sample of how to launch three parallell transactions:
         });
     });
 
-    
+Note that on every then() clause in a transaction, db.currentTransaction will always point at the current transaction of that particual transaction block. This also applies to external function calls. db.currentTransaction will be the same for each promise created in the callback no matter if you create the promise with new Dexie.Promise() or execute a db method that returns a Promise.
+
+#### Spawning a parallell operation
+
+Once you have entered a transaction any database operation done in the transaction will reuse the same transaction. If you want to explicitely spawn another transaction from within your current transaction, you could either setTimeout(), setImmediate() or [Dexie.spawn()](Dexie.spawn()).
+
+    db.transact('rw', db.friends, function () {
+        // Use setTimeout(), setImmediate() or Dexie.spawn() to launch a parallell
+        // transaction from within your current transaction.
+        setTimeout(function () {
+            db.transact('r', db.pets, function() {
+                // This transaction will run in parallell.
+            });
+
+            db.pets.toArray(function (){}); // This operation will also launch in parallell.
+        }, 0);
+    });
+
+#### Functions and methods
+
+Consider the following function:
+
+    function getDaddyOfPet (petId) {
+        return db.pets.get(petId).then(function (pet) {
+            return db.friends.get(pet.daddy);
+        });
+    }
+
+It returns a Promise that will resolve with the Friend object belonging to given petId. Now, if you have a transaction block somewhere and you want to reuse this function:
+
+    db.transact('r', function (db.friends, db.pets) {
+        getDaddyOfPet(2).then(function (friend) {
+            alert(JSON.stringify(friend));
+        });
+    });
+
+... then the function will run within your transaction. You can do this without having to supply the transaction instance to the function. In case your transaction does include all required tables, the function will fail:
+
+    db.transact('r', function (db.friends) {
+        getDaddyOfPet(2).then(function (friend) {
+            alert(JSON.stringify(friend));
+        })).catch(function(err) {
+            // Will end up here with the error "db.pets not included in transaction".
+        };
+    });
