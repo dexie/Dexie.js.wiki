@@ -14,7 +14,7 @@
 
 ### Return Value
 
-[Promise](Promise) Will resolve when the transaction completes with the return value of the callback, or undefined if no such return value is provided. Will reject if transaction is aborted.
+[Promise](Promise) that will resolve when the transaction completes with the return value of the callback, or undefined if no such return value is provided. Will reject if transaction is aborted.
 
 ### Callback Signature
 
