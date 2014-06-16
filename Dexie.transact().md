@@ -23,7 +23,7 @@
 ### Callback Parameters
 
 <table>
-<tr><td>trans</td><td>[Transaction](Transaction) instance</td></tr>
+<tr><td>trans</td><td><a href="Transaction">Transaction</a> instance</td></tr>
 </table>
 
 ### Description
