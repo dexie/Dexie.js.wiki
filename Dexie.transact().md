@@ -61,8 +61,8 @@ Here is a sample of how to launch three parallell transactions:
 
     var db = new Dexie("FriendsAndPetsDatabase");
     db.version(1).stores({
-        friends: "++id,name,isCloseFriend",
-        pets: "++id,name,kind",
+        friends: "++id,name,isCloseFriend,*pets",
+        pets: "++id,name,kind,daddy",
         cars: "++id,brand,model"
     });
     db.open(); 
@@ -120,7 +120,7 @@ Consider the following function:
         });
     }
 
-It returns a Promise that will resolve with the Friend object belonging to given petId. Now, if you have a transaction block somewhere and you want to reuse this function:
+It returns a Promise that will resolve with the Friend object belonging to given petId (since we assume that pets may have a daddy property that would be a primary key in the friends table). Now, if you have a transaction block somewhere and you want to reuse this function:
 
     db.transact('r', function (db.friends, db.pets) {
         getDaddyOfPet(2).then(function (friend) {
