@@ -20,7 +20,7 @@ Starts a transaction.
         pets: "++id,name,kind"
     });
     db.open(); 
-    db.transact("rw", db.friends, db.pets, function(transaction) {
+    db.transact("rw", db.friends, db.pets, function(trans) {
         // Since mode is "rw", we can add objects to the object stores
         db.friends.add({name: "Måns", isCloseFriend: 1});
         db.friends.add({name: "Nils", isCloseFriend: 1});
@@ -28,7 +28,7 @@ Starts a transaction.
         db.pets.add({name: "Josephina", kind: "dog"});
 
         // In case you need to access the transaction object, here's an example of that:
-        transaction.on("abort", function() {
+        trans.on("abort", function() {
             console.log("Transaction aborted");
         });
 
