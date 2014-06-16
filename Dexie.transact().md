@@ -4,6 +4,14 @@
 
     db.transact(mode, table(s), callback);
 
+### Parameters
+
+<table>
+<tr><td>mode</td><td>"rw" (readonly) or "r" (readwrite)</td></tr>
+<tr><td>table(s)</td><td>Table instances or table names to include in transaction. Valid arguments here are Array<String>, Array<[Table](Table)> or repeated instances of String or [Table](Table)</td></tr>
+<tr><td>callback</td><td>Function to execute with the transaction. Note that since number of arguments may vary, the callback argument will always be the last argument provided to this method.</td></tr>
+</table>
+
 ### Return Value
 
 [Promise](Promise) Will resolve when the transaction completes with the return value of the callback, or undefined if no such return value is provided. Will reject if transaction is aborted.
