@@ -36,7 +36,7 @@ Enter a database transaction.
     //
     // Enter Transaction that will add some friends, pets and cars to DB:
     //
-    db.transact("rw", db.friends, db.pets, function() {
+    db.transact("rw", db.friends, db.pets, db.cars, function() {
         // Since mode is "rw", we can add objects to the object stores
         db.friends.add({name: "Måns", isCloseFriend: 1}, pets: [], cars: []);
         db.friends.add({name: "Nils", isCloseFriend: 1}, pets: [], cars: []);
