@@ -24,17 +24,17 @@ Starts a transaction.
 
     var db = new Dexie("FriendsAndPetsDatabase");
     db.version(2).stores({
-        friends: "++id,name,isCloseFriend,*pets",
+        friends: "++id,name,isCloseFriend,*pets,*cars",
         pets: "++id,name,kind,daddy",
-        cars: "++id,brand,model"
+        cars: "++id,brand,model,owner"
     });
     db.open(); 
     db.transact("rw", db.friends, db.pets, function() {
         // Since mode is "rw", we can add objects to the object stores
-        db.friends.add({name: "Måns", isCloseFriend: 1});
-        db.friends.add({name: "Nils", isCloseFriend: 1});
-        db.friends.add({name: "Jon", isCloseFriend: 1});
-        db.pets.add({name: "Josephina", kind: "dog"});
+        db.friends.add({name: "Måns", isCloseFriend: 1}, pets: [], cars: []);
+        db.friends.add({name: "Nils", isCloseFriend: 1}, pets: [], cars: []);
+        db.friends.add({name: "Jon", isCloseFriend: 1}, pets: [], cars: []);
+        db.friends.add({name: "David", isCloseFriend: 1}, pets: [], cars: []);
 
         // In case you need to access the transaction object, here's an example of that:
         db.currentTransaction.on("abort", function() {
@@ -48,6 +48,21 @@ Starts a transaction.
             console.log("Found close friend: " + friend.name);
             // Any database error event that occur will abort transaction and be sent to the catch() method below.
             // The exact same rule if any exception is thrown what so ever.
+        });
+
+        // Now add a pet and a car to a user:
+        db.friends.where('name').equals("David").first(function (friend) {
+            // Found "David". Now add a pet to him:
+            return db.pets.add({name: "Josephina", kind: "dog", daddy: friend.id});
+        }).then(function (petId) {
+            // Pet added. Now update the 'pets' property of David: (still only in memory)
+            friend.pets.push(petId);
+            // Also add a car:
+            return db.cars.add({brand: "Volvo", model: "V60", owner: friend.id});
+        }).then(function(carId) {
+            // Now update the 'cars' property of David and finally update David into DB:
+            friend.cars.push(carId);
+            db.put(friend);
         });
     }).catch(function (error) {
         // Log or display the error
