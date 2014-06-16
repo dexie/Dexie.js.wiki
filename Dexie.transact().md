@@ -56,8 +56,9 @@ Enter a database transaction.
             // Also add a car:
             return db.cars.add({brand: "Volvo", model: "V60", owner: friend.id});
         }).then(function(carId) {
-            // Now update the 'cars' property of David and finally update David into DB:
+            // Now update the 'cars' property of David:
             friend.cars.push(carId);
+            // Finally update friend object in DB:
             db.put(friend);
         });
     }).catch(function (error) {
@@ -149,4 +150,3 @@ Once you have entered a transaction any database operation done in the transacti
             db.pets.toArray(function (){}); // This operation will also launch in parallell.
         }, 0);
     });
-
