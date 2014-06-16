@@ -37,16 +37,14 @@ Enter a database transaction.
     // Enter Transaction that will add some friends, pets and cars to DB:
     //
     db.transact("rw", db.friends, db.pets, db.cars, function() {
+        // In case you need to access the transaction object, here's an example of that:
+        var transactionObject = db.currentTransaction;
+
         // Since mode is "rw", we can add objects to the object stores
         db.friends.add({name: "Måns", isCloseFriend: 1}, pets: [], cars: []);
         db.friends.add({name: "Nils", isCloseFriend: 1}, pets: [], cars: []);
         db.friends.add({name: "Jon", isCloseFriend: 1}, pets: [], cars: []);
         db.friends.add({name: "David", isCloseFriend: 1}, pets: [], cars: []);
-
-        // In case you need to access the transaction object, here's an example of that:
-        db.currentTransaction.on("abort", function() {
-            console.log("Transaction aborted");
-        });
 
         // Now add a pet and a car to a user:
         db.friends.where('name').equals("David").first(function (friend) {
