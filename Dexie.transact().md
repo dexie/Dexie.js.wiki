@@ -22,13 +22,20 @@ Enter a database transaction.
 
 ### Sample
 
+    //
+    // Define Database:
+    //
     var db = new Dexie("FriendsAndPetsDatabase");
     db.version(2).stores({
         friends: "++id,name,isCloseFriend,*pets,*cars",
         pets: "++id,name,kind,daddy",
         cars: "++id,brand,model,owner"
     });
-    db.open(); 
+    db.open();
+
+    //
+    // Enter Transaction that will add some friends, pets and cars to DB:
+    //
     db.transact("rw", db.friends, db.pets, function() {
         // Since mode is "rw", we can add objects to the object stores
         db.friends.add({name: "Måns", isCloseFriend: 1}, pets: [], cars: []);
