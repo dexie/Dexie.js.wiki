@@ -133,7 +133,7 @@ It returns a Promise that will resolve with the Friend object belonging to given
         });
     });
 
-... then the function will run within your transaction. You can do this without having to supply the transaction instance to the function. In case your transaction does include all required tables, the function will fail:
+... then the function will run within your transaction. This is happening automatically. It requires you to include any table that your called functions may need! If not the called functions will fail:
 
     db.transact('r', function (db.friends) {
         getDaddyOfPet(2).then(function (friend) {
