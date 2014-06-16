@@ -16,6 +16,16 @@
 
 [Promise](Promise) Will resolve when the transaction completes with the return value of the callback, or undefined if no such return value is provided. Will reject if transaction is aborted.
 
+### Callback Signature
+
+    function (trans) { }
+
+### Callback Parameters
+
+<table>
+<tr><td>trans</td><td>[Transaction](Transaction) instance</td></tr>
+</table>
+
 ### Description
 
 Starts a transaction.
