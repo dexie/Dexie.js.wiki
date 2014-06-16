@@ -23,9 +23,10 @@ Starts a transaction.
 ### Sample
 
     var db = new Dexie("FriendsAndPetsDatabase");
-    db.version(1).stores({
-        friends: "++id,name,isCloseFriend",
-        pets: "++id,name,kind"
+    db.version(2).stores({
+        friends: "++id,name,isCloseFriend,*pets",
+        pets: "++id,name,kind,daddy",
+        cars: "++id,brand,model"
     });
     db.open(); 
     db.transact("rw", db.friends, db.pets, function() {
@@ -53,6 +54,34 @@ Starts a transaction.
         console.error(error);
     });
 
+#### Reusing Transaction from External Functions
+
+Consider the following function:
+
+    function getDaddyOfPet (petId) {
+        return db.pets.get(petId).then(function (pet) {
+            return db.friends.get(pet.daddy);
+        });
+    }
+
+It returns a Promise that will resolve with the Friend object belonging to given petId (since we assume that pets may have a daddy property that would be a primary key in the friends table). Now, if you have a transaction block in another function that will call getDaddyOfPet(), the function will automatically reuse the current transaction:
+
+    db.transact('r', function (db.friends, db.pets) {
+        getDaddyOfPet(2).then(function (friend) {
+            alert(JSON.stringify(friend));
+        });
+    });
+
+... then the function will run within your transaction. This is happening automatically. It requires you to include any table that your called functions may need! If not the called functions will fail:
+
+    db.transact('r', function (db.friends) {
+        getDaddyOfPet(2).then(function (friend) {
+            alert(JSON.stringify(friend));
+        })).catch(function(err) {
+            // Will end up here with the error "db.pets not included in transaction".
+        };
+    });
+
 ### Parallell Transactions
 
 It may seem like the current running transaction is a static property ([db.currentTransaction](Dexie.currentTransaction)), and that you could only be able to run one transaction at a time. However, that is not the case. ([db.currentTransaction](Dexie.currentTransaction)) is a Promise-Local Static variabel (as Thread-local Data is working) which means that it will always be working in the context of your transaction and any sub-promises you create in that block, but outside your block and in any other callback or event, the variable will be something else.
@@ -60,11 +89,6 @@ It may seem like the current running transaction is a static property ([db.curre
 Here is a sample of how to launch three parallell transactions:
 
     var db = new Dexie("FriendsAndPetsDatabase");
-    db.version(1).stores({
-        friends: "++id,name,isCloseFriend",
-        pets: "++id,name,kind"
-    });
-    // Let's extend the schema a little:
     db.version(2).stores({
         friends: "++id,name,isCloseFriend,*pets",
         pets: "++id,name,kind,daddy",
@@ -115,30 +139,3 @@ Once you have entered a transaction any database operation done in the transacti
         }, 0);
     });
 
-#### Reusing Transaction from External Functions
-
-Consider the following function:
-
-    function getDaddyOfPet (petId) {
-        return db.pets.get(petId).then(function (pet) {
-            return db.friends.get(pet.daddy);
-        });
-    }
-
-It returns a Promise that will resolve with the Friend object belonging to given petId (since we assume that pets may have a daddy property that would be a primary key in the friends table). Now, if you have a transaction block somewhere and you want to reuse this function:
-
-    db.transact('r', function (db.friends, db.pets) {
-        getDaddyOfPet(2).then(function (friend) {
-            alert(JSON.stringify(friend));
-        });
-    });
-
-... then the function will run within your transaction. This is happening automatically. It requires you to include any table that your called functions may need! If not the called functions will fail:
-
-    db.transact('r', function (db.friends) {
-        getDaddyOfPet(2).then(function (friend) {
-            alert(JSON.stringify(friend));
-        })).catch(function(err) {
-            // Will end up here with the error "db.pets not included in transaction".
-        };
-    });
