@@ -64,6 +64,7 @@ Here is a sample of how to launch three parallell transactions:
         friends: "++id,name,isCloseFriend",
         pets: "++id,name,kind"
     });
+    // Let's extend the schema a little:
     db.version(2).stores({
         friends: "++id,name,isCloseFriend,*pets",
         pets: "++id,name,kind,daddy",
