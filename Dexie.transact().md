@@ -60,14 +60,14 @@ It may seem like the current running transaction is a static property ([db.curre
 Here is a sample of how to launch three parallell transactions:
 
     var db = new Dexie("FriendsAndPetsDatabase");
+    db.version(1).stores({
+        friends: "++id,name,isCloseFriend",
+        pets: "++id,name,kind"
+    });
     db.version(2).stores({
         friends: "++id,name,isCloseFriend,*pets",
         pets: "++id,name,kind,daddy",
         cars: "++id,brand,model"
-    });
-    db.version(1).stores({
-        friends: "++id,name,isCloseFriend",
-        pets: "++id,name,kind"
     });
     db.open(); 
 
