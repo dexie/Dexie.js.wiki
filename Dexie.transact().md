@@ -71,25 +71,31 @@ Enter a database transaction.
 Consider the following function:
 
     function getDaddyOfPet (pet) {
+        // ('pet' is an object from the 'pets' table)
         return db.friends.get(pet.daddy);
     }
 
-It returns a Promise that will resolve with the Friend object belonging to given petId (since we assume that pets may have a daddy property that would be a primary key in the friends table). Now, if you have a transaction block in another function that will call getDaddyOfPet(), the function will automatically reuse the current transaction:
+It returns a Promise that will resolve with the Friend object belonging to given pet (since we assume that pets may have a daddy property that would be a primary key in the friends table). Now, if you have a transaction block in another function that will call getDaddyOfPet(), the function will automatically reuse the current transaction:
 
     db.transact('r', function (db.friends, db.pets) {
-        getDaddyOfPet(2).then(function (friend) {
-            alert(JSON.stringify(friend));
+        db.pets.where('name').equalsIgnoreCase('josephina').first(function (pet) {
+            getDaddyOfPet(pet).then(function (friend) {
+                alert(JSON.stringify(friend));
+            });
         });
     });
 
-... then the function will run within your transaction. This is happening automatically. It requires you to include any table that your called functions may need! If not the called functions will fail:
+... then the function will run within your transaction. This is happening automatically. This behavior requires you to include any table that your called functions may need! If not the called functions will fail:
 
-    db.transact('r', function (db.friends) {
-        getDaddyOfPet(2).then(function (friend) {
-            alert(JSON.stringify(friend));
-        })).catch(function(err) {
-            // Will end up here with the error "db.pets not included in transaction".
-        };
+    db.transact('r', function (db.pets) {
+        db.pets.where('name').equalsIgnoreCase('josephina').first(function (pet) {
+            getDaddyOfPet(pet).then(function (friend) {
+                alert(JSON.stringify(friend));
+            }).catch(function(err) {
+                // Will end up here with the error "db.friends not included in transaction".
+                alert("Error: " + err);
+            });
+        });
     });
 
 ### Parallell Transactions
