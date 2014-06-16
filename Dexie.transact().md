@@ -115,7 +115,7 @@ Once you have entered a transaction any database operation done in the transacti
         }, 0);
     });
 
-#### Functions and methods
+#### Reusing Transaction from External Functions
 
 Consider the following function:
 
