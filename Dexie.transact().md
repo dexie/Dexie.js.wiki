@@ -65,6 +65,10 @@ Here is a sample of how to launch three parallell transactions:
         pets: "++id,name,kind,daddy",
         cars: "++id,brand,model"
     });
+    db.version(1).stores({
+        friends: "++id,name,isCloseFriend",
+        pets: "++id,name,kind"
+    });
     db.open(); 
 
     // Transaction 1: 
