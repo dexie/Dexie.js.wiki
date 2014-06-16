@@ -84,12 +84,12 @@ Here is a sample of how to launch three parallell transactions:
         });
     });
 
-    // Transaction 2:
+    // Transaction 2 (will run in parallell):
     db.transact(function('rw', db.cars, function() {
        db.cars.add({brand: "Volvo", model: "V60"});
     });
 
-    // Transaction 3:
+    // Transaction 3 (will run in parallel):
     db.transact(function('r', db.friends, db.pets, function() {
         db.friends.toArray(function (friendsArray) {
             // friendsArray may be empty because this transaction runs before Transaction 1 or 2 has
