@@ -70,10 +70,8 @@ Enter a database transaction.
 
 Consider the following function:
 
-    function getDaddyOfPet (petId) {
-        return db.pets.get(petId).then(function (pet) {
-            return db.friends.get(pet.daddy);
-        });
+    function getDaddyOfPet (pet) {
+        return db.friends.get(pet.daddy);
     }
 
 It returns a Promise that will resolve with the Friend object belonging to given petId (since we assume that pets may have a daddy property that would be a primary key in the friends table). Now, if you have a transaction block in another function that will call getDaddyOfPet(), the function will automatically reuse the current transaction:
