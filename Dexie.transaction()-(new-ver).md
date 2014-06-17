@@ -1,3 +1,5 @@
+_API changed since 0.9.8 but is backward compatible. To view the old documenation, see [Dexie.transaction() (old version)](Dexie.transaction() (old version))_
+
 ### Syntax
 
     db.transaction(mode, table(s), function() {
