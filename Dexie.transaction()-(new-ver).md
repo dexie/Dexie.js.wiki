@@ -41,8 +41,6 @@ When accessing the database within the given scope function, any [Table](Table)-
 
 The transaction will be valid within the given scope function but also in every then(), catch() or finally() clause caused by any operation made within the transaction scope. The transaction is bound to the then(), catch() and finally() clauses from any [Promise](Promise) that is created within the scope. Here are some samples that clarifies the transaction scope:
 
-#### Transaction Scope Sample One
-
     db.transaction('r', db.friends, db.pets, function() {
 
         // WITHIN SCOPE!
