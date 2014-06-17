@@ -2,6 +2,10 @@
 
     db.transaction(mode, table(s), function() {
         // Transaction Scope
+    }).then(function(result) {
+        // Transaction Committed
+    }).catch(function(error) {
+        // Transaction Failed
     });
 
 ### Parameters
