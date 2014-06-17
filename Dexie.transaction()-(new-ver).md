@@ -16,13 +16,63 @@
 <tr><td>callback</td><td>Function to execute with the transaction. Note that since number of arguments may vary, the callback argument will always be the last argument provided to this method.</td></tr>
 </table>
 
+### Sample
+
+    db.transaction('rw', db.friends, db.pets, function() {
+        db.friends.add({name: "New Friend"});
+        db.pets.add({name: "New Pet", kind: "snake"});
+    }).then(function() {
+        console.log("Transaction committed");
+    }).catch(function(err) {
+        console.error(err);
+    });
+
 ### Return Value
 
 [Promise](Promise) that will resolve when the transaction has committed. It will resolve with the return value of the callback (if any). If transaction fails or is aborted, the promise will reject.
 
 ### Description
 
-Enter a database transaction.
+Start a database transaction.
+
+When accessing the database within the given scope function, any [Table](Table)-based operation will execute within the current transaction.
+
+### Transaction Scope
+
+The transaction will be valid within the given scope function but also in every then(), catch() or finally() clause caused by any operation made within the transaction scope. The transaction is bound to the then(), catch() and finally() clauses from any [Promise](Promise) that is created within the scope. Here are some samples that clarifies the transaction scope:
+
+#### Transaction Scope Sample One
+
+    db.transaction('r', db.friends, db.pets, function() {
+
+        // WITHIN SCOPE!
+
+        db.friends.where('name').equals('David').first(function(friend) {
+
+            // WITHIN SCOPE!
+
+            return db.pets.where('daddy').anyOf(friend.pets).toArray();
+        }).then(function (petsArray) {
+
+            // WITHIN SCOPE!
+
+        });
+
+        setTimeout(function() {
+
+            // NOT WITHIN SCOPE!
+
+        }, 0);
+
+    }).then(function() {
+
+        // NOT WITHIN SCOPE!
+
+    }).catch(function(err) {
+
+        // NOT WITHIN SCOPE!
+
+    });
 
 ### Sample
 
