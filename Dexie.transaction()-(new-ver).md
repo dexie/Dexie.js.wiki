@@ -1,6 +1,8 @@
 ### Syntax
 
-    db.transaction(mode, table(s), callback);
+    db.transaction(mode, table(s), function() {
+        // Transaction Scope
+    });
 
 ### Parameters
 
