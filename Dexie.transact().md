@@ -2,7 +2,7 @@
 
 ### Syntax
 
-    db.transact(mode, table(s), callback);
+    db.transaction(mode, table(s), callback);
 
 ### Parameters
 
@@ -36,7 +36,7 @@ Enter a database transaction.
     //
     // Enter Transaction that will add some friends, pets and cars to DB:
     //
-    db.transact("rw", db.friends, db.pets, db.cars, function() {
+    db.transaction("rw", db.friends, db.pets, db.cars, function() {
         // In case you need to access the transaction object, here's an example of that:
         var transactionObject = db.currentTransaction;
 
@@ -77,7 +77,7 @@ Consider the following function:
 
 It returns a Promise that will resolve with the Friend object belonging to given pet (since we assume that pets may have a daddy property that would be a primary key in the friends table). Now, if you have a transaction block in another function that will call getDaddyOfPet(), the function will automatically reuse the current transaction:
 
-    db.transact('r', function (db.friends, db.pets) {
+    db.transaction('r', function (db.friends, db.pets) {
         db.pets.where('name').equalsIgnoreCase('josephina').first(function (pet) {
             getDaddyOfPet(pet).then(function (friend) {
                 alert(JSON.stringify(friend));
@@ -87,7 +87,7 @@ It returns a Promise that will resolve with the Friend object belonging to given
 
 ... then the function will run within your transaction. This is happening automatically. This behavior requires you to include any table that your called functions may need! If not the called functions will fail:
 
-    db.transact('r', function (db.pets) {
+    db.transaction('r', function (db.pets) {
         db.pets.where('name').equalsIgnoreCase('josephina').first(function (pet) {
             getDaddyOfPet(pet).then(function (friend) {
                 alert(JSON.stringify(friend));
@@ -113,7 +113,7 @@ Here is a sample of how to launch three parallell transactions:
     db.open(); 
 
     // Transaction 1: 
-    db.transact(function('rw', db.friends, db.pets, function () {
+    db.transaction(function('rw', db.friends, db.pets, function () {
         // Add the dog "Josephina" to database.
         db.pets.add({name: "Josephina", kind: "dog"}).then(function (petId) {
             // Dog successfully added. Now add a friend that should own the dog:
@@ -125,12 +125,12 @@ Here is a sample of how to launch three parallell transactions:
     });
 
     // Transaction 2 (will run in parallell):
-    db.transact(function('rw', db.cars, function() {
+    db.transaction(function('rw', db.cars, function() {
        db.cars.add({brand: "Volvo", model: "V60"});
     });
 
     // Transaction 3 (will run in parallel):
-    db.transact(function('r', db.friends, db.pets, function() {
+    db.transaction(function('r', db.friends, db.pets, function() {
         db.friends.toArray(function (friendsArray) {
             // friendsArray may be empty because this transaction runs before Transaction 1 or 2 has
             // completed.
@@ -143,11 +143,11 @@ Note that on every then() clause in a transaction, db.currentTransaction will al
 
 Once you have entered a transaction any database operation done in the transaction will reuse the same transaction. If you want to explicitely spawn another transaction from within your current transaction, you could either setTimeout(), setImmediate() or [Dexie.spawn()](Dexie.spawn()).
 
-    db.transact('rw', db.friends, function () {
+    db.transaction('rw', db.friends, function () {
         // Use setTimeout(), setImmediate() or Dexie.spawn() to launch a parallell
         // transaction from within your current transaction.
         setTimeout(function () {
-            db.transact('r', db.pets, function() {
+            db.transaction('r', db.pets, function() {
                 // This transaction will run in parallell.
             });
 
