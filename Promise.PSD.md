@@ -13,7 +13,7 @@
 
 ### Description
 
-Analogous to [Thread-specific data](http://en.wikipedia.org/wiki/Thread-Specific_Data), Promise-specific data function as static data bound to the execution flow of a Promise.
+Analogous to [Thread-specific data](http://en.wikipedia.org/wiki/Thread-Specific_Data), Promise-specific data contains static data bound to the execution flow of a Promise.
 
 ### Purpose
 
