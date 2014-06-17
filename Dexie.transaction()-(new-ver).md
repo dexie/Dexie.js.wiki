@@ -60,7 +60,7 @@ The transaction is accessable within the given scope function but also in every 
 
         setTimeout(function() {
 
-            // NOT WITHIN SCOPE! (setTimeout() is not a Dexie function)
+            // NOT WITHIN SCOPE! (because setTimeout() is asyncronous and not a Dexie function)
 
         }, 0);
 
