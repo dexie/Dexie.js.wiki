@@ -39,7 +39,7 @@ When accessing the database within the given scope function, any [Table](Table)-
 
 ### Transaction Scope
 
-The transaction is accessable within the given scope function but also in every then(), catch() or finally() clause caused by any operation made within the transaction scope. The transaction is bound to the then(), catch() and finally() clauses from any [Promise](Promise) that is created within the scope. Here are some samples that clarifies the transaction scope:
+The transaction is accessable within the given scope function but also in every callback (such as then(), each(), toArray(), ...) originated from any Dexie operation. Here are some samples that clarifies the transaction scope:
 
     db.transaction('r', db.friends, db.pets, function() {
 
@@ -49,11 +49,11 @@ The transaction is accessable within the given scope function but also in every 
 
             // WITHIN SCOPE!
 
-            return db.pets.where('daddy').anyOf(friend.pets).toArray();
-        }).then(function (petsArray) {
+            db.pets.where('daddy').anyOf(friend.pets).each(function(pet) {
+                
+                // WITHIN SCOPE!
 
-            // WITHIN SCOPE!
-
+            });
         });
 
         setTimeout(function() {
@@ -210,4 +210,3 @@ It returns a Promise that will resolve with the Friend object belonging to given
             });
         });
     });
-
