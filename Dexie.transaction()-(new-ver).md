@@ -64,11 +64,11 @@ The transaction is accessable within the given scope function but also in every 
 
     }).then(function() {
 
-        // Transaction already committed. NOT WITHIN SCOPE
+        // Transaction committed. NOT WITHIN SCOPE!
 
     }).catch(function(err) {
 
-        // Transaction already aborted. NOT WITHIN SCOPE
+        // Transaction aborted. NOT WITHIN SCOPE!
 
     });
 
