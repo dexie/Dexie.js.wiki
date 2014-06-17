@@ -22,9 +22,9 @@ In the threading world, [reentrant mutexes / recursive locking](http://en.wikipe
 Other usage samples includes anything that [Thread-specific data](http://en.wikipedia.org/wiki/Thread-Specific_Data) is usable for.
 
 In Dexie, PSD is used for:
+ * Maintaining transaction scopes
  * Enabling reentrant write-locks on transactions
- * Enabling subscribers to db.on('ready') work on db before db.open() completes.
- * Prohibiting access to db.[table] when in a transaction scope.
+ * Enabling subscribers to db.on('ready') work on db before db.open() completes
 
 ### Non-Standard
 
