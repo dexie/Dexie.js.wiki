@@ -150,3 +150,5 @@ To launch a parallell transaction from within an existing, use [Dexie.spawn()}(D
 4. If you want to accept an error and not abort the transaction, you must catch that error specifically.
   * To catch exceptions, use standard try...catch around the part you would accept to fail.
   * To catch error events, call .catch() on the returned Promise() instance of the operation you would want to accept to fail.
+
+See also [Dexie.transaction()](Dexie.transaction()) for more information on how to use transactions.
