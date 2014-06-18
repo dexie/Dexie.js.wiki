@@ -74,15 +74,13 @@ Whenever you want to do more than a single operation, you simplify your code by 
 
 Here is how you enter a transaction block:
 
-    db.transaction('rw', db.friends, db.pets, function(friends, pets) {
-        // Use given arguments 'friends' and 'pets' instead of db.friends
-        // and db.pets.  
+    db.transaction('rw', db.friends, db.pets, function() {
         // Any database error event that occur will abort transaction and
         // be sent to the catch() method below.
         // The exact same rule if any exception is thrown what so ever.
 
-        pets.add({name: 'Bamse', kind: 'cat'}).then(function (petId) {
-            friends.add({name: 'Kate', age: 89, pets: [petId]});
+        db.pets.add({name: 'Bamse', kind: 'cat'}).then(function (petId) {
+            db.friends.add({name: 'Kate', age: 89, pets: [petId]});
         });
 
     }).catch(function (error) {
@@ -112,17 +110,39 @@ When working with transactions, you may query a recent add(), put(), update() or
     })
 
 ##### Same Code Example With Transaction
-    db.transaction("rw", db.friends, function (friends) {
-        friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: 0 });
-        friends.add({ name: "Elna", age: 99, isCloseFriend: 1 });
-        friends.where("age").above(65).each(function (friend) {
+    db.transaction("rw", db.friends, function () {
+        db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: 0 });
+        db.friends.add({ name: "Elna", age: 99, isCloseFriend: 1 });
+        db.friends.where("age").above(65).each(function (friend) {
             console.log("Retired friend: " + friend.name);
         });
     }).catch(function (error) {
         console.error(error);
     });
 
-Conclusions:
+#### Sub Transaction
+
+Since version 0.9.8, Dexie supports sub transactions:
+
+    db.transaction('rw', db.friends, db.pets, function () {
+        // MAIN transaction block
+        db.transaction('rw', db.pets, function () {
+           // SUB transaction block
+        });
+    });
+
+#### Parallell Transactions
+
+To launch a parallell transaction from within an existing, use [Dexie.spawn()}(Dexie.spawn())
+
+    db.transaction('r', db.friends, db.pets, function () {
+        // Spawn a parallell transaction:
+        Dexie.spawn('r', db.friends, function () {
+            // This transaction will run in parallell
+        });
+    });
+
+#### Conclusions
 
 1. Like any DB, transactions enables atomic changes to the DB.
 2. If an error occur, transaction is aborted and the error will propagate to your catch() clause of transaction.
