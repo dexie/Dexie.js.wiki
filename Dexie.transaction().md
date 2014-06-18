@@ -58,6 +58,8 @@ The transaction is accessable within the given scope function but also in every 
             });
         });
 
+        externalFunction();
+
         setTimeout(function() {
 
             // NOT WITHIN SCOPE! (because setTimeout() is a non-Dexie async function)
@@ -73,6 +75,10 @@ The transaction is accessable within the given scope function but also in every 
         // Transaction aborted. NOT WITHIN SCOPE!
 
     });
+
+    function externalFunction () {
+        // WITHIN SCOPE (since called from within scope :+1: )
+    }
 
 ### Accessing Transaction Object
 
