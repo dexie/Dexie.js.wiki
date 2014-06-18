@@ -149,7 +149,7 @@ The "!" postfix should typically be used on a high-level API where the callers a
 
 The "?" postfix can be used when your API could be used both internally or externally and you want to take advantage of transaction reusage whenever it is used internally.
 
-### Creating Code With Low Coupling
+### Creating Code With Reusable Transaction
 
 Let's assume you have a javascript class Car with the method `save()`.
 
@@ -184,4 +184,35 @@ When you write your transaction scope, you must make sure to include all tables 
     }).catch (function (err) {
         // Will fail with Error ("Table cars not included in parent transaction")
     });
+
+### Sample Using The "!" Postfix
+
+Assume you have an external "Logger" component using a table that is not shared with other components. It could be even more independant if it was using its own database, but for this sample we reuse the common database since otherwise the "!" postfix wouldnt not be needed.
+
+	var logger = new Logger();
+
+	db.transaction('rw', db.friends, function () {
+		db.friends.add({name: "Hillary"}).then(function() {
+			logger.log("Hillary was added");
+		});
+	});
+
+	//
+	// "logger.js":
+	//
+	var Logger = (function() {
+		function Logger() {
+			this.log = function (message) {
+                                // Use the "!" postfix to ensure we dont fail if current
+                                // transaction is incompatible.
+				db.transaction('rw!', db.logentries, function () {
+					db.logentries.add({message: message, date: new Date()});
+				});
+			}
+		}
+
+		return Logger;
+	})();
+
+
 
