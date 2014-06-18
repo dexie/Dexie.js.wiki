@@ -21,7 +21,7 @@ The Dexie instance that created the transaction.
 #### mode : String
 "readonly" or "readwrite"
 
-#### idbtrans : IDBTransaction
+#### idbtrans : [IDBTransaction](https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction)
 Backend transaction instance
 
 #### tables : Object
