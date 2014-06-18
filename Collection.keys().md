@@ -26,10 +26,6 @@ If callback is specified and operation succeeds, given callback will be called a
 
 If operation fails, returned promise will reject, calling any [Promise.catch()](Promise.catch()) callback.
 
-### Limitation
-
-It is not possible to call keys() on collections ordered by primary key.
-
 ### Sample
 
     // List all the first name of all my friends:
