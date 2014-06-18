@@ -17,7 +17,7 @@ _API changed since 0.9.8 but is still backward compatible. To view the old docum
 <dl>
   <dt>"rw"</dt><dd>READWRITE</dd>
   <dt>"r"</dt><dd>READONLY</dd>
-  <dt>"rw!","rw?","r!" or "r?"</dt><dd>Specify how to behave when there already is an ongoing transaction</dd>
+  <dt>"rw!","rw?","r!" or "r?"</dt><dd>Specify how to behave when there already is an ongoing transaction. See <a href="#Sub-Level_Transaction_Behaviors">Sub-level Transaction Behaviors</a></dd>
 </dl></td></tr>
 <tr><td>table(s)</td><td>Table instances or table names to include in transaction. You may either provide multiple arguments after each other, or you may provide an array of tables. Each argument or array item must be either a <a href="Table">Table</a> instance or a string.</td></tr>
 <tr><td>callback</td><td>Function to execute with the transaction. Note that since number of arguments may vary, the callback argument will always be the last argument provided to this method.</td></tr>
