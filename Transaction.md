@@ -13,7 +13,7 @@ The currently executing transaction is retrieved from [Dexie.currentTransaction]
 ### Properties
 
 #### active : Boolean
-True if transaction has not been committed or aborted yet. Otherwise false.
+True until transaction is committed or aborted.
 
 #### mode : String
 "readonly" or "readwrite"
