@@ -78,9 +78,7 @@ Whenever you are going to do more than a single operation on your database in a 
 
 Here is how you enter a transaction block:
 
-    db.transaction("rw", db.friends, db.pets, function(friends, pets) {
-        // Within this block, use the [WriteableTable](WriteableTable) instances friends and pets rather
-        // than db.friends and db.pets.
+    db.transaction("rw", db.friends, db.pets, function() {
         // Any database error event that occur will abort transaction and be sent to
         // the catch() method below.
         // The exact same rule if any exception is thrown whatsoever.
@@ -165,13 +163,12 @@ In case your database need initial data in order to work - data that must only b
         statuses: "++id,name,openess"
     });
 
-    db.on("populate", function(trans) {
+    db.on("populate", function() {
         // Init your DB with some default statuses:
-        var statuses = trans.table("statuses");
-        statuses.add({id: 1, name: "opened", openess: true});
-        statuses.add({id: 2, name: "closed", openess: false});
-        statuses.add({id: 3, name: "resolved", openess: false});
-        statuses.add({id: 4, name: "wontfix", openess: false});
+        db.statuses.add({id: 1, name: "opened", openess: true});
+        db.statuses.add({id: 2, name: "closed", openess: false});
+        db.statuses.add({id: 3, name: "resolved", openess: false});
+        db.statuses.add({id: 4, name: "wontfix", openess: false});
     }
 
 Here's also an example of how to populate data from an ajax call: [Ajax Populate Sample](Dexie.on.populate#ajax-populate-sample) 
@@ -229,8 +226,8 @@ With Dexie's implementation of Promise.catch() enables you to catch certain exce
 
 You can retrieve objects from you [Table](Table) instances using two methods:
 
-* [Table.get()](Table.get) - retrieve an object by its primary key.
-* [Table.where()](Table.where) - do an advanced query.
+* [Table.get()](Table.get()) - retrieve an object by its primary key.
+* [Table.where()](Table.where()) - do an advanced query.
 
 Example of a get() query:
 
@@ -266,4 +263,3 @@ So why is and() and or() implemented differently? The reason is that:
 
 * Logical OR _cannot_ be done by filtering - we must query the database with two queries to get it.
 * We would gain no performance by letting the database handle Logical AND (launching two separate queries and the filter away entries that don't exist in both collections). The best pick for AND is undoubtedly a plain javascript filter. It also makes it obvious for the caller that it is important to pick a good index in the `where()` method and filter out the rest in the `and()` filter.
-
