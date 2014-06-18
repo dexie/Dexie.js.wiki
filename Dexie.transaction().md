@@ -118,80 +118,39 @@ Dexie 0.9.8 and later supports sub transactions. A sub transaction must be in a 
         });
     });
 
-### Another Sample
+### Creating Code With Low Coupling
 
-    //
-    // Define Database:
-    //
-    var db = new Dexie("FriendsAndPetsDatabase");
-    db.version(2).stores({
-        friends: "++id,name,isCloseFriend,*pets,*cars",
-        pets: "++id,name,kind,daddy",
-        cars: "++id,brand,model,owner"
-    });
-    db.open();
+Let's assume you have a javascript class Car with the method `save()`.
 
-    //
-    // Enter Transaction that will add some friends, pets and cars to DB:
-    //
-    db.transaction("rw", db.friends, db.pets, db.cars, function() {
-        // In case you need to access the transaction object, here's an example of that:
-        var transactionObject = db.currentTransaction;
-
-        // Since mode is "rw", we can add objects to the object stores
-        db.friends.add({name: "Måns", isCloseFriend: 1}, pets: [], cars: []);
-        db.friends.add({name: "Nils", isCloseFriend: 1}, pets: [], cars: []);
-        db.friends.add({name: "Jon", isCloseFriend: 1}, pets: [], cars: []);
-        db.friends.add({name: "David", isCloseFriend: 1}, pets: [], cars: []);
-
-        // Now add a pet and a car to a user:
-        db.friends.where('name').equals("David").first(function (friend) {
-            // Found "David". Now add a pet to him:
-            return db.pets.add({name: "Josephina", kind: "dog", daddy: friend.id});
-        }).then(function (petId) {
-            // Pet added. Now update the 'pets' property of David: (still only in memory)
-            friend.pets.push(petId);
-            // Also add a car:
-            return db.cars.add({brand: "Volvo", model: "V60", owner: friend.id});
-        }).then(function(carId) {
-            // Now update the 'cars' property of David:
-            friend.cars.push(carId);
-            // Finally update friend object in DB:
-            db.put(friend);
-        });
-    }).catch(function (error) {
-        // Log or display the error
-        console.error(error);
-    });
-
-#### Reusing Transaction from External Functions
-
-Consider the following function:
-
-    function getDaddyOfPet (pet) {
-        // ('pet' is an object from the 'pets' table)
-        return db.friends.get(pet.daddy);
+    function Car (brand, carModel) {
+        this.brand = brand;
+        this.model = carModel;
     }
 
-It returns a Promise that will resolve with the Friend object belonging to given pet (since we assume that pets may have a daddy property that would be a primary key in the friends table). Now, if you have a transaction block in another function that will call getDaddyOfPet(), the function will automatically reuse the current transaction:
+    Car.prototype.save = function () {
+        return db.cars.put(this);
+    }
 
-    db.transaction('r', function (db.friends, db.pets) {
-        db.pets.where('name').equalsIgnoreCase('josephina').first(function (pet) {
-            getDaddyOfPet(pet).then(function (friend) {
-                alert(JSON.stringify(friend));
-            });
-        });
+In a transaction-less code block you could then do:
+
+    var car = new Car ("Pegeut", "Van Range");
+    car.save();
+
+If you call save() from within a transaction block:
+
+    db.transaction('rw', db.friends, db.pets, db.cars, function () {
+        var car = new Car ("Pegeut", "Van Range");
+        car.save();
     });
 
-... then the function will run within your transaction. This is happening automatically. This behavior requires you to include any table that your called functions may need! If not the called functions will fail:
+... then the save method will run the put() operation within your transaction block. In the old transaction() style (before 0.9.8), the save() method would not be able to reuse the current transaction unless you pass the transaction as an argument to your save() method. It is quite convenient not having to pass transaction instances around your code - that would easily bloat up the code and make it less reusable. It also helps you with switching from non-transactional code into transactional code.
 
-    db.transaction('r', function (db.pets) {
-        db.pets.where('name').equalsIgnoreCase('josephina').first(function (pet) {
-            getDaddyOfPet(pet).then(function (friend) {
-                alert(JSON.stringify(friend));
-            }).catch(function(err) {
-                // Will end up here with the error "db.friends not included in transaction".
-                alert("Error: " + err);
-            });
-        });
+When you write your transaction scope, you must make sure to include all tables that will be needed by the functions you are calling. If you forget to include a table required by a function, the operation will fail and so will the transaction.
+
+    db.transaction('rw', db.friends, function() {
+        var car = new Car ("Pegeut", "Van Range");
+        car.save(); 
+    }).catch (function (err) {
+        // Will fail with Error ("Table cars not included in parent transaction")
     });
+
