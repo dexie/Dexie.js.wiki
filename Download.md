@@ -9,7 +9,10 @@ Dexie Algorithm Samples
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/codeproject-article/DexieAlgorithmsSamples.html)
  * [Run in browser](https://rawgit.com/dfahlander/Dexie.js/master/samples/codeproject-article/DexieAlgorithmsSamples.html)
 
-[More Samples](Samples)
+Populate From Ajax
+
+ * [Source](Dexie.on.populate#ajax-populate-sample)
+ * [Run in browser] (https://rawgit.com/dfahlander/Dexie.js/master/samples/ajax-populate/populateFromAjaxCall.html)
 
 ## Earlier Versions
 [Earlier Versions](https://github.com/dfahlander/Dexie.js/tree/master/dist)
