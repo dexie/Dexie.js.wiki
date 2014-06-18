@@ -38,14 +38,22 @@ PSD is Dexie-proprietary invention and is not standardized in any Promise specif
     new Dexie.Promise(function() {
         // In this function, we have a Dexie.Promise.PSD to work with that will be
         // the prototype base class for any promise created in this scope.
+        Dexie.Promise.PSD.myVar = 3;
         
         var subPromise = new Dexie.Promise(function(resolve, reject){
             // In this scope, we have a PSD with a __proto__ pointing to parent scope's PSD.
+            alert (Dexie.Promise.PSD.myVar); // Will alert "3"
+            Dexie.Promise.PSD.myVar = 4; // Will set an overridden version of myVar to 4.
         }).then (function(){
             // Here, we have the same PSD as in the subPromise constructor.
+            alert (Dexie.Promise.PSD.myVar); // Will alert "4"
         });
+
+        alert (Dexie.Promise.PSD.myVar); // Will alert "3"
+
     });
-    // Here, outside the Promise scope, we won't have access to the same instance
-    // of Dexie.Promise.PSD.
+
+    alert (Dexie.Promise.PSD); // Will alert "null" (unless the code was called from within another Promise)
+
 
 
