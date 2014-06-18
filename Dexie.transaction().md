@@ -94,7 +94,7 @@ At a glance, it could seem like you could only be able to run one transaction at
 
 #### Spawning a parallell operation
 
-Once you have entered a transaction any database operation done in the transaction will reuse the same transaction. If you want to explicitely spawn another transaction from within your current transaction, you could either setTimeout(), setImmediate() or [Dexie.spawn()](Dexie.spawn()).
+Once you have entered a transaction, any database operation done in the transaction will reuse the same transaction. If you want to explicitely spawn another transaction from within your current scope, you could either setTimeout(), setImmediate() or [Dexie.spawn()](Dexie.spawn()).
 
     db.transaction('rw', db.friends, function () {
         // Use Dexie.spawn() to launch a parallell
