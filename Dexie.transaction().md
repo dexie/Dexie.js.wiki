@@ -169,8 +169,6 @@ When you write your transaction scope, you must make sure to include all tables 
 
 It depends on the coupling level of your library whether you should use [Dexie.spawn()](Dexie.spawn()) or not in the libraries you are writing. Typically, the a component with different classes and functions would benefit from being able to work in same transaction, but if you are writing a high-level component with zero coupling from its callers, you should encapsulate your library code at the highest level with Dexie.spawn(). An example of this is if you are writing a logging component that has no coupling with its callers. It may use its own database separate from the application db.
 
-### Sample
-
     var db = new Dexie("appdb");
     db.version(1).stores({friends: "++id,name"});
     db.open();
