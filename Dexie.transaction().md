@@ -187,7 +187,7 @@ When you write your transaction scope, you must make sure to include all tables 
 
 ### Sample Using The "!" Postfix
 
-Assume you have an external "Logger" component using a table that is not shared with other components. It could be even more independant if it was using its own database, but for this sample we reuse the common database since otherwise the "!" postfix wouldnt not be needed.
+Assume you have an external "Logger" component that is independant on anything else except db and the "logentries" table. Users of the Logger component should not have to worry about including the "logentries" table before calling it. In those kind of scenarios it is recommended to use a transaction block with the "!" postfix as the following sample shows.
 
 	var logger = new Logger();
 
