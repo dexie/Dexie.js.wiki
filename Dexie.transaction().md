@@ -93,7 +93,10 @@ Once you have entered a transaction any database operation done in the transacti
             db.transaction('r', db.pets, function() {
                 // This transaction will run in parallell.
             });
+        });
 
+        // Spawn a transaction-less operation outside our transaction:
+        Dexie.spawn(function () {
             db.pets.toArray(function (){}); // This operation will also launch in parallell.
         });
     });
@@ -153,4 +156,3 @@ When you write your transaction scope, you must make sure to include all tables 
     }).catch (function (err) {
         // Will fail with Error ("Table cars not included in parent transaction")
     });
-
