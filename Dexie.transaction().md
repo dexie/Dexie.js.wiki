@@ -156,7 +156,7 @@ If you call save() from within a transaction block:
         car.save();
     });
 
-... then the save method will run the put() operation within your transaction block. In the old transaction() style (before 0.9.8), the save() method would not be able to reuse the current transaction unless you pass the transaction as an argument to your save() method. It is quite convenient not having to pass transaction instances around your code - that would easily bloat up the code and make it less reusable. It also helps you with switching from non-transactional code into transactional code.
+... then the save method will run the put() operation within your transaction scope. In the old transaction() style (before 0.9.8), the save() method would not be able to reuse the current transaction unless you pass the transaction as an argument to your save() method. It is quite convenient not having to pass transaction instances around your code - that would easily bloat up the code and make it less reusable. It also helps you with switching from non-transactional code into transactional code.
 
 When you write your transaction scope, you must make sure to include all tables that will be needed by the functions you are calling. If you forget to include a table required by a function, the operation will fail and so will the transaction.
 
@@ -166,3 +166,4 @@ When you write your transaction scope, you must make sure to include all tables 
     }).catch (function (err) {
         // Will fail with Error ("Table cars not included in parent transaction")
     });
+
