@@ -1,4 +1,4 @@
-Represents a database transaction (IDBTransaction)
+Represents a database transaction
 
 ### Construction
 
