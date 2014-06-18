@@ -1,4 +1,4 @@
-_API changed since 0.9.8 but is still backward compatible. To view the old documenation, see [Dexie.on.populate (old version)](Dexie.on.populate (old version)). The difference is that there is no more need to provide a [Transaction](Transaction) instance as argument to the callback._
+_API changed since 0.9.8 but is still backward compatible. To view the old documenation, see [Dexie.on.populate (old version)](Dexie.on.populate (old version)). The difference is that there is no more need to provide a [Transaction](Transaction) instance as argument to the callback. But for backward compatibility we still do._
 
 ### Syntax
 
