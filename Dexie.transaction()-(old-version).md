@@ -1,4 +1,4 @@
-_Since version 0.9.8 a new transaction style was introduced. The API is still backward compatible with the documentation on this page but it is encourage to migrate your code according to the new version of [Dexie.transaction()](Dexie.transaction()_
+_Since version 0.9.8 a new transaction style was introduced. The API is still backward compatible with the documentation on this page but it is encourage to migrate your code according to the new version of [Dexie.transaction()](Dexie.transaction())_
 
 ### Syntax
 
