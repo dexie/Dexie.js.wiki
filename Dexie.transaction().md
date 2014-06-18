@@ -136,6 +136,19 @@ Dexie 0.9.8 and later supports sub transactions. A sub transaction must be in a 
         });
     });
 
+### Sub Level Transaction Behaviors
+
+The default behavior when entering a transaction from an outer transaction is to reuse existing transaction only if the two are compatible (tables not included in main transaction, or main transaction is readonly and your sub transaction is readwrite) and otherwise fail with rejection of the transaction promises (both main and sub). There are situations when you might want to specify more clearly how such a situation should behave. To specify this, there are two possible post-fixes to the transaction mode:
+
+<dl>
+  <dt>!</dt><dd>Force Top-level Transaction. This will make your code independant on any ongoing transaction and instead always spawn a new transaction at top-level scope.</dd>
+  <dt>?</dt><dd>Reuse parent transaction only if they are compatible, otherwise launch a top-level transaction.</dd>
+</dl>
+
+The "!" postfix should typically be used on a high-level API where the callers are totally unaware of how you are storing your data.
+
+The "?" postfix can be used when your API could be used both internally or externally and you want to take advantage of transaction reusage whenever it is used internally.
+
 ### Creating Code With Low Coupling
 
 Let's assume you have a javascript class Car with the method `save()`.
