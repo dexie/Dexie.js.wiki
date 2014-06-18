@@ -93,12 +93,19 @@ Whichever method you use, your database will return real instances of your mappe
         this.path = path;
         this.description = description; 
     }
+    Folder.prototype.save = function () {
+        return db.folders.put(this);
+    }
 
     /// File class
     function File(filename, extention, parentFolderId) {
         this.filename = filename;
         this.extention = extention;
         this.folderId = parentFolderId;
+    }
+
+    File.prototype.save = function () {
+        return db.files.put(this);
     }
 
     db.folders.mapToClass(Folder);
@@ -121,6 +128,10 @@ Whichever method you use, your database will return real instances of your mappe
         description: String
     });
 
+    Folder.prototype.save = function () {
+        return db.folders.put(this);
+    }
+
     var File = db.files.defineClass({
         id: Number,
         filename: String,
@@ -128,5 +139,9 @@ Whichever method you use, your database will return real instances of your mappe
         folderId: Number,
         tags: [String]
     });
+
+    File.prototype.save = function () {
+        return db.files.put(this);
+    }
     
     db.open();
