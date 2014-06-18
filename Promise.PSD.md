@@ -53,7 +53,7 @@ PSD is Dexie-proprietary invention and is not standardized in any Promise specif
 
     });
 
-    alert (Dexie.Promise.PSD); // Will alert "null" (unless the code was called from within another Promise)
+    alert (Dexie.Promise.PSD); // Will alert "null" (unless the code was called from another Promise)
 
 
 
