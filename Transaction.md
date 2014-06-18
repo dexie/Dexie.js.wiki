@@ -2,11 +2,13 @@ Represents a database transaction (IDBTransaction)
 
 ### Construction
 
-A Transaction instance is sent as a callback parameter in the following methods:
+Transactions are created in the following methods and events: 
 
 * [Dexie.transaction()](Dexie.transaction())
 * [Dexie.on.populate](Dexie.on.populate)
 * [Version.upgrade()](Version.upgrade())
+
+The currently executing transaction is retrieved from [Dexie.currentTransaction] [PSD](Promise.PSD)-static property.
 
 ### Properties
 
