@@ -4,7 +4,9 @@
 
 ## Samples
 
-[Dexie Algorithm Samples](https://github.com/dfahlander/Dexie.js/blob/master/samples/codeproject-article/DexieAlgorithmsSamples.html)
+### Dexie Algorithm Samples
+ 
+ * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/codeproject-article/DexieAlgorithmsSamples.html)
  * [Run in browser](https://rawgit.com/dfahlander/Dexie.js/master/samples/codeproject-article/DexieAlgorithmsSamples.html)
 
 [More Samples](Samples)
