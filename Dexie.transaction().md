@@ -203,8 +203,8 @@ Assume you have an external "Logger" component using a table that is not shared 
 	var Logger = (function() {
 		function Logger() {
 			this.log = function (message) {
-                    // Use the "!" postfix to ensure we dont fail if current
-                                // transaction is incompatible.
+                // Use the "!" postfix to ensure we dont fail if current
+                // transaction is incompatible.
 				db.transaction('rw!', db.logentries, function () {
 					db.logentries.add({message: message, date: new Date()});
 				});
