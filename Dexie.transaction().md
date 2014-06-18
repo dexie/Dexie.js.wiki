@@ -192,10 +192,13 @@ Assume you have an external "Logger" component using a table that is not shared 
 	var logger = new Logger();
 
 	db.transaction('rw', db.friends, function () {
+        logger.log("Now adding hillary...");
 		db.friends.add({name: "Hillary"}).then(function() {
 			logger.log("Hillary was added");
 		});
-	});
+	}).then(function() {
+        loggger.log("Transaction successfully committed");
+        });
 
 	//
 	// "logger.js":
@@ -203,8 +206,8 @@ Assume you have an external "Logger" component using a table that is not shared 
 	var Logger = (function() {
 		function Logger() {
 			this.log = function (message) {
-                // Use the "!" postfix to ensure we dont fail if current
-                // transaction is incompatible.
+                // Use the "!" postfix to ensure we work with our own transaction and never
+                // reuse any ongoing transaction.
 				db.transaction('rw!', db.logentries, function () {
 					db.logentries.add({message: message, date: new Date()});
 				});
@@ -213,6 +216,5 @@ Assume you have an external "Logger" component using a table that is not shared 
 
 		return Logger;
 	})();
-
 
 
