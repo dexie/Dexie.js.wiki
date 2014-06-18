@@ -58,8 +58,6 @@ The transaction is accessable within the given scope function but also in every 
             });
         });
 
-        externalFunction();
-
         setTimeout(function() {
 
             // NOT WITHIN SCOPE! (because setTimeout() is a non-Dexie async function)
@@ -76,8 +74,14 @@ The transaction is accessable within the given scope function but also in every 
 
     });
 
+The scope is bound to the callback function and any syncronous function it calls + the callbacks of any Promises created when being in the scope. Nothing more and nothing less. This means that an external function that is called from the scope will also be included in scope:
+
+    db.transaction('rw', db.friends, function () {
+        externalFunction();
+    });
+
     function externalFunction () {
-        // WITHIN SCOPE (since called from within scope :+1: )
+        db.friends.add({name: "my friend"}); // WITHIN SCOPE!
     }
 
 ### Accessing Transaction Object
