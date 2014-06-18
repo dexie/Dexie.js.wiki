@@ -98,6 +98,26 @@ Once you have entered a transaction any database operation done in the transacti
         });
     });
 
+### Sub Transactions
+
+Dexie 0.9.8 and later supports sub transactions. A sub transaction must be in a compatible mode as its main transaction and all tables included in the sub transaction must also be included in its main transaction.
+
+    db.transaction('rw', db.friends, db.pets, db.cars, function () {
+
+        // MAIN TRANSACTION SCOPE
+
+        db.transaction('rw', db.friends, db.cars, function () {
+
+            // SUB TRANSACTION SCOPE
+
+            db.transaction('r', db.friends, function () {
+
+                // SUB- of SUB-TRANSACTION SCOPE
+
+            });
+        });
+    });
+
 ### Another Sample
 
     //
