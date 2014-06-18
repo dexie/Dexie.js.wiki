@@ -45,16 +45,16 @@ Whenever you are going to do more than a single operation on your database in a 
 
 Here is how you enter a transaction block:
 
-    db.transaction("rw", db.friends, db.pets, function(friends, pets) {
-        friends.add({name: "Måns", isCloseFriend: 1});
-        friends.add({name: "Nils", isCloseFriend: 1});
-        friends.add({name: "Jon", isCloseFriend: 1});
-        pets.add({name: "Josephina", kind: "dog"});
+    db.transaction("rw", db.friends, db.pets, function() {
+        db.friends.add({name: "Måns", isCloseFriend: 1});
+        db.friends.add({name: "Nils", isCloseFriend: 1});
+        db.friends.add({name: "Jon", isCloseFriend: 1});
+        db.pets.add({name: "Josephina", kind: "dog"});
 
         // Since we are in a transaction, we can query the table right away.
         // If this was not in a transaction, we would have to wait for all three add() operations
         // to complete before querying it if we would like to get the latest added data.
-        friends.where("isCloseFriend").equals(1).each(function(friend){
+        db.friends.where("isCloseFriend").equals(1).each(function(friend){
             console.log("Found close friend: " + JSON.stringify(friend);
             // Any database error event that occur will abort transaction and be sent to the catch() method below.
             // The exact same rule if any exception is thrown what so ever.
