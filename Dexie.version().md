@@ -23,15 +23,15 @@ This sample shows how to upgrade your database. Assume your first app defines ve
     db.open(); 
 
     // Do some application logic on the database:
-    db.transaction("rw", db.friends, db.pets, function (friends, pets) {
-        friends.add({name: "David", age: 40, sex: "male"});
-        friends.add({name: "Ylva", age: 39, sex: "female"});
-        pets.add({name: "Josephina", kind: "dog"});
+    db.transaction("rw", db.friends, db.pets, function () {
+        db.friends.add({name: "David", age: 40, sex: "male"});
+        db.friends.add({name: "Ylva", age: 39, sex: "female"});
+        db.pets.add({name: "Josephina", kind: "dog"});
 
-        friends.where("name").equalsIgnoreCase("david").each(function(friend) {
+        db.friends.where("name").equalsIgnoreCase("david").each(function(friend) {
             console.log("Found friend: " + friend.name);
         });
-        pets.where("kind").anyOf("dog", "cat").each(function(pet) {
+        db.pets.where("kind").anyOf("dog", "cat").each(function(pet) {
             console.log("Found dog or cat: " + pet.name);
         });
     }).catch (function (e) {
