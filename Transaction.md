@@ -15,8 +15,17 @@ The currently executing transaction is retrieved from [Dexie.currentTransaction]
 #### active : Boolean
 True until transaction is committed or aborted.
 
+#### db : Dexie
+The Dexie instance that created the transaction.
+
 #### mode : String
 "readonly" or "readwrite"
+
+#### idbtrans : IDBTransaction
+Backend transaction instance
+
+#### tables : Object
+Map between table names and [Table](Table) instances
 
 #### storeNames : Array<String>
 Array of object store names that the Transaction can access. The list depends on which tables were given to [Dexie.transaction()](Dexie.transaction()) when starting the transaction. For upgrade transactions, all object stores will be present in this list.
