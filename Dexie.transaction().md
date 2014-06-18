@@ -74,7 +74,7 @@ The transaction is accessable within the given scope function but also in every 
 
     });
 
-### Accessing [Transaction](Transaction) Object
+### Accessing Transaction Object
 
 As long as you are within the transaction scope, the [Transaction](Transaction) object is returned using the [Dexie.currentTransaction](Dexie.currentTransaction) static property.
 
