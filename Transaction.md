@@ -8,7 +8,7 @@ Transactions are created in the following methods and events:
 * [Dexie.on.populate](Dexie.on.populate)
 * [Version.upgrade()](Version.upgrade())
 
-The currently executing transaction is retrieved from [Dexie.currentTransaction] [PSD](Promise.PSD)-static property.
+The currently executing transaction is retrieved from [Dexie.currentTransaction](Dexie.currentTransaction) [PSD](Promise.PSD)-static property.
 
 ### Properties
 
