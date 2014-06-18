@@ -40,14 +40,14 @@ If you want to log the error but still abort the transaction, you must encapsula
 
 ### Sample
 
-    db.transaction("rw", db.friends, function (friend) {
+    db.transaction("rw", db.friends, function () {
         // Mark bigfoots:
-        friends.where("shoeSize").aboveOrEqual(47).modify({isBigfoot: true});
+        db.friends.where("shoeSize").aboveOrEqual(47).modify({isBigfoot: 1});
     
         // Log all bigfoots.
         // Since in transaction, and prev operation is a write-operation, the below operation will be
         // stalled until above operation completes, ensuring we get the result after the modification.
-        friends.where("isBigfoot").equals(true).each(function(friend) {
+        db.friends.where("isBigfoot").equals(1).each(function(friend) {
             console.log(friend.name);
         });
     }).catch (function (e) {
@@ -87,8 +87,8 @@ The sample above is equivalent to:
 
     var db = new Dexie("FriendsDB");
     db.version(1).stores({ friends: "++id,name,props.shoeSize,props.bigfoot"});
-    db.on("populate", function (trans) {
-        trans.friends.add({
+    db.on("populate", function () {
+        db.friends.add({
             name: "Zlatan",
             props: {
                 shoeSize: 47,
@@ -98,14 +98,14 @@ The sample above is equivalent to:
     });
     db.open();
 
-    db.transaction("rw", db.friends, function (friend) {
+    db.transaction("rw", db.friends, function () {
         // Mark bigfoots:
-        friends.where("props.shoeSize").aboveOrEqual(47).modify({"props.bigfoot": "yes"});
+        db.friends.where("props.shoeSize").aboveOrEqual(47).modify({"props.bigfoot": "yes"});
     
         // Log all bigfoots.
         // Since in transaction, and prev operation is a write-operation, the below operation will be
         // stalled until above operation completes, ensuring we get the result after the modification.
-        friends.where("props.bigfoot").equals("yes").each(function(friend) {
+        db.friends.where("props.bigfoot").equals("yes").each(function(friend) {
             console.log("Found bigfoot: " + friend.name);
         });
     }).catch (function (e) {
