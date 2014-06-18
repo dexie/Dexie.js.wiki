@@ -181,10 +181,16 @@ It depends on the dependency level of your library whether you should use [Dexie
         });
     });
 
+// 
+// "logger.js":
+//
+var Logger = (function() {
+
+    var logDB = new Dexie("logDB");
+    logDB.version(1).stores({logentries: "++id,date,message"});
+    logDB.open();
+
     function Logger() {
-        var logDB = new Dexie("logDB");
-        logDB.version(1).stores({logentries: "++id,date,message"});
-        logDB.open();
         this.log = function (message) {
             
             return Dexie.spawn(function(){ 
@@ -196,4 +202,6 @@ It depends on the dependency level of your library whether you should use [Dexie
             });
         }
     }
- 
+
+    return Logger;
+})();
