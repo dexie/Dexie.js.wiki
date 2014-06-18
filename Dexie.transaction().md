@@ -99,20 +99,18 @@ At a glance, it could seem like you could only be able to run one transaction at
 
 #### Spawning a parallell operation
 
-Once you have entered a transaction, any database operation done in the transaction will reuse the same transaction. If you want to explicitely spawn another transaction from within your current scope, you could either setTimeout(), setImmediate() or [Dexie.spawn()](Dexie.spawn()).
+Once you have entered a transaction, any database operation done in the transaction will reuse the same transaction. If you want to explicitely spawn another top-level transaction from within your current scope, you could either add the "!" postfix to the mode, or use encapsulate the database operation with [Dexie.spawn()](Dexie.spawn()).
 
     db.transaction('rw', db.friends, function () {
         // Use Dexie.spawn() to launch a parallell
         // transaction from within your current transaction.
-        Dexie.spawn(function () {
-            db.transaction('r', db.pets, function() {
-                // This transaction will run in parallell.
-            });
+        db.transaction('r!', db.pets, function() {
+            // This transaction will run in parallell because using the "!" postfix.
         });
 
         // Spawn a transaction-less operation outside our transaction:
         Dexie.spawn(function () {
-            db.pets.toArray(function (){}); // This operation will also launch in parallell.
+            db.pets.toArray(function (){}); // This operation launch in parallell because of Dexie.spawn()
         });
     });
 
@@ -147,7 +145,7 @@ The default behavior when entering a transaction from an outer transaction is to
 
 The "!" postfix should typically be used on a high-level API where the callers are totally unaware of how you are storing your data.
 
-The "?" postfix can be used when your API could be used both internally or externally and you want to take advantage of transaction reusage whenever it is used internally.
+The "?" postfix can be used when your API could be used both internally or externally and you want to take advantage of transaction reusage whenever it is possible.
 
 ### Creating Code With Reusable Transaction
 
