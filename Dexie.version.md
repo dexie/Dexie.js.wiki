@@ -1,1 +1,1 @@
-Static property containing the version number of Dexie.
+Static property containing the version number of the Dexie library.
