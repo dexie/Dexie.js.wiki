@@ -1,7 +1,5 @@
 Enables two-way synchronization with remote database of any kind.
 
-_NOTE: This addon is still under development and API is not yet implemented fully (as of 2014-05-18)_
-
 ### Dependency Tree
 
  * **Dexie.Syncable.js**
