@@ -97,7 +97,7 @@ Here is how you enter a transaction block:
 Notes:
 * 'friends' and 'pets' are objectStores registered using [version()](Dexie.version()) method.
 * Replace `"rw"` should be replaced with `"r"` if you are just going to do read operations.
-* Also errors occurring in nested callbacks in the block will be catched by the catch() method as long as the nested callbacks are Dexie Promises.
+* Also errors from chained database operations within the transaction, or plain exceptions happening in any then() callback of any operation will be catched by the transaction's catch() method.
 * It is possible to prohibit the transaction from being aborted if you also catch specific errors. (See [Dexie.transaction()](Dexie.transaction()) ).
 
 When working with transactions, you may query a recent add(), put(), update() or modify() operation on the next line without waiting for it to finish. The waiting is taken care of by the framework. See the difference below on how that may simplify your code to work with a transaction and not having to call .then() all the time.
