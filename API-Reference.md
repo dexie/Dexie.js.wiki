@@ -136,11 +136,11 @@ Since version 0.9.8, Dexie supports sub transactions:
 
 #### Parallell Transactions
 
-To launch a parallell transaction from within an existing, use [Dexie.spawn()}(Dexie.spawn())
+To launch a parallell transaction from within an existing, use the "!" postfix to the transaction mode. 
 
     db.transaction('r', db.friends, db.pets, function () {
         // Spawn a parallell transaction:
-        Dexie.spawn('r', db.friends, function () {
+        db.transaction('r!', db.friends, function () {
             // This transaction will run in parallell
         });
     });
