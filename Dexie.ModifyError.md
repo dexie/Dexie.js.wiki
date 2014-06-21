@@ -21,3 +21,12 @@ The methods that may throw this error can perform mulpiple operations on a colle
 #### [message](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/message)
 
 #### [name](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/name)
+
+### Sample 
+
+    db.friends.where('name').startsWith('a').delete ()
+    .catch(ModifyError, function (err) {
+        err.failures.forEach(function (failure) {
+        console.error (failure.stack || failure.message);
+        });
+    });
