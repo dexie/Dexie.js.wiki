@@ -2,6 +2,7 @@
 * [Dexie](Dexie)
 * [Collection](Collection)
 * [IndexSpec](IndexSpec)
+* [ModifyError](ModifyError)
 * [Promise](Promise)
 * [Table](Table)
 * [TableSchema](TableSchema)
