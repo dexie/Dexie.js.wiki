@@ -14,9 +14,7 @@
 ### Description 
 Specifies tables to be added, altered or deleted in this version. Each key in the schemaDefinition argument represents a table name and each value represents the primary key followed by the list of indexed properties. Note that unlike SQL, you don't need to specify all properties but only the one you wish to index.
 
-To add a table, add another call to [Dexie.version()](Dexie.version()) specifying a higher version number and call [Version.stores()](Version.stores()) with the new table to add and is schema definition. Always keep the code defining previous version as long as you have users out there using it. It will tell the framework how to upgrade those users.
-
-To add, delete or alter an index, add another version and just specify the new schemaDefinition as you want the resulting definition to be. The framework will compare and indexed for users with offer versions running. To delete a table, specify null as value for schemaDefinition. 
+Please refer to [Database Versioning](Design#database-versioning) that explains how to add, alter or remove a table using the Versioning framework in Dexie.
 
 ### Sample
 
