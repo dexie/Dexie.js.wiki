@@ -117,7 +117,7 @@ This schema only specifies a primary key "id" that is auto-incremented, and an i
 
 Let's say that you publish your app and people starts using it. After a while, your user requests a new feature - to be able to search for friends with a certian shoeSize. But you have not indexed shoeSize in your schema, so how do you add that index to the next version of your app? Here's how:
 
-1. Keep the line `db.version(1).stores({friends: "id++,name"});` - **Never touch it once you have released your app!**
+1. Keep the line `db.version(1).stores({friends: "id++,name"});` - **Never touch it as long as there are users out there with that version running!**
 2. Instead, add a new line to your code: `db.version(2).stores({friends: "id++,name,shoeSize"});`.
 
 Voila, that's it. Your code can now do stuff like db.friends.where('shoeSize').between(37,39), which would fail in version 1.
