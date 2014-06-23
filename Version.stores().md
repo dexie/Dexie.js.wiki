@@ -12,7 +12,7 @@
 [Version](Version)
 
 ### Description 
-Specifies tables to be added or altered in this version. Each key in the schemaDefinition argument represents a table name and each value represents the primary key followed by the list of indexed properties. Note that unlike SQL, you don't need to specify all properties but only the one you wish to index.
+Specifies tables to be added, altered or deleted in this version. Each key in the schemaDefinition argument represents a table name and each value represents the primary key followed by the list of indexed properties. Note that unlike SQL, you don't need to specify all properties but only the one you wish to index.
 
 To add a table, add another call to [Dexie.version()](Dexie.version()) specifying a higher version number and call [Version.stores()](Version.stores()) with the new table to add and is schema definition. Always keep the code defining previous version as long as you have users out there using it. It will tell the framework how to upgrade those users.
 
