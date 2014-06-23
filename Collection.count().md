@@ -37,6 +37,8 @@ If executed on simple queries, the native IDB count() method will be called (fas
 * db.[table].where(index).between(a,b).count()
 * db.[table].where(index).startsWith(value).count()
 
+The reason it is fast in above samples is that they all map to basic IDBKeyRange methods only(), lowerbound(), upperbound() and bound().
+ 
 #### Examples where count() will have to count manually:
 
 * db.[table].where(index).equalsIgnoreCase(value).count()
