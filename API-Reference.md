@@ -95,8 +95,8 @@ Here is how you enter a transaction block:
     });
 
 Notes:
-* 'friends' and 'pets' are objectStores registered using [version()](Dexie.version()) method.
-* Replace `"rw"` should be replaced with `"r"` if you are just going to do read operations.
+* 'friends' and 'pets' are objectStores registered using [Version.stores()](Version.stores()) method.
+* `"rw"` should be replaced with `"r"` if you are just going to do read operations.
 * Also errors from chained database operations within the transaction, or plain exceptions happening in any then() callback of any chained operation will be catched by the transaction's catch() method.
 * It is possible to prohibit the transaction from being aborted if you also catch specific errors. (See [Dexie.transaction()](Dexie.transaction()) ).
 
