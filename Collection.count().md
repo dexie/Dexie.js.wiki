@@ -34,7 +34,7 @@ If executed on simple queries, the native IDB count() method will be called (fas
 * db.[table].where(index).equals(value).count()
 * db.[table].where(index).above(value).count()
 * db.[table].where(index).below(value).count()
-* db.[table].where(index).between(value).count()
+* db.[table].where(index).between(a,b).count()
 * db.[table].where(index).startsWith(value).count()
 
 #### Examples where count() will have to count manually:
