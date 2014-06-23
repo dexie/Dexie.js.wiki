@@ -49,8 +49,8 @@
         console.log("Found Josephine: " + JSON.stringify(friend));
     });
 #####
-    db.friends.orderBy("age").reverse().limit(5).toArray(function(friends) {
-        console.log ("My 5 oldest friends: " + friends.map(function (f){return f.name}));
+    db.gameSessions.orderBy("score").reverse().limit(5).toArray(function(sessions) {
+        console.log ("My 5 top sessions: " + sessions.map(function (s){return s.date}));
     });
 
 Full list of query methods: [WhereClause](WhereClause)
