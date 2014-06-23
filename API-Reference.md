@@ -49,8 +49,8 @@
         console.log("Found Josephine: " + JSON.stringify(friend));
     });
 #####
-    db.friends.where("name").anyOf("Josephine", "Ylva").each(function(friend) {
-        console.log("Found: " + JSON.stringify(friend));
+    db.friends.orderBy("age").reverse().limit(5).toArray(function(friends) {
+        console.log ("My 5 oldest friends: " + friends.map(function (f){return f.name}));
     });
 
 Full list of query methods: [WhereClause](WhereClause)
