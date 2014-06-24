@@ -1,4 +1,4 @@
-## Latest Stable
+## Download Latest
 
 [Dexie.js](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/dist/latest/Dexie.js)
 
