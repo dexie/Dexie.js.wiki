@@ -1,4 +1,4 @@
-_API changed since 0.9.8 but is still backward compatible. To view the old documenation, see [Dexie.transaction() (old version)](Dexie.transaction() (old version))_
+_API changed in version 0.9.8 but is still backward compatible. To view the old documenation, see [Dexie.transaction() (old version)](Dexie.transaction() (old version))_
 
 ### Syntax
 
