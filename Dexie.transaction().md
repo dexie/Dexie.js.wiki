@@ -144,7 +144,7 @@ When entering a nested transaction block, Dexie will first check that it is comp
 
 The default behavior is to fail with rejection of the transaction promises (both main and nested) if the two are incompatible. 
 
-If your code must be independant on any ongoing transaction, you can override this by using the "!" and "?" postfixes to the ´mode´ argument. For example
+If your code must be independant on any ongoing transaction, you can override this by adding "!" or "?" to the ´mode´ argument.
 
     db.transaction("rw!", db.Table, function () {
         // Require top-level transaction (ignore ongoing transaction)
