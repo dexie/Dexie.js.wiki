@@ -114,9 +114,9 @@ Once you have entered a transaction, any database operation done in the transact
         });
     });
 
-### Sub Transactions
+### Nested Transactions
 
-Dexie 0.9.8 and later supports sub transactions. A sub transaction must be in a compatible mode as its main transaction and all tables included in the sub transaction must also be included in its main transaction.
+Dexie 0.9.8 and later supports nested transactions. A nested transaction must be in a compatible mode as its main transaction and all tables included in the nested transaction must also be included in its main transaction.
 
     db.transaction('rw', db.friends, db.pets, db.cars, function () {
 
