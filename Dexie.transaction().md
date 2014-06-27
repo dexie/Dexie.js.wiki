@@ -136,7 +136,24 @@ Dexie 0.9.8 and later supports nested transactions. A nested transaction must be
 
 ### Sub Level Transaction Behaviors
 
-The default behavior when entering a transaction from an outer transaction is to reuse existing transaction only if the two are compatible (tables not included in main transaction, or main transaction is readonly and your sub transaction is readwrite) and otherwise fail with rejection of the transaction promises (both main and sub). There are situations when you might want to specify more clearly how such a situation should behave. To specify this, there are two possible post-fixes to the transaction mode:
+Nested transactions has no out-of-the-box support in IndexedDB. Dexie emulates it by reusing the parent IDBTransaction within a new Dexie Transaction object with reference count of ongoing requests. The nested transaction will also block any operations made on parent transaction until nested transaction "commits". The nested transaction will "commit" when there are no more ongoing requests on it (exactly as IDB works for main transactions). The "commit" of a nested transaction only means that the tranction Promise will resolve and any pending operations on the main transaction can resume. An error occuring in the parent transaction after a "commit" will still abort the entire transaction including the nested transaction.
+
+#### Overriding Default Behavior
+
+When entering a nested transaction block, Dexie will first check that it is compatible with the currently ongoing transaction ("parent transaction"). All store names from nested must be present in parent and if nested is "rw" (READWRITE), the parent must also be that.
+
+The default behavior is to fail with rejection of the transaction promises (both main and nested) if the two are incompatible. 
+
+If your code must be independant on any ongoing transaction, you can override this by using the "!" and "?" postfixes to the ´mode´ argument. For example
+
+    db.transaction("rw!", db.Table, function () {
+        // Require top-level transaction (ignore ongoing transaction)
+    });
+
+    db.transaction("rw?", db.Table, function () {
+        // Use nested transaction if compatible with ongoing, otherwise launch
+        // a parallell top-level transaction for this scope
+    });
 
 <dl>
   <dt>!</dt><dd>Force Top-level Transaction. This will make your code independant on any ongoing transaction and instead always spawn a new transaction at top-level scope.</dd>
