@@ -24,7 +24,7 @@ interface **IDatabaseDeleteChange** : **IDatabaseChange** {<br/>
 };
 
 ### Description
-Interface of a database change. The property 'type' tells whether the change is a creation (1), update (2) or deletion (3) of the given key in the given table.
+Javascript interface of a database change. The property 'type' tells whether the change is a creation (1), update (2) or deletion (3) of the given key in the given table.
 
 If change is a creation, 'obj' will contain the created object. 
 
