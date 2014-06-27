@@ -124,7 +124,7 @@ When working with transactions, you may query a recent add(), put(), update() or
         console.error(error);
     });
 
-#### Nested Transactions
+#### Nested IndexedDB Transactions
 
 Since version 0.9.8, Dexie supports nested transactions:
 
