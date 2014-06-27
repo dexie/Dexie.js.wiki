@@ -124,9 +124,9 @@ When working with transactions, you may query a recent add(), put(), update() or
         console.error(error);
     });
 
-#### Sub Transaction
+#### Nested Transactions
 
-Since version 0.9.8, Dexie supports sub transactions:
+Since version 0.9.8, Dexie supports nested transactions:
 
     db.transaction('rw', db.friends, db.pets, function () {
         // MAIN transaction block
