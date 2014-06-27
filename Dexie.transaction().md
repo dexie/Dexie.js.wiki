@@ -151,8 +151,8 @@ If your code must be independant on any ongoing transaction, you can override th
     });
 
     db.transaction("rw?", db.Table, function () {
-        // Use nested transaction if compatible with ongoing, otherwise launch
-        // a parallell top-level transaction for this scope
+        // Use nested transaction only if compatible with ongoing, otherwise
+        // launch a parallell top-level transaction for this scope
     });
 
 <dl>
@@ -231,5 +231,4 @@ Assume you have an external "Logger" component that is independant on anything e
 
 		return Logger;
 	})();
-
 
