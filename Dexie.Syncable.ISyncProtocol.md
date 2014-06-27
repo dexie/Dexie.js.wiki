@@ -59,7 +59,7 @@ A revision can be of any JS type (such as Number, String, Array, Date or Object)
 
 Server revision that local database is in sync with already. On initial sync, this value will be null. If having synced before, this will be the same value that were previously sent by the sync implementor to [applyRemoteChanges()](#applyremotechanges--function-changes-lastrevision-partial-clear). syncedRevision is persisted so even after a reboot, the last value will be remembered. A revision can be of any JS type (such as Number, String, Array, Date or Object).
 
-Server should use this value to know which changes to send to client. Server should only send changes occurring after given syncedRevision. If changes on the remote node was made after this revision.
+Server should use this value to know which changes to send to client. Server should only send changes occurring after given syncedRevision.
 
 The difference between baseRevision and syncedRevision is:
  * baseRevision: revision that given 'changes' array are based upon. Should be used by remote node when resolving conflicts.
