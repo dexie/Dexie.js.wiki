@@ -17,7 +17,7 @@ interface **ISyncProtocol** {<br/>
 
 ### Description
 
-Interface to implement for enabling syncronization with a remote database server. The remote database server may be SQL- or NOSQL based as long as it is capable of storing JSON compliant objects into some kind of object stores and reference them by a primary key.
+Javascript interface to implement for enabling syncronization with a remote database server. The remote database server may be SQL- or NOSQL based as long as it is capable of storing JSON compliant objects into some kind of object stores and reference them by a primary key.
 
 The server must also be revision- and changes aware. This is something that for many databases needs to be implemented by a REST- or WebSocket gateway between the client and the backend database. 
 
