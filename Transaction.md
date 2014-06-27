@@ -1,4 +1,4 @@
-Represents a database transaction
+Represents a database transaction.
 
 ### Construction
 
