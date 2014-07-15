@@ -36,14 +36,14 @@ PSD is Dexie-proprietary invention and is not standardized in any Promise specif
 ### How To Use
 
     Dexie.Promise.newPSD(function() {
-        // In this function, we have a Dexie.Promise.PSD to work with that will be
-        // the prototype base class for any promise created in this scope.
+        // In this function, we have a Dexie.Promise.PSD to work with.
         Dexie.Promise.PSD.myVar = 3;
         
         new Dexie.Promise(function(resolve, reject){
-            // In this scope, we have a PSD with a __proto__ pointing to parent scope's PSD.
+            // Promise constructor will derive from current scope:
             alert (Dexie.Promise.PSD.myVar); // Will alert "3"
-            setTimeout(resolve,100);
+            // Let's resolve the promise to explain the then() method:
+            setTimeout(resolve, 100);
         }).then (function(){
             // Here, we have the same PSD as when Promise instance was created
             alert (Dexie.Promise.PSD.myVar); // Will alert "3"
@@ -73,8 +73,6 @@ In case calling Dexie.Promise.newPSD() when already in a PSD scope (Dexie.Promis
             //
             // Sub-scope: Current PSD derives from parent PSD.
             //
-
-            alert (Dexie.Promise.PSD.myVar); // Will alert ("3")
 
             // Play with PSD: Override myVar but dont change parent value:
             Dexie.Promise.PSD.myVar = 18;
