@@ -1,10 +1,10 @@
 ### Syntax
 
-    new Dexie.Promise (function () { // Create a PSD scope
+    Dexie.Promise.newPSD (function () { // Create a PSD scope
 
         Dexie.Promise.PSD.promiseSpecificVariable = 3; // Put something in it.
         
-        new Dexie.Promise(function (resolve, reject) { // Create sub-promise deriving it
+        new Dexie.Promise(function (resolve, reject) { // Create a promise that uses it
             setTimeout(resolve, 1000);
         }).then (function () { // then() will have same PSD as Promise constructor
             assert (Dexie.Promise.PSD.promiseSpecificVariable == 3);
@@ -35,25 +35,57 @@ PSD is Dexie-proprietary invention and is not standardized in any Promise specif
 
 ### How To Use
 
-    new Dexie.Promise(function() {
+    Dexie.Promise.newPSD(function() {
         // In this function, we have a Dexie.Promise.PSD to work with that will be
         // the prototype base class for any promise created in this scope.
         Dexie.Promise.PSD.myVar = 3;
         
-        var subPromise = new Dexie.Promise(function(resolve, reject){
+        new Dexie.Promise(function(resolve, reject){
             // In this scope, we have a PSD with a __proto__ pointing to parent scope's PSD.
             alert (Dexie.Promise.PSD.myVar); // Will alert "3"
-            Dexie.Promise.PSD.myVar = 4; // Will set an overridden version of myVar to 4.
+            setTimeout(resolve,100);
         }).then (function(){
-            // Here, we have the same PSD as in the subPromise constructor.
-            alert (Dexie.Promise.PSD.myVar); // Will alert "4"
+            // Here, we have the same PSD as when Promise instance was created
+            alert (Dexie.Promise.PSD.myVar); // Will alert "3"
+        }).catch (function() {
+            alert (Dexie.Promise.PSD.myVar); // Would alert "3" as well
         });
-
-        alert (Dexie.Promise.PSD.myVar); // Will alert "3"
-
     });
 
     alert (Dexie.Promise.PSD); // Will alert "null" (unless the code was called from another Promise)
 
+### Sub Scopes
 
+In case calling Dexie.Promise.newPSD() when already in a PSD scope (Dexie.Promise.PSD !== null), the new PSD will derive prototypically from the outer PSD scope.
+
+    //
+    // top-level: Dexie.Promise.PSD === null
+    //
+    Dexie.Promise.newPSD(function() {
+        //
+        // Root-scope:
+        //
+
+        // Play with PSD:
+        Dexie.Promise.PSD.myVar = 3; 
+
+        Dexie.Promise.newPSD(function() {
+            //
+            // Sub-scope: Current PSD derives from parent PSD.
+            //
+
+            alert (Dexie.Promise.PSD.myVar); // Will alert ("3")
+
+            // Play with PSD: Override myVar but dont change parent value:
+            Dexie.Promise.PSD.myVar = 18;
+
+            alert (Dexie.Promise.PSD.myVar); // Will alert ("18");            
+        });
+
+        // Back to root scope:
+
+        alert (Dexie.Promise.PSD.myVar); // Will alert ("3") again.
+    });
+
+    // At this point, Dexie.Promise.PSD === null again.
 
