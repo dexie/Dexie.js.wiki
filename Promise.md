@@ -35,6 +35,8 @@ Implementation of a Promise/A+ documented at <https://developer.mozilla.org/en-U
 
 #### [Promise.race()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 
+#### [Promise.newPSD()](Promise.PSD)
+
 ### Static Properties
 
 #### [PSD](Promise.PSD)
