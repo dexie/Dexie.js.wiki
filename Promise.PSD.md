@@ -68,7 +68,7 @@ In case calling Dexie.Promise.newPSD() when already in a PSD scope (Dexie.Promis
 
         // Play with PSD:
         Dexie.Promise.PSD.myVar = 3; 
-        alert (Dexie.Promise.PSD.myVar); // Will alert ("3")
+        alert (Dexie.Promise.PSD.myVar); // Will alert ("3") (obviously)
 
         Dexie.Promise.newPSD(function() {
             //
