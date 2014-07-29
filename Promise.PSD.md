@@ -68,6 +68,7 @@ In case calling Dexie.Promise.newPSD() when already in a PSD scope (Dexie.Promis
 
         // Play with PSD:
         Dexie.Promise.PSD.myVar = 3; 
+        alert (Dexie.Promise.PSD.myVar); // Will alert ("3")
 
         Dexie.Promise.newPSD(function() {
             //
@@ -77,15 +78,14 @@ In case calling Dexie.Promise.newPSD() when already in a PSD scope (Dexie.Promis
             // Play with PSD: Override myVar but dont change parent value:
             Dexie.Promise.PSD.myOtherVar = 18;
 
-            alert (Dexie.Promise.PSD.myVar); // Will alert ("3");            
-            alert (Dexie.Promise.PSD.myOtherVar); // Will alert ("18");            
+            alert (Dexie.Promise.PSD.myVar); // Will alert ("3") (derived value)
+            alert (Dexie.Promise.PSD.myOtherVar); // Will alert ("18") (direct value)   
         });
 
         // Back to root scope:
 
-        alert (Dexie.Promise.PSD.myOtherVar); // Will alert ("null") since it doesnt exist at this scope
-        alert (Dexie.Promise.PSD.myVar); // Will alert ("3") again.
+        alert (Dexie.Promise.PSD.myOtherVar); // Will alert ("null")
+        alert (Dexie.Promise.PSD.myVar); // Will alert ("3")
     });
 
     // At this point, Dexie.Promise.PSD === null again.
-
