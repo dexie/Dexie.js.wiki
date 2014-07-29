@@ -75,13 +75,15 @@ In case calling Dexie.Promise.newPSD() when already in a PSD scope (Dexie.Promis
             //
 
             // Play with PSD: Override myVar but dont change parent value:
-            Dexie.Promise.PSD.myVar = 18;
+            Dexie.Promise.PSD.myOtherVar = 18;
 
-            alert (Dexie.Promise.PSD.myVar); // Will alert ("18");            
+            alert (Dexie.Promise.PSD.myVar); // Will alert ("3");            
+            alert (Dexie.Promise.PSD.myOtherVar); // Will alert ("18");            
         });
 
         // Back to root scope:
 
+        alert (Dexie.Promise.PSD.myOtherVar); // Will alert ("null") since it doesnt exist at this scope
         alert (Dexie.Promise.PSD.myVar); // Will alert ("3") again.
     });
 
