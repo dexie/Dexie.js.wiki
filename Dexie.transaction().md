@@ -213,19 +213,15 @@ Assume you have an external "Logger" component that is independant on anything e
 	//
 	// "logger.js":
 	//
-	var Logger = (function() {
-		function Logger() {
-			this.log = function (message) {
-                // Use the "!" postfix to ensure we work with our own transaction and never
-                // reuse any ongoing transaction.
-				db.transaction('rw!', db.logentries, function () {
-					db.logentries.add({message: message, date: new Date()});
-				});
-			}
+	function Logger() {
+		this.log = function (message) {
+               // Use the "!" postfix to ensure we work with our own transaction and never
+               // reuse any ongoing transaction.
+			db.transaction('rw!', db.logentries, function () {
+				db.logentries.add({message: message, date: new Date()});
+			});
 		}
-
-		return Logger;
-	})();
+	}
 
     //
     // Application code:
