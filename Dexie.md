@@ -15,8 +15,10 @@ Dexie is the only class that are exported to the window object. Using an instanc
 
 ### Sample
 
-    // Define Database
+    // Declare db instance
     var db = new Dexie("MyDatabase");
+    
+    // Define Database Schema
     db.version(1).stores({
         friends: "++id, name, age, isCloseFriend",
         notes: "++id, title, date"
@@ -27,6 +29,7 @@ Dexie is the only class that are exported to the window object. Using an instanc
 
     // Interact With Database
     db.transaction('rw', db.friends, db.notes, function () {
+
         // Let's add some data to db:
         db.friends.add({name: 'Camilla', age: 25, isCloseFriend: 1 });
         db.friends.add({name: 'Ban Ki-moon', age: 70, isCloseFriend: 0 });
@@ -39,9 +42,12 @@ Dexie is the only class that are exported to the window object. Using an instanc
         db.notes.where('title').startsWithIgnoreCase ('shop').each (function(note) {
             console.log("Found shopping note: " + JSON.stringify(note));
         });
+
     }).catch(function(err) {
+
         // Catch any error event or exception and log it:
         console.error(err.stack || err);
+
     });
 
 ### Methods
