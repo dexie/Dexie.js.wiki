@@ -210,17 +210,6 @@ When you write your transaction scope, you must make sure to include all tables 
 
 Assume you have an external "Logger" component that is independant on anything else except db and the "logentries" table. Users of the Logger component should not have to worry about how it is implemented or whether a specific table or mode must be used in an ongoing transaction. In those kind of scenarios it is recommended to use a transaction block with the "!" postfix as the following sample shows.
 
-	var logger = new Logger();
-
-	db.transaction('rw', db.friends, function () {
-        logger.log("Now adding hillary...");
-		db.friends.add({name: "Hillary"}).then(function() {
-			logger.log("Hillary was added");
-		});
-	}).then(function() {
-        logger.log("Transaction successfully committed");
-    });
-
 	//
 	// "logger.js":
 	//
@@ -237,4 +226,18 @@ Assume you have an external "Logger" component that is independant on anything e
 
 		return Logger;
 	})();
+
+    //
+    // Application code:
+    //
+	var logger = new Logger();
+
+	db.transaction('rw', db.friends, function () {
+        logger.log("Now adding hillary...");
+		db.friends.add({name: "Hillary"}).then(function() {
+			logger.log("Hillary was added");
+		});
+	}).then(function() {
+        logger.log("Transaction successfully committed");
+    });
 
