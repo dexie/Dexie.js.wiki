@@ -218,8 +218,8 @@ Assume you have an external "Logger" component that is independant on anything e
 			logger.log("Hillary was added");
 		});
 	}).then(function() {
-        loggger.log("Transaction successfully committed");
-        });
+    logger.log("Transaction successfully committed");
+  });
 
 	//
 	// "logger.js":
