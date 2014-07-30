@@ -46,8 +46,9 @@ If you want to log the error but still abort the transaction, you must encapsula
         db.friends.where("shoeSize").aboveOrEqual(47).modify({isBigfoot: 1});
     
         // Log all bigfoots.
-        // Since in transaction, and prev operation is a write-operation, the below operation will be
-        // stalled until above operation completes, ensuring we get the result after the modification.
+        // Since in transaction, and prev operation is a write-operation, the below
+        // operation will be stalled until above operation completes, ensuring we
+        // get the result after the modification.
         db.friends.where("isBigfoot").equals(1).each(function(friend) {
             console.log(friend.name);
         });
