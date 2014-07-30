@@ -28,7 +28,7 @@ This use case is similar to jQuery('document').ready() - if subscribing to the e
 
 #### Use Case 2: Block db.open() until done
 
-An example of this use case is when you want to [initialize data from an ajax call](Dexie.on.populate#ajax-populate-sample).
+An example of this use case is when you want to [Ajax Populate Sample](Dexie.on.populate#ajax-populate-sample).
 
 In case you want to initialize your database with contents before any operation executes, you may do so by subscribing to db.on('ready') within the same tick as you are calling db.open() and return a Promise. 
 
