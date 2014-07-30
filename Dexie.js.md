@@ -72,7 +72,7 @@ Dexie.js aims to be the first-hand choice of a IDB Wrapper Library due to its we
 * Dexie doesn't store any metadata - it just works towards standard indexedDB stores as is, and can still do case insensitive searches, set matching and OR operations with excellent performance.
 * Performance focused - the API only provides query methods that perform well with indexedDB (no iteration of entire tables just to make a query work)
 * Marvellous code completion with VS2012, IntelliJ and other modern IDEs
-* Dexie is aware of the actual CREATE/UPDATE/DELETE operation taking place underhood, making it possible to write synchronization extensions on top of it.
+* Dexie provides hooks enabling to react on the actual CREATE/UPDATE/DELETE operation taking place underhood, making it possible to write synchronization extensions on top of it.
 * Simpler API --> Your code will be less error-prone.
 * Robust and well thought-through error handling
 * Transactions are safer because they abort also when normal exceptions occur, not only DB exceptions.
