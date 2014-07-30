@@ -33,14 +33,26 @@ _API changed in version 0.9.8 but is still backward compatible. To view the old 
 
     db.transaction('rw', db.friends, db.pets, function() {
 
+        //
+        // Transaction Scope
+        //
+
         db.friends.add({name: "New Friend"});
         db.pets.add({name: "New Pet", kind: "snake"});
 
     }).then(function() {
 
+        //
+        // Transaction Complete
+        //
+
         console.log("Transaction committed");
 
     }).catch(function(err) {
+
+        //
+        // Transaction Failed
+        //
 
         console.error(err);
 
