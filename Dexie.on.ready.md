@@ -28,4 +28,13 @@ This use case is similar to jQuery('document').ready() - if subscribing to the e
 
 #### Use Case 2: Hook into the db.open() procedure and do additional db initialization
 
-In case you want to initialize your database with contents before any operation executes, you may do so by subscribing to db.on('ready') within the same tick as you are calling db.open() and return a Promise. An example of this use case is when you want to [initialize data from an ajax call](Dexie.on.populate#same-sample-with-comments-and-logging).
+In case you want to initialize your database with contents before any operation executes, you may do so by subscribing to db.on('ready') within the same tick as you are calling db.open() and return a Promise. An example of this use case is when you want to [initialize data from an ajax call](Dexie.on.populate#ajax-populate-sample).
+
+#### Use Case 3: Extend Dexie
+
+If you are building a plugin that will extend the open procedure, you may want to use the bSticky parameter to tell Dexie to let your subscriber not be a one-shot subscriber but survice calls to db.close() / db.open(). This is a rare use case for application code, since a database is typically opened only once in the application's life time.
+
+    db.on("ready", function () {
+        // Will trigger each time db is successfully opened.
+    }, true);
+
