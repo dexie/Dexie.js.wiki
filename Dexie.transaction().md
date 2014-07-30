@@ -32,12 +32,18 @@ _API changed in version 0.9.8 but is still backward compatible. To view the old 
 ### Sample
 
     db.transaction('rw', db.friends, db.pets, function() {
+
         db.friends.add({name: "New Friend"});
         db.pets.add({name: "New Pet", kind: "snake"});
+
     }).then(function() {
+
         console.log("Transaction committed");
+
     }).catch(function(err) {
+
         console.error(err);
+
     });
 
 ### Return Value
