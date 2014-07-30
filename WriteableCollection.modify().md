@@ -51,8 +51,14 @@ If you want to log the error but still abort the transaction, you must encapsula
         db.friends.where("isBigfoot").equals(1).each(function(friend) {
             console.log(friend.name);
         });
+
+    }).catch (Dexie.ModifyError, function (e) {
+
+        // ModifyError catched
+        console.error(e.failures.length + " items failed to modify");
+
     }).catch (function (e) {
-        console.error(e);
+        console.error("Generic error: " + e);
     });
 
 ### Sample using Function
@@ -111,5 +117,4 @@ In this sample, we modify a property that is a nested key (a key in a nested obj
     }).catch (function (e) {
         console.error(e);
     });
-
 
