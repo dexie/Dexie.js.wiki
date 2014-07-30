@@ -82,8 +82,7 @@ The sample above is equivalent to:
 
 ### Sample using Nested Key
  
-    In this sample, we modify a property that is a nested key (a key in a nested object).
-    We include the schema and an example object in this example just to clarify how nested objects are used.
+In this sample, we modify a property that is a nested key (a key in a nested object). We include the schema and an example object in this example just to clarify how nested objects are used.
 
     var db = new Dexie("FriendsDB");
     db.version(1).stores({ friends: "++id,name,props.shoeSize,props.bigfoot"});
