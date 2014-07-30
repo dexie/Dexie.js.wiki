@@ -18,25 +18,25 @@ Dexie is the only class that are exported to the window object. Using an instanc
     // Define Database
     var db = new Dexie("MyDatabase");
     db.version(1).stores({
-        friends: "++id,name,age,isCloseFriend",
-        notes: "++id,title,date"
+        friends: "++id, name, age, isCloseFriend",
+        notes: "++id, title, date"
     });
 
     // Open Database
     db.open(); 
 
     // Interact With Database
-    db.transaction('rw', db.friends, db.notes, function (friends, notes) {
+    db.transaction('rw', db.friends, db.notes, function () {
         // Let's add some data to db:
-        friends.add({name: 'Camilla', age: 25, isCloseFriend: 1 });
-        friends.add({name: 'Ban Ki-moon', age: 70, isCloseFriend: 0 });
-        notes.add({title: 'Shop tomorrow', date: new Date(), items: ['milk', 'butter']});
+        db.friends.add({name: 'Camilla', age: 25, isCloseFriend: 1 });
+        db.friends.add({name: 'Ban Ki-moon', age: 70, isCloseFriend: 0 });
+        db.notes.add({title: 'Shop tomorrow', date: new Date(), items: ['milk', 'butter']});
 
         // Let's query the db
-        friends.where('isCloseFriend").equals(1).each(function(friend) {
+        db.friends.where('isCloseFriend").equals(1).each(function(friend) {
             console.log("Found close friend: " + JSON.stringify(friend));
         });
-        notes.where('title').startsWithIgnoreCase ('shop').each (function(note) {
+        db.notes.where('title').startsWithIgnoreCase ('shop').each (function(note) {
             console.log("Found shopping note: " + JSON.stringify(note));
         });
     }).catch(function(err) {
