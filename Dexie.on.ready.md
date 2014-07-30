@@ -14,7 +14,7 @@
 
 ### Description
 
-In case database is already open, the event will trigger immediately. If not open, it will trigger as soon as database becomes successfully opened. If subscribing to this event *before* or in the same tick as calling db.open(), your subscriber may return a Promise that will block the database until it is resolved or rejected. If the returned promise is rejected, the call to database open () will fail.
+In case database is already open, the event will trigger immediately. If not open, it will trigger as soon as database becomes successfully opened. Once subscriber is called, it will be removed from the listeners unless bSticky was set to true. If your subscriber returns a Promise, the open procedure will "block" the database until your promise becomes resolved or rejected. With "block" it means that any queued db operations will stay queued and new operations will be enqueued. If the returned promise is rejected, the call to database open () will fail, otherwise open() promise will resolve and any queued operation will resume.
 
 There are different use cases for this event. 
 
