@@ -26,7 +26,7 @@ This use case is similar to jQuery('document').ready() - if subscribing to the e
         // Will trigger once and only once.
     });
 
-#### Use Case 2: Block db.open() until your additional task is complete
+#### Use Case 2: Block db.open() until done
 
 An example of this use case is when you want to [initialize data from an ajax call](Dexie.on.populate#ajax-populate-sample).
 
