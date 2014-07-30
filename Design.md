@@ -253,7 +253,7 @@ Example of an advanced where() query:
             console.log(JSON.stringify(friend);
         });
 
-### [AND](Collection.and) and [OR](Collection.or)
+### [AND](Collection.and()) and [OR](Collection.or())
 
 Native indexedDB has no support for logical AND or OR operations. Dexie implements this in two different manner, which makes sense for their different purpuses in regard to performance. Dexie implements logical OR by executing two different requests simultaniously and act on the union of these request (more about this in [this article](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB) ).
 
