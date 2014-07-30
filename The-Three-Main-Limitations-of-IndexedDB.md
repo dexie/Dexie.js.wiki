@@ -7,3 +7,4 @@ Native IndexedDB API has a poor set of query methods. Dexie extends the API with
 ### Code complexity
 Without a wrapper library like Dexie, your application code could become unnescessarily complex since you need to write much more lines of code and if correct error handling is important for you, your code will soon become very complex and hard to read and maintain.
 
+### [Back to Dexie.js](Dexie.js)
