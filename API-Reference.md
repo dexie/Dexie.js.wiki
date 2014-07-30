@@ -67,7 +67,28 @@ Promise based APIs (such as Dexie.js) will look more like synchronous APIs than 
 Dexie Promises have support for a pattern similar to [Thread-local storage](http://en.wikipedia.org/wiki/Thread-local_storage) where it is possible to have static properties that is bound to the executing promise and all it's child-promises. This technique is unique to Dexie and the transaction API heavily depends on it since it enables code to be aware of the currently executing transaction without having to pass transaction objects around. Promise-specific data also makes it possible to implement [recursive locks](http://en.wikipedia.org/wiki/Reentrant_mutex) in javascript. For more information, see [Promise.PSD](Promise.PSD).
 
 #### Exception Handling
-With Dexie, in contrary to indexedDB, there is one single way to catch exceptions - through the Promise.catch() method. Nowhere do you need to do a standard try..catch(). The reason for this is to not enforce the caller to need to think about several ways of error handling. When you work with transactions, you will also get the benefit of being able to catch all errors in one single place - at the end of the transaction, instead of having to catch() every promise of each database operation.
+With Dexie, in contrary to indexedDB, there is one single way to catch exceptions - through the Promise.catch() method. Nowhere do you need to do a standard try..catch(). The reason for this is to not enforce the caller to need to think about several ways of error handling. When you work with transactions, you will also get the benefit of being able to catch all errors in one single place - at the end of the transaction, instead of having to catch() every promise of each database operation. Any uncatuch error (no matter error events, exception or miss-spelled variable in your code) will abort the ongoing [Transaction](Transaction) and trigger its returned [Promise](Promise) to reject, waking up any catch() clause attached to the transaction scope.
+
+    db.transaction('rw', db.friends, function() {
+
+        ...
+
+        window.MissSpelledVar.NonExistingVar = 3; // Will fail!
+
+    }).catch (function (err) {
+
+        // Transaction will abort!
+        console.error(err);
+
+    });
+
+In case no one was catching the transaction scope, the error will bubble up to the [db.on("error")](Dexie.on.error). It therefore is wise to always listen to that event if you have or might have code that never calls catch() at the end of the transaction scopes.
+
+    db.on('error', function (err) {
+        // Catch all DB-related errors and exceptions
+        console.error(err);
+    });
+
 
 #### Working With Transactions
 Whenever you want to do more than a single operation, you simplify your code by using transactions. By working with transactions, you get the following benefits:
