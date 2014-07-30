@@ -22,7 +22,18 @@ minimalistic and bullet proof indexedDB library.
 Dexie.js is a wrapper library for indexedDB.
 
 #### Why is Dexie.js needed?
-IndexedDB is a well architectured API. However, IndexedDB is designed for implementors first. It is hard to write qualitative code towards indexedDB without a wrapper library. There are other wrapper libraries for indexedDB as well but Dexie.js aims to be the first-hand choice due to its well thought-through API design, robust [error handling](API-Reference#exception-handling), [extendability](Building Addons), [change tracking awareness](Design#change-tracking) and its extended KeyRange support ([case insensitive search](WhereClause.equalsIgnoreCase()), [set matches](WhereClause.anyOf()) and [or operations](Collection.or()).
+Dexie solves three main issues with the native IndexedDB API:
+ 1. Ambivalent error handling
+ 2. Poor query possibilities
+ 3. Code complexity
+
+Native IndexedDB can through an error at you in two different ways. It may throw an exception when you call its API or it may call the *onerror* callback that you need to set for each and every request you make. Together this makes a single task very cumbersome to implement if you are concerned about programatical safety. With Dexie, each asynchronic method returns a standard EcmaScript 6 compliant Promise where you do not only catch error events but also exceptions.
+
+Native IndexedDB API has a poor set of query methods. Dexie extends the API with case insensitive queries, set matching and logical *OR*. It also simplifies the use of the existing IndexedDB capabilities such as reverse ordering, limiting search results, etc, accessible by writing short, simple, readable and intuitive javascript queries much similar to LINQ queries for those familiar with that.
+
+Without a wrapper library like Dexie, the application code can turn unnescessarily complex since you need to write much more lines of code and if correct error handling is important for you, your code will soon become very complex and hard to read and maintain.
+
+Dexie.js aims to be the first-hand choice of a IDB Wrapper Library due to its well thought-through API design, robust [error handling](API-Reference#exception-handling), [extendability](Building Addons), [change tracking awareness](Design#change-tracking) and its extended KeyRange support ([case insensitive search](WhereClause.equalsIgnoreCase()), [set matches](WhereClause.anyOf()) and [or operations](Collection.or()).
 
 #### Please Show me a Hello World Example
     var db = new Dexie("FriendDatabase");
