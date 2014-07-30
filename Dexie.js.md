@@ -27,7 +27,7 @@ Dexie solves three main issues with the native IndexedDB API:
  2. Poor query possibilities
  3. Code complexity
 
-Native IndexedDB can through an error at you in two different ways. It may throw an exception when you call its API or it may call the *onerror* callback that you need to set for each and every request you make. Together this makes a single task very cumbersome to implement if you are concerned about programatical safety. With Dexie, each asynchronic method returns a standard EcmaScript 6 compliant Promise where you do not only catch error events but also exceptions.
+Native IndexedDB can throw an error at you in two different ways. It may throw an exception when you call its API or it may call the *onerror* callback that you need to set for each and every request you make. Together this makes a single task very cumbersome to implement if you are concerned about programatical safety. With Dexie, each asynchronic method returns a standard EcmaScript 6 compliant Promise where you do not only catch error events but also exceptions.
 
 Native IndexedDB API has a poor set of query methods. Dexie extends the API with case insensitive queries, set matching and logical *OR*. It also simplifies the use of the existing IndexedDB capabilities such as reverse ordering, limiting search results, etc, accessible by writing short, simple, readable and intuitive javascript queries much similar to LINQ queries for those familiar with that.
 
