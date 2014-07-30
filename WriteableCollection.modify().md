@@ -57,7 +57,7 @@ If you want to log the error but still abort the transaction, you must encapsula
 
     }).catch (Dexie.ModifyError, function (e) {
 
-        // ModifyError did occurr
+        // ModifyError did occur
         console.error(e.failures.length + " items failed to modify");
 
     }).catch (function (e) {
