@@ -215,8 +215,8 @@ Assume you have an external "Logger" component that is independant on anything e
 	//
 	function Logger() {
 		this.log = function (message) {
-               // Use the "!" postfix to ensure we work with our own transaction and never
-               // reuse any ongoing transaction.
+            // Use the "!" postfix to ensure we work with our own transaction and never
+            // reuse any ongoing transaction.
 			db.transaction('rw!', db.logentries, function () {
 				db.logentries.add({message: message, date: new Date()});
 			});
