@@ -108,16 +108,19 @@ In this sample, we modify a property that is a nested key (a key in a nested obj
     db.open();
 
     db.transaction("rw", db.friends, function () {
+
         // Mark bigfoots:
         db.friends.where("props.shoeSize").aboveOrEqual(47).modify({"props.bigfoot": "yes"});
     
         // Log all bigfoots.
-        // Since in transaction, and prev operation is a write-operation, the below operation will be
-        // stalled until above operation completes, ensuring we get the result after the modification.
+        // Since in transaction, and prev operation is a write-operation, the
+        // below operation will be stalled until above operation completes, 
+        // ensuring we get the result after the modification.
+
         db.friends.where("props.bigfoot").equals("yes").each(function(friend) {
             console.log("Found bigfoot: " + friend.name);
         });
+
     }).catch (function (e) {
         console.error(e);
     });
-
