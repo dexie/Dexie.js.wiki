@@ -110,7 +110,9 @@ In this sample, we modify a property that is a nested key (a key in a nested obj
     db.transaction("rw", db.friends, function () {
 
         // Mark bigfoots:
-        db.friends.where("props.shoeSize").aboveOrEqual(47).modify({"props.bigfoot": "yes"});
+        db.friends
+            .where("props.shoeSize").aboveOrEqual(47)
+            .modify({"props.bigfoot": "yes"});
     
         // Log all bigfoots.
         // Since in transaction, and prev operation is a write-operation, the
