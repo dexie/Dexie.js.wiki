@@ -14,6 +14,8 @@
 
 ### Events
 
+["ready"](Dexie.on.ready)
+
 ["error"](Dexie.on.error)
 
 ["populate"](Dexie.on.populate)
