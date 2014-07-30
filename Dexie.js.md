@@ -23,10 +23,6 @@ Dexie.js is a wrapper library for indexedDB.
 
 #### Why is Dexie.js needed?
 Dexie solves three main issues with the native IndexedDB API:
- 1. Ambivalent error handling
- 2. Poor queries
- 3. Code complexity
-
 
 ##### Ambivalent error handling 
 Native IndexedDB can throw an error at you in two different ways. It may throw an exception when you call its API or it may call the *onerror* callback if you provided such. For each request you wish to control the error behavior of, you must point out the *onerror* callback to your handler for that. All this makes it very cumbersome implementing a single query operation if you are concerned about programatical safety and transaction robustness. With Dexie, each asynchronic method returns a standard EcmaScript 6 compliant [Promise](Promise) where you do not only catch error events but also exceptions. Both uncaught errors and exceptions abort the transaction and bubble up to [Transaction](Transaction)'s [Promise](Promise) and if uncatched there, further up to [The database global error event](Dexie.on.error), assuring you could never miss any error or commit a transaction by accident.
