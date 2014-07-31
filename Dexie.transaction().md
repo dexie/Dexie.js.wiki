@@ -261,3 +261,5 @@ Assume you have an external "Logger" component that is independant on anything e
         logger.log("Transaction successfully committed");
     });
 
+Since the logger component must work independantly of whether a transaction is active or not, the logger compontent must be using the "!" postfix. Otherwise it would fail whenever called from within a transaction scope that did not include the "logentries" table.
+
