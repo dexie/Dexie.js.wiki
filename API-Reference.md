@@ -131,7 +131,7 @@ Notes:
             alert ("Transaction successfully completed");
         });
 
-When working with transactions, you may query a recent add(), put(), update() or modify() operation on the next line without waiting for it to finish. The waiting is taken care of by the framework. See the difference below on how that may simplify your code to work with a transaction and not having to call .then() all the time.
+When working with transactions, you may query a recent add(), put(), update(), delete() or modify() operation on the next line without waiting for it to finish. The waiting is taken care of by the framework. See the difference below on how that may simplify your code to work with a transaction and not having to call .then() all the time.
 
 ##### Code Example Without Transaction
     db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: 0 }).then(function () {
