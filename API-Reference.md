@@ -135,10 +135,10 @@ When working with transactions, you may query a recent add(), put(), update() or
 
 ##### Code Example Without Transaction
     db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: 0 }).then(function () {
-        return db.friends.add({ name: "Elna", age: 99, isCloseFriend: 1 });
-    }).then(function (){
-        return db.friends.where("age").above(65).each(function (friend) {
-            console.log("Retired friend: " + friend.name);
+        return db.friends.add({ name: "Elna", age: 99, isCloseFriend: 1 }).then(function () {
+            return db.friends.where("age").above(65).each(function (friend) {
+                console.log("Retired friend: " + friend.name);
+            });
         });
     }).catch(function (error) {
         console.error(error);
