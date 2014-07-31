@@ -178,6 +178,8 @@ Since version 0.9.8, Dexie supports nested transactions:
         });
     });
 
+The power with nested transactions is that functions performs operations in a transaction can be reused form higher-level functions that surrounds all of its calls in a bigger transaction.
+
 #### Parallell Transactions
 
 To launch a parallell transaction from within an existing, use the "!" postfix to the transaction mode. 
