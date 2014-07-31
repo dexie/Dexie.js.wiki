@@ -125,7 +125,7 @@ As long as you are within the transaction scope, the [Transaction](Transaction) 
 
 ### Parallell Transactions
 
-At a glance, it could seem like you could only be able to run one transaction at a time. However, that is not the case. [db.currentTransaction](Dexie.currentTransaction) is a [Promise-Local](Promise.PSD) static property (similar to how Thread-local storage works in threaded environments) that makes sure to always return the [Transaction](Transaction) instance that is bound to the transaction scope that initiated the operation.
+At a glance, it could seem like you could only be able to run one transaction at a time. However, that is not the case. [Dexie.currentTransaction](Dexie.currentTransaction) is a [Promise-Local](Promise.PSD) static property (similar to how Thread-local storage works in threaded environments) that makes sure to always return the [Transaction](Transaction) instance that is bound to the transaction scope that initiated the operation.
 
 #### Spawning a parallell operation
 
