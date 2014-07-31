@@ -128,7 +128,7 @@ Notes:
                 // If that isnt what you desire, return Dexie.Promise.reject(err);
             });
         }).then (function () {
-            // Will come here despite the error above, since it was catched.
+            alert ("Transaction successfully completed");
         });
 
 When working with transactions, you may query a recent add(), put(), update() or modify() operation on the next line without waiting for it to finish. The waiting is taken care of by the framework. See the difference below on how that may simplify your code to work with a transaction and not having to call .then() all the time.
