@@ -3,17 +3,23 @@ _API changed in version 0.9.8 but is still backward compatible. To view the old 
 ### Syntax
 
     db.transaction(mode, table(s), function() {
+
         //
         // Transaction Scope
         //
+
     }).then(function(result) {
+
         //
         // Transaction Committed
         //
+
     }).catch(function(error) {
+
         //
         // Transaction Failed
         //
+
     });
 
 ### Parameters
