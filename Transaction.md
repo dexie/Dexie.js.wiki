@@ -39,7 +39,7 @@ Get a [Table](Table) or [WriteableTable](WriteableTable) instance representing o
 ### See Also
 
 #### [Dexie.transaction()](Dexie.transaction())
-Create Transaction
+Create Transaction and enter transaction scope.
 
 #### [Dexie.on.populate](Dexie.on.populate)
 Initialize Database where a transaction in an Upgrade state is given to subscriber.
