@@ -119,7 +119,17 @@ Notes:
 * 'friends' and 'pets' are objectStores registered using [Version.stores()](Version.stores()) method.
 * `"rw"` should be replaced with `"r"` if you are just going to do read operations.
 * Also errors from chained database operations within the transaction, or plain exceptions happening in any then() callback of any chained operation will be catched by the transaction's catch() method.
-* It is possible to prohibit the transaction from being aborted if you also catch specific errors. (See [Dexie.transaction()](Dexie.transaction()) ).
+* It is possible to prohibit the transaction from being aborted if a failing DB operation is catched explicitely:
+
+     db.transaction('rw', db.friends, function() {
+         db.friends.add({id:1, name:"Fredrik"});
+         db.friends.add({id:1, name:"Fredrik"}).catch(function (err) {
+             // Since we catch this error explicitely, the transaction wont abort
+             // If that isnt what you desire, return Dexie.Promise.reject(err);
+         });
+     }).then (function () {
+         // Will come here despite the error above, since it was catched.
+     });
 
 When working with transactions, you may query a recent add(), put(), update() or modify() operation on the next line without waiting for it to finish. The waiting is taken care of by the framework. See the difference below on how that may simplify your code to work with a transaction and not having to call .then() all the time.
 
