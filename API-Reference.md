@@ -85,7 +85,7 @@ With Dexie, in contrary to indexedDB, there is one single way to catch exception
 In case no one was catching the transaction scope, the error will bubble up to the [db.on("error")](Dexie.on.error). It therefore is wise to always listen to that event if you have or might have code that never calls catch() at the end of the transaction scopes.
 
     db.on('error', function (err) {
-        // Catch all DB-related errors and exceptions
+        // Catch all uncatched DB-related errors and exceptions
         console.error(err);
     });
 
