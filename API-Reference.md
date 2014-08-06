@@ -190,7 +190,7 @@ The power with nested transactions is that functions that use a transaction can 
 
 #### Parallell Transactions
 
-The following code will launch two transactions in parallell:
+By default, multiple transactions created outside any transaction scope will always launch in parallell:
 
     db.transaction('r', db.friends, function () {
         // Make some DB operations here...
