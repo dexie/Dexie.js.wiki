@@ -193,19 +193,19 @@ The power with nested transactions is that functions that use a transaction can 
 If there is no ongoing transaction, the following code would launch two transactions in parallell:
 
     db.transaction('r', db.friends, function () {
-        // Make DB operations in this transaction scope.
+        // Make some DB operations here...
     });
     db.transaction('rw', db.pets, function () {
-        // Make DB operations in this other parallell transaction scope.
+        // Make some DB operations there...
     });
 
-However, if you there would be an ongoing transaction, the two blocks above would execute sequencially as sub transactions of the parent transaction. You can explicitely require your transaction to always execute in parallell independantly on whether there is an ongoing transaction or not. Just append an exclamation mark (!) to the transaction mode:
+However, if the above code would execute within a parent transaction scope, the transactions would execute as sub transactions of the parent transaction, sequencially. You can explicitely require your transaction to always execute in parallell independantly on whether there is an ongoing transaction or not. Just append an exclamation mark (!) to the transaction mode:
 
     db.transaction('r!', db.friends, function () {
-        // Make DB operations in this transaction scope.
+        // Make some DB operations here...
     });
     db.transaction('rw!', db.pets, function () {
-        // Make DB operations in this other parallell transaction scope.
+        // Make some DB operations there...
     });
 
 See also [Dexie.transaction()](Dexie.transaction()) for more information on how to use transactions.
