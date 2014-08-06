@@ -72,13 +72,13 @@ Dexie.js solves these limitations and provides a neat database API. Dexie.js aim
 #### Compared to other indexedDB wrappers, what does Dexie.js do different?
 * Dexie is not an abstraction layer towards various backends - it's designed around indexedDB.
 * Robust and well thought-through error handling
+* Promise/A+ and ECMAScript 6 compliant.
 * Dexie makes it possible to hook into the actual CREATE/UPDATE/DELETE operation taking place underhood, making it possible to write synchronization extensions on top of indexedDB. This is not even possible out-of-the-box with native indexedDB but Dexie makes it possible by emulating some of the methods using other parts of the API where its needed.
 * Dexie.js is the first to support __case insensitive__ search, __set matching__ and logical __OR__ operations using own invented algorithms
 * Dexie doesn't store any metadata - it just works towards standard indexedDB stores as is, and can still do case insensitive searches, set matching and OR operations with excellent performance.
 * Performance focused - the API only provides query methods that perform well with indexedDB (no iteration of entire tables just to make a query work)
 * Marvellous code completion with VS2012, IntelliJ and other modern IDEs
 * Transactions are safer because they abort also when normal exceptions occur, not only DB exceptions.
-* Promise/A+ and ECMAScript 6 compliant.
 * Minimalistic schema syntax. See [Version.stores()](Version.stores())
 * Automatically upgrades your schema between versions - no need to createIndex() or createObjectStore().
 * Dexie can work with "real classes" - you may map a constructor function (class) to an objectStore (table) so that any objects retrieved from DB becomes `instanceof` your class - meaning that you can extend your persisted objects with methods by extending the prototype of your constructor.
