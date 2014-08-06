@@ -212,6 +212,6 @@ However, if the above code would execute within a parent transaction scope, the 
             // Make some DB operations there...
         });
 
-   });
+    });
 
 See also [Dexie.transaction()](Dexie.transaction()) for more information on how to use transactions.
