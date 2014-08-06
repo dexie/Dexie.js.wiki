@@ -36,13 +36,13 @@ Dexie.js solves these limitations and provides a neat database API. Dexie.js aim
     // Declare Database
     //
     var db = new Dexie("FriendDatabase");
-    db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
+    db.version(1).stores({friends: "++id,name,age"});
     db.open();
 
     //
     // Manipulate and Query Database
     //
-    db.friends.add({name: "Josephine", age: 21, isCloseFriend: 1}).then(function() {
+    db.friends.add({name: "Josephine", age: 21}).then(function() {
         db.friends.where("age").below(25).each(function(friend) {
             console.log("Found young friend: " + JSON.stringify(friend));
         });
