@@ -31,12 +31,20 @@ Dexie solves three main issues with the native IndexedDB API:
 Dexie.js solves these limitations and provides a neat database API. Dexie.js aims to be the first-hand choice of a IDB Wrapper Library due to its well thought-through API design, robust [error handling](API-Reference#exception-handling), [extendability](Building Addons), [change tracking awareness](Design#change-tracking) and its extended KeyRange support ([case insensitive search](WhereClause.equalsIgnoreCase()), [set matches](WhereClause.anyOf()) and [or operations](Collection.or())).
 
 #### Please Show me a Hello World Example
+
+    //
+    // Declare Database
+    //
     var db = new Dexie("FriendDatabase");
     db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
     db.open();
-    db.friends.add({name: "Josephine", age: 21, isCloseFriend: 1}).then(function(){
-        db.friends.where("name").equalsIgnoreCase("josephine").each(function(friend) {
-            console.log("Found close friend: " + JSON.stringify(friend));
+
+    //
+    // Manipulate and Query Database
+    //
+    db.friends.add({name: "Josephine", age: 21, isCloseFriend: 1}).then(function() {
+        db.friends.where("age").below(25).each(function(friend) {
+            console.log("Found young friend: " + JSON.stringify(friend));
         });
     });
 
