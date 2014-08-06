@@ -201,11 +201,17 @@ The following code will launch two transactions in parallell:
 
 However, if the above code would execute within a parent transaction scope, the transactions would execute as sub transactions of the parent transaction, sequencially. You can explicitely require your transaction to always execute in parallell independantly on whether there is an ongoing transaction or not. Just append an exclamation mark (!) to the transaction mode:
 
-    db.transaction('r!', db.friends, function () {
-        // Make some DB operations here...
-    });
-    db.transaction('rw!', db.pets, function () {
-        // Make some DB operations there...
-    });
+    // Parent transaction scope:
+    db.transaction('rw', db.friends, db.pets, function () {
+
+        // Append exclamation mark to ignore current transaction scope:
+        db.transaction('r!', db.friends, function () {
+            // Make some DB operations here...
+        });
+        db.transaction('rw!', db.pets, function () {
+            // Make some DB operations there...
+        });
+
+   });
 
 See also [Dexie.transaction()](Dexie.transaction()) for more information on how to use transactions.
