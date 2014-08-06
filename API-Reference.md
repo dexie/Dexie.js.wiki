@@ -56,7 +56,9 @@
         .reverse()
         .limit(5)
         .toArray(function(sessions) {
-            console.log ("My 5 top sessions: " + sessions.map(function (s){return s.date}));
+            console.log (
+                "My 5 top sessions: " +
+                sessions.map(function (s) { return s.date }));
         });
 
 Full list of query methods: [WhereClause](WhereClause)
