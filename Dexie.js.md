@@ -51,8 +51,8 @@ Dexie.js solves these limitations and provides a neat database API. Dexie.js aim
 * Chrome for Android
 * Firefox for Android
 * IE Mobile
-* Safari (using [IndexedDB Polyfill over WebSql](http://nparashuram.com/IndexedDBShim/) )
-* IOS Safari (using [IndexedDB Polyfill over WebSql](http://nparashuram.com/IndexedDBShim/) )
+* Safari 8
+* IOS Safari 8
 
 #### Other competing indexedDB wrappers
 * [jquery-indexeddb] (http://nparashuram.com/jquery-indexeddb/)
