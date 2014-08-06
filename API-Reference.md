@@ -45,13 +45,19 @@
         console.log("Found young friend: " + JSON.stringify(friend));
     });
 #####
-    db.friends.where("name").equalsIgnoreCase("josephine").each(function(friend) {
-        console.log("Found Josephine: " + JSON.stringify(friend));
-    });
+    db.friends
+        .where("name").equalsIgnoreCase("josephine")
+        .each(function(friend) {
+            console.log("Found Josephine: " + JSON.stringify(friend));
+        });
 #####
-    db.gameSessions.orderBy("score").reverse().limit(5).toArray(function(sessions) {
-        console.log ("My 5 top sessions: " + sessions.map(function (s){return s.date}));
-    });
+    db.gameSessions
+        .orderBy("score")
+        .reverse()
+        .limit(5)
+        .toArray(function(sessions) {
+            console.log ("My 5 top sessions: " + sessions.map(function (s){return s.date}));
+        });
 
 Full list of query methods: [WhereClause](WhereClause)
 
