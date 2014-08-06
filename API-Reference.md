@@ -202,13 +202,13 @@ By default, multiple transactions created outside any transaction scope will alw
 However, if the above code would execute within a parent transaction scope, the transactions would execute as sub transactions of the parent transaction, which would be sequencially. You can explicitely require your transaction to always execute as a top-level transaction and be independant on the current transaction scope. Just append an exclamation mark (!) to the transaction mode:
 
     // Parent transaction scope:
-    db.transaction('rw', db.friends, db.pets, function () {
+    db.transaction('r', db.friends, function () {
 
         // Append exclamation mark to ignore current transaction scope:
         db.transaction('r!', db.friends, function () {
             // Make some DB operations here...
         });
-        db.transaction('rw!', db.pets, function () {
+        db.transaction('r!', db.friends, function () {
             // Make some DB operations there...
         });
 
