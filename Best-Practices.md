@@ -75,7 +75,8 @@ Before calling db.open(), subscribe to any uncaught error and show it somewhere 
 
     db.on('error', function(err) {
         // Show a red error indicator somewhere in your GUI...
-        // (If not a GUI app, log the error to console.error())
+        errorIndicator.log(err);
+        $('#errorIndicator').addClass('error').show();
     });
 
 ### 7. Declare Your Javascript Classes
