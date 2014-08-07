@@ -69,7 +69,7 @@ Notes:
 * `"rw"` should be replaced with `"r"` if you are just going to read from database.
 * Also errors occurring in nested callbacks in the block will be catched by the catch() method.
 
-### 6. Subscribe to db.on('error')
+### 6. Create a Trap for any Uncaught Error or Exception
 
 Before calling db.open(), subscribe to any uncaught error and show it somewhere in your application. That way you will never miss any database exception and you dont need to catch each and every transaction scopes.
 
