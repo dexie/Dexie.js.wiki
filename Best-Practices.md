@@ -9,6 +9,7 @@ By using a good IDE with intelligent autocomplete for javascript, you wont missp
     // At global scope, do:
     var db = new Dexie("MyAppDB");
     db.version(1).stores({...});
+    db.on('error', function(err) { /* handle uncaught errors */ });
     db.open();
 
 You dont need to wait for DOMReady or jQuery(document).ready() before creating your db instance. It's simply not needed.
@@ -68,7 +69,16 @@ Notes:
 * `"rw"` should be replaced with `"r"` if you are just going to read from database.
 * Also errors occurring in nested callbacks in the block will be catched by the catch() method.
 
-### 6. Declare Your Javascript Classes
+### 6. Subscribe to db.on('error')
+
+Before calling db.open(), subscribe to any uncaught error and show it somewhere in your application. That way you will never miss any database exception and you dont need to catch each and every transaction scopes.
+
+    db.on('error', function(err) {
+        // Show a red error indicator somewhere in your GUI...
+        // (If not a GUI app, log the error to console.error())
+    });
+
+### 7. Declare Your Javascript Classes
 
 When you declare your object stores (`db.version(1).stores({...})`), you only specify nescessary indexes, not all properties. A good practice is to have a more detailed class declaration for your persistant classes. It will help the IDE with autocomplete making life easier for you while coding. Also, it is very good to have a reference somewhere of what properties are actually used on your objects.
 
