@@ -12,7 +12,6 @@ This array contains functions that extends Dexie. An addon may register itself i
         // Possible usage sample: db.friends.where("age").notEqualTo(37)
         //
         function NequalAddon (db) {
-            /// <param name="db" type="Dexie"></param>
             db.WhereClause.prototype.notEqualTo = function (value) {
                return this.below(value).or(this._ctx.index).above(value);
             };
