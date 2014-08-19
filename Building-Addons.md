@@ -26,7 +26,7 @@ Dexie classes such as Collection, Table, WriteableTable are created in the closu
 #### Overriding existing methods
 To override an existing method on any class, you can just change its current value to your own function. A handy function for overriding is the Dexie.override() function. Example:
 
-    db.Collection.each = Dexie.override (db.Collection.each, function (originalEach) {
+    db.Collection.prototype.each = Dexie.override (db.Collection.prototype.each, function (originalEach) {
         return function () {
             var returnValue = originalEach.apply(this, arguments);
             // Do some more stuff
