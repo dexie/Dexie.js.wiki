@@ -78,7 +78,7 @@ Dexie.js solves these limitations and provides a neat database API. Dexie.js aim
 * Dexie doesn't store any metadata - it just works towards standard indexedDB stores as is, and can still do case insensitive searches, set matching and OR operations with excellent performance.
 * Performance focused - the API only provides query methods that perform well with indexedDB (no iteration of entire tables just to make a query work)
 * Marvellous code completion with VS2012, IntelliJ and other modern IDEs
-* Transactions are safer because they abort also when normal exceptions occur, not only DB exceptions.
+* Transactions are safer because they abort also when normal exceptions occur, not only DB error events.
 * Minimalistic schema syntax. See [Version.stores()](Version.stores())
 * Automatically upgrades your schema between versions - no need to createIndex() or createObjectStore().
 * Dexie can work with "real classes" - you may map a constructor function (class) to an objectStore (table) so that any objects retrieved from DB becomes `instanceof` your class - meaning that you can extend your persisted objects with methods by extending the prototype of your constructor.
