@@ -87,7 +87,7 @@ Dexie.js solves these limitations and provides a neat database API. Dexie.js aim
 
 
 #### How Dexie differs from the native indexedDB API
-1. Dexie uses Promises instead of error events making error handling more robust
+1. Dexie uses Promises instead of error events making error handling more convenient to deal with
 2. Less lines of code are needed to interact with your database
 3. Safer Transactions: Dexie will abort a transaction if any exception occur in your transaction closures - not just when a DB error occur. For example, misspelling a variable in the middle of your transaction would normally make the transaction commit automatically. Dexie makes sure this wouldn't happen.
 4. By using our own invented algorithms on top of the limited indexedDB API, Dexie supports functionality such as case insensitive search, prefix matching, set matching, logical OR operations and more. See [WhereClause](WhereClause) and [Collection.or()](Collection.or())
