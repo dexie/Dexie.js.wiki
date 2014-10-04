@@ -1,4 +1,4 @@
-#### Offline TODO list (by [Matt Andrews](http://www.smashingmagazine.com/author/mattandrews/?rel=author))
+#### TODO list (by [Matt Andrews](http://www.smashingmagazine.com/author/mattandrews/?rel=author))
 
  * [Source](https://github.com/matthew-andrews/offline-todo-dexie/blob/gh-pages/application.js)
  * [Run in browser](https://rawgit.com/matthew-andrews/offline-todo-dexie/gh-pages/index.html)
