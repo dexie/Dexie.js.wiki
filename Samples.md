@@ -1,3 +1,9 @@
+#### Offline TODO list
+By [Matt Andrews](http://www.smashingmagazine.com/author/mattandrews/?rel=author)
+
+ * [Source](https://github.com/matthew-andrews/offline-todo-dexie/blob/gh-pages/application.js)
+ * [Run in browser](https://rawgit.com/matthew-andrews/offline-todo-dexie/gh-pages/index.html)
+
 #### Simple Demo from [Codeproject](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB) and [Mozilla Hacks](https://hacks.mozilla.org/2014/06/breaking-the-borders-of-indexeddb/) Articles:
 
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/codeproject-article/DexieAlgorithmsSamples.html)
