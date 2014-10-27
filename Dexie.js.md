@@ -2,11 +2,11 @@ minimalistic and bullet proof indexedDB library.
 
 ***
 
+[API Reference](API-Reference)
+
 [Tutorial](Tutorial)
 
 [Samples](Samples)
-
-[API Reference](API Reference)
 
 ***
 
