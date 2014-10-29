@@ -74,9 +74,8 @@ Notes:
 Before calling db.open(), subscribe to any uncaught error and show it somewhere in your application. That way you will never miss any database exception and you dont need to catch each and every transaction scopes.
 
     db.on('error', function(err) {
-        // Show a red error indicator somewhere in your GUI...
-        errorIndicator.log(err);
-        $('#errorIndicator').addClass('error').show();
+        // Log to console or show en error alert somewhere in your GUI...
+        console.log("Dexie error: " + err);
     });
 
 ### 7. Declare Your Javascript Classes
