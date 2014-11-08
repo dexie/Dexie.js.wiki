@@ -41,44 +41,6 @@ This sample shows how to populate your database from an ajax call. Note that on(
 
     // Populate from AJAX:
     db.on('ready', function () {
-        return db.someTable.count(function (count) {
-            if (count == 0) {
-                // DB empty. Populate.
-                return new Dexie.Promise(function (resolve, reject) {
-                    $.ajax(url, {
-                        type: 'get',
-                        dataType: 'json',
-                        error: function (xhr, textStatus) {
-                            reject(textStatus); // Rejecting promise to make db.open() fail.
-                        },
-                        success: function (data) {
-                            resolve(data); // Resolving Promise will launch then() below.
-                        }
-                    });
-                }).then(function (data) {
-                    return db.transaction('rw', db.someTable, function () {
-                        data.someInitArrayOfObjects.forEach(function (item) {
-                            db.someTable.add(item);
-                        });
-                    });
-                });
-            }
-        });
-    });
-
-    db.open(); // Will resolve when data is fully populated (or fail if error)
-```
-
-##### Same Sample with Comments And Logging
-
-```js
-    var db = new Dexie('someDB');
-    db.version(1).stores({
-        someTable: "++id,someIndex"
-    });
-
-    // Populate from AJAX:
-    db.on('ready', function () {
         // on('ready') event will fire when database is open but before any
         // other queued operations start executing.
         // By returning a Promise from this event,
