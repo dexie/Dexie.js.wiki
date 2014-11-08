@@ -1,6 +1,7 @@
 ### The Dexie Class
 Dexie is the only 'public' class. In a browser environment this means that Dexie.js will only modify window with window.Dexie. You create an instance of Dexie that will represent your application database.
 
+```js
     // Create your instance
     var db = new Dexie("MyDatabase"); 
 
@@ -13,6 +14,7 @@ Dexie is the only 'public' class. In a browser environment this means that Dexie
 
     // Open the database
     db.open();
+```
 
 Dexie, as its backend indexedDB implementation, is an asynchronous database, meaning that any operation that requires a result won't be returned directly. Instead all such operations will return a [Promise](http://www.html5rocks.com/en/tutorials/es6/promises/).
 
@@ -22,6 +24,7 @@ Dexie also supports queueing operations, meaning you can start using the databas
 
 [Table](Table) and its subclass [WriteableTable](WriteableTable) represents an object store. Table instances can be transactional or non-transactional. On your Dexie instance you will have direct access to non-transactional instances of WriteableTable for each object store you have [defined in your schema](Version.stores()).
 
+```js
     var db = new Dexie("FriendsAndPetsDB");
     
     db.version(1).stores({
@@ -31,6 +34,7 @@ Dexie also supports queueing operations, meaning you can start using the databas
     db.open();
     db.friends.add({name: "Ingemar Bergman", isCloseFriend: false});
     db.pets.add({name: "Josephina", kind: "dog", fur: "too long right now"});
+```
 
 _Note: `id++` means that the primary key is auto-incremented_
 _Note2: You only need to specify properties that you wish to index. The object store will allow any properties on your stored objects but you can only query them by indexed properties_
@@ -78,6 +82,7 @@ Whenever you are going to do more than a single operation on your database in a 
 
 Here is how you enter a transaction block:
 
+```js
     db.transaction("rw", db.friends, db.pets, function() {
         // Any database error event that occur will abort transaction and be sent to
         // the catch() method below.
@@ -85,6 +90,7 @@ Here is how you enter a transaction block:
     }).catch(function (error) {
         // Log or display the error
     });
+```
 
 Notes:
 * 'friends' and 'pets' are objectStores registered using [version()](Dexie.version()) method.
@@ -103,17 +109,21 @@ Thanks to the backend architecture of indexedDB, database versioning is essentia
 
 Lets say you initially have the following database schema:
 
+```js
     var db = new Dexie("FriendsDB");
     db.version(1).stores({friends: "id++,name"});
+```
 
 This schema only specifies a primary key "id" that is auto-incremented, and an index on the property "name". App may store other properties as well, such as `phone`, `email` etc but it will not be indexed:
 
+```js
     db.friends.put({
         name: "Arnold",
         phone: "123456",
         email: "arnold@abc.com",
         shoeSize: 88
     });
+```
 
 Let's say that you publish your app and people starts using it. After a while, your user requests a new feature - to be able to search for friends with a certian shoeSize. But you have not indexed shoeSize in your schema, so how do you add that index to the next version of your app? Here's how:
 
@@ -124,6 +134,7 @@ Voila, that's it. Your code can now do stuff like db.friends.where('shoeSize').b
 
 Ok, that's nice. But what if you'd need to change the **data architecture**? Let's say you want to split ´name´ into ´firstName´ and ´lastName´ and index those separate. Here's how you do it. (This time I present the entire code containing all versions, so you can see it in it's whole):
 
+```js
     var db = new Dexie("FriendsDB");
     db.version(1).stores({friends: "id++,name"});
     db.version(2).stores({friends: "id++,name,shoeSize"};
@@ -136,6 +147,7 @@ Ok, that's nice. But what if you'd need to change the **data architecture**? Let
             delete friend.name;
         });
     });
+```
 
 That's it. Your data will automatically upgrade for existing users.
 
@@ -156,6 +168,7 @@ Error handling: If any error occur in any upgrade function in the sequence, the 
 
 In case your database need initial data in order to work - data that must only be populated on database creation and never more, you can subscribe to the populate event. This will only be called in case the database is initially created - not when it is upgraded.
 
+```js
     var db = new Dexie("MyTicketDB");
 
     db.version(1).stores({
@@ -170,6 +183,7 @@ In case your database need initial data in order to work - data that must only b
         db.statuses.add({id: 3, name: "resolved", openess: false});
         db.statuses.add({id: 4, name: "wontfix", openess: false});
     }
+```
 
 Here's also an example of how to populate data from an ajax call: [Ajax Populate Sample](Dexie.on.populate#ajax-populate-sample) 
 
@@ -178,33 +192,42 @@ Dexie comes with its own implementation of [Promise](Promise) based on [promise-
 
 How to use Promise line by line:
 
+```js
     var arrayPromise = db.friends.where('name').startsWithIgnoreCase('arnold').toArray();
     arrayPromise.then(function(a) { console.log(a.length); });
     arrayPromise.catch(function(err) { console.error(err); );
+```
 
 But Dexie gives you a little shortcut in all methods returning a promise with a value, so the above code will be equal to:
 
+```js
     db.friends.where('name').startsWithIgnoreCase('arnold').toArray(function(a) {
         console.log(a.length);
     }).catch(function(err) {
         console.error(err);
     });
+```
 
 <i>Note: Promises are returned from all methods in Dexie that perform asynchronous work. Also, most methods that has a value result, such as `toArray()`, also provide a shortcut for `then()` - you can pass in your callback directly to the method instead of calling then():
 </i>
 
+```js
     db.friends.toArray().then (function (result) {
     });
+```
 
 is equivalent to:
 
+```js
     db.friends.toArray(function (result) {
     });
+```
 
 ### Catching Certain Exception Classes
 
 With Dexie's implementation of Promise.catch() enables you to catch certain exception classes as you would do on java or C#:
 
+```js
     db.friends.where('name').startsWithIgnoreCase('arnold').toArray(function(a) {
         console.log(a.length);
     }).catch(DOMError, function(e) {
@@ -216,6 +239,7 @@ With Dexie's implementation of Promise.catch() enables you to catch certain exce
     }).finally(function(){
         console.log("Finally the query succeeded or failed.");
     });
+```
 
 ##### More about Promises
 * http://www.html5rocks.com/en/tutorials/es6/promises/
