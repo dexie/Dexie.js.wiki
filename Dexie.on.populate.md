@@ -1,8 +1,9 @@
 _API changed since 0.9.8 but is still backward compatible. To view the old documenation, see [Dexie.on.populate (old version)](Dexie.on.populate (old version)). The difference is that there is no more need to provide a [Transaction](Transaction) instance as argument to the callback. But for backward compatibility we still do._
 
 ### Syntax
-
+```js
     db.on("populate", function () {});
+```
 
 ### Description
 
@@ -14,12 +15,14 @@ The populate event is fired during an onupgradeneeded event and before db.open()
 
 ### Sample
 
+```js
     var db = new Dexie("MyDB");
     db.version(1).stores({friends: "id++,name,gender"});
     db.on("populate", function() {
         db.friends.add({name: "Josephina", gender: "unisex"});
     };
     db.open();
+```
 
 ### Limitations
 
@@ -30,6 +33,7 @@ If your aim is to populate the database from an ajax- or other asyncronic reques
 #### Ajax Populate Sample
 This sample shows how to populate your database from an ajax call. Note that on('populate') is not suitable for that and instead we are using on('ready'):
 
+```js
     var db = new Dexie('someDB');
     db.version(1).stores({
         someTable: "++id,someIndex"
@@ -63,9 +67,11 @@ This sample shows how to populate your database from an ajax call. Note that on(
     });
 
     db.open(); // Will resolve when data is fully populated (or fail if error)
+```
 
 ##### Same Sample with Comments And Logging
 
+```js
     var db = new Dexie('someDB');
     db.version(1).stores({
         someTable: "++id,someIndex"
@@ -132,6 +138,7 @@ This sample shows how to populate your database from an ajax call. Note that on(
         // Note that we could also have catched it on db.open() but in this sample,
         // we show it here.
     });
+```
 
 Console Output on first run:
 
