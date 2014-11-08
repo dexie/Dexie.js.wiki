@@ -5,6 +5,7 @@ Dexie is designed for being extended by addons.
 #### [Dexie.addons](Dexie.addons)
 This array contains functions that extends Dexie. An addon may register itself in Dexie.addons by using `Dexie.addons.push(fn)`. Example:
 
+```js
     (function(){
         //
         // This addon will add the method notEqualTo() to the WhereClause class.
@@ -19,6 +20,7 @@ This array contains functions that extends Dexie. An addon may register itself i
     
         Dexie.addons.push(NequalAddon);
     })();
+```
 
 #### Understanding where Dexie classes reside
 Dexie classes such as Collection, Table, WriteableTable are created in the closure scope of the Dexie constructor. To extend the prototypes you must work with an instance of Dexie. See example above.
