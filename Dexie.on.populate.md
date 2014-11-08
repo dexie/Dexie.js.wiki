@@ -41,29 +41,31 @@ This sample shows how to populate your database from an ajax call. Note that on(
 
     // Populate from AJAX:
     db.on('ready', function () {
-        // on('ready') event will fire when database is open but before any
-        // other queued operations start executing.
+        // on('ready') event will fire when database is open but 
+        // before any other queued operations start executing.
         // By returning a Promise from this event,
         // the framework will wait until promise completes before
         // resuming any queued database operations.
-        // Let's start by using the count() method to detect if database has already been
-        // populated.
+        // Let's start by using the count() method to detect if 
+        // database has already been populated.
         return db.someTable.count(function (count) {
             if (count > 0) {
                 console.log("Already populated");
             } else {
                 console.log("Database is empty. Populating from ajax call...");
-                // We want framework to continue waiting, so we encapsulate the ajax call
-                // in a Dexie.Promise that we return here.
+                // We want framework to continue waiting, so we encapsulate
+                // the ajax call in a Dexie.Promise that we return here.
                 return new Dexie.Promise(function (resolve, reject) {
                     $.ajax(url, {
                         type: 'get',
                         dataType: 'json',
                         error: function (xhr, textStatus) {
-                            reject(textStatus); // Rejecting promise to make db.open() fail.
+                            // Rejecting promise to make db.open() fail.
+                            reject(textStatus);
                         },
                         success: function (data) {
-                            resolve(data); // Resolving Promise will launch then() below.
+                            // Resolving Promise will launch then() below.
+                            resolve(data);
                         }
                     });
                 }).then(function (data) {
