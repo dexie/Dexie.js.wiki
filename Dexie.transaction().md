@@ -341,3 +341,48 @@ Once you have entered a transaction, any database operation done in the transact
 
 ```
 
+### Parallell Operations in The Same Transaction
+
+Database operations are launched in parallell by default unless you wait for the previous operation to finish.
+
+Sample:
+
+```js
+function logCarModels() {
+    db.cars
+      .where('brand')
+      .equals('Volvo')
+      .each(function (car) {
+        console.log("Volvo " + car.model);
+    });
+
+    db.cars
+      .where('brand')
+      .equals('Peugeut')
+      .each(function (car) {
+        console.log("Peugeut " + car.model);
+    });
+}
+```
+
+The above operations will run in parallell, so you'd probably get a mixture of Volvos and Peugeuts in the log. If that is not what you desire, you would have to:
+
+```js
+function logCarModels() {
+    db.cars
+      .where('brand')
+      .equals('Volvo')
+      .each(function (car) {
+        console.log("Volvo " + car.model);
+    }).then (function() {
+        return db.cars
+                 .where('brand')
+                 .equals('Peugeut')
+                 .each(function (car) {
+                    console.log("Peugeut " + car.model);
+                 });
+    }).then (function () {
+        // return ... do next operation in sequence...
+    });
+}
+```
