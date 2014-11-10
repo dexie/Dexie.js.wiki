@@ -133,7 +133,7 @@ The scope is bound to the callback function and any syncronous function it calls
 
 ### Accessing Transaction Object
 
-As long as you are within the transaction scope, the [Transaction](Transaction) object is returned using the [Dexie.currentTransaction](Dexie.currentTransaction) static property.
+As long as you are within the transaction scope, the [Transaction](Transaction) object is returned using the [Dexie.currentTransaction](Dexie.currentTransaction) [Promise-static](Promise.PSD) property.
 
 ### Nested Transactions
 
