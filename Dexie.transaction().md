@@ -381,8 +381,6 @@ function logCarModels() {
                  .each(function (car) {
                     console.log("Peugeut " + car.model);
                  });
-    }).then (function () {
-        // return ... do next operation in sequence...
     });
 }
 ```
