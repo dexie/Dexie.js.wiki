@@ -184,40 +184,47 @@ Dexie 0.9.8 and later supports nested transactions. A nested transaction must be
 
 ```
 
-### Sub Level Transaction Behaviors
+#### The Beauty of Nested Transactions
 
-Nested transactions has no out-of-the-box support in IndexedDB. Dexie emulates it by reusing the parent IDBTransaction within a new Dexie Transaction object with reference count of ongoing requests. The nested transaction will also block any operations made on parent transaction until nested transaction "commits". The nested transaction will "commit" when there are no more ongoing requests on it (exactly as IDB works for main transactions). The "commit" of a nested transaction only means that the tranction Promise will resolve and any pending operations on the main transaction can resume. An error occuring in the parent transaction after a "commit" will still abort the entire transaction including the nested transaction.
+If you write a library function that does some DB operations within a transaction and then need to reuse that function from a higher level library function, combining it with other tasks, you may gain atomicy for the entire operation. Without nested transactions, you would have to split the operations into several transactions, resulting in the risk of losing data integrity.
 
-#### Overriding Default Behavior
-
-When entering a nested transaction block, Dexie will first check that it is compatible with the currently ongoing transaction ("parent transaction"). All store names from nested must be present in parent and if nested is "rw" (READWRITE), the parent must also be that.
-
-The default behavior is to fail with rejection of the transaction promises (both main and nested) if the two are incompatible. 
-
-If your code must be independant on any ongoing transaction, you can override this by adding "!" or "?" to the `mode` argument.
+##### Sample
 
 ```js
 
-    db.transaction("rw!", db.Table, function () {
-        // Require top-level transaction (ignore ongoing transaction)
+// Lower-level function
+function birthday(friendName) {
+    db.transaction('rw', db.friends, function () {
+        db.friends.where('name').equals(friendName).first(function (friend) {
+            ++friend.age;
+            db.friends.put(friend);
+        });
     });
+}
 
-    db.transaction("rw?", db.Table, function () {
-        // Use nested transaction only if compatible with ongoing, otherwise
-        // launch a parallell top-level transaction for this scope
+// Higher-level function
+function birthdays(friendNames) {
+    db.transaction('rw', db.friends, function() {
+        friendNames.forEach(function (name) {
+            birthday(name);
+        });
     });
+}
 
 ```
+_Note: The above samples are quite stupid, but samplifies the goodie with transactions. If you really wanted to do the above code simpler, you would do_
 
+```js
+function birthday (friendName) {
+    db.friends.where('name').equals(friendName).modify(function(friend) { ++friend.age; });
+}
 
-<dl>
-  <dt>!</dt><dd>Force Top-level Transaction. This will make your code independant on any ongoing transaction and instead always spawn a new transaction at top-level scope.</dd>
-  <dt>?</dt><dd>Reuse parent transaction only if they are compatible, otherwise launch a top-level transaction.</dd>
-</dl>
+function birthdays (friendNames) {
+    db.friends.where('name').anyOf(friendNames).modify(function(friend) { ++friend.age; });
+}
+```
 
-The "!" postfix should typically be used on a high-level API where the callers are totally unaware of how you are storing your data.
-
-The "?" postfix can be used when your API could be used both internally or externally and you want to take advantage of transaction reusage whenever it is possible.
+_...but that wouldnt visualize the beauty of nested transactions..._
 
 ### Creating Code With Reusable Transaction
 
@@ -263,6 +270,41 @@ When you write your transaction scope, you must make sure to include all tables 
     });
 ```
 
+### Sub Level Transaction Behaviors
+
+Nested transactions has no out-of-the-box support in IndexedDB. Dexie emulates it by reusing the parent IDBTransaction within a new Dexie Transaction object with reference count of ongoing requests. The nested transaction will also block any operations made on parent transaction until nested transaction "commits". The nested transaction will "commit" when there are no more ongoing requests on it (exactly as IDB works for main transactions). The "commit" of a nested transaction only means that the tranction Promise will resolve and any pending operations on the main transaction can resume. An error occuring in the parent transaction after a "commit" will still abort the entire transaction including the nested transaction.
+
+#### Overriding Default Behavior
+
+When entering a nested transaction block, Dexie will first check that it is compatible with the currently ongoing transaction ("parent transaction"). All store names from nested must be present in parent and if nested is "rw" (READWRITE), the parent must also be that.
+
+The default behavior is to fail with rejection of the transaction promises (both main and nested) if the two are incompatible. 
+
+If your code must be independant on any ongoing transaction, you can override this by adding "!" or "?" to the `mode` argument.
+
+```js
+
+    db.transaction("rw!", db.Table, function () {
+        // Require top-level transaction (ignore ongoing transaction)
+    });
+
+    db.transaction("rw?", db.Table, function () {
+        // Use nested transaction only if compatible with ongoing, otherwise
+        // launch a parallell top-level transaction for this scope
+    });
+
+```
+
+
+<dl>
+  <dt>!</dt><dd>Force Top-level Transaction. This will make your code independant on any ongoing transaction and instead always spawn a new transaction at top-level scope.</dd>
+  <dt>?</dt><dd>Reuse parent transaction only if they are compatible, otherwise launch a top-level transaction.</dd>
+</dl>
+
+The "!" postfix should typically be used on a high-level API where the callers are totally unaware of how you are storing your data.
+
+The "?" postfix can be used when your API could be used both internally or externally and you want to take advantage of transaction reusage whenever it is possible.
+
 ### Sample Using The "!" Postfix
 
 Assume you have an external "Logger" component that is independant on anything else except db and the "logentries" table. Users of the Logger component should not have to worry about how it is implemented or whether a specific table or mode must be used in an ongoing transaction. In those kind of scenarios it is recommended to use a transaction block with the "!" postfix as the following sample shows.
@@ -297,4 +339,3 @@ Assume you have an external "Logger" component that is independant on anything e
 ```
 
 Since the logger component must work independantly of whether a transaction is active or not, the logger compontent must be using the "!" postfix. Otherwise it would fail whenever called from within a transaction scope that did not include the "logentries" table.
-
