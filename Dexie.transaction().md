@@ -373,22 +373,30 @@ To make sure that stuff happends in a sequence, you would have to write somethin
 
 ```js
 
-    db.cars
+    // 1. Log Volvos
+    return db.cars
       .where('brand')
       .equals('Volvo')
       .each(function (car) {
-        console.log("Volvo " + car.model);
-
-    }).then (function() {
-
-        db.cars
-          .where('brand')
-          .equals('Peugeut')
-          .each(function (car) {
-              console.log("Peugeut " + car.model);
-          });
-    });
+          console.log("Volvo " + car.model);
+      }).then (function() {
+          // 2. Log Pegeuts
+          return db.cars
+            .where('brand')
+            .equals('Peugeut')
+            .each(function (car) {
+                console.log("Peugeut " + car.model);
+            });
+      }).then (function () {
+          // 3. Log Volkswagens
+          return db.cars
+            .where('brand')
+            .equals('Volkswagen')
+            .each(function (car) {
+                console.log("Volkswagen " + car.model);
+            });
+      });
 
 ```
 
-The example above shows how to run your queries in a sequence and wait for each one to finish.
+The example above shows how to run your queries in a sequence and wait for each one to finish. Note that the sequence is "christmastree-prevented" by returning each promise to the caller. See [Promise](Promise).
