@@ -372,19 +372,23 @@ The above operations will run in parallell even though they run withing the same
 To make sure that stuff happends in a sequence, you would have to write something like the following:
 
 ```js
+
     db.cars
       .where('brand')
       .equals('Volvo')
       .each(function (car) {
         console.log("Volvo " + car.model);
+
     }).then (function() {
-        return db.cars
-                 .where('brand')
-                 .equals('Peugeut')
-                 .each(function (car) {
-                    console.log("Peugeut " + car.model);
-                 });
+
+        db.cars
+          .where('brand')
+          .equals('Peugeut')
+          .each(function (car) {
+              console.log("Peugeut " + car.model);
+          });
     });
+
 ```
 
 The example above shows how to run your queries in a sequence and wait for each one to finish.
