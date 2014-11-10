@@ -369,7 +369,7 @@ The above operations will run in parallell, so you'd probably get a mixture of V
 
 ```js
 function logCarModels() {
-    db.cars
+    return db.cars
       .where('brand')
       .equals('Volvo')
       .each(function (car) {
@@ -384,3 +384,5 @@ function logCarModels() {
     });
 }
 ```
+
+The example above shows how to run your queries in a sequence and wait for each one to finish. I also returns the promise so that the caller may wait for the entire operation to finish and then proceed with more operations afterwards.
