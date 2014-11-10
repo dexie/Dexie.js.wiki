@@ -178,10 +178,10 @@ function birthday(friendName) {
 }
 
 // Higher-level function
-function birthdays(friendNames) {
+function birthdays(today) {
     db.transaction('rw', db.friends, function() {
-        friendNames.forEach(function (name) {
-            birthday(name);
+        db.friends.where('birthdate').equals(today).each(function (friend) {
+            birthday(friend.name);
         });
     });
 }
@@ -192,10 +192,6 @@ _Note: The above samples are quite stupid, but samplifies the goodie with nested
 ```js
 function birthday (friendName) {
     db.friends.where('name').equals(friendName).modify(function(friend) { ++friend.age; });
-}
-
-function birthdays (friendNames) {
-    db.friends.where('name').anyOf(friendNames).modify(function(friend) { ++friend.age; });
 }
 ```
 
