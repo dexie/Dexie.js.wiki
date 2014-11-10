@@ -369,7 +369,7 @@ function logCarModels() {
 
 The above operations will run in parallell even though they run withing the same transaction. So you will get a mixture of Volvos and Peugeuts scrambled around in your console log.
 
-To make sure that stuff happends in a sequence with readonly transactions, you would have to write something like the following:
+To make sure that stuff happends in a sequence, you would have to write something like the following:
 
 ```js
     db.cars
