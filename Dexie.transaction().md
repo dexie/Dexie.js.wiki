@@ -341,7 +341,7 @@ Once you have entered a transaction, any database operation done in the transact
 
 ```
 
-### Parallell Operations in The Same Transaction
+### Parallell Operations Within Same Transaction
 
 Database operations are launched in parallell by default unless you wait for the previous operation to finish.
 
