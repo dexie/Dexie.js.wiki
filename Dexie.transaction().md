@@ -2,6 +2,7 @@ _API changed in version 0.9.8 but is still backward compatible. To view the old 
 
 ### Syntax
 
+```js
     db.transaction(mode, table(s), function() {
 
         //
@@ -21,6 +22,7 @@ _API changed in version 0.9.8 but is still backward compatible. To view the old 
         //
 
     });
+```
 
 ### Parameters
 
@@ -37,6 +39,7 @@ _API changed in version 0.9.8 but is still backward compatible. To view the old 
 
 ### Sample
 
+```js
     db.transaction('rw', db.friends, db.pets, function() {
 
         //
@@ -63,6 +66,7 @@ _API changed in version 0.9.8 but is still backward compatible. To view the old 
         console.error(err);
 
     });
+```
 
 ### Return Value
 
@@ -77,6 +81,8 @@ When accessing the database within the given scope function, any [Table](Table)-
 ### Transaction Scope
 
 The transaction is accessable within the given scope function but also in every callback (such as then(), each(), toArray(), ...) originated from any Dexie operation. Here are some samples that clarifies the transaction scope:
+
+```js
 
     db.transaction('r', db.friends, db.pets, function() {
 
@@ -109,7 +115,11 @@ The transaction is accessable within the given scope function but also in every 
 
     });
 
+```
+
 The scope is bound to the callback function and any syncronous function it calls + the callbacks of any Promises created when being in the scope. Nothing more and nothing less. This means that an external function that is called from the scope will also be included in scope:
+
+```js
 
     db.transaction('rw', db.friends, function () {
         externalFunction();
@@ -118,6 +128,8 @@ The scope is bound to the callback function and any syncronous function it calls
     function externalFunction () {
         db.friends.add({name: "my friend"}); // WITHIN SCOPE!
     }
+
+```
 
 ### Accessing Transaction Object
 
@@ -130,6 +142,8 @@ At a glance, it could seem like you could only be able to run one transaction at
 #### Spawning a parallell operation
 
 Once you have entered a transaction, any database operation done in the transaction will reuse the same transaction. If you want to explicitely spawn another top-level transaction from within your current scope, you could either add the "!" postfix to the mode, or use encapsulate the database operation with [Dexie.spawn()](Dexie.spawn()).
+
+```js
 
     db.transaction('rw', db.friends, function () {
         // Use Dexie.spawn() to launch a parallell
@@ -144,9 +158,13 @@ Once you have entered a transaction, any database operation done in the transact
         });
     });
 
+```
+
 ### Nested Transactions
 
 Dexie 0.9.8 and later supports nested transactions. A nested transaction must be in a compatible mode as its main transaction and all tables included in the nested transaction must also be included in its main transaction.
+
+```js
 
     db.transaction('rw', db.friends, db.pets, db.cars, function () {
 
@@ -164,6 +182,8 @@ Dexie 0.9.8 and later supports nested transactions. A nested transaction must be
         });
     });
 
+```
+
 ### Sub Level Transaction Behaviors
 
 Nested transactions has no out-of-the-box support in IndexedDB. Dexie emulates it by reusing the parent IDBTransaction within a new Dexie Transaction object with reference count of ongoing requests. The nested transaction will also block any operations made on parent transaction until nested transaction "commits". The nested transaction will "commit" when there are no more ongoing requests on it (exactly as IDB works for main transactions). The "commit" of a nested transaction only means that the tranction Promise will resolve and any pending operations on the main transaction can resume. An error occuring in the parent transaction after a "commit" will still abort the entire transaction including the nested transaction.
@@ -176,6 +196,8 @@ The default behavior is to fail with rejection of the transaction promises (both
 
 If your code must be independant on any ongoing transaction, you can override this by adding "!" or "?" to the `mode` argument.
 
+```js
+
     db.transaction("rw!", db.Table, function () {
         // Require top-level transaction (ignore ongoing transaction)
     });
@@ -184,6 +206,9 @@ If your code must be independant on any ongoing transaction, you can override th
         // Use nested transaction only if compatible with ongoing, otherwise
         // launch a parallell top-level transaction for this scope
     });
+
+```
+
 
 <dl>
   <dt>!</dt><dd>Force Top-level Transaction. This will make your code independant on any ongoing transaction and instead always spawn a new transaction at top-level scope.</dd>
@@ -198,6 +223,7 @@ The "?" postfix can be used when your API could be used both internally or exter
 
 Let's assume you have a javascript class Car with the method `save()`.
 
+```js
     function Car (brand, carModel) {
         this.brand = brand;
         this.model = carModel;
@@ -206,34 +232,42 @@ Let's assume you have a javascript class Car with the method `save()`.
     Car.prototype.save = function () {
         return db.cars.put(this);
     }
+```
 
 In a transaction-less code block you could then do:
 
+```js
     var car = new Car ("Pegeut", "Van Range");
     car.save();
+```
 
 If you call save() from within a transaction block:
 
+```js
     db.transaction('rw', db.friends, db.pets, db.cars, function () {
         var car = new Car ("Pegeut", "Van Range");
         car.save();
     });
+```
 
 ... then the save method will run the put() operation within your transaction scope. It is quite convenient not having to pass transaction instances around your code - that would easily bloat up the code and make it less reusable. It also makes it easier to switch from non-transactional to transactional code.
 
 When you write your transaction scope, you must make sure to include all tables that will be needed by the functions you are calling. If you forget to include a table required by a function, the operation will fail and so will the transaction.
 
+```js
     db.transaction('rw', db.friends, function() {
         var car = new Car ("Pegeut", "Van Range");
         car.save(); 
     }).catch (function (err) {
         // Will fail with Error ("Table cars not included in parent transaction")
     });
+```
 
 ### Sample Using The "!" Postfix
 
 Assume you have an external "Logger" component that is independant on anything else except db and the "logentries" table. Users of the Logger component should not have to worry about how it is implemented or whether a specific table or mode must be used in an ongoing transaction. In those kind of scenarios it is recommended to use a transaction block with the "!" postfix as the following sample shows.
 
+```js
 	//
 	// "logger.js":
 	//
@@ -260,6 +294,7 @@ Assume you have an external "Logger" component that is independant on anything e
 	}).then(function() {
         logger.log("Transaction successfully committed");
     });
+```
 
 Since the logger component must work independantly of whether a transaction is active or not, the logger compontent must be using the "!" postfix. Otherwise it would fail whenever called from within a transaction scope that did not include the "logentries" table.
 
