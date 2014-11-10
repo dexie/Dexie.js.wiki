@@ -31,7 +31,7 @@ _API changed in version 0.9.8 but is still backward compatible. To view the old 
 <dl>
   <dt>"rw"</dt><dd>READWRITE</dd>
   <dt>"r"</dt><dd>READONLY</dd>
-  <dt>"rw!","rw?","r!" or "r?"</dt><dd>Specify how to behave when there already is an ongoing transaction. See <a href="#sub-level-transaction-behaviors">Sub-level Transaction Behaviors</a></dd>
+  <dt>"rw!","rw?","r!" or "r?"</dt><dd>Specify how to behave when there already is an ongoing transaction. See <a href="#specify-reusage-of-parent-transaction">Specify Reusage of Parent Transaction</a></dd>
 </dl></td></tr>
 <tr><td>table(s)</td><td>Table instances or table names to include in transaction. You may either provide multiple arguments after each other, or you may provide an array of tables. Each argument or array item must be either a <a href="Table">Table</a> instance or a string.</td></tr>
 <tr><td>callback</td><td>Function to execute with the transaction. Note that since number of arguments may vary, the callback argument will always be the last argument provided to this method.</td></tr>
@@ -246,7 +246,7 @@ When you write your transaction scope, you must make sure to include all tables 
     });
 ```
 
-### Specify Reusage of Current Transaction
+### Specify Reusage of Parent Transaction
 
 When entering a nested transaction block, Dexie will first check that it is compatible with the currently ongoing transaction ("parent transaction"). All store names from nested must be present in parent and if nested is "rw" (READWRITE), the parent must also be that.
 
