@@ -374,7 +374,7 @@ To make sure that stuff happends in a sequence, you would have to write somethin
 ```js
 
     // 1. Log Volvos
-    return db.cars
+    db.cars
       .where('brand')
       .equals('Volvo')
       .each(function (car) {
