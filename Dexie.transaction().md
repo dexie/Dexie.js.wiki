@@ -191,7 +191,12 @@ _Note: The above samples are quite stupid, but samplifies the goodie with nested
 
 ```js
 function birthday (friendName) {
-    db.friends.where('name').equals(friendName).modify(function(friend) { ++friend.age; });
+    db.friends
+      .where('name')
+      .equals(friendName)
+      .modify(function(friend) {
+        ++friend.age;
+    });
 }
 ```
 
