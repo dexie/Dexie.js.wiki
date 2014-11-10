@@ -372,7 +372,7 @@ The above operations will run in parallell even though they run withing the same
 To make sure that stuff happends in a sequence with readonly transactions, you would have to write something like the following:
 
 ```js
-    return db.cars
+    db.cars
       .where('brand')
       .equals('Volvo')
       .each(function (car) {
@@ -387,4 +387,4 @@ To make sure that stuff happends in a sequence with readonly transactions, you w
     });
 ```
 
-The example above shows how to run your queries in a sequence and wait for each one to finish. I also returns the promise so that the caller may wait for the entire operation to finish and then proceed with more operations afterwards.
+The example above shows how to run your queries in a sequence and wait for each one to finish.
