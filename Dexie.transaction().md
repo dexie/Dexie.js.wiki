@@ -349,28 +349,29 @@ Sample:
 
 ```js
 function logCarModels() {
-    db.cars
-      .where('brand')
-      .equals('Volvo')
-      .each(function (car) {
-        console.log("Volvo " + car.model);
-    });
-
-    db.cars
-      .where('brand')
-      .equals('Peugeut')
-      .each(function (car) {
-        console.log("Peugeut " + car.model);
+    db.transaction('r', db.cars, function() {
+        db.cars
+          .where('brand')
+          .equals('Volvo')
+          .each(function (car) {
+            console.log("Volvo " + car.model);
+        });
+    
+        db.cars
+          .where('brand')
+          .equals('Peugeut')
+          .each(function (car) {
+            console.log("Peugeut " + car.model);
+        });
     });
 }
 ```
 
-The above operations will run in parallell no matter if there was an ongoing transaction when the function was called or not. If no ongoing transaction, the two operations will each run within its own transaction. If there is an ongoing transaction, the two operations will run within that transaction but still run in parallell. So you will get a mixture of Volvos and Peugeuts scrambled around in your console log.
+The above operations will run in parallell even though they run withing the same transaction. So you will get a mixture of Volvos and Peugeuts scrambled around in your console log.
 
-To make sure that stuff happends in a sequence, you would have to write something like the following:
+To make sure that stuff happends in a sequence with readonly transactions, you would have to write something like the following:
 
 ```js
-function logCarModels() {
     return db.cars
       .where('brand')
       .equals('Volvo')
@@ -384,7 +385,6 @@ function logCarModels() {
                     console.log("Peugeut " + car.model);
                  });
     });
-}
 ```
 
 The example above shows how to run your queries in a sequence and wait for each one to finish. I also returns the promise so that the caller may wait for the entire operation to finish and then proceed with more operations afterwards.
