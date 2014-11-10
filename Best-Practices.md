@@ -6,12 +6,13 @@ By using a good IDE with intelligent autocomplete for javascript, you wont missp
 
 ### 2. Declare your Dexie instance right away
 
+```js
     // At global scope, do:
     var db = new Dexie("MyAppDB");
     db.version(1).stores({...});
     db.on('error', function(err) { /* handle uncaught errors */ });
     db.open();
-
+```
 You dont need to wait for DOMReady or jQuery(document).ready() before creating your db instance. It's simply not needed.
 
 ### 3. Use Dedicated JS-File for your db Instance
@@ -22,12 +23,14 @@ This file will serve as the schema definition of your database.
 
 `appdb.js:`
 
+```js
     var db = new Dexie("MyAppDB");
     db.version(1).stores({
         table1: "...",
         table2: "..."
     });
     db.open();
+```
 
 In case you want to specify schema in more detail, use [Table.defineClass()](Table.defineClass()) to specify all properties including non-indexed ones.
 
@@ -46,23 +49,25 @@ Whenever you are going to do more than a single operation on your database in a 
 
 Here is how you enter a transaction block:
 
-    db.transaction("rw", db.friends, db.pets, function() {
-        db.friends.add({name: "Måns", isCloseFriend: 1});
-        db.friends.add({name: "Nils", isCloseFriend: 1});
-        db.friends.add({name: "Jon", isCloseFriend: 1});
-        db.pets.add({name: "Josephina", kind: "dog"});
+```js
+db.transaction("rw", db.friends, db.pets, function() {
+	db.friends.add({name: "Måns", isCloseFriend: 1});
+	db.friends.add({name: "Nils", isCloseFriend: 1});
+	db.friends.add({name: "Jon", isCloseFriend: 1});
+	db.pets.add({name: "Josephina", kind: "dog"});
 
-        // Since we are in a transaction, we can query the table right away.
-        // If this was not in a transaction, we would have to wait for all three add() operations
-        // to complete before querying it if we would like to get the latest added data.
-        db.friends.where("isCloseFriend").equals(1).each(function(friend){
-            console.log("Found close friend: " + JSON.stringify(friend);
-            // Any database error event that occur will abort transaction and be sent to the catch() method below.
-            // The exact same rule if any exception is thrown what so ever.
-        });
-    }).catch(function (error) {
-        // Log or display the error
-    });
+	// Since we are in a transaction, we can query the table right away.
+	// If this was not in a transaction, we would have to wait for all three add() operations
+	// to complete before querying it if we would like to get the latest added data.
+	db.friends.where("isCloseFriend").equals(1).each(function(friend){
+		console.log("Found close friend: " + JSON.stringify(friend);
+		// Any database error event that occur will abort transaction and be sent to the catch() method below.
+		// The exact same rule if any exception is thrown what so ever.
+	});
+}).catch(function (error) {
+	// Log or display the error
+});
+```
 
 Notes:
 * `friends` and `pets` are objectStores registered using [Version.stores()](Version.stores()) method.
@@ -73,10 +78,12 @@ Notes:
 
 Before calling db.open(), subscribe to any uncaught error and show it somewhere in your application. That way you will never miss any database exception and you dont need to catch each and every transaction scopes.
 
+```js
     db.on('error', function(err) {
         // Log to console or show en error alert somewhere in your GUI...
         console.log("Dexie error: " + err);
     });
+```
 
 ### 7. Declare Your Javascript Classes
 
@@ -91,6 +98,7 @@ Whichever method you use, your database will return real instances of your mappe
 
 ##### Method 1: Use [mapToClass()](Table.mapToClass()) (map existing class)
 
+```js
     var db = new Dexie("MyAppDB");
 
     db.version(1).stores({
@@ -122,9 +130,11 @@ Whichever method you use, your database will return real instances of your mappe
     db.files.mapToClass(File);
     
     db.open();
+```
 
 ##### Method 2: Use [defineClass()](Table.defineClass())
 
+```js
     var db = new Dexie("MyAppDB");
 
     db.version(1).stores({
@@ -155,3 +165,4 @@ Whichever method you use, your database will return real instances of your mappe
     }
     
     db.open();
+```
