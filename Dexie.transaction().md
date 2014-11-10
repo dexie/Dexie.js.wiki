@@ -187,7 +187,7 @@ function birthdays(friendNames) {
 }
 
 ```
-_Note: The above samples are quite stupid, but samplifies the goodie with transactions. If you really wanted to do the above code simpler, you would do_
+_Note: The above samples are quite stupid, but samplifies the goodie with nested transactions. If you really wanted to do the above code simpler, you would do_
 
 ```js
 function birthday (friendName) {
