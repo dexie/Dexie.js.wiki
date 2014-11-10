@@ -365,7 +365,9 @@ function logCarModels() {
 }
 ```
 
-The above operations will run in parallell, so you'd probably get a mixture of Volvos and Peugeuts in the log. If that is not what you desire, you would have to:
+The above operations will run in parallell no matter if there was an ongoing transaction when the function was called or not. If no ongoing transaction, the two operations will each run within its own transaction. If there is an ongoing transaction, the two operations will run within that transaction but still run in parallell. So you will get a mixture of Volvos and Peugeuts scrambled around in your console log.
+
+To make sure that stuff happends in a sequence, you would have to write something like the following:
 
 ```js
 function logCarModels() {
