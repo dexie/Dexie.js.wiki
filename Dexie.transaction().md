@@ -135,31 +135,6 @@ The scope is bound to the callback function and any syncronous function it calls
 
 As long as you are within the transaction scope, the [Transaction](Transaction) object is returned using the [Dexie.currentTransaction](Dexie.currentTransaction) static property.
 
-### Parallell Transactions
-
-At a glance, it could seem like you could only be able to run one transaction at a time. However, that is not the case. [Dexie.currentTransaction](Dexie.currentTransaction) is a [Promise-Local](Promise.PSD) static property (similar to how Thread-local storage works in threaded environments) that makes sure to always return the [Transaction](Transaction) instance that is bound to the transaction scope that initiated the operation.
-
-#### Spawning a parallell operation
-
-Once you have entered a transaction, any database operation done in the transaction will reuse the same transaction. If you want to explicitely spawn another top-level transaction from within your current scope, you could either add the "!" postfix to the mode, or use encapsulate the database operation with [Dexie.spawn()](Dexie.spawn()).
-
-```js
-
-    db.transaction('rw', db.friends, function () {
-        // Use Dexie.spawn() to launch a parallell
-        // transaction from within your current transaction.
-        db.transaction('r!', db.pets, function() {
-            // This transaction will run in parallell because using the "!" postfix.
-        });
-
-        // Spawn a transaction-less operation outside our transaction:
-        Dexie.spawn(function () {
-            db.pets.toArray(function (){}); // This operation launch in parallell because of Dexie.spawn()
-        });
-    });
-
-```
-
 ### Nested Transactions
 
 Dexie 0.9.8 and later supports nested transactions. A nested transaction must be in a compatible mode as its main transaction and all tables included in the nested transaction must also be included in its main transaction.
@@ -268,6 +243,31 @@ When you write your transaction scope, you must make sure to include all tables 
     }).catch (function (err) {
         // Will fail with Error ("Table cars not included in parent transaction")
     });
+```
+
+### Parallell Transactions
+
+At a glance, it could seem like you could only be able to run one transaction at a time. However, that is not the case. [Dexie.currentTransaction](Dexie.currentTransaction) is a [Promise-Local](Promise.PSD) static property (similar to how Thread-local storage works in threaded environments) that makes sure to always return the [Transaction](Transaction) instance that is bound to the transaction scope that initiated the operation.
+
+#### Spawning a parallell operation
+
+Once you have entered a transaction, any database operation done in the transaction will reuse the same transaction. If you want to explicitely spawn another top-level transaction from within your current scope, you could either add the "!" postfix to the mode, or use encapsulate the database operation with [Dexie.spawn()](Dexie.spawn()).
+
+```js
+
+    db.transaction('rw', db.friends, function () {
+        // Use Dexie.spawn() to launch a parallell
+        // transaction from within your current transaction.
+        db.transaction('r!', db.pets, function() {
+            // This transaction will run in parallell because using the "!" postfix.
+        });
+
+        // Spawn a transaction-less operation outside our transaction:
+        Dexie.spawn(function () {
+            db.pets.toArray(function (){}); // This operation launch in parallell because of Dexie.spawn()
+        });
+    });
+
 ```
 
 ### Sub Level Transaction Behaviors
