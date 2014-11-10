@@ -246,31 +246,6 @@ When you write your transaction scope, you must make sure to include all tables 
     });
 ```
 
-### Parallell Transactions
-
-At a glance, it could seem like you could only be able to run one transaction at a time. However, that is not the case. [Dexie.currentTransaction](Dexie.currentTransaction) is a [Promise-Local](Promise.PSD) static property (similar to how Thread-local storage works in threaded environments) that makes sure to always return the [Transaction](Transaction) instance that is bound to the transaction scope that initiated the operation.
-
-#### Spawning a parallell operation
-
-Once you have entered a transaction, any database operation done in the transaction will reuse the same transaction. If you want to explicitely spawn another top-level transaction from within your current scope, you could either add the "!" postfix to the mode, or use encapsulate the database operation with [Dexie.spawn()](Dexie.spawn()).
-
-```js
-
-    db.transaction('rw', db.friends, function () {
-        // Use Dexie.spawn() to launch a parallell
-        // transaction from within your current transaction.
-        db.transaction('r!', db.pets, function() {
-            // This transaction will run in parallell because using the "!" postfix.
-        });
-
-        // Spawn a transaction-less operation outside our transaction:
-        Dexie.spawn(function () {
-            db.pets.toArray(function (){}); // This operation launch in parallell because of Dexie.spawn()
-        });
-    });
-
-```
-
 ### Sub Level Transaction Behaviors
 
 Nested transactions has no out-of-the-box support in IndexedDB. Dexie emulates it by reusing the parent IDBTransaction within a new Dexie Transaction object with reference count of ongoing requests. The nested transaction will also block any operations made on parent transaction until nested transaction "commits". The nested transaction will "commit" when there are no more ongoing requests on it (exactly as IDB works for main transactions). The "commit" of a nested transaction only means that the tranction Promise will resolve and any pending operations on the main transaction can resume. An error occuring in the parent transaction after a "commit" will still abort the entire transaction including the nested transaction.
@@ -340,3 +315,29 @@ Assume you have an external "Logger" component that is independant on anything e
 ```
 
 Since the logger component must work independantly of whether a transaction is active or not, the logger compontent must be using the "!" postfix. Otherwise it would fail whenever called from within a transaction scope that did not include the "logentries" table.
+
+### Parallell Transactions
+
+At a glance, it could seem like you could only be able to run one transaction at a time. However, that is not the case. [Dexie.currentTransaction](Dexie.currentTransaction) is a [Promise-Local](Promise.PSD) static property (similar to how Thread-local storage works in threaded environments) that makes sure to always return the [Transaction](Transaction) instance that is bound to the transaction scope that initiated the operation.
+
+#### Spawning a parallell operation
+
+Once you have entered a transaction, any database operation done in the transaction will reuse the same transaction. If you want to explicitely spawn another top-level transaction from within your current scope, you could either add the "!" postfix to the mode, or use encapsulate the database operation with [Dexie.spawn()](Dexie.spawn()).
+
+```js
+
+    db.transaction('rw', db.friends, function () {
+        // Use Dexie.spawn() to launch a parallell
+        // transaction from within your current transaction.
+        db.transaction('r!', db.pets, function() {
+            // This transaction will run in parallell because using the "!" postfix.
+        });
+
+        // Spawn a transaction-less operation outside our transaction:
+        Dexie.spawn(function () {
+            db.pets.toArray(function (){}); // This operation launch in parallell because of Dexie.spawn()
+        });
+    });
+
+```
+
