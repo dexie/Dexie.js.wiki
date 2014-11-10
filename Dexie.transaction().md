@@ -117,7 +117,7 @@ The Transaction Scope is the places in your code where your transaction remains 
 
 ```
 
-The scope is bound to the callback function and any syncronous function it calls + the callbacks of any Promises created when being in the scope. Nothing more and nothing less. This means that an external function that is called from the scope will also be included in scope:
+The scope is bound to the callback function and any syncronous function it calls _plus_ the callbacks of any Promises created when being in the scope. Nothing more and nothing less. This means that an external function that is called from the scope will also be included in scope:
 
 ```js
 
