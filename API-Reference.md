@@ -149,11 +149,12 @@ Notes:
             db.friends.add({id:1, name:"Fredrik"});
             db.friends.add({id:1, name:"Fredrik"}).catch(function (err) {
                 // Adding same primary key twice will of course fail. But
-                // since we catch this error explicitely, the transaction wont abort
-                // This makes it possible to continue the transaction in a handled
-                // way. If you still want to abort the transaction, just
-                // do Dexie.currentTransaction.abort(), throw an exception,
-                // or just return Dexie.Promise.reject(err);
+                // since we catch this error explicitely, the transaction
+                // wont abort. This makes it possible to continue the
+                // transaction in a handled way. If you still want to abort
+                // the transaction, just do Dexie.currentTransaction.abort(),
+                // throw an exception, or just:
+                // return Dexie.Promise.reject(err);
             });
         }).then (function () {
             alert ("Transaction successfully completed");
