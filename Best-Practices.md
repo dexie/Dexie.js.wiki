@@ -94,11 +94,17 @@ There are two different methods available to accomplish this. Use whichever you 
 1. [mapToClass()](Table.mapToClass()) - map an existing class to an objectStore
 2. [defineClass()](Table.defineClass()) - let Dexie declare a class for you
 
-Whichever method you use, your database will return real instances of your mapped class, so that the expression ```js
+Whichever method you use, your database will return real instances of your mapped class, so that the expression
+
+```js
 (obj instanceof Class)
-``` will return true, and you may use any methods declared via ```js
+```
+will return true, and you may use any methods declared via
+
+```js
 Class.prototype.method = function(){}
-```.
+```
+.
 
 ##### Method 1: Use [mapToClass()](Table.mapToClass()) (map existing class)
 
