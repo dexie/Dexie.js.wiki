@@ -1,5 +1,7 @@
 Observe changes to database - even when they happen in another browser window.
 
+**_NOTE: This addon is still in alpha development _**
+
 ### Dependency Tree
 
  * [Dexie.Syncable.js](Dexie.Syncable.js)
