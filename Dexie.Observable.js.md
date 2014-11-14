@@ -1,6 +1,6 @@
 Observe changes to database - even when they happen in another browser window.
 
-**_NOTE: This addon is still in alpha development _**
+**NOTE: This addon is still in alpha development **
 
 ### Dependency Tree
 
