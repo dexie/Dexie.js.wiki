@@ -23,4 +23,4 @@ If an object with the same primary already exist, it will be replaced with given
 
 [WriteableTable.add()](WriteableTable.add())
 
-[WriteableTable.modify()](WriteableTable.modify())
+[WriteableCollection.modify()](WriteableCollection.modify())
