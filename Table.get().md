@@ -10,7 +10,7 @@
 
 ### Callback Parameters
 <table>
-<tr><td>item: Object</td><td>Found item if any, otherwise null.</td></tr>
+<tr><td>item: Object</td><td>Found item if any, otherwise undefined.</td></tr>
 </table>
 
 ### Return Value
