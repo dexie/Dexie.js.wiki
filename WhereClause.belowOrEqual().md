@@ -1,6 +1,6 @@
 ### Syntax
 
-    table.where(indexOrPrimKey).belowOrEqyal(upperBound)
+    table.where(indexOrPrimKey).belowOrEqual(upperBound)
 
 ### Parameters
 <table>
