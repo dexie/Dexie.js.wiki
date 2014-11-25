@@ -274,7 +274,7 @@ Example of an advanced where() query:
         .and(function(friend) { return friend.isCloseFriend; })
         .limit(10)
         .each(function(friend){
-            console.log(JSON.stringify(friend);
+            console.log(JSON.stringify(friend));
         });
 
 ### [AND](Collection.and()) and [OR](Collection.or())
