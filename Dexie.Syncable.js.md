@@ -38,7 +38,7 @@ You must specify the URL of the server you want to keep in-sync with. This has t
 
     // This example uses the WebSocketSyncProtocol included in earlier steps.
     db.syncable.connect ("websocket", "https://syncserver.com/sync");
-    db.syncable.on('statusChanged', function (url, newStatus) {
+    db.syncable.on('statusChanged', function (newStatus, url) {
         console.log ("Sync Status changed: " + Dexie.Syncable.StatusTexts[newStatus]);
     });
 
