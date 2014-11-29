@@ -157,7 +157,7 @@ So how is this upgrade framework of Dexie implemented?
 
 1. indexedDB's `onupgradeneeded` event is fired
 2. Dexie inspects what version is currently used. If no database present, Dexie initializes the last version directly by parsing the stores schema syntax and adding stores and indexes accordingly.
-3. If a previous version is installed, Dexie will filter out the diff between each version and add/remove stores and indexes sequencially. So also with any regiesterd upgrader function.
+3. If a previous version is installed, Dexie will filter out the diff between each version and add/remove stores and indexes sequencially. So also with any registered upgrader function.
 
 So how can Dexie know when an upgrader function has finished executing? It doesnt need to call back when finished. Well, Dexie will work similary to indexedDB spec, and automatically find out when no more database requests are pending before launching the next upgrader function.
 
