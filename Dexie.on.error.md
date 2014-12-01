@@ -17,11 +17,31 @@ db.on('error') will only fire in the following scenarios:
 But not if:
  * You are outside of a transaction and the error doesnt occur from within a database operation.
 
-### Sample
+### Sample 1: Uncatched db Promise:
 
 ```js
 db.on("error", function(e) { console.error (e.stack || e); });
 
 db.friends.put(window.open); // Functions cannot be put into database.
+// promise not catched, so the error will bubble to db.on('error').
 
 ```
+
+### Sample 2: Exception in uncatched transaction:
+
+```js
+
+db.on("error", function(e) { console.error (e.stack || e); });
+var transactionPromise = db.transaction('rw', db.people, function() {
+    db.People.put({name: "Arne"}); // People misspelled
+});
+// transactionPromise not explicitely catched --> db.on('error') will fire.
+
+```
+
+### Sample 3: where db.on('error') will NOT fire:
+
+db.open().then(function() {
+    db.People.put({name: "Arne"}); // People misspelled, but we are not in a transaction nor a db operation.
+});
+
