@@ -43,7 +43,8 @@ var transactionPromise = db.transaction('rw', db.people, function() {
 
 ```js
 db.open().then(function() {
-    db.People.put({name: "Arne"}); // People misspelled, but we are not in a transaction nor a db operation.
+    // People misspelled, but we are not in a transaction nor a db operation.
+    db.People.put({name: "Arne"}); 
 });
 ```
 
