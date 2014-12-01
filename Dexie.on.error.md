@@ -41,7 +41,10 @@ var transactionPromise = db.transaction('rw', db.people, function() {
 
 ### Sample 3: where db.on('error') will NOT fire:
 
+```js
+
 db.open().then(function() {
     db.People.put({name: "Arne"}); // People misspelled, but we are not in a transaction nor a db operation.
 });
 
+```
