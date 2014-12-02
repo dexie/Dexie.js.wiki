@@ -36,7 +36,7 @@ Dexie is the only class that are exported to the window object. Using an instanc
         db.notes.add({title: 'Shop tomorrow', date: new Date(), items: ['milk', 'butter']});
 
         // Let's query the db
-        db.friends.where('isCloseFriend").equals(1).each(function(friend) {
+        db.friends.where('isCloseFriend').equals(1).each(function(friend) {
             console.log("Found close friend: " + JSON.stringify(friend));
         });
         db.notes.where('title').startsWithIgnoreCase ('shop').each (function(note) {
