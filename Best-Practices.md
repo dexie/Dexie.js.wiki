@@ -4,37 +4,54 @@ By using a good IDE with intelligent autocomplete for javascript, you wont missp
 
 ![Autocomplete with VS2012](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion3.png)
 
-### 2. Declare your Dexie instance right away
+### 2. Catch Your Promises
+Always end your chain of database operations with a final catch() so that any error will be cautch.
 
 ```js
-    // At global scope, do:
-    var db = new Dexie("MyAppDB");
-    db.version(1).stores({...});
-    db.on('error', function(err) { /* handle uncaught errors */ });
-    db.open();
+db.friends.put({name: "Arnold"}).then(function() {
+    return db.friends.where('name').equals("Arnold").first();
+}).then(function(friend) {
+    return db.pets.where(':id').anyOf(friend.pets).toArray();
+}).then(function(pets) {
+    console.log("Arnold's pets: " + pets.map(JSON.stringify).join('\n'));
+}).catch(function (err) {
+    // Always end with a final .catch() so you don't miss out any error event or exception.
+    console.error(err);
+});
 ```
-You dont need to wait for DOMReady or jQuery(document).ready() before creating your db instance. It's simply not needed.
 
-### 3. Use Dedicated JS-File for your db Instance
+### 3. Prevent Database from Blocking
 
-Have a JS file where you create your Dexie instance at global scope, define its schema and call db.open(). 
-
-This file will serve as the schema definition of your database.
-
-`appdb.js:`
+If there are several Dexie instances (db connections) towards the same database, a database upgrade or deletion will block until the other connections close. To debug, detect and prevent this, do:
+ * Listen to db.on('blocked', ...) to detect such a situation.
+ * If you run unit tests or other code that creates/upgrades/deletes a database frequently,
+   don't forget to close the database when done.
 
 ```js
-    var db = new Dexie("MyAppDB");
-    db.version(1).stores({
-        table1: "...",
-        table2: "..."
-    });
-    db.open();
+// If you suspect database is being blocked, add the following code:
+db.on('blocked', function () {
+    debugger; // Make sure you get notified if database is blocked!
+});
 ```
 
-In case you want to specify schema in more detail, use [Table.defineClass()](Table.defineClass()) to specify all properties including non-indexed ones.
+```js
+// If your database is not meant to be globally alive (for entire window life time),
+// make sure to close it when you are done:
+function createTempDB() {
+   var db = new Dexie("test");
+   db.version(1).stores({table1: "primKey, indexedProp1, indexedProp2"});
+   db.open();
 
-Dont hide your Dexie instance in a function scope and pass it along. There's no need for it. Look at the db instance as a global symbol that your app relies on. This will give you better code completion since your IDE will be able to read tables and methods.
+   db.table1.put({primKey: 1, indexedProp1: "Hello", indexedProp2: "World!"}).then(function(){
+       return db.table1.get(1);
+   }).then (function (item) {
+       return db.table1.delete(1);
+   }).finally(function() {
+       db.close(); // Close or delete database before connection goes out of scope.
+   });
+}
+```
+
 
 ### 4. You don't have to wait for db.open() to complete.
 Once db.open() has been called you can start using it. Any operation will be queued until the database becomes open or fails. If open() fails, your db operation will fail with the same error - so you wont miss it!
