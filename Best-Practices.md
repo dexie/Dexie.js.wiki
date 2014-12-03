@@ -82,7 +82,9 @@ db.transaction("rw", db.friends, db.pets, function() {
 		// The exact same rule if any exception is thrown what so ever.
 	});
 }).catch(function (error) {
-	// Log or display the error
+	// Log or display the error.
+	// Notice that when using a transaction, it's enough to catch
+	// the transaction Promise instead of each db operation promise.
 });
 ```
 
