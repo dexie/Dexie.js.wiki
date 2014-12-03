@@ -7,7 +7,7 @@
 [Dexie.min.js.map](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/dist/latest/Dexie.min.js.map)
 
 ## Previous Releases
-[Previous Releases (full repo zips)](https://github.com/dfahlander/Dexie.js/releases)
+[Previous Releases](https://github.com/dfahlander/Dexie.js/releases)
 
 ## Samples
 
