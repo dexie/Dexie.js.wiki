@@ -15,7 +15,7 @@ db.friends.put({name: "Arnold"}).then(function() {
 }).then(function(pets) {
     console.log("Arnold's pets: " + pets.map(JSON.stringify).join('\n'));
 }).catch(function (err) {
-    // Always end with a final .catch() so you don't miss out any error event or exception.
+    // Always end with a final .catch() so you don't miss out any error
     console.error(err);
 });
 ```
