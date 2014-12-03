@@ -78,11 +78,13 @@ db.transaction("rw", db.friends, db.pets, function() {
 	// to complete before querying it if we would like to get the latest added data.
 	db.friends.where("isCloseFriend").equals(1).each(function(friend){
 		console.log("Found close friend: " + JSON.stringify(friend);
-		// Any database error event that occur will abort transaction and be sent to the catch() method below.
+		// Any database error event that occur will abort transaction and be sent to the 
+		// catch() method below.
 		// The exact same rule if any exception is thrown what so ever.
 	});
 }).catch(function (error) {
 	// Log or display the error.
+	console.error(error);
 	// Notice that when using a transaction, it's enough to catch
 	// the transaction Promise instead of each db operation promise.
 });
