@@ -50,19 +50,19 @@ db.friends.add({name: "Josephine", age: 21}).then(function() {
 });
 ```
 
-#### What browsers are supported?
+#### Which browsers support the indexedDB API?
 * IE10+
 * Chrome
 * Firefox
 * Opera 15+
-* Android browser
-* Blackberry browser
+* Android browser (not tested w. Dexie.js yet)
+* Blackberry browser (not tested w. Dexie.js yet)
 * Opera mobile 16+
 * Chrome for Android
-* Firefox for Android
-* IE Mobile
-* Safari 8
-* IOS Safari 8
+* Firefox for Android (not tested w. Dexie.js yet)
+* IE Mobile (not tested w. Dexie.js yet)
+* Safari 8 (not tested w. Dexie.js yet)
+* IOS Safari 8 (not tested w. Dexie.js yet)
 
 #### Other competing indexedDB wrappers
 * [jquery-indexeddb] (http://nparashuram.com/jquery-indexeddb/)
@@ -70,9 +70,11 @@ db.friends.add({name: "Josephine", age: 21}).then(function() {
 * [db.js] (http://aaronpowell.github.io/db.js/)
 * [YDN] (https://github.com/yathit/ydn-db)
 * [IDBWrapper] (https://github.com/jensarps/IDBWrapper)
+* [Lovefield] (https://github.com/google/lovefield)
 
 #### Compared to other indexedDB wrappers, what does Dexie.js do different?
 * Dexie is not an abstraction layer towards various backends - it's designed around indexedDB.
+* You can use your existing IndexedDB data with Dexie.js - no data migration needed.
 * Robust and well thought-through error handling
 * Promise/A+ and ECMAScript 6 compliant.
 * Dexie makes it possible to hook into the actual CREATE/UPDATE/DELETE operation taking place underhood, making it possible to write synchronization extensions on top of indexedDB. This is not even possible out-of-the-box with native indexedDB but Dexie makes it possible by emulating some of the methods using other parts of the API where its needed.
