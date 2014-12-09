@@ -14,7 +14,7 @@
                 var db = new Dexie("friends-database");
                 db.version(1).stores({
                     friends: 'name,shoeSize'
-                    // ...more tables goes here...
+                    // ...add more tables here...
                 });
 
                 //
