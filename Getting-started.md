@@ -38,7 +38,9 @@
                     alert ("Nicolas has shoe size " + friend.shoeSize);
                 }).catch(function(error) {
                    //
-                   // Catch any error from above:
+                   // Finally don't forget to catch any error
+                   // that could have happened anywhere in the
+                   // code blocks above.
                    //
                    alert ("Ooops: " + error);
                 });
