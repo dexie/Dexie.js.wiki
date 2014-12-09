@@ -12,10 +12,35 @@ Collection constructor is private. Instances are returned from the [WhereClause]
 ### Sample
 
 ```js
-var collection = db.friends.where("name").equalsIgnoreCase("david");
+var collection = db.friends.where('name').equalsIgnoreCase('david');
 
 collection.each(function(friend) {
-    console.log("Found: " + friend.name + " with phone number " + friend.phone);
+    console.log('Found: ' + friend.name + ' with phone number ' + friend.phone);
+});
+```
+
+```js
+// toArray()
+db.friends.where('name').startsWithIgnoreCase('d').toArray(function(friends) {
+    console.log("Found " friends.length + " friends starting with d");
+});
+```
+
+```js
+// offset/limit()
+db.friends
+  .where('age').above(25)
+  .offset(10)
+  .limit(10)
+  .toArray(function (friends) {
+    console.log(friends.map(JSON.stringify).join('\n'));
+  });
+```
+
+```js
+// count
+db.friends.toCollection().count(function (count) {
+    console.log(count + " friends in total");
 });
 ```
 
