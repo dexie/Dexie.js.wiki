@@ -1,3 +1,5 @@
+[Getting started](Getting started)
+
 [Architectural Overview](Design)
 
 [Hello World Example](Hello World)
