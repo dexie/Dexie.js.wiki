@@ -9,7 +9,7 @@ Represents a collection of database objects. Note that it will not contain any o
 
 Collection constructor is private. Instances are returned from the [WhereClause](WhereClause) methods and some of the [Table](Table) methods.
 
-### Sample
+### Samples
 
 ```js
 var collection = db.friends.where('name').equalsIgnoreCase('david');
