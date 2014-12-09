@@ -75,7 +75,7 @@ db.friends.add({name: "Josephine", age: 21}).then(function() {
 #### Compared to other indexedDB wrappers, what does Dexie.js do different?
 * Dexie is not an abstraction layer towards various backends - it's designed around indexedDB.
 * You can use your existing IndexedDB data with Dexie.js - no data migration needed.
-* Dexie.js embraces the IndexedDB specification but improves its API.
+* Dexie.js embraces the IndexedDB specification and all its features.
 * Robust and well thought-through error handling
 * Promise/A+ and ECMAScript 6 compliant.
 * Dexie makes it possible to hook into the actual CREATE/UPDATE/DELETE operation taking place underhood, making it possible to write synchronization extensions on top of indexedDB. This is not even possible out-of-the-box with native indexedDB but Dexie makes it possible by emulating some of the methods using other parts of the API where its needed.
