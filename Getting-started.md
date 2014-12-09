@@ -50,9 +50,11 @@
 
 ### Using NPM
 
-TBD.
+npm install dexie
 
 ### Using Bower
 
-TBD.
+bower install dexie
+
+
 
