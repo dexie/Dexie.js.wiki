@@ -8,17 +8,24 @@
         <head>
             <script src="Dexie.js"></script>
             <script>
+                // Define your database
                 var db = new Dexie("friends-database");
                 db.version(1).stores({
                     friends: 'name,shoeSize'
                 });
                 db.open();
 
+                // Put some data into it
                 db.friends.put({name: "Nicolas", shoeSize: 8}).then(function(){
+                    
+                    // Read from it
                     return db.friends.get('Nicolas', function(friend) {
                         alert ("Nicolas has shoe size " + friend.shoeSize);
                     });
+
                 }).catch(function(error) {
+
+                   // Always end with a final catch():
                    alert ("Ooops: " + error);
                 });
             </script>
