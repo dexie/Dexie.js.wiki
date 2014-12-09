@@ -45,6 +45,16 @@ db.friends.toCollection().count(function (count) {
 });
 ```
 
+```js
+// or
+db.friends
+  .where('age').above(25)
+  .or('shoeSize').above(9)
+  .each (function (friend) {
+    console.log("Found big friend: " + friend.name);
+  });
+```
+
 ### Methods
 
 #### [and()](Collection.and())
