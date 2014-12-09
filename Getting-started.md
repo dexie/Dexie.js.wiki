@@ -14,9 +14,12 @@
                 });
                 db.open();
 
-                db.friends.put({name: "Nicolas", shoeSize: 8});
-                db.friends.get('Nicolas', function(friend) {
-                    alert ("Nicolas has shoe size " + friend.shoeSize);
+                db.friends.put({name: "Nicolas", shoeSize: 8}).then(function(){
+                    return db.friends.get('Nicolas', function(friend) {
+                        alert ("Nicolas has shoe size " + friend.shoeSize);
+                    });
+                }).catch(function(error) {
+                   alert ("Ooops: " + error);
                 });
             </script>
         </head>
