@@ -48,10 +48,11 @@
     ```
 3. Open your page in Chrome, Opera, Firefox or IE. Note: IE will require the page to be put at a server, not local hard disk.
 
-### Bower
+### Using NPM
 
 TBD.
 
-### NPM
+### Using Bower
 
 TBD.
+
