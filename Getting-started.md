@@ -13,7 +13,7 @@
                 //
                 var db = new Dexie("friends-database");
                 db.version(1).stores({
-                    friends: 'name,shoeSize'
+                    friends: 'name,shoeSize',
                     // ...add more tables here...
                 });
 
