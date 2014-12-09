@@ -28,7 +28,7 @@ db.friends.where('name').startsWithIgnoreCase('d').toArray(function(friends) {
 ```
 
 ```js
-// offset/limit()
+// offset()/limit()
 db.friends
   .where('age').above(25)
   .offset(10)
@@ -39,7 +39,7 @@ db.friends
 ```
 
 ```js
-// count
+// count()
 db.friends.toCollection().count(function (count) {
     console.log(count + " friends in total");
 });
