@@ -13,7 +13,9 @@
                 //
                 var db = new Dexie("friends-database");
                 db.version(1).stores({
-                    friends: 'name,shoeSize'
+                    // Table "friends":
+                    friends: 'name,shoeSize' // Primary key 'name', index 'shoeSize'
+                    // more tables goes here...
                 });
 
                 //
