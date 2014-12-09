@@ -48,11 +48,11 @@
     ```
 3. Open your page in Chrome, Opera, Firefox or IE. Note: IE will require the page to be put at a server, not local hard disk.
 
-### Using NPM
+### NPM
 
 npm install dexie
 
-### Using Bower
+### Bower
 
 bower install dexie
 
