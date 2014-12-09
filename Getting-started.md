@@ -1,4 +1,4 @@
-### Plain HTML
+### Simple HTML
 
 1. [Download Dexie.js](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/dist/latest/Dexie.js)
 2. Create a HTML page
