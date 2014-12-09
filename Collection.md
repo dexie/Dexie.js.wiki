@@ -12,6 +12,7 @@ Collection constructor is private. Instances are returned from the [WhereClause]
 ### Samples
 
 ```js
+// each()
 var collection = db.friends.where('name').equalsIgnoreCase('david');
 
 collection.each(function(friend) {
