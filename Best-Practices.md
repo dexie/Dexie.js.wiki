@@ -34,7 +34,8 @@ function createTempDB() {
    db.version(1).stores({table1: "primKey, indexedProp1, indexedProp2"});
    db.open();
 
-   db.table1.put({primKey: 1, indexedProp1: "Hello", indexedProp2: "World!"}).then(function(){
+   db.table1.put({primKey: 1, indexedProp1: "Hello", indexedProp2: "World!"})
+     .then(function(){
        return db.table1.get(1);
    }).then (function (item) {
        return db.table1.delete(1);
@@ -44,7 +45,7 @@ function createTempDB() {
 }
 ```
 
- * Listen to db.on('blocked', ...) to detect such a situation.
+ * Listen to db.on('blocked', ...) to detect a blocking situation.
 
 ```js
 // If you suspect database is being blocked, add the following code:
