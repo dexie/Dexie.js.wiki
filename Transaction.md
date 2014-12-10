@@ -30,6 +30,16 @@ Map between table names and [Table](Table) instances
 #### storeNames : Array<String>
 Array of object store names that the Transaction can access. The list depends on which tables were given to [Dexie.transaction()](Dexie.transaction()) when starting the transaction. For upgrade transactions, all object stores will be present in this list.
 
+### Events
+
+#### [Transaction.on('complete')](Transaction.on.complete)
+
+#### [Transaction.on('abort')](Transaction.on.abort)
+
+#### [Transaction.on('error')](Transaction.on.error)
+
+### Methods
+
 #### [abort()](Transaction.abort())
 Abort the transaction.
 
