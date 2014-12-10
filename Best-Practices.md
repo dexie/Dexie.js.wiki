@@ -35,7 +35,7 @@ db.on('blocked', function () {
     // other tabs or browsers that may keep the database blocked.
     // But better is to make sure that situation never occur
     // (by always close a db before leaving the local db var 
-    //  out-of-scope)
+    //  to garbage collection)
 });
 ```
 
