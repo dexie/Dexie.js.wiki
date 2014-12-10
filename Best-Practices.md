@@ -33,6 +33,9 @@ db.on('blocked', function () {
     debugger; // Make sure you get notified if database is blocked!
     // In production code, you may notify user via GUI to shut down 
     // other tabs or browsers that may keep the database blocked.
+    // But better is to make sure that situation never occur
+    // (by always close a db before leaving the local db var 
+    //  out-of-scope)
 });
 ```
 
