@@ -23,21 +23,8 @@ db.friends.put({name: "Arnold"}).then(function() {
 ### 3. Prevent Database from Blocking
 
 If there are several Dexie instances (db connections) towards the same database, a database upgrade or deletion will block until the other connections close. To debug, detect and prevent this, do:
- * Listen to db.on('blocked', ...) to detect such a situation.
  * If you run unit tests or other code that creates/upgrades/deletes a database frequently,
    don't forget to close the database when done.
-
-```js
-// If you suspect database is being blocked, add the following code:
-db.on('blocked', function () {
-    debugger; // Make sure you get notified if database is blocked!
-    // In production code, you may notify user via GUI to shut down 
-    // other tabs or browsers that may keep the database blocked.
-    // But better is to make sure that situation never occur
-    // (by always closing a db before leaving the local db var 
-    //  to garbage collection)
-});
-```
 
 ```js
 // If your database is not meant to be globally alive (for entire window life time),
@@ -57,6 +44,19 @@ function createTempDB() {
 }
 ```
 
+ * Listen to db.on('blocked', ...) to detect such a situation.
+
+```js
+// If you suspect database is being blocked, add the following code:
+db.on('blocked', function () {
+    debugger; // Make sure you get notified if database is blocked!
+    // In production code, you may notify user via GUI to shut down 
+    // other tabs or browsers that may keep the database blocked.
+    // But better is to make sure that situation never occur
+    // (by always closing a db before leaving the local db var 
+    //  to garbage collection)
+});
+```
 
 ### 4. You don't have to wait for db.open() to complete.
 Once db.open() has been called you can start using it. Any operation will be queued until the database becomes open or fails. If open() fails, your db operation will fail with the same error - so you wont miss it!
