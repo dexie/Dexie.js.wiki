@@ -31,8 +31,8 @@ If there are several Dexie instances (db connections) towards the same database,
 // If you suspect database is being blocked, add the following code:
 db.on('blocked', function () {
     debugger; // Make sure you get notified if database is blocked!
-    // In production code, you may notify user via GUI to shut down other tabs or browsers
-    // that may keep the database blocked.
+    // In production code, you may notify user via GUI to shut down 
+    // other tabs or browsers that may keep the database blocked.
 });
 ```
 
