@@ -18,14 +18,16 @@ Please refer to [Database Versioning](Design#database-versioning) that explains 
 
 ### Sample
 
-    var db = new Dexie('MyDatabase');
-    db.version(1).stores({
-        friends: '++id,name,shoeSize', // Primary Key is auto-incremented (++id)
-        pets: 'id,name,kind',          // Primary Key is not auto-incremented (id)
-        cars: '++,name',               // Primary Key is auto-incremented but not inbound
-        enemies: ',name,*weaknesses'   // Primary key is neither inbound nor auto-incr.
-                                       // 'weaknesses' contains an array of entries (*)
-    });
+```js
+var db = new Dexie('MyDatabase');
+db.version(1).stores({
+    friends: '++id,name,shoeSize', // Primary Key is auto-incremented (++id)
+    pets: 'id,name,kind',          // Primary Key is not auto-incremented (id)
+    cars: '++,name',               // Primary Key auto-incremented but not inbound
+    enemies: ',name,*weaknesses'   // Primary key is neither inbound nor auto-incr.
+                                   // 'weaknesses' contains an array of entries (*)
+});
+```
 
 ### Schema Syntax
 
