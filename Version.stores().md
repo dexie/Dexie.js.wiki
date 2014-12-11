@@ -25,8 +25,8 @@ db.version(1).stores({
     pets: 'id,name,kind',          // Primary Key is not auto-incremented (id)
     cars: '++,name',               // Primary Key auto-incremented but not inbound
     enemies: ',name,*weaknesses'   // Primary key is neither inbound nor auto-incr
-                                   // 'weaknesses' contains an array of entries(*)
-});
+});                                // 'weaknesses' contains an array of entries(*)
+db.open();
 ```
 
 ### Schema Syntax
