@@ -53,7 +53,7 @@ Then you realise "age" was not a good thing to store because it will change as t
     });
     // Always keep the declarations previous versions as long as there might be users having them running.
     db.version(1).stores({
-        friends: "++id,name,age,sex",
+        friends: "++id,name,age",
         pets: "++id,name,kind"
     });
     db.open(); 
