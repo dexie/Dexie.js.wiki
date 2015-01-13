@@ -68,34 +68,35 @@ alert (Dexie.Promise.PSD);
 
 In case calling Dexie.Promise.newPSD() when already in a PSD scope (Dexie.Promise.PSD !== null), the new PSD will derive prototypically from the outer PSD scope.
 
+```js
+//
+// top-level: Dexie.Promise.PSD === null
+//
+Dexie.Promise.newPSD(function() {
     //
-    // top-level: Dexie.Promise.PSD === null
+    // Root-scope:
     //
+
+    // Play with PSD:
+    Dexie.Promise.PSD.myVar = 3; 
+    alert (Dexie.Promise.PSD.myVar); // Will alert ("3") (obviously)
+
     Dexie.Promise.newPSD(function() {
         //
-        // Root-scope:
+        // Sub-scope: Current PSD derives from parent PSD.
         //
 
-        // Play with PSD:
-        Dexie.Promise.PSD.myVar = 3; 
-        alert (Dexie.Promise.PSD.myVar); // Will alert ("3") (obviously)
+        // Play with PSD: Override myVar but dont change parent value:
+        Dexie.Promise.PSD.myOtherVar = 18;
 
-        Dexie.Promise.newPSD(function() {
-            //
-            // Sub-scope: Current PSD derives from parent PSD.
-            //
-
-            // Play with PSD: Override myVar but dont change parent value:
-            Dexie.Promise.PSD.myOtherVar = 18;
-
-            alert (Dexie.Promise.PSD.myVar); // Will alert ("3") (derived value)
-            alert (Dexie.Promise.PSD.myOtherVar); // Will alert ("18") (direct value)   
-        });
-
-        // Back to root scope:
-
-        alert (Dexie.Promise.PSD.myOtherVar); // Will alert ("null")
-        alert (Dexie.Promise.PSD.myVar); // Will alert ("3")
+        alert (Dexie.Promise.PSD.myVar); // Will alert ("3") (derived value)
+        alert (Dexie.Promise.PSD.myOtherVar); // Will alert ("18") (direct value)   
     });
 
-    // At this point, Dexie.Promise.PSD === null again.
+    // Back to root scope:
+
+    alert (Dexie.Promise.PSD.myOtherVar); // Will alert ("null")
+    alert (Dexie.Promise.PSD.myVar); // Will alert ("3")
+});
+
+// At this point, Dexie.Promise.PSD === null again.
