@@ -61,6 +61,7 @@ db.transaction('rw', db.cars, function () {
     // Transaction block
     //
     db.cars.put({id: 3}).then (function() {
+        // Avoid returning other kinds of promises here:
         return new window.Promise(function(resolve, reject){
             resolve();
         });
