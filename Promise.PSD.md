@@ -90,7 +90,7 @@ Dexie.Promise.newPSD(function() {
         Dexie.Promise.PSD.myOtherVar = 18;
 
         alert (Dexie.Promise.PSD.myVar); // Will alert ("3") (derived value)
-        alert (Dexie.Promise.PSD.myOtherVar); // Will alert ("18") (direct value)   
+        alert (Dexie.Promise.PSD.myOtherVar); // Will alert ("18") (direct val)   
     });
 
     // Back to root scope:
