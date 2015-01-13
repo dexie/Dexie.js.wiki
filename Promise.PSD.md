@@ -60,7 +60,8 @@ Dexie.Promise.newPSD(function() {
     });
 });
 
-alert (Dexie.Promise.PSD); // Will alert "null" (unless code was called from other Promise)
+alert (Dexie.Promise.PSD);
+// Will alert "null" (unless code was called from other Promise)
 ```
 
 ### Sub Scopes
