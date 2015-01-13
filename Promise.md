@@ -2,7 +2,7 @@ Represents an ECMAScript 6 compliant Promise/A+ implementation.
 
 ### Syntax
 
-    return new Promise(function (resolve, reject) {
+    return new Dexie.Promise(function (resolve, reject) {
         // Do something and call resolve / reject when done.
     }).then(function (result) {
         // This code is called if resolve() was called in the Promise constructor
