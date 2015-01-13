@@ -53,10 +53,13 @@ new window.Promise(function(resolve, reject) {
 });
 ```
 
-##### ...but avoid it within transactions:
+##### ...but avoid it within [transactions](Dexie.transaction()):
 
 ```js
 db.transaction('rw', db.cars, function () {
+    //
+    // Transaction block
+    &&
     db.cars.put({id: 3}).then (function() {
         return new window.Promise(function(resolve, reject){
             resolve();
@@ -66,6 +69,7 @@ db.transaction('rw', db.cars, function () {
         // will fail with "Transaction Inactive" error.
         return db.cars.get(3); // WILL FAIL WITH TRANSACTION INACTIVE!
     });
+
 });
 ```
 
