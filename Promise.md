@@ -17,6 +17,58 @@ Represents an ECMAScript 6 compliant Promise/A+ implementation.
 
 Implementation of a Promise/A+ documented at <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise>
 
+### Interopability
+
+[Dexie.Promise](Dexie.Promise) can be used in conjunction with the standard Promise implementation in ES6 as well as Q- and other A+ compatible Promise implementations in both directions.
+
+##### Mix with any [thenable](https://promisesaplus.com/#point-7) implementation:
+```js
+db.cars.where('brand').equals('Volvo'}).then( function(cars) {
+    // Post my cars to the server:
+    return jQuery.ajax({
+        url: "foobar",
+        data: cars,
+        type: 'post'
+    }); // Another promise is returned
+}).then(function(response) {
+    // Handle successful ajax response
+}).catch(function(error) {
+    // Handle error
+});
+```
+##### Do the other way around (this time a A+ compliant Promise needed):
+
+```js
+new window.Promise(function(resolve, reject) {
+    resolve("something");
+}).then(function (x) {
+    console.log(x);
+    return db.cars.where('brand').equals('Volvo'});
+}).then( function(cars) {
+    // Here we get the cars array from Dexie,
+    // delivered throught the standard Promise implementation.
+    console.log(cars.join(JSON.stringify));
+}).catch(function(error) {
+    // Handle error standardized
+});
+```
+
+##### ...but avoid it within transactions:
+
+```js
+db.transaction('rw', db.cars, function () {
+    db.cars.put({brand: 'Volvo'}).then (function() {
+        return jQuery.ajax({...}); // Don't do this in a transaction
+    }).then(function(response) {
+        // You'll successfully end-up here, but any further call to db
+        // will fail with "Transaction Inactive" error.
+    });
+});
+```
+
+The reason for not using it within transactions is due to an [incompatibility between the IndexedDB specification and the Promise specification](https://github.com/promises-aplus/promises-spec/issues/45)
+
+
 ### Methods
 
 #### [then()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
