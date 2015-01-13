@@ -42,24 +42,26 @@ PSD is Dexie-proprietary invention and is not standardized in any Promise specif
 
 ### How To Use
 
-    Dexie.Promise.newPSD(function() {
-        // In this function, we have a Dexie.Promise.PSD to work with.
-        Dexie.Promise.PSD.myVar = 3;
-        
-        new Dexie.Promise(function(resolve, reject){
-            // Promise constructor will derive from current scope:
-            alert (Dexie.Promise.PSD.myVar); // Will alert "3"
-            // Let's resolve the promise to explain the then() method:
-            setTimeout(resolve, 100);
-        }).then (function(){
-            // Here, we have the same PSD as when Promise instance was created
-            alert (Dexie.Promise.PSD.myVar); // Will alert "3"
-        }).catch (function() {
-            alert (Dexie.Promise.PSD.myVar); // Would alert "3" as well
-        });
+```js
+Dexie.Promise.newPSD(function() {
+    // In this function, we have a Dexie.Promise.PSD to work with.
+    Dexie.Promise.PSD.myVar = 3;
+    
+    new Dexie.Promise(function(resolve, reject){
+        // Promise constructor will derive from current scope:
+        alert (Dexie.Promise.PSD.myVar); // Will alert "3"
+        // Let's resolve the promise to explain the then() method:
+        setTimeout(resolve, 100);
+    }).then (function(){
+        // Here, we have the same PSD as when Promise instance was created
+        alert (Dexie.Promise.PSD.myVar); // Will alert "3"
+    }).catch (function() {
+        alert (Dexie.Promise.PSD.myVar); // Would alert "3" as well
     });
+});
 
-    alert (Dexie.Promise.PSD); // Will alert "null" (unless the code was called from another Promise)
+alert (Dexie.Promise.PSD); // Will alert "null" (unless code was called from other Promise)
+```
 
 ### Sub Scopes
 
