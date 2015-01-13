@@ -74,7 +74,7 @@ db.transaction('rw', db.cars, function () {
 });
 ```
 
-The main reason for not using it within transactions is due to an [incompatibility between the IndexedDB specification and the Promise specification](https://github.com/promises-aplus/promises-spec/issues/45). Another reason is that only [Dexie.Promise](Promise) has the capability to keep track of the currently executing transaction between calls.
+The main reason for not using it within transactions is due to an [incompatibility between the IndexedDB specification and the Promise specification](https://github.com/promises-aplus/promises-spec/issues/45). Another reason is that only [Dexie.Promise](Promise) has the capability to keep track of the currently executing transaction between calls (See [Promise.PSD](Promise.PSD)).
 
 ### Methods
 
