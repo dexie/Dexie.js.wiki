@@ -59,9 +59,9 @@ new window.Promise(function(resolve, reject) {
 db.transaction('rw', db.cars, function () {
     db.cars.put({id: 3}).then (function() {
         return new window.Promise(function(resolve, reject){
-            resolve("something");
+            resolve();
         });
-    }).then(function(x) {
+    }).then(function() {
         // You'll successfully end-up here, but any further call to db
         // will fail with "Transaction Inactive" error.
         return db.cars.get(3); // WILL FAIL WITH TRANSACTION INACTIVE!
