@@ -59,7 +59,7 @@ new window.Promise(function(resolve, reject) {
 db.transaction('rw', db.cars, function () {
     //
     // Transaction block
-    &&
+    //
     db.cars.put({id: 3}).then (function() {
         return new window.Promise(function(resolve, reject){
             resolve();
