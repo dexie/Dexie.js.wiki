@@ -19,7 +19,7 @@ Implementation of a Promise/A+ documented at <https://developer.mozilla.org/en-U
 
 ### Interopability
 
-[Dexie.Promise](Dexie.Promise) can be used in conjunction with the standard Promise implementation in ES6 as well as Q- and other A+ compatible Promise implementations in both directions.
+[Dexie.Promise](Promise) can be used in conjunction with the standard Promise implementation in ES6 as well as Q- and other A+ compatible Promise implementations in both directions.
 
 ##### Mix with any [thenable](https://promisesaplus.com/#point-7) implementation:
 ```js
@@ -74,7 +74,7 @@ db.transaction('rw', db.cars, function () {
 });
 ```
 
-The main reason for not using it within transactions is due to an [incompatibility between the IndexedDB specification and the Promise specification](https://github.com/promises-aplus/promises-spec/issues/45). Another reason is that only [Dexie.Promise](Dexie.Promise) has the capability to keep track of the currently executing transaction between calls.
+The main reason for not using it within transactions is due to an [incompatibility between the IndexedDB specification and the Promise specification](https://github.com/promises-aplus/promises-spec/issues/45). Another reason is that only [Dexie.Promise](Promise) has the capability to keep track of the currently executing transaction between calls.
 
 ### Methods
 
