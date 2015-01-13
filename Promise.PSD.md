@@ -100,3 +100,5 @@ Dexie.Promise.newPSD(function() {
 });
 
 // At this point, Dexie.Promise.PSD === null again.
+
+```
