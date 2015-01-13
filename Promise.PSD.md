@@ -1,13 +1,18 @@
 ### Syntax
 
 ```js
-Dexie.Promise.newPSD (function () { // Create a PSD scope
 
-    Dexie.Promise.PSD.promiseSpecificVariable = 3; // Put something in it.
-        
-    new Dexie.Promise(function (resolve, reject) { // Create a promise that uses it
+// Create a PSD scope
+Dexie.Promise.newPSD (function () { 
+
+    // Put something in it.
+    Dexie.Promise.PSD.promiseSpecificVariable = 3; 
+
+    // Create a promise that uses it
+    new Dexie.Promise(function (resolve, reject) {
         setTimeout(resolve, 1000);
-    }).then (function () { // then() will have same PSD as Promise constructor
+    }).then (function () {
+        // then() will have same PSD as Promise constructor
         assert (Dexie.Promise.PSD.promiseSpecificVariable == 3);
     });
 });
