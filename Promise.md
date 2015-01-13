@@ -68,7 +68,6 @@ db.transaction('rw', db.cars, function () {
 
 The reason for not using it within transactions is due to an [incompatibility between the IndexedDB specification and the Promise specification](https://github.com/promises-aplus/promises-spec/issues/45)
 
-
 ### Methods
 
 #### [then()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
