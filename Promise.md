@@ -57,11 +57,14 @@ new window.Promise(function(resolve, reject) {
 
 ```js
 db.transaction('rw', db.cars, function () {
-    db.cars.put({brand: 'Volvo'}).then (function() {
-        return jQuery.ajax({...}); // Don't do this in a transaction
+    db.cars.put({id: 3}).then (function() {
+        return new window.Promise(function(resolve, reject){
+            resolve("something");
+        });
     }).then(function(response) {
         // You'll successfully end-up here, but any further call to db
         // will fail with "Transaction Inactive" error.
+        return db.cars.get(3); // WILL FAIL WITH TRANSACTION INACTIVE!
     });
 });
 ```
