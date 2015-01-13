@@ -19,7 +19,7 @@ Implementation of a Promise/A+ documented at <https://developer.mozilla.org/en-U
 
 ### Interopability
 
-[Dexie.Promise](Promise) can be used in conjunction with the standard Promise implementation in ES6 as well as Q- and other A+ compatible Promise implementations in both directions.
+[Dexie.Promise](Promise) can be used in conjunction with the standard Promise implementation in ES6 as well as Q- and other A+ compatible Promise implementations in both directions. It can also cope with simple [thenables](https://promisesaplus.com/#point-7) in one direction.
 
 ##### Mix with any [thenable](https://promisesaplus.com/#point-7) implementation:
 ```js
