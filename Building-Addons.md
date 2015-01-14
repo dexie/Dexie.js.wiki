@@ -6,20 +6,20 @@ Dexie is designed for being extended by addons.
 This array contains functions that extends Dexie. An addon may register itself in Dexie.addons by using `Dexie.addons.push(fn)`. Example:
 
 ```js
-    (function(){
-        //
-        // This addon will add the method notEqualTo() to the WhereClause class.
-        //
-        // Possible usage sample: db.friends.where("age").notEqualTo(37)
-        //
-        function NequalAddon (db) {
-            db.WhereClause.prototype.notEqualTo = function (value) {
-               return this.below(value).or(this._ctx.index).above(value);
-            };
-        }
-    
-        Dexie.addons.push(NequalAddon);
-    })();
+(function(){
+    //
+    // This addon will add the method notEqualTo() to the WhereClause class.
+    //
+    // Possible usage sample: db.friends.where("age").notEqualTo(37)
+    //
+    function NequalAddon (db) {
+        db.WhereClause.prototype.notEqualTo = function (value) {
+           return this.below(value).or(this._ctx.index).above(value);
+        };
+    }
+
+    Dexie.addons.push(NequalAddon);
+})();
 ```
 
 #### Understanding where Dexie classes reside
@@ -28,13 +28,15 @@ Dexie classes such as Collection, Table, WriteableTable are created in the closu
 #### Overriding existing methods
 To override an existing method on any class, you can just change its current value to your own function. A handy function for overriding is the Dexie.override() function. Example:
 
-    db.Collection.prototype.each = Dexie.override (db.Collection.prototype.each, function (originalEach) {
-        return function () {
-            var returnValue = originalEach.apply(this, arguments);
-            // Do some more stuff
-            return returnValue;
-        }
-    });
+```js
+db.Collection.prototype.each = Dexie.override (db.Collection.prototype.each, function (originalEach) {
+    return function () {
+        var returnValue = originalEach.apply(this, arguments);
+        // Do some more stuff
+        return returnValue;
+    }
+});
+```
 
 #### Protected methods
 The API Reference does not document the protected methods and properties of Dexie. You may however look into the code and find lots of methods and properties with a leading underscore. Your addon may then override protected methods to change the behaviour of the database engine. To see an example of this, look at how [Dexie.Observable.js](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Observable/Dexie.Observable.js) is implemented.
@@ -50,17 +52,20 @@ Another way to extend dexie is to derive from it or make your extension create n
 #### Alternate way of doing an addon
 Instead of registering into Dexie.addons, you could instead create a derived class and call it something else. By doing so, the user may choose whether to instanciate a 'clean' Dexie or an instance of your class. Example:
 
-    function MyDerivedDexie (dbname) {
-        Dexie.call(this, dbname);
-        this.anotherProperty = "other prop";
-        this.anotherMethod = function () {
-            // Do something more
-        };
-    }
+```js
+function MyDerivedDexie (dbname) {
+    Dexie.call(this, dbname);
+    this.anotherProperty = "other prop";
+    this.anotherMethod = function () {
+        // Do something more
+    };
+}
+```
 
 To use the addon:
 
-    var db = new MyDerivedDexie("DerivedSampleDB");
-    alert (db.anotherProperty);
-    db.anotherMethod ();
-
+```js
+var db = new MyDerivedDexie("DerivedSampleDB");
+alert (db.anotherProperty);
+db.anotherMethod ();
+```
