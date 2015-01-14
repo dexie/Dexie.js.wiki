@@ -74,26 +74,26 @@ Here is how you enter a transaction block:
 
 ```js
 db.transaction("rw", db.friends, db.pets, function() {
-	db.friends.add({name: "Måns", isCloseFriend: 1});
-	db.friends.add({name: "Nils", isCloseFriend: 1});
-	db.friends.add({name: "Jon", isCloseFriend: 1});
-	db.pets.add({name: "Josephina", kind: "dog"});
+    db.friends.add({name: "Måns", isCloseFriend: 1});
+    db.friends.add({name: "Nils", isCloseFriend: 1});
+    db.friends.add({name: "Jon", isCloseFriend: 1});
+    db.pets.add({name: "Josephina", kind: "dog"});
 
-	// Since we are in a transaction, we can query the table right away.
-	// If this was not in a transaction, we would have to wait for all three
-	// add() operations to complete before querying it if we would like to get
-	// the latest added data.
-	db.friends.where("isCloseFriend").equals(1).each(function(friend){
-		console.log("Found close friend: " + JSON.stringify(friend);
-		// Any database error event that occur will abort transaction and
-		// be sent to the catch() method below.
-		// The exact same rule if any exception is thrown what so ever.
-	});
+    // Since we are in a transaction, we can query the table right away.
+    // If this was not in a transaction, we would have to wait for all three
+    // add() operations to complete before querying it if we would like to get
+    // the latest added data.
+    db.friends.where("isCloseFriend").equals(1).each(function(friend){
+        console.log("Found close friend: " + JSON.stringify(friend);
+        // Any database error event that occur will abort transaction and
+        // be sent to the catch() method below.
+        // The exact same rule if any exception is thrown what so ever.
+    });
 }).catch(function (error) {
-	// Log or display the error.
-	console.error(error);
-	// Notice that when using a transaction, it's enough to catch
-	// the transaction Promise instead of each db operation promise.
+    // Log or display the error.
+    console.error(error);
+    // Notice that when using a transaction, it's enough to catch
+    // the transaction Promise instead of each db operation promise.
 });
 ```
 
@@ -107,10 +107,10 @@ Notes:
 Before calling db.open(), subscribe to any uncaught error and show it somewhere in your application. That way you will never miss any database exception and you dont need to catch each and every transaction scopes.
 
 ```js
-    db.on('error', function(err) {
-        // Log to console or show en error alert somewhere in your GUI...
-        console.log("Dexie error: " + err);
-    });
+db.on('error', function(err) {
+    // Log to console or show en error alert somewhere in your GUI...
+    console.log("Dexie error: " + err);
+});
 ```
 
 ### 7. Declare Your Javascript Classes
@@ -137,70 +137,70 @@ Class.prototype.method = function(){}
 ##### Method 1: Use [mapToClass()](Table.mapToClass()) (map existing class)
 
 ```js
-    var db = new Dexie("MyAppDB");
+var db = new Dexie("MyAppDB");
 
-    db.version(1).stores({
-        folders: "++id,&path",
-        files: "++id,filename,extension,folderId"
-    });
+db.version(1).stores({
+    folders: "++id,&path",
+    files: "++id,filename,extension,folderId"
+});
 
-    // Folder class
-    function Folder(path, description) {
-        this.path = path;
-        this.description = description; 
-    }
-    Folder.prototype.save = function () {
-        return db.folders.put(this);
-    }
+// Folder class
+function Folder(path, description) {
+    this.path = path;
+    this.description = description; 
+}
+Folder.prototype.save = function () {
+    return db.folders.put(this);
+}
 
-    /// File class
-    function File(filename, extention, parentFolderId) {
-        this.filename = filename;
-        this.extention = extention;
-        this.folderId = parentFolderId;
-    }
+/// File class
+function File(filename, extention, parentFolderId) {
+    this.filename = filename;
+    this.extention = extention;
+    this.folderId = parentFolderId;
+}
 
-    File.prototype.save = function () {
-        return db.files.put(this);
-    }
+File.prototype.save = function () {
+    return db.files.put(this);
+}
 
-    db.folders.mapToClass(Folder);
-    db.files.mapToClass(File);
-    
-    db.open();
+db.folders.mapToClass(Folder);
+db.files.mapToClass(File);
+
+db.open();
 ```
 
 ##### Method 2: Use [defineClass()](Table.defineClass())
 
 ```js
-    var db = new Dexie("MyAppDB");
+var db = new Dexie("MyAppDB");
 
-    db.version(1).stores({
-        folders: "++id,&path",
-        files: "++id,filename,extension,folderId"
-    });
+db.version(1).stores({
+    folders: "++id,&path",
+    files: "++id,filename,extension,folderId"
+});
 
-    var Folder = db.folders.defineClass({
-        id: Number,
-        path: String,
-        description: String
-    });
+var Folder = db.folders.defineClass({
+    id: Number,
+    path: String,
+    description: String
+});
 
-    Folder.prototype.save = function () {
-        return db.folders.put(this);
-    }
+Folder.prototype.save = function () {
+    return db.folders.put(this);
+}
 
-    var File = db.files.defineClass({
-        id: Number,
-        filename: String,
-        extension: String,
-        folderId: Number,
-        tags: [String]
-    });
+var File = db.files.defineClass({
+    id: Number,
+    filename: String,
+    extension: String,
+    folderId: Number,
+    tags: [String]
+});
 
-    File.prototype.save = function () {
-        return db.files.put(this);
-    }
-    
-    db.open();
+File.prototype.save = function () {
+    return db.files.put(this);
+}
+
+db.open();
 ```
