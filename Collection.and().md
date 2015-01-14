@@ -1,6 +1,8 @@
 ### Syntax
 
-    collection.and(filter)
+```js
+collection.and(filter)
+```
 
 ### Parameters
 <table>
