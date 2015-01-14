@@ -23,9 +23,9 @@
 
 #### Instantiation
 ```js
-    var db = new Dexie("MyDatabase");
-    db.version(1).stores({friends: "++id,name,age"});
-    db.open(); // After this line, database is ready to use.
+var db = new Dexie("MyDatabase");
+db.version(1).stores({friends: "++id,name,age"});
+db.open(); // After this line, database is ready to use.
 ```
 #### Schema Syntax
 
@@ -40,35 +40,35 @@
 
 #### Add Items
 ```js
-    db.friends.add({name: "Josephine", age: 21});
+db.friends.add({name: "Josephine", age: 21});
 ```
 
 #### Query Items
 ```js
-    db.friends.where("age").between(20, 25).each(function(friend) {
-        console.log("Found young friend: " + JSON.stringify(friend));
-    });
+db.friends.where("age").between(20, 25).each(function(friend) {
+    console.log("Found young friend: " + JSON.stringify(friend));
+});
 ```
 
 #####
 ```js
-    db.friends
-        .where("name").equalsIgnoreCase("josephine")
-        .each(function(friend) {
-            console.log("Found Josephine: " + JSON.stringify(friend));
-        });
+db.friends
+    .where("name").equalsIgnoreCase("josephine")
+    .each(function(friend) {
+        console.log("Found Josephine: " + JSON.stringify(friend));
+    });
 ```
 #####
 ```js
-    db.gameSessions
-        .orderBy("score")
-        .reverse()
-        .limit(5)
-        .toArray(function(sessions) {
-            console.log (
-                "My 5 top sessions: " +
-                sessions.map(function (s) { return s.date }));
-        });
+db.gameSessions
+    .orderBy("score")
+    .reverse()
+    .limit(5)
+    .toArray(function(sessions) {
+        console.log (
+            "My 5 top sessions: " +
+            sessions.map(function (s) { return s.date }));
+    });
 ```
 
 Full list of query methods: [WhereClause](WhereClause)
@@ -88,27 +88,27 @@ Dexie Promises have support for a pattern similar to [Thread-local storage](http
 With Dexie, in contrary to indexedDB, there is one single way to catch exceptions - through the Promise.catch() method. Nowhere do you need to do a standard try..catch(). The reason for this is to not enforce the caller to need to think about several ways of error handling. When you work with transactions, you will also get the benefit of being able to catch all errors in one single place - at the end of the transaction, instead of having to catch() every promise of each database operation. Any uncatuch error (no matter error events, exception or miss-spelled variable in your code) will abort the ongoing [Transaction](Transaction) and trigger its returned [Promise](Promise) to reject, waking up any catch() clause attached to the transaction scope.
 
 ```js
-    db.transaction('rw', db.friends, function() {
+db.transaction('rw', db.friends, function() {
 
-        ...
+    ...
 
-        window.MissSpelledVar.NonExistingVar = 3; // Will fail!
+    window.MissSpelledVar.NonExistingVar = 3; // Will fail!
 
-    }).catch (function (err) {
+}).catch (function (err) {
 
-        // Transaction will abort!
-        console.error(err);
+    // Transaction will abort!
+    console.error(err);
 
-    });
+});
 ```
 
 In case no one was catching the transaction scope, the error will bubble up to the [db.on("error")](Dexie.on.error). It therefore is wise to always listen to that event if you have or might have code that never calls catch() at the end of the transaction scopes.
 
 ```js
-    db.on('error', function (err) {
-        // Catch all uncatched DB-related errors and exceptions
-        console.error(err);
-    });
+db.on('error', function (err) {
+    // Catch all uncatched DB-related errors and exceptions
+    console.error(err);
+});
 ```
 
 
@@ -122,21 +122,21 @@ Whenever you want to do more than a single operation, you simplify your code by 
 Here is how you enter a transaction block:
 
 ```js
-    db.transaction('rw', db.friends, db.pets, function() {
-        // Any database error event that occur will abort transaction and
-        // be sent to the catch() method below.
-        // The exact same rule if any exception is thrown what so ever.
+db.transaction('rw', db.friends, db.pets, function() {
+    // Any database error event that occur will abort transaction and
+    // be sent to the catch() method below.
+    // The exact same rule if any exception is thrown what so ever.
 
-        db.pets.add({name: 'Bamse', kind: 'cat'}).then(function (petId) {
-            db.friends.add({name: 'Kate', age: 89, pets: [petId]});
-        });
-
-    }).catch(function (error) {
-        // Log or display the error
-
-        console.error (error.stack || error);
-
+    db.pets.add({name: 'Bamse', kind: 'cat'}).then(function (petId) {
+        db.friends.add({name: 'Kate', age: 89, pets: [petId]});
     });
+
+}).catch(function (error) {
+    // Log or display the error
+
+    console.error (error.stack || error);
+
+});
 ```
 Notes:
 * 'friends' and 'pets' are objectStores registered using [Version.stores()](Version.stores()) method.
@@ -145,58 +145,58 @@ Notes:
 * It is possible to prohibit the transaction from being aborted if a failing DB operation is catched explicitely:
 
 ```js
-        db.transaction('rw', db.friends, function() {
-            db.friends.add({id:1, name:"Fredrik"});
-            db.friends.add({id:1, name:"Fredrik"}).catch(function (err) {
-                // Adding same primary key twice will of course fail. But
-                // since we catch this error explicitely, the transaction
-                // wont abort. This makes it possible to continue the
-                // transaction in a handled way. If you still want to abort
-                // the transaction, just do Dexie.currentTransaction.abort(),
-                // throw an exception, or just:
-                // return Dexie.Promise.reject(err);
-            });
-        }).then (function () {
-            alert ("Transaction successfully completed");
-        });
+db.transaction('rw', db.friends, function() {
+    db.friends.add({id:1, name:"Fredrik"});
+    db.friends.add({id:1, name:"Fredrik"}).catch(function (err) {
+        // Adding same primary key twice will of course fail. But
+        // since we catch this error explicitely, the transaction
+        // wont abort. This makes it possible to continue the
+        // transaction in a handled way. If you still want to abort
+        // the transaction, just do Dexie.currentTransaction.abort(),
+        // throw an exception, or just:
+        // return Dexie.Promise.reject(err);
+    });
+}).then (function () {
+    alert ("Transaction successfully completed");
+});
 ```
 
 When working with transactions, you may query a recent add(), put(), update(), delete() or modify() operation on the next line without waiting for it to finish. The waiting is taken care of by the framework. See the difference below on how that may simplify your code to work with a transaction and not having to call .then() all the time.
 
 ##### Code Example Without Transaction
 ```js
-    db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: 0 }).then(function () {
+db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: 0 }).then(function () {
 
-        return db.friends.add({ name: "Elna", age: 99, isCloseFriend: 1 }).then(function (){
+    return db.friends.add({ name: "Elna", age: 99, isCloseFriend: 1 }).then(function (){
 
-            return db.friends.where("age").above(65).each(function (friend) {
+        return db.friends.where("age").above(65).each(function (friend) {
 
-                console.log("Retired friend: " + friend.name);
+            console.log("Retired friend: " + friend.name);
 
-            });
         });
-    }).catch(function (error) {
+    });
+}).catch(function (error) {
 
-        console.error(error);
+    console.error(error);
 
-    })
+})
 ```
 
 ##### Same Code Example With Transaction
 ```js
-    db.transaction("rw", db.friends, function () {
+db.transaction("rw", db.friends, function () {
 
-        db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: 0 });
-        db.friends.add({ name: "Elna", age: 99, isCloseFriend: 1 });
-        db.friends.where("age").above(65).each(function (friend) {
-            console.log("Retired friend: " + friend.name);
-        });
-
-    }).catch(function (error) {
-
-        console.error(error);
-
+    db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: 0 });
+    db.friends.add({ name: "Elna", age: 99, isCloseFriend: 1 });
+    db.friends.where("age").above(65).each(function (friend) {
+        console.log("Retired friend: " + friend.name);
     });
+
+}).catch(function (error) {
+
+    console.error(error);
+
+});
 ```
 
 The sample above shows that there's no need to wait for the add() operations to finish when working within the same transaction.
@@ -206,12 +206,12 @@ The sample above shows that there's no need to wait for the add() operations to 
 Since version 0.9.8, Dexie supports nested transactions:
 
 ```js
-    db.transaction('rw', db.friends, db.pets, function () {
-        // MAIN transaction block
-        db.transaction('rw', db.pets, function () {
-           // SUB transaction block
-        });
+db.transaction('rw', db.friends, db.pets, function () {
+    // MAIN transaction block
+    db.transaction('rw', db.pets, function () {
+       // SUB transaction block
     });
+});
 ```
 
 The power with nested transactions is that functions that use a transaction can be reused by higher-level code that surrounds all of its calls into a bigger transaction.
@@ -221,29 +221,29 @@ The power with nested transactions is that functions that use a transaction can 
 By default, multiple transactions created outside any transaction scope will always launch in parallell:
 
 ```js
-    db.transaction('r', db.friends, function () {
-        // Make some DB operations here...
-    });
-    db.transaction('r', db.friends, function () {
-        // Make some DB operations there...
-    });
+db.transaction('r', db.friends, function () {
+    // Make some DB operations here...
+});
+db.transaction('r', db.friends, function () {
+    // Make some DB operations there...
+});
 ```
 
 However, if the above code would execute within a parent transaction scope, the transactions would execute as sub transactions of the parent transaction, which would be sequencially. You can explicitely require your transaction to always execute as a top-level transaction and be independant on the current transaction scope. Just append an exclamation mark (!) to the transaction mode:
 
 ```js
-    // Parent transaction scope:
-    db.transaction('r', db.friends, function () {
+// Parent transaction scope:
+db.transaction('r', db.friends, function () {
 
-        // Append exclamation mark to ignore current transaction scope:
-        db.transaction('r!', db.friends, function () {
-            // Make some DB operations here...
-        });
-        db.transaction('r!', db.friends, function () {
-            // Make some DB operations there...
-        });
-
+    // Append exclamation mark to ignore current transaction scope:
+    db.transaction('r!', db.friends, function () {
+        // Make some DB operations here...
     });
+    db.transaction('r!', db.friends, function () {
+        // Make some DB operations there...
+    });
+
+});
 ```
 
 See also [Dexie.transaction()](Dexie.transaction()) for more information on how to use transactions.
