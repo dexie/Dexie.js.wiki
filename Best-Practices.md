@@ -5,7 +5,7 @@ By using a good IDE with intelligent autocomplete for javascript, you wont missp
 ![Autocomplete with VS2012](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion3.png)
 
 ### 2. Catch Your Promises
-Always end your chain of database operations with a final catch() so that any error will be cautch.
+Always end your chain of database operations with a final catch() so that any error will be caught.
 
 ```js
 db.friends.put({name: "Arnold"}).then(function() {
