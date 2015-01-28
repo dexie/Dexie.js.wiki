@@ -16,7 +16,7 @@ The subscriber must return the resulting object. If not modifying the object, su
 ### To Unsubscribe
 
 ```js
-db.[tableName].hook('creating').unsubscribe(yourListenerFunction)
+db.[tableName].hook('reading').unsubscribe(yourListenerFunction)
 ```
 
 ### Description
