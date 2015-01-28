@@ -13,6 +13,12 @@
 
 The subscriber must return the resulting object. If not modifying the object, subscriber must return the given obj instance. If modifying or replacing object, return the new object or modified existing object.
 
+### To Unsubscribe
+
+```js
+db.[tableName].hook('creating').unsubscribe(yourListenerFunction)
+```
+
 ### Description
 
 This event is called whenever an object is about to be returned from database to the caller of Table.get() or any [Collection](Collection) method that results in a query execution.
