@@ -24,7 +24,7 @@ Any return value of given subscriber is ignored.
 ### To Unsubscribe
 
 ```js
-db.[tableName].hook('creating').unsubscribe(yourListenerFunction)
+db.[tableName].hook('deleting').unsubscribe(yourListenerFunction)
 ```
 
 ### Description
