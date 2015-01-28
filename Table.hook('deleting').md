@@ -21,6 +21,12 @@
 
 Any return value of given subscriber is ignored.
 
+### To Unsubscribe
+
+```js
+db.[tableName].hook('creating').unsubscribe(yourListenerFunction)
+```
+
 ### Description
 
 This event is called whenever an object is about to be deleted from the database no matter which method is used. Methods that may delete objects are WriteableTable.delete(), WriteableTable.clear(), WriteableCollection.delete() but also WriteableCollection.modify() since it might be used for deleting objects as well.
