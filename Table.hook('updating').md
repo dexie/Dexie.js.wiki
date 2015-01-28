@@ -26,7 +26,7 @@ If you do not want to change any modification, dont return any value (return und
 ### To Unsubscribe
 
 ```js
-db.[tableName].hook('creating').unsubscribe(yourListenerFunction)
+db.[tableName].hook('updating').unsubscribe(yourListenerFunction)
 ```
 
 ### Description
