@@ -20,6 +20,12 @@
 
 If return value of given subscriber is other than _undefined_, the return value will be used as the primary key. Implentors may use this to provide extended methods of auto-generation primary keys other than the built-in autoIncrement (++) method. Return value is only handled in case given primKey was undefined. If primKey was set, any return value will be ignored since it is not allowed.
 
+### To Unsubscribe
+
+```js
+db.[tableName].hook('creating').unsubscribe(yourListenerFunction)
+```
+
 ### Description
 
 This event is called whenever an object is being added into the database no matter which method is used. When calling [WriteableTable.add()](WriteableTable.add()), it will always be called. But when calling [WriteableTable.put()](WriteableTable.put()) it will only be called if the operation results in an object creation. If it would result in replacing an existing object, hook('updating') will be triggered.
@@ -121,4 +127,3 @@ Sample Source Locations:
 [Table.hook('deleting')](Table.hook('deleting'))
 
 [Dexie.Observable.js](Dexie.Observable.js)
-
