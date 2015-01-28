@@ -23,6 +23,12 @@
 
 If you do not want to change any modification, dont return any value (return undefined). If you want to add additional modifications or change any of the modifications in the given _modifications_ argument, you should return another object containing the additional or overridden modifications to make.
 
+### To Unsubscribe
+
+```js
+db.[tableName].hook('creating').unsubscribe(yourListenerFunction)
+```
+
 ### Description
 
 This event is called whenever an existing database object is about to be updated (through any of the following methods: [put()](WriteableTable.put()), [update()](WriteableTable.update()) or [modify()](WriteableCollection.modify()). Calling [put()](WriteableTable.put()) will only result in an <i>updating</i> event in case it results in replacing an existing object, otherwise, if [put()](WriteableTable.put()) results in an object creation, the <i>creating</i> event will be triggered
