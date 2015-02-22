@@ -34,7 +34,7 @@ This means that on Opera and Chrome, the method will work no matter if the datab
 
 ### Detecting When Databases Are Added Or Deleted
 
-To detect when a database is added or deleted using Dexie, it is possible to subscribe to the storage event:
+In earlier versions of Dexie, it was possible to listen to changes on added/removed database names by using the following piece of code:
 
     window.addEventListener('storage', function (event) {
         if (event.key === "Dexie.DatabaseNames") {
@@ -44,4 +44,4 @@ To detect when a database is added or deleted using Dexie, it is possible to sub
         }
     });
 
-Note that this sample will work also on Opera and Chrome since the localStorage key "Dexie.DatabaseNames" is maintained also there even though not used by Dexie.getDatabaseNames().
+This code will now only work for non chromium browser since [this commit](https://github.com/dfahlander/Dexie.js/commit/2b029321f97072b096fa08799d61c0a7e78f99a8) removes the use of localStorage for Opera and Chrome. A future version of Dexie may enable a Dexie event to subscribe to for the same purpose that would work the same as before. If this is of interest for you, please file an issue and we'll try fix it.
