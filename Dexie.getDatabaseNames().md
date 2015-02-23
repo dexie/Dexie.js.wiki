@@ -12,7 +12,7 @@ Promise
 
 ### Callback Arguments
 
-names: Array<String>
+names: Array&lt;String&gt;
 
 ### Description
 
