@@ -30,6 +30,25 @@ Promise/A+ compliant catch() method. Enables caller to supply a callback to run 
 
 This implementation also support to catch specific error types.
 
+### Dexie Specific
+
+If you catch an operation you also tell Dexie that you are handling it which prohibit the transaction from aborting:
+
+```js
+db.friends.add(newFriend).catch(error) {
+    // Error handled and transaction will not abort.
+});
+```
+
+If you are catching an operation for logging purpose and do not want to mark it as "handled", you could rethrow the error or return a rejected promis:
+
+```js
+db.friends.add(newFriend).catch(error) {
+    console.error("Failed to add new friend. Error: " + error);
+    return Promise.reject(error);
+});
+```
+
 ### Samples
 
 #### Catching Error Events
