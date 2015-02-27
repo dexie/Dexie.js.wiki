@@ -48,8 +48,7 @@ db.friends.add(newFriend).catch(error) {
     return Promise.reject(error);
 });
 ```
-
-Note that if you catch at the transaction level, you will not prohibit it from aborting:
+Catching at transacation level is another way to log without prohibiting transaction from aborting:
 
 ```js
 db.transaction('rw', db.friends, function () {
