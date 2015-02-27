@@ -43,7 +43,7 @@ As you can see, `db.friends` and `db.pets` are instances of [WriteableTable](Wri
 
 [Table](Table) and [WriteableTable](WriteableTable) are the entrypoints for doing all operations to your object stores, such as querying, adding, putting, deleting, clearing and modifying your data.
 
-Since modern javascript IDEs now have very good code completion facilities, you get a benefit of coding by starting to type:
+Since modern javascript IDEs now have very good code completion facilities (at least Visual Studio!), you get a benefit of coding by starting to type:
 
 ![Code completion in VS2012 IDE](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion1.png)
 
