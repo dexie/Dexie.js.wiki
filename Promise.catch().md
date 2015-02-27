@@ -49,6 +49,17 @@ db.friends.add(newFriend).catch(error) {
 });
 ```
 
+Note that if you catch at the transaction level, you will not prohibit it from aborting:
+
+```js
+db.transaction('rw', db.friends, function () {
+    db.friends.add(newFriend);
+}).catch (function (error) {
+    console.error ("Transaction aborted due to error: " + error);
+});
+
+```
+
 ### Samples
 
 #### Catching Error Events
