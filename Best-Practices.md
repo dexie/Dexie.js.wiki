@@ -116,7 +116,7 @@ db.on('error', function(err) {
 });
 ```
 
-### 7. Declare Your Javascript Classes
+### 7. (Optionally:) Declare Classes
 
 When you declare your object stores (`db.version(1).stores({...})`), you only specify nescessary indexes, not all properties. A good practice is to have a more detailed class declaration for your persistant classes. It will help the IDE with autocomplete making life easier for you while coding. Also, it is very good to have a reference somewhere of what properties are actually used on your objects.
 
