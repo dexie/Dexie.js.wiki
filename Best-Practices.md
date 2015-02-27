@@ -63,11 +63,14 @@ db.on('blocked', function () {
 Once db.open() has been called you can start using it. Any operation will be queued until the database becomes open or fails. If open() fails, your db operation will fail with the same error - so you wont miss it!
 
 ### 5. Use transaction() blocks wherever you gonna make more than one operation
-Whenever you are going to do more than a single operation on your database in a sequence, use a transaction.  Internally, non-transactional operations also use a transaction but it is only used in the single operation, so there's no performance loss when using transactions. When working with transactions you get the following benefits:
+Whenever you are going to do more than a single operation on your database in a sequence, use a transaction. This will not only encapsulate your changes into an atomic operation, but also optimize your code! Internally, non-transactional operations also use a transaction but it is only used in the single operation, so if you surround your code withing a transaction, you will perform less costly operations in total.
+
+Using transactions gives you the following benefits:
 
 * Robustness: If any error occur, transaction will be rolled back!
 * Simpler code: You may do all operations sequencially - they get queued on the transaction.
 * One single line to catch them all - exceptions, errors wherever they occur.
+* Faster execution
 * Remember that a browser can close down at any moment. Think about what would happen if the user closes the browser somewhere between your operations. Would that lead to an invalid state? If so, use a transaction - that will make all operations abort if browser is closed between operations.
 
 Here is how you enter a transaction block:
