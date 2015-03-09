@@ -1,4 +1,4 @@
-Modifies all objets in the collection
+Modifies all objects in the collection
 
 ### Syntax
 
