@@ -1,5 +1,8 @@
 Represents a filter on an index or primary key.
 
+### See Also
+[Table.where()](Table.where())
+
 ### Sample
 
     db.friends.where("shoeSize").between(40, 45).count(function(count) {
