@@ -1,7 +1,7 @@
 Represents a filter on an index or primary key.
 
 ### See Also
-[Table.where()](Table.where())
+[Table.where()](Table.where()) - the method that returns a WhereClause instance.
 
 ### Sample
 
