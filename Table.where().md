@@ -9,6 +9,9 @@ Start filtering the object store by creating a [WhereClause](WhereClause) instan
 <tr><td>indexOrPrimaryKey: String</td><td>Name of an index or primary key registered in <a href="Version.stores()">Version.stores()</a>. Special string ":id" will always represent the primary key.</td></tr>
 </table>
 
+### Description
+Returns a [WhereClause](WhereClause) based on given index or primary key. The returning WhereClause can be used to build a query on how to extract objects from the database using any of the methods in [WhereClause](WhereClause)
+
 ### Return Value
 
 [WhereClause](WhereClause)
