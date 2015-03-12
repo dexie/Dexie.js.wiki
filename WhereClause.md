@@ -1,8 +1,5 @@
 Represents a filter on an index or primary key.
 
-### See Also
-[Table.where()](Table.where()) - the method that returns a WhereClause instance.
-
 ### Sample
 
     db.friends.where("shoeSize").between(40, 45).count(function(count) {
@@ -40,3 +37,7 @@ Returns a collection of objects where index starts with given string-key
 
 #### [startsWithIgnoreCase()](WhereClause.startsWithIgnoreCase())
 Returns a collection of objects where index starts with given string-key ignoring case differencies
+
+### See Also
+[Table.where()](Table.where()) - the method that returns a WhereClause instance.
+
