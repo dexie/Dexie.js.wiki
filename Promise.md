@@ -104,7 +104,7 @@ The main reason for not using it within transactions is due to an [incompatibili
 
 #### [onuncatched](Promise.onuncatched)
 
-#### [Dexie.Promise.on('unhandledRejection')](Promise.on.unhandledRejection)
+#### [Dexie.Promise.on('uncatched')](Promise.on.uncatched)
 
 ### Implementation Details
 
