@@ -107,12 +107,12 @@ Notes:
 
 ### 6. Create a Trap for any Uncaught Error or Exception
 
-Before calling db.open(), subscribe to any uncaught error and show it somewhere in your application. That way you will never miss any database exception and you dont need to catch each and every transaction scopes.
+Before calling db.open(), subscribe to any uncaught error and show it somewhere in your application. That way you will never miss any exception and you dont need to catch each and every transaction scopes.
 
 ```js
-db.on('error', function(err) {
-    // Log to console or show en error alert somewhere in your GUI...
-    console.log("Dexie error: " + err);
+Dexie.Promise.on('error', function(err) {
+    // Log to console or show en error indicator somewhere in your GUI...
+    console.log("Uncaught error: " + err);
 });
 ```
 
