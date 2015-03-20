@@ -106,15 +106,17 @@ When you catch database operations explicitely for logging purpose, note that tr
 
 ```js
 db.transaction("rw", db.friends, function() {
-    db.friends.add({name: "Måns", isCloseFriend: 1})
+    db.friends.add ({name: "Måns", isCloseFriend: 1})
       .catch(function (error) {
-          console.error("Couldnt add Måns to the databse");
-          // If not rethrowing here, error will be regarded as "handled".
+          console.error("Couldnt add Måns to the database");
+          // If not rethrowing here, error will be regarded as "handled"
+          // and transaction would not abort.
           throw error;
       });
+    db.friends.add ({name: "Nils", isCloseFriend: 1});
 });
 
-If not rethrowing the error, it will be regarded as handled and transaction would not abort.
+If not rethrowing the error, Nils would be successfully added and transaction would commit since the error is regarded as handled when you catch the database operation.
 ```
 
 ### 7. (Optionally:) Declare Classes
