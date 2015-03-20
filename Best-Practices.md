@@ -100,7 +100,7 @@ Notes:
 * `"rw"` should be replaced with `"r"` if you are just going to read from database.
 * Also errors occurring in nested callbacks in the block will be catched by the catch() method.
 
-### 6. When catching error explicitely...
+### 6. Rethrow errors if transaction should be aborted
 
 When you catch database operations explicitely for logging purpose, note that transaction will not abort unless you rethrow the error or return the rejected Promise.
 
