@@ -6,9 +6,9 @@ _Since Dexie 1.0.4_
 ### Subscibe
 
 ```js
-Dexie.Promise.on("error", globalErrorHandler);
+Dexie.Promise.on("error", myGlobalErrorHandler);
 
-function globalErrorHandler(error) {
+function myGlobalErrorHandler(error) {
     console.error(error);
 }
 ```
@@ -16,7 +16,7 @@ function globalErrorHandler(error) {
 ### Unsubscribe
 
 ```js
-Dexie.Promise.on("error").unsubscribe(globalErrorHandler);
+Dexie.Promise.on("error").unsubscribe(myGlobalErrorHandler);
 ```
 
 ### Parameters
