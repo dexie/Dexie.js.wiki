@@ -3,9 +3,21 @@ Global exception handler for non-catched promises.
 
 _Since Dexie 1.0.4_
 
-### Syntax
+### Subscibe
 
-    Dexie.Promise.on("error", function (error) {});
+```js
+function globalErrorHandler(error) {
+    console.error(error);
+}
+
+Dexie.Promise.on("error", globalErrorHandler);
+```
+
+### Unsubscribe
+
+```js
+Dexie.Promise.on("error").unsubscribe(globalErrorHandler);
+```
 
 ### Parameters
 <table>
