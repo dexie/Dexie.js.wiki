@@ -118,6 +118,8 @@ db.transaction("rw", db.friends, function() {
 ```
 If not rethrowing the error, Nils would be successfully added and transaction would commit since the error is regarded as handled when you catch the database operation.
 
+An alternate way of rethrowing the error is to replace `throw error;` with `return Promise.reject(error)`.
+
 ### 7. (Optionally:) Declare Classes
 
 When you declare your object stores (`db.version(1).stores({...})`), you only specify nescessary indexes, not all properties. A good practice is to have a more detailed class declaration for your persistant classes. It will help the IDE with autocomplete making life easier for you while coding. Also, it is very good to have a reference somewhere of what properties are actually used on your objects.
