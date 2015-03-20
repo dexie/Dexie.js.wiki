@@ -102,7 +102,7 @@ Notes:
 
 ### 6. Rethrow errors if transaction should be aborted
 
-When you catch database operations explicitely for logging purpose, note that transaction will not abort unless you rethrow the error or return the rejected Promise.
+When you catch database operations explicitely for logging purpose, transaction will not abort unless you rethrow the error or return the rejected Promise.
 
 ```js
 db.transaction("rw", db.friends, function() {
