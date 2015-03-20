@@ -6,11 +6,11 @@ _Since Dexie 1.0.4_
 ### Subscibe
 
 ```js
+Dexie.Promise.on("error", globalErrorHandler);
+
 function globalErrorHandler(error) {
     console.error(error);
 }
-
-Dexie.Promise.on("error", globalErrorHandler);
 ```
 
 ### Unsubscribe
