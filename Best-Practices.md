@@ -100,7 +100,24 @@ Notes:
 * `"rw"` should be replaced with `"r"` if you are just going to read from database.
 * Also errors occurring in nested callbacks in the block will be catched by the catch() method.
 
-### 6. (Optionally:) Declare Classes
+### 6. When catching error explicitely...
+
+When you catch database operations explicitely for logging purpose, note that transaction will NOT abort unless you rethrow the error or return the rejected Promise.
+
+```js
+db.transaction("rw", db.friends, function() {
+    db.friends.add({name: "Måns", isCloseFriend: 1})
+      .catch(function (error) {
+          console.error("Couldnt add Måns to the databse");
+          // If not rethrowing here, error will be regarded as "handled".
+          throw error; 
+      });
+});
+
+If not rethrowing the error, it will be regarded as handled and transaction would not abort.
+```
+
+### 7. (Optionally:) Declare Classes
 
 When you declare your object stores (`db.version(1).stores({...})`), you only specify nescessary indexes, not all properties. A good practice is to have a more detailed class declaration for your persistant classes. It will help the IDE with autocomplete making life easier for you while coding. Also, it is very good to have a reference somewhere of what properties are actually used on your objects.
 
