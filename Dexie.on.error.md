@@ -1,5 +1,5 @@
 ### NOTE!
-This global error handler will only be triggered for failed transactions. To catch errors occurring outside of transactions, use [Promise.on.error](Promise.on.error) instead!
+This global error handler will only be if a failing promise leads to a cancelled database transaction. To catch errors occurring outside of transactions, use [Promise.on.error](Promise.on.error) instead!
 
 ### Syntax
 
