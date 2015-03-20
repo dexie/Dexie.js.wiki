@@ -102,7 +102,7 @@ Notes:
 
 ### 6. When catching error explicitely...
 
-When you catch database operations explicitely for logging purpose, note that transaction will NOT abort unless you rethrow the error or return the rejected Promise.
+When you catch database operations explicitely for logging purpose, note that transaction will not abort unless you rethrow the error or return the rejected Promise.
 
 ```js
 db.transaction("rw", db.friends, function() {
@@ -110,7 +110,7 @@ db.transaction("rw", db.friends, function() {
       .catch(function (error) {
           console.error("Couldnt add Måns to the databse");
           // If not rethrowing here, error will be regarded as "handled".
-          throw error; 
+          throw error;
       });
 });
 
