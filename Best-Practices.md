@@ -115,9 +115,8 @@ db.transaction("rw", db.friends, function() {
       });
     db.friends.add ({name: "Nils", isCloseFriend: 1});
 });
-
-If not rethrowing the error, Nils would be successfully added and transaction would commit since the error is regarded as handled when you catch the database operation.
 ```
+If not rethrowing the error, Nils would be successfully added and transaction would commit since the error is regarded as handled when you catch the database operation.
 
 ### 7. (Optionally:) Declare Classes
 
