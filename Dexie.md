@@ -1,8 +1,9 @@
 Dexie is the only class that are exported to the window object. Using an instance of Dexie, you can reach all the rest of the API.
 
 ### Syntax
-
-    var db = new Dexie(dbName);
+```js
+var db = new Dexie(dbName);
+```
 
 ### Parameters
 <table>
@@ -15,40 +16,42 @@ Dexie is the only class that are exported to the window object. Using an instanc
 
 ### Sample
 
-    // Declare db instance
-    var db = new Dexie("MyDatabase");
-    
-    // Define Database Schema
-    db.version(1).stores({
-        friends: "++id, name, age, isCloseFriend",
-        notes: "++id, title, date"
+```js
+// Declare db instance
+var db = new Dexie("MyDatabase");
+
+// Define Database Schema
+db.version(1).stores({
+    friends: "++id, name, age, isCloseFriend",
+    notes: "++id, title, date"
+});
+
+// Open Database
+db.open(); 
+
+// Interact With Database
+db.transaction('rw', db.friends, db.notes, function () {
+
+    // Let's add some data to db:
+    db.friends.add({name: 'Camilla', age: 25, isCloseFriend: 1 });
+    db.friends.add({name: 'Ban Ki-moon', age: 70, isCloseFriend: 0 });
+    db.notes.add({title: 'Shop tomorrow', date: new Date(), items: ['milk', 'butter']});
+
+    // Let's query the db
+    db.friends.where('isCloseFriend').equals(1).each(function(friend) {
+        console.log("Found close friend: " + JSON.stringify(friend));
+    });
+    db.notes.where('title').startsWithIgnoreCase ('shop').each (function(note) {
+        console.log("Found shopping note: " + JSON.stringify(note));
     });
 
-    // Open Database
-    db.open(); 
+}).catch(function(err) {
 
-    // Interact With Database
-    db.transaction('rw', db.friends, db.notes, function () {
+    // Catch any error event or exception and log it:
+    console.error(err.stack || err);
 
-        // Let's add some data to db:
-        db.friends.add({name: 'Camilla', age: 25, isCloseFriend: 1 });
-        db.friends.add({name: 'Ban Ki-moon', age: 70, isCloseFriend: 0 });
-        db.notes.add({title: 'Shop tomorrow', date: new Date(), items: ['milk', 'butter']});
-
-        // Let's query the db
-        db.friends.where('isCloseFriend').equals(1).each(function(friend) {
-            console.log("Found close friend: " + JSON.stringify(friend));
-        });
-        db.notes.where('title').startsWithIgnoreCase ('shop').each (function(note) {
-            console.log("Found shopping note: " + JSON.stringify(note));
-        });
-
-    }).catch(function(err) {
-
-        // Catch any error event or exception and log it:
-        console.error(err.stack || err);
-
-    });
+});
+```
 
 ### Methods
 
