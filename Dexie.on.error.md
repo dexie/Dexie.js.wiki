@@ -1,3 +1,6 @@
+### NOTE!
+This global error handler will only be triggered for failed transactions and database operations. To catch errors occurring outside of transactions, use [Promise.on.error](Promise.on.error) instead!
+
 ### Syntax
 
     db.on("error", function (error) {});
