@@ -58,3 +58,7 @@ db.transaction('rw', db.people, function() {
     // We explicitely catch the error, so it wont bubble to db.on('error')
 });
 ```
+
+### See Also
+
+[Dexie.Promise.on.error](Promise.on.error)
