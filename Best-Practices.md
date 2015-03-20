@@ -4,19 +4,14 @@ By using a good IDE with intelligent autocomplete for javascript, you wont missp
 
 ![Autocomplete with VS2012](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion3.png)
 
-### 2. Catch Your Promises
-Always end your chain of database operations with a final catch() so that any error will be caught.
+
+### 2. Catch and log all errors
+Never miss any exception. Sometimes it feels like errors are just slipping away. If you subscribe to the global Dexie.Promise.on('error') event, you wont miss any error.
 
 ```js
-db.friends.put({name: "Arnold"}).then(function() {
-    return db.friends.where('name').equals("Arnold").first();
-}).then(function(friend) {
-    return db.pets.where(':id').anyOf(friend.pets).toArray();
-}).then(function(pets) {
-    console.log("Arnold's pets: " + pets.map(JSON.stringify).join('\n'));
-}).catch(function (err) {
-    // Always end with a final .catch() so you don't miss out any error
-    console.error(err);
+Dexie.Promise.on('error', function(err) {
+    // Log to console or show en error indicator somewhere in your GUI...
+    console.log("Uncaught error: " + err);
 });
 ```
 
@@ -105,18 +100,7 @@ Notes:
 * `"rw"` should be replaced with `"r"` if you are just going to read from database.
 * Also errors occurring in nested callbacks in the block will be catched by the catch() method.
 
-### 6. Create a Trap for any Uncaught Error or Exception
-
-Before calling db.open(), subscribe to any uncaught error and show it somewhere in your application. That way you will never miss any exception and you dont need to catch each and every transaction scopes.
-
-```js
-Dexie.Promise.on('error', function(err) {
-    // Log to console or show en error indicator somewhere in your GUI...
-    console.log("Uncaught error: " + err);
-});
-```
-
-### 7. (Optionally:) Declare Classes
+### 6. (Optionally:) Declare Classes
 
 When you declare your object stores (`db.version(1).stores({...})`), you only specify nescessary indexes, not all properties. A good practice is to have a more detailed class declaration for your persistant classes. It will help the IDE with autocomplete making life easier for you while coding. Also, it is very good to have a reference somewhere of what properties are actually used on your objects.
 
