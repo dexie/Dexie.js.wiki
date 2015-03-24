@@ -2,7 +2,7 @@ _Since 0.9.8_
 
 ### Syntax
 
-    var trans = Dexie.currentTransaction
+    var trans = Dexie.currentTransaction;
 
 ### Type
 
