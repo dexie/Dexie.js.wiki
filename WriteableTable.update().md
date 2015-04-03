@@ -7,7 +7,7 @@ Updates existing object in the object store with given changes
 ### Parameters
 <table>
 <tr><td>key</td><td>Primary key</td></tr>
-<tr><td>changes</td><td>Object containing the key paths to each property you want to change.</td><td></td></tr>
+<tr><td>changes</td><td>Object containing the key paths to each property you want to change.</td></tr>
 </table>
 
 ### Return Value
