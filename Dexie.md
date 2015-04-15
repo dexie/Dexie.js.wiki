@@ -8,6 +8,7 @@ var db = new Dexie(dbName);
 ### Parameters
 <table>
 <tr><td>dbName : String</td><td>Database name</td></tr>
+<tr><td>options: String (optional)</td><td>{addons: Array&lt;DexieAddon&gt;}</td></tr>
 </table>
 
 ### Return Value
