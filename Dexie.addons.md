@@ -21,7 +21,8 @@ require(['Dexie','Dexie.Observable','Dexie.Syncable'], function (Dexie, dexieObs
         // Always specify explicitely wich addons to include
         addons: [dexieObservable, dexieSyncable]
     });
-    var db2 = new Dexie('dbname'); // No addons will be active even though they were required.
+    var db2 = new Dexie('dbname');
+    // db2 will have no addons active even though they were required.
 });
 ```
 
