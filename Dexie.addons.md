@@ -12,7 +12,7 @@ This array contains functions that extends Dexie. An addon may register itself i
 
 ### AMD and CommonJS
 
-If including Dexie as a AMD or CommonJS module, modules will not register themselves automatically. 
+Addons with support for AMD or CommonJS will not register themselves to Dexie.addons automatically if following that pattern. So if you are including Dexie and its addons as AMD or CommonJS modules, they will not register themselves automatically into Dexie.addons as examplified below.
 
 When using requirejs:
 ```js
