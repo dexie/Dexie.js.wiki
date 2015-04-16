@@ -17,6 +17,7 @@ If including Dexie as a AMD or CommonJS module, modules will not register themse
 When using requirejs:
 ```js
 require(['Dexie','Dexie.Observable','Dexie.Syncable'],
+
     function (Dexie, dexieObservable, dexieSyncable) {
         var db1 = new Dexie('dbname', {
             // Always specify explicitely wich addons to include
@@ -25,6 +26,7 @@ require(['Dexie','Dexie.Observable','Dexie.Syncable'],
         var db2 = new Dexie('dbname');
         // db2 will have no addons active even though they were required.
     });
+
 ```
 
 But when using script includes:
