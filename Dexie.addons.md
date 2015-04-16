@@ -24,7 +24,7 @@ require(['Dexie','Dexie.Observable','Dexie.Syncable'],
             addons: [dexieObservable, dexieSyncable]
         });
         var db2 = new Dexie('dbname');
-        // db2 will have no addons active even though they were required.
+        // db2 will have no addons active.
     });
 
 ```
