@@ -18,7 +18,8 @@ When using requirejs:
 ```js
 require(['Dexie','Dexie.Observable','Dexie.Syncable'], function (Dexie, dexieObservable, dexieSyncable) {
     var db1 = new Dexie('dbname', {
-        addons: [dexieObservable, dexieSyncable] // Always specify explicitely wich addons to include
+        // Always specify explicitely wich addons to include
+        addons: [dexieObservable, dexieSyncable]
     });
     var db2 = new Dexie('dbname'); // No addons will be active even though they were required.
 });
@@ -30,7 +31,9 @@ But when using script includes:
 <script src="Dexie.Observable.js"></script>
 <script src="Dexie.Syncable.js"></script>
 <script>
-    var db1 = new Dexie('dbname'); // db1 will have the addons activated automatically
-    var db2 = new Dexie('dbname', {addons: []}); // db2 will not have any addon activated
+    // db1 will have the addons activated automatically
+    var db1 = new Dexie('dbname');
+    // db2 will not have any addons activated
+    var db2 = new Dexie('dbname', {addons: []}); 
 </script>
 ```
