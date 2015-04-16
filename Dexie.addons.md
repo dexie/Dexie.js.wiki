@@ -29,7 +29,8 @@ require(['Dexie','Dexie.Observable','Dexie.Syncable'],
 
 ```
 
-But when using script includes:
+But when using script includes, addons will register themselves to Dexie.addons so that omitting the addons option will default to having them activated.
+
 ```html
 <script src="Dexie.js"></script>
 <script src="Dexie.Observable.js"></script>
@@ -41,3 +42,4 @@ But when using script includes:
     var db2 = new Dexie('dbname', {addons: []}); 
 </script>
 ```
+
