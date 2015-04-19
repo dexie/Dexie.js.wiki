@@ -26,13 +26,13 @@
 
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/full-text-search/FullTextSearch2.js)
 
-#### Using with AMD/require
+#### Including Dexie as an AMD module
  * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/requirejs)
  * [Run in browser](https://rawgit.com/dfahlander/Dexie.js/master/samples/requirejs/app.html)
 
-#### Using with typescript
+#### Using Dexie from typescript
  * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript)
 
-#### Promise simplification using ES6 yield 
+#### Great simplification using ES6 yield 
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Yield/test/tests-yield.html)
  * [Run in browser (chrome,ff,opera only)](https://rawgit.com/dfahlander/Dexie.js/master/addons/Dexie.Yield/test/tests-yield.html)
