@@ -71,3 +71,27 @@ var db = new MyDerivedDexie("DerivedSampleDB");
 alert (db.anotherProperty);
 db.anotherMethod ();
 ```
+
+#### Creating an AMD based addon
+
+If you write a pure AMD based addon, you should not register it to Dexie.addons but let the module user explicitely provide your addon as an option to the Dexie constructor.
+```js
+define('Dexie.NequalAddon', ["Dexie"], function (Dexie) {
+    function NequalAddon (db) {
+        db.WhereClause.prototype.notEqualTo = function (value) {
+           return this.below(value).or(this._ctx.index).above(value);
+        };
+    }
+    return NequalAddon;    
+}
+```
+
+The module user will then do:
+```js
+require(['Dexie', 'Dexie.NequalAddon'], function (Dexie, DexieNequalAddon) {
+    var db = new Dexie('testdb', {options: addons: [DexieNequalADdon]});
+    db.version(1).stores({...});
+    db.open();
+    ...
+});
+```
