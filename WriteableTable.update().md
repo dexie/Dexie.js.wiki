@@ -12,7 +12,7 @@ Updates existing object in the object store with given changes
 
 ### Return Value
 
-[Promise](Promise) with value 1 (= key was found and object updated) or 0 (key was not found and nothing was updated)
+[Promise](Promise) with the number of updated records (1 if an object was updated, otherwise 0). The reason for a result of 0 can be either that the provided key was not found, or if the provided data was identical to existing data so that nothing was updated.
 
 ### Remarks
 
