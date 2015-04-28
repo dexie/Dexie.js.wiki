@@ -5,7 +5,7 @@
 Install-Package dexie.TypeScript.DefinitelyTyped
 ```
 
-## Improving Intellisense
+## Create a Subclass
 
 In vanilla javascript, when defining the database schema you get implicit table properties that are not detected with Typescript since they are defined runtime. The follwing line would not compile in typescript:
 
