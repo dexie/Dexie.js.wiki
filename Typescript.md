@@ -5,7 +5,7 @@
 Install-Package dexie.TypeScript.DefinitelyTyped
 ```
 
-## Typescript Specific
+## Improving Intellisense
 
 When defining the schema you get implicit table properties that are not detected with Typescript since they are defined runtime.
 
