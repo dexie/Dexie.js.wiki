@@ -19,7 +19,10 @@ class MyAppDatabase extends Dexie {
     // (just to inform Typescript. Instanciated by Dexie in stores() method)
     contacts: Dexie.Table<IContact, number>; // number = type of the primkey
 
-    constructor () { super("MyAppDatabase"); }
+    constructor () {
+        super("MyAppDatabase");
+        this.version(1).stores({contacts: '++id, first, last'});
+    }
 }
 
 interface IContact {
