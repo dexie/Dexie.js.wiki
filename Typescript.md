@@ -25,14 +25,15 @@ Therefore, in order to gain the best code completion, it is recommended to defin
 ```ts
 export class MyAppDatabase extends Dexie {
 
-	// Declare implicit table properties (just to inform Typescript. Dexie has already put them there)
-	contacts: Dexie.Table<IContact, number>; // number = the type of the primary key
+	// Declare implicit table properties.
+	// (just to inform Typescript. Dexie has already put them there)
+	contacts: Dexie.Table<IContact, number>; // number = type of the primkey
 	emails: Dexie.Table<IEmailAddress, number>;
 	phones: Dexie.Table<IPhoneNumber, number>;
 
 	constructor() {
 
-		super("MyAppDatabase"); // Equivalent to db = new Dexie("MyAppDatabase");
+		super("MyAppDatabase"); // Equivalent to db=new Dexie("MyAppDatabase");
 
 		//
 		// Define tables and indexes
