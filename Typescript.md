@@ -138,7 +138,7 @@ export class Contact implements IContact {
 }
 
 ```
-As shown in this sample, Contact has a method for resolving the foreign collections emails and phones into local array properties. It also has a save() method that will translate changes of the local arrays into database changes. Use [Table.mapToClass()](Table.mapToClass()) method to inform Dexie about the connection. This will make all instances returned by the database actually working as instances of the Contact class with working methods.
+As shown in this sample, Contact has a method for resolving the foreign collections emails and phones into local array properties. It also has a save() method that will translate changes of the local arrays into database changes. Use [Table.mapToClass()](Table.mapToClass()) method to inform Dexie about the table/class mapping. This will make all instances returned by the database actually working as instances of the Contact class with working methods.
 
 ```ts
 db.contacts.mapToClass(Contact);
