@@ -26,7 +26,7 @@ Therefore, in order to gain the best code completion, it is recommended to defin
 export class MyAppDatabase extends Dexie {
 
 	// Declare implicit table properties.
-	// (just to inform Typescript. Dexie has already put them there)
+	// (just to inform Typescript. Instanciated by Dexie in stores() method)
 	contacts: Dexie.Table<IContact, number>; // number = type of the primkey
 	emails: Dexie.Table<IEmailAddress, number>;
 	phones: Dexie.Table<IPhoneNumber, number>;
