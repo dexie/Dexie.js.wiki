@@ -89,7 +89,7 @@ define('Dexie.NequalAddon', ["Dexie"], function (Dexie) {
 To use your addon:
 ```js
 require(['Dexie', 'Dexie.NequalAddon'], function (Dexie, DexieNequalAddon) {
-    var db = new Dexie('testdb', {options: addons: [DexieNequalADdon]});
+    var db = new Dexie('testdb', {options: addons: [DexieNequalAddon]});
     db.version(1).stores({...});
     db.open();
     ...
