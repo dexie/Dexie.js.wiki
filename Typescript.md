@@ -5,7 +5,9 @@ With nuget package manager:
 ```
 Install-Package dexie.TypeScript.DefinitelyTyped
 ```
-Or just download it from [Definitely Typed](https://raw.githubusercontent.com/borisyankov/DefinitelyTyped/master/dexie/dexie.d.ts)
+(In future releases, this file will be included in dexie bower and npm packages as well.)
+
+You could also just download it from [Definitely Typed](https://raw.githubusercontent.com/borisyankov/DefinitelyTyped/master/dexie/dexie.d.ts)
 
 ## Create a Subclass
 
