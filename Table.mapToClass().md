@@ -2,7 +2,7 @@ Map the table to an existing javascript class
 
 ### Syntax
 
-    table.mapToClass(constructor, structure)
+    table.mapToClass(constructor[, structure])
 
 ### Parameters
 <table>
