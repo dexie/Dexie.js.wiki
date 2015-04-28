@@ -37,6 +37,7 @@ export class MyAppDatabase extends Dexie {
 
 		//
 		// Define tables and indexes
+		// (Here's where the implicit table props are dynamically created)
 		//
 		this.version(1).stores({
 			contacts: '++id, first, last',
