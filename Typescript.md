@@ -48,15 +48,16 @@ export class MyAppDatabase extends Dexie {
 	}
 }
 
-// By defining the interface of table records, you get type safety and code completion
+// By defining the interface of table records,
+// you get type safety and code completion
 export interface IContact {
-	id?: number; // Primary key. Optional because you don't have to specify it when adding
+	id?: number; // Primary key. Optional (autoincremented)
 	first: string; // First name
 	last: string; // Last name
 }
 
 export interface IEmailAddress {
-	id?: number; // Primary key. Optional because you don't have to specify it when adding
+	id?: number;
 	contactId: number; // "Foreign key" to an IContact
 	type: string; // Type of email such as "work", "home" etc...
 	email: string; // The email address
