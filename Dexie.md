@@ -1,3 +1,5 @@
+Dexie is the main class of Dexie.js. See also [Dexie API Reference](API Reference).
+
 Dexie serves both as a class and as the module namespace. As class, it presents an indexedDB database connection.
 
 ### Syntax
