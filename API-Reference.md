@@ -19,8 +19,8 @@
 * [Dexie.Observable.js](Dexie.Observable.js)
 * [Dexie.Syncable.js](Dexie.Syncable.js)
 
-### Typescript Reference
-[Typescript Reference](Typescript)
+### Typescript
+[Typescript](Typescript)
 
 ### Quick Reference 
 
