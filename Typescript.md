@@ -18,6 +18,8 @@ class MyAppDatabase extends Dexie {
     // Declare implicit table properties.
     // (just to inform Typescript. Instanciated by Dexie in stores() method)
     contacts: Dexie.Table<IContact, number>; // number = type of the primkey
+
+    constructor () { super("MyAppDatabase") }
 }
 
 interface IContact {
