@@ -78,7 +78,7 @@ If including Dexie using vanilla &lt;script&gt; includes, included addons will r
 
 If including Dexie as a AMD or CommonJS module, modules will not register themselves automatically. 
 
-When using requirejs:
+When using a module loader:
 ```js
 require(['Dexie','Dexie.Observable','Dexie.Syncable'], function (Dexie, dexieObservable, dexieSyncable) {
     var db1 = new Dexie('dbname', {
