@@ -5,9 +5,29 @@
 Install-Package dexie.TypeScript.DefinitelyTyped
 ```
 
-## Code
+## Typescript Specific
 
-To get the best code completion, you are encouraged to a class that extends [Dexie](Dexie) and defines the database schema and [Table](Table) properties as shown in the sample below.
+When defining the schema you get implicit table properties that are not detected with Typescript since they are defined runtime.
+
+```js
+var db = new Dexie("MyAppDatabase");
+db.version(1).stores({
+	contacts: '++id, first, last',
+	emails: '++id, contactId, type, email',
+	phones: '++id, contactId, type, phone'
+});
+
+db.open();
+
+// The following line won't compile with typescript:
+db.contacts.put({first: "First name", last: "Last name"});
+
+// This equivalent line works with typescript but doesnt give you a perfect type control:
+db.table("contacts").put({first: "First name", last: "Last name"});
+
+```
+
+Therefore, in order to gain the best code completion, you are encouraged to define a class that extends [Dexie](Dexie) and defines the [Table](Table) properties on it as shown in the sample below.
 
 ```ts
 export class MyAppDatabase extends Dexie {
@@ -21,16 +41,16 @@ export class MyAppDatabase extends Dexie {
 
 		super("MyAppDatabase"); // Equivalent to db = new Dexie("MyAppDatabase");
 
-		var db = this;
-
 		//
 		// Define tables and indexes
 		//
-		db.version(1).stores({
+		this.version(1).stores({
 			contacts: '++id, first, last',
 			emails: '++id, contactId, type, email',
 			phones: '++id, contactId, type, phone',
 		});
+
+		this.open();
 	}
 }
 
@@ -130,4 +150,3 @@ db.contacts.mapToClass(Contact);
 
 ## Putting it all together:
 https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript
-
