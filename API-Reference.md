@@ -20,7 +20,7 @@
 * [Dexie.Syncable.js](Dexie.Syncable.js)
 
 ### Typescript
-[Typescript](Typescript)
+[Using Dexie with Typescript](Typescript)
 
 ### Quick Reference 
 
