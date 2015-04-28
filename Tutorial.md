@@ -10,4 +10,6 @@
 
 [Best Practices](Best Practices)
 
+[Using Dexie with Typescript](Typescript)
+
 [Building Addons](Building Addons)
