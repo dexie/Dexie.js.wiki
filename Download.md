@@ -38,7 +38,7 @@
 
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/full-text-search/FullTextSearch2.js)
 
-#### Using Dexie with typescript
+#### Using Dexie with Typescript
  * [Using Dexie with Typescript](Typescript)
  * [Sample](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript)
 
