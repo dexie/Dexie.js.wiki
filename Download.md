@@ -6,7 +6,7 @@
 
 [Dexie.min.js.map](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/dist/latest/Dexie.min.js.map)
 
-[Dexie.d.ts](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/src/Dexie.d.ts)
+[Dexie.d.ts](https://raw.githubusercontent.com/borisyankov/DefinitelyTyped/master/dexie/dexie.d.ts)
 
 ## Samples
 
