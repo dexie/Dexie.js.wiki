@@ -18,8 +18,9 @@ This can be worked around by using the [Dexie.table()](Dexie.table()) static met
 ```ts
 db.table("contacts").put({first: "First name", last: "Last name"});
 ```
+However, this is not just cumbersome but will also give you bad intellisense and type safety for the objects and primary keys you are working with.
 
-But in order to gain the best code completion, you are encouraged to define a class that extends [Dexie](Dexie) and defines the [Table](Table) properties on it as shown in the sample below.
+Therefore, in order to gain the best code completion, it is recommended to define a typescript class that extends [Dexie](Dexie) and defines the [Table](Table) properties on it as shown in the sample below.
 
 ```ts
 export class MyAppDatabase extends Dexie {
