@@ -1,9 +1,11 @@
 # Using Dexie with Typescript
 
-## Nuget
+## Grab dexie.d.ts
+With nuget:
 ```
 Install-Package dexie.TypeScript.DefinitelyTyped
 ```
+Or just download it from [Definitely Typed](https://raw.githubusercontent.com/borisyankov/DefinitelyTyped/master/dexie/dexie.d.ts)
 
 ## Create a Subclass
 
