@@ -1,0 +1,133 @@
+# Using Dexie with Typescript
+
+## Nuget
+```
+Install-Package dexie.TypeScript.DefinitelyTyped
+```
+
+## Code
+
+To get the best code completion, you are encouraged to a class that extends [Dexie](Dexie) and defines the database schema and [Table](Table) properties as shown in the sample below.
+
+```ts
+export class MyAppDatabase extends Dexie {
+
+	// Declare implicit table properties (just to inform Typescript. Dexie has already put them there)
+	contacts: Dexie.Table<IContact, number>; // number = the type of the primary key
+	emails: Dexie.Table<IEmailAddress, number>;
+	phones: Dexie.Table<IPhoneNumber, number>;
+
+	constructor() {
+
+		super("MyAppDatabase"); // Equivalent to db = new Dexie("MyAppDatabase");
+
+		var db = this;
+
+		//
+		// Define tables and indexes
+		//
+		db.version(1).stores({
+			contacts: '++id, first, last',
+			emails: '++id, contactId, type, email',
+			phones: '++id, contactId, type, phone',
+		});
+	}
+}
+
+// By defining the interface of table records, you get type safety and code completion
+export interface IContact {
+	id?: number; // Primary key. Optional because you don't have to specify it when adding
+	first: string; // First name
+	last: string; // Last name
+}
+
+export interface IEmailAddress {
+	id?: number; // Primary key. Optional because you don't have to specify it when adding
+	contactId: number; // "Foreign key" to an IContact
+	type: string; // Type of email such as "work", "home" etc...
+	email: string; // The email address
+}
+
+export interface IPhoneNumber {
+	id?: number;
+	contactId: number;
+	type: string;
+	phone: string;
+}
+```
+
+## Storing real classes instead of just interfaces
+In the sample above, you only inform the typescript engine about how the objects in the database looks like. Using [Table.mapToClass()](Table.mapToClass()), you can go a step further and map a Typescript class to a table, so that it may have methods and computed properties.
+
+```ts
+
+/* This is a 'physical' class that is mapped to
+ * the contacts table. We can have methods on it that
+ * we could call on retrieved database objects.
+ */
+export class Contact implements IContact {
+	id: number;
+	first: string;
+	last: string;
+	emails: IEmailAddress[];
+	phones: IPhoneNumber[];
+
+	constructor(first: string, last: string, id?:number) {
+		this.first = first;
+		this.last = last;
+		if (id) this.id = id;
+	}
+
+	loadEmailsAndPhones() {
+		return Dexie.Promise.all(
+			db.emails
+			  .where('contactId').equals(this.id)
+			  .toArray(emails => this.emails = emails)
+			,
+			db.phones
+			  .where('contactId').equals(this.id)
+			  .toArray(phones => this.phones = phones)
+
+		).then(x => this);
+	}
+
+	save() {
+		return db.transaction('rw', db.contacts, db.emails, db.phones, () => {
+			Dexie.Promise.all(
+				// Save existing arrays
+				Dexie.Promise.all(this.emails.map(email => db.emails.put(email))),
+				Dexie.Promise.all(this.phones.map(phone => db.phones.put(phone))))
+			.then(results => {
+				// Remove items from DB that is was not saved here:
+				var emailIds = results[0], // array of resulting primary keys
+					phoneIds = results[1]; // array of resulting primary keys
+
+				db.emails.where('contactId').equals(this.id)
+					.and(email => emailIds.indexOf(email.id) === -1)
+					.delete();
+
+				db.phones.where('contactId').equals(this.id)
+					.and(phone => phoneIds.indexOf(phone.id) === -1)
+					.delete();
+
+				// At last, save our own properties.
+				// (Must not do put(this) because we would get
+				// reduntant emails/phones arrays saved into db)
+				db.contacts.put(
+					new Contact(this.first, this.last, this.id))
+					.then(id => this.id = id);
+			});
+		});
+	}
+}
+
+```
+As shown in this sample, Contact has a method for resolving the foreign collections emails and phones into local array properties. It also has a save() method that will translate changes of the local arrays into database changes. Use [Table.mapToClass()](Table.mapToClass()) method to inform Dexie about the connection. This will make all instances returned by the database actually working as instances of the Contact class with working methods.
+
+```ts
+db.contacts.mapToClass(Contact);
+```
+
+## Putting it all together:
+https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript
+
