@@ -1,7 +1,7 @@
 # Using Dexie with Typescript
 
 ## Grab dexie.d.ts
-With nuget:
+With nuget package manager:
 ```
 Install-Package dexie.TypeScript.DefinitelyTyped
 ```
