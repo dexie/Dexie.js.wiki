@@ -7,27 +7,19 @@ Install-Package dexie.TypeScript.DefinitelyTyped
 
 ## Improving Intellisense
 
-When defining the schema you get implicit table properties that are not detected with Typescript since they are defined runtime.
+In vanilla javascript, when defining the database schema you get implicit table properties that are not detected with Typescript since they are defined runtime. The follwing line would not compile in typescript:
 
 ```js
 var db = new Dexie("MyAppDatabase");
-db.version(1).stores({
-	contacts: '++id, first, last',
-	emails: '++id, contactId, type, email',
-	phones: '++id, contactId, type, phone'
-});
-
-db.open();
-
-// The following line won't compile with typescript:
-db.contacts.put({first: "First name", last: "Last name"});
-
-// This equivalent line works with typescript but doesnt give you a perfect type control:
+db.version(1).stores({contacts: 'id, first, last'});
+db.contacts.put({first: "First name", last: "Last name"}); // Fails to compile
+```
+This can be worked around by using the [Dexie.table()](Dexie.table()) static method:
+```ts
 db.table("contacts").put({first: "First name", last: "Last name"});
-
 ```
 
-Therefore, in order to gain the best code completion, you are encouraged to define a class that extends [Dexie](Dexie) and defines the [Table](Table) properties on it as shown in the sample below.
+But in order to gain the best code completion, you are encouraged to define a class that extends [Dexie](Dexie) and defines the [Table](Table) properties on it as shown in the sample below.
 
 ```ts
 export class MyAppDatabase extends Dexie {
