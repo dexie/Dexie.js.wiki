@@ -2,7 +2,11 @@ Dexie serves both as a class and as the module namespace. As class, it presents 
 
 ### Syntax
 ```js
-var db = new Dexie(dbName);
+var db = new Dexie (databaseName);
+```
+or:
+```js
+var db = new Dexie (databaseName, {addons: Array<Function> });
 ```
 
 ### Parameters
