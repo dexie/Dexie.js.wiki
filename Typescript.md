@@ -11,6 +11,22 @@ You could also just download a stable version from [Definitely Typed](https://ra
 
 ## Create a Subclass
 
+```ts
+
+class MyAppDatabase extends Dexie {
+
+    // Declare implicit table properties.
+    // (just to inform Typescript. Instanciated by Dexie in stores() method)
+    contacts: Dexie.Table<IContact, number>; // number = type of the primkey
+}
+
+interface IContact {
+    id?: number,
+    first: string,
+    last: string
+}
+
+```
 In vanilla javascript, when defining the database schema you get implicit table properties that are not detected with Typescript since they are defined runtime. The follwing line would not compile in typescript:
 
 ```js
