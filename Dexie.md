@@ -1,4 +1,4 @@
-Dexie is the only class that are exported to the window object. Using an instance of Dexie, you can reach all the rest of the API.
+Dexie serves both as a class and as the module namespace. As class, it presents an indexedDB database connection.
 
 ### Syntax
 ```js
@@ -7,7 +7,7 @@ var db = new Dexie(dbName);
 
 ### Parameters
 <table>
-<tr><td>dbName : String</td><td>Database name</td></tr>
+<tr><td>dbName : String</td><td>Database name</tdAPIr>
 <tr><td>options: Object (optional)</td><td>Options</td></tr>
 </table>
 
