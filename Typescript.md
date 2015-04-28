@@ -32,6 +32,8 @@ interface IContact {
 }
 
 ```
+Here's why you need a sub class.
+
 In vanilla javascript, when defining the database schema you get implicit table properties that are not detected with Typescript since they are defined runtime. The follwing line would not compile in typescript:
 
 ```js
