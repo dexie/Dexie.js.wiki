@@ -73,7 +73,7 @@ export interface IPhoneNumber {
 ```
 
 ## Storing real classes instead of just interfaces
-In the sample above, you only inform the typescript engine about how the objects in the database looks like. Using [Table.mapToClass()](Table.mapToClass()), you can go a step further and map a Typescript class to a table, so that it may have methods and computed properties.
+In the sample above, you only inform the typescript engine about how the objects in the database looks like. This is good for type safety code completion. But you could also work with real classes so that the objects retrieved from the database will be actual instances of the class you have defined in typescript. This is simply accomplished by using [Table.mapToClass()](Table.mapToClass()). You will then go a step further and map a Typescript class to a table, so that it may have methods and computed properties.
 
 ```ts
 
