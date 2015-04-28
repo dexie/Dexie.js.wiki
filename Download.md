@@ -37,7 +37,7 @@
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/full-text-search/FullTextSearch2.js)
 
 #### Using Dexie with typescript
- * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript)
+ * [Sample](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript)
  * [Using Dexie with Typescript](Typescript)
 
 ## Previous Releases
