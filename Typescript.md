@@ -7,7 +7,7 @@ Install-Package dexie.TypeScript.DefinitelyTyped
 ```
 (In future releases, this file will be included in dexie bower and npm packages as well.)
 
-You could also just download it from [Definitely Typed](https://raw.githubusercontent.com/borisyankov/DefinitelyTyped/master/dexie/dexie.d.ts)
+You could also just download it from [Definitely Typed](https://raw.githubusercontent.com/borisyankov/DefinitelyTyped/master/dexie/dexie.d.ts) or [from its source in this repo](https://github.com/dfahlander/Dexie.js/blob/master/src/Dexie.d.ts).
 
 ## Create a Subclass
 
