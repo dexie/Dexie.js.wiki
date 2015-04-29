@@ -27,8 +27,8 @@
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/full-text-search/FullTextSearch2.js)
 
 #### Using Dexie with typescript
- * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript)
  * [Using Dexie with Typescript](Typescript)
+ * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript)
 
 #### Including Dexie as an AMD module (Dexie v1.1)
  * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/requirejs)
