@@ -51,20 +51,18 @@ db.table("contacts").put({first: "First name", last: "Last name"});
 ```
 However, this is not just cumbersome but will also give you bad intellisense and type safety for the objects and primary keys you are working with.
 
-Therefore, in order to gain the best code completion, it is recommended to define a typescript class that extends [Dexie](Dexie) and defines the [Table](Table) properties on it as shown in the sample below.
+Therefore, in order to gain the best code completion, it is recommended to define a typescript class that extends [Dexie](Dexie) and defines the [Table](Table) properties on it as shown in the sample below. Here's a sample with some more tables.
 
 ```ts
 export class MyAppDatabase extends Dexie {
 
-	// Declare implicit table properties.
-	// (just to inform Typescript. Instanciated by Dexie in stores() method)
-	contacts: Dexie.Table<IContact, number>; // number = type of the primkey
+	contacts: Dexie.Table<IContact, number>;
 	emails: Dexie.Table<IEmailAddress, number>;
 	phones: Dexie.Table<IPhoneNumber, number>;
 
 	constructor() {
 
-		super("MyAppDatabase"); // Equivalent to db=new Dexie("MyAppDatabase");
+		super("MyAppDatabase");
 
 		//
 		// Define tables and indexes
@@ -81,7 +79,7 @@ export class MyAppDatabase extends Dexie {
 }
 
 // By defining the interface of table records,
-// you get type safety and code completion
+// you get better type safety and code completion
 export interface IContact {
 	id?: number; // Primary key. Optional (autoincremented)
 	first: string; // First name
