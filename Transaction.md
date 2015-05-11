@@ -30,6 +30,9 @@ Map between table names and [Table](Table) instances
 #### storeNames : Array<String>
 Array of object store names that the Transaction can access. The list depends on which tables were given to [Dexie.transaction()](Dexie.transaction()) when starting the transaction. For upgrade transactions, all object stores will be present in this list.
 
+#### scopeFunc : Function (optional)
+The callback function passed to db.transaction(). For Transactions that has been implicitely created (not using db.transactino()), this property will not be set.
+
 ### Events
 
 #### [Transaction.on('complete')](Transaction.on.complete)
