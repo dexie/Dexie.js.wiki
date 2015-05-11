@@ -24,9 +24,7 @@ Analogous to [Thread-specific data](http://en.wikipedia.org/wiki/Thread-Specific
 
 ### Purpose
 
-In the threading world, [reentrant mutexes / recursive locking](http://en.wikipedia.org/wiki/Reentrant_mutex) is an important pattern that enables one function to lock a mutex, then call other sub functions that also locks the same mutex without a deadlock arising. PSD makes that pattern possible in the Promise world.
-
-Other usage samples includes anything that [Thread-specific data](http://en.wikipedia.org/wiki/Thread-Specific_Data) is usable for.
+In the threading world, [Thread-specific data](http://en.wikipedia.org/wiki/Thread-Specific_Data) can be used to hold a state on the currently executing thread. Authorization Engines often use thread-specific data to hold the current authenticated principal instead of having to pass that object around, [reentrant mutexes / recursive locking](http://en.wikipedia.org/wiki/Reentrant_mutex) is another important pattern that enables one function to lock a mutex, then call other sub functions that also locks the same mutex without a deadlock arising. PSD makes that pattern possible in the "Promise land"...
 
 In Dexie, PSD is used for:
  * Maintaining transaction scopes
