@@ -80,7 +80,7 @@ When accessing the database within the given scope function, any [Table](Table)-
 
 ### Transaction Scope
 
-The Transaction Scope is the places in your code where your transaction remains active. The obvious scope is of course your callback function to the transaction() method, but the scope will also extend to every callback (such as then(), each(), toArray(), ...) originated from any Dexie operation. Here are some samples that clarifies the scope:
+The Transaction Scope is the places in your code where your transaction remains active. The obvious scope is of course your callback function to the transaction() method, but the scope will also extend to every callback (such as then(), each(), toArray(), ...) originated from any database operation. Here are some samples that clarifies the scope:
 
 ```js
 
@@ -117,7 +117,7 @@ The Transaction Scope is the places in your code where your transaction remains 
 
 ```
 
-The scope is bound to the callback function and any syncronous function it calls _plus_ the callbacks of any Promises created when being in the scope. Nothing more and nothing less. This means that an external function that is called from the scope will also be included in scope:
+Other functions called from your scope will still be part of the scope:
 
 ```js
 
