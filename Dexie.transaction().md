@@ -117,7 +117,7 @@ The Transaction Scope is the places in your code where your transaction remains 
 
 ```
 
-Other functions called from your scope will still be part of the scope:
+If you call another function, it will also be executing in the current transaction scope:
 
 ```js
 
