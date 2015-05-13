@@ -383,12 +383,14 @@ To make sure that stuff happends in a sequence, you would have to write somethin
           console.log("Volvo " + car.model);
       }).then (function() {
           // 2. Log Pegeuts
-          db.cars
+          return db.cars
             .where('brand')
             .equals('Peugeut')
             .each(function (car) {
                 console.log("Peugeut " + car.model);
             });
+      }).then (function (){
+          // 3. Do something more...
       });
 
 ```
