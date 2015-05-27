@@ -1,3 +1,5 @@
+*NOTE: This method is not officially released yet*
+
 ### Syntax
 
     table.where(indexOrPrimKey).startsWithAnyOf(array) or
