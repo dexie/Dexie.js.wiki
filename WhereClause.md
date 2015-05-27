@@ -32,11 +32,11 @@ Returns a collection of objects where index equals given key
 #### [equalsIgnoreCase()](WhereClause.equalsIgnoreCase())
 Returns a collection of objects where index equals given string-key ignoring case differencies
 
-#### [startsWithAnyOf()](WhereClause.startsWithAnyOf())
-Returns a collection of objects where index starts with any of the given strings
-
 #### [startsWith()](WhereClause.startsWith())
 Returns a collection of objects where index starts with given string-key
+
+#### [startsWithAnyOf()](WhereClause.startsWithAnyOf())
+Returns a collection of objects where index starts with any of the given strings
 
 #### [startsWithIgnoreCase()](WhereClause.startsWithIgnoreCase())
 Returns a collection of objects where index starts with given string-key ignoring case differencies
