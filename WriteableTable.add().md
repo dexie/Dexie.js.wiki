@@ -16,7 +16,7 @@ Adds an object to the object store.
 
 ### Remarks
 
-Add given object to store. If an object with the same primary already exist, the opration will fail and returned promise [catch()](Promise) callback will be called with the error object.
+Add given object to store. If an object with the same primary key already exist, the operation will fail and returned promise [catch()](Promise) callback will be called with the error object. If the operation succeeds, the returned promise [resolve()](Promise) callback receives the result of the `add` request on the object store, the id of the inserted object.
 
 ### See Also
 [WriteableTable.put()](WriteableTable.put())
