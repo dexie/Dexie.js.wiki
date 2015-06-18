@@ -131,6 +131,29 @@ If you call another function, it will also be executing in the current transacti
 
 ```
 
+_**BUT**_ be aware that scope is lost in a single operation's [Promise](Promise) resolution:
+
+```js
+db.transaction('rw', db.cars, function () {
+    //
+    // Transaction block
+    //
+    db.cars.put({id: 3}).then (function() {
+        // Avoid returning other kinds of promises here:
+        return new window.Promise(function(resolve, reject){
+            resolve();
+        });
+    }).then(function() {
+        // You'll successfully end-up here, but any further call to db
+        // will fail with "Transaction Inactive" error.
+        return db.cars.get(3); // WILL FAIL WITH TRANSACTION INACTIVE!
+    });
+
+});
+```
+
+so serializing operations is achieved by wrapping operations in their own transactions.
+
 ### Accessing Transaction Object
 
 As long as you are within the transaction scope, the [Transaction](Transaction) object is returned using the [Dexie.currentTransaction](Dexie.currentTransaction) [Promise-static](Promise.PSD) property.
