@@ -32,6 +32,12 @@ Returns a collection of objects where index equals given key
 #### [equalsIgnoreCase()](WhereClause.equalsIgnoreCase())
 Returns a collection of objects where index equals given string-key ignoring case differencies
 
+#### [noneOf()](WhereClause.noneOf())
+Returns a collection where index equals anything but any of the keys in given array
+
+#### [notEqual()](WhereClause.notEqual())
+Returns a collection where index equals anything but given value
+
 #### [startsWith()](WhereClause.startsWith())
 Returns a collection of objects where index starts with given string-key
 
