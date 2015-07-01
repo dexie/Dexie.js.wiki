@@ -40,4 +40,4 @@ Found: "{id:3,shoeSize:11}"
 Found: "{id:6,shoeSize:\"abc\"}"
 Found: "{id:8,shoeSize:[\"a\",\"b\",\"c\"]}"
 ```
-Note that only items where shoeSize points to a valid key will be included in the result. A valid key is a key of type string, number, Date or Array<string | number | Date>.
+Note that only items where shoeSize points to a valid key will be included in the result. A valid key is a key of type string, number, Date or Array&lt;string | number | Date&gt;.
