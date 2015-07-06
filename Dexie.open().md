@@ -8,7 +8,7 @@
 
 ### Description
 
-Open a database connection. Call this method when you are finished declaring your versions using [Dexie.version()](Dexie.version()). After the call to open() you must not call [Dexie.version()[(Dexie.version()) anymore.
+Open a database connection. Call this method when you are finished declaring your versions using [Dexie.version()](Dexie.version()). After the call to open() you must not call [Dexie.version()](Dexie.version()) anymore.
 
 When open is called, your Dexie instance start interacting with the backend indexedDB code. In case upgrade is needed, your registered stores will be created or modified accordingly and any registered upgrader function will run. When all is finished the return Promise instance will resolve and any pending db operation you have initiated after the call to open() will resume. In case an error occur, the returned Promise will reject and any pending db operation will resume and fail too.
 
