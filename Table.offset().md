@@ -1,4 +1,4 @@
-Returns a Collection (ordered by primary key), where the first N items in the obsject store are ignored.
+Returns a Collection (ordered by primary key), where the first N items in the object store are ignored.
 
 ### Syntax
 
