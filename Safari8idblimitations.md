@@ -1,1 +1,0 @@
-## IndexedDB on Safari8 
