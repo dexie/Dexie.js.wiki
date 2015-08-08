@@ -181,7 +181,7 @@ In case your database need initial data in order to work - data that must only b
         db.statuses.add({id: 2, name: "closed", openess: false});
         db.statuses.add({id: 3, name: "resolved", openess: false});
         db.statuses.add({id: 4, name: "wontfix", openess: false});
-    }
+    });
 ```
 
 Here's also an example of how to populate data from an ajax call: [Ajax Populate Sample](Dexie.on.populate#ajax-populate-sample) 
