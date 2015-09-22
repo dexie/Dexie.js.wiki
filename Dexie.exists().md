@@ -5,7 +5,7 @@ Since v1.2
 
 ### Return Value
 
-[Promise&lt;bool&gt;](Promise) 
+[Promise&lt;boolean&gt;](Promise) 
 
 ### Description
 
