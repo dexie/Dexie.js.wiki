@@ -1,4 +1,4 @@
-*NOTE: This method is not officially released yet*
+_Since v1.2_
 
 ### Syntax
 
