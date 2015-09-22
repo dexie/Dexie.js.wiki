@@ -1,3 +1,4 @@
+Since v1.2
 ### Syntax
 
     db.exists(dnName)
