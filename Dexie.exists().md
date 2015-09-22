@@ -1,0 +1,23 @@
+### Syntax
+
+    db.exists(dnName)
+
+### Return Value
+
+[Promise&lt;bool&gt;](Promise) 
+
+### Description
+
+Checks whether a database with the given name exists or not. Returns a Promise that resolves with true or false.
+
+### Sample
+```js
+Dexie.exists("myDatabase").then(function(exists) {
+    if (exists)
+        console.log("Database exists");
+    else
+        console.log("Database doesnt exist");
+}).catch(function (error) {
+    console.error("Oops, an error occurred when trying to check database existance");
+});
+```
