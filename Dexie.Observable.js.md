@@ -26,7 +26,7 @@ Dexie.Observable is also the base of [Dexie.Syncable.js](Dexie.Syncable.js) - an
 #### UUID key generator
 When defining your stores in [Version.stores()](Version.stores()) you may use the $$ (double dollar) prefix to your primary key. This will make it auto-generated to a UUID string. See sample below.
 
-#### Dexie.createUUID()
+#### Dexie.Observable.createUUID()
 A static method added to Dexie that creates a UUID. This method is used internally when using the $$ prefix to primary keys. To change the format of $$ primary keys, just override Dexie.createUUID by setting it to your desired function instead.
 
 #### db.on('changes') event
