@@ -163,6 +163,9 @@ Creates a function and populates its prototype with given structure.
 #### [Dexie.delete()](Dexie.delete())
 Delete a database.
 
+#### [Dexie.exists()](Dexie.exists())
+Detect whether a database with the given name exists.
+
 #### [Dexie.getDatabaseNames()](Dexie.getDatabaseNames())
 List all database names at current origin.
 
