@@ -1,4 +1,4 @@
-_New in v1.2. Not released yet_
+_Since v1.2_
 ### Syntax
 
     table.where(indexOrPrimKey).notEqual(key)
