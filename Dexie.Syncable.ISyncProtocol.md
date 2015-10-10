@@ -24,6 +24,7 @@ The server must also be revision- and changes aware. This is something that for 
 ### Sample Implementations
  * [AjaxSyncProtocol.js](https://github.com/dfahlander/Dexie.js/tree/master/samples/remote-sync/ajax/AjaxSyncProtocol.js)
  * [WebSocketSyncProtocol.js](https://github.com/dfahlander/Dexie.js/tree/master/samples/remote-sync/websocket/WebSocketSyncProtocol.js)
+   * with backend sample: [WebSocketSyncServer.js](https://github.com/dfahlander/Dexie.js/blob/master/samples/remote-sync/websocket/WebSocketSyncServer.js)
 
 ### Remarks
 
