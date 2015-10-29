@@ -32,7 +32,7 @@ Dexie also supports queueing operations, meaning you can start using the databas
         pets: "++id,name,kind"
     });
     db.open();
-    db.friends.add({name: "Ingemar Bergman", isCloseFriend: false});
+    db.friends.add({name: "Ingemar Bergman", isCloseFriend: 0});
     db.pets.add({name: "Josephina", kind: "dog", fur: "too long right now"});
 ```
 
