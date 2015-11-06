@@ -20,6 +20,10 @@ Makes any object extracted from this table be instanceof your given constructor 
 
 If calling this method before db.open() call, intelligent javascript editors like Visual Studio 2012+ and IntelliJ will be able to do autocomplete for all objects returned by the database, based on the prototype of the constructor and on given structure.
 
+### NOTICE!
+ * Structure argument only helps with code completion and documentation of the class. It will not instaniate properties on the instances returned from the database.
+ * Given constructor function wont be invoked for instances returned from database. Only the inheritance chain will be applied so that methods attached to constructor.prototype can be called upon and the instanceof operator will return true for the constructor.
+
 ### Sample
 
     function Car() {
