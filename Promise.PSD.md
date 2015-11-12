@@ -24,7 +24,7 @@ Analogous to [Thread-specific data](http://en.wikipedia.org/wiki/Thread-Specific
 
 ### Purpose
 
-In the threading world, [Thread-specific data](http://en.wikipedia.org/wiki/Thread-Specific_Data) can be used to hold a state on the currently executing thread. Authorization Engines often use thread-specific data to hold the current authenticated principal instead of having to pass that object around, [reentrant mutexes / recursive locking](http://en.wikipedia.org/wiki/Reentrant_mutex) is another important pattern that enables one function to lock a mutex, then call other sub functions that also locks the same mutex without a deadlock arising. PSD makes that pattern possible in the "Promise land"...
+In the threading world, [Thread-specific data](http://en.wikipedia.org/wiki/Thread-Specific_Data) can be used to hold a state on the currently executing thread. Authorization Engines often use thread-specific data to hold the current authenticated principal instead of having to pass that object around, which makes authorization more reliable, logging frameworks also rely on thread-specific content so that current username can be invoked in each log entry without a component needing to know about that when calling .log(). [Reentrant mutexes / recursive locking](http://en.wikipedia.org/wiki/Reentrant_mutex) is another important pattern that enables one function to lock a mutex, then call other sub functions that also locks the same mutex without a deadlock arising. PSD makes that pattern possible in the "Promise land"...
 
 In Dexie, PSD is used for:
  * Maintaining transaction scopes
