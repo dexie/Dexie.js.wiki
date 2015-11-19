@@ -24,7 +24,7 @@ Equivalent to ´WriteableTable.where(":id").equals(key).modify(changes);´
 
     db.friends.update(2, {name: "Number 2"}).then(function (updated) {
         if (updated)
-            console.log ("Friend number 2 was renamed to "Number 2");
+            console.log ("Friend number 2 was renamed to Number 2");
         else
             console.log ("Nothing was updated - there were no friend with primary key: 2");
     });
