@@ -27,9 +27,16 @@ or:
 
 ### Sample
 This sample will sort friends by lastName and include the last 15th to 10th friend.
-
-    db.friends.orderBy('lastName').reverse().offset(10).limit(5);
-
+```js
+db.friends.orderBy('lastName')
+    .reverse()
+    .offset(10)
+    .limit(5)
+    .toArray()
+    .then(function (results) {
+        console.log (JSON.stringify(results));
+    });
+```
 ### Limitations
 
 In combination with the [or()](Collection.or()) method, the offset() method makes no sense since the sort order of the result will be undefined ([or()](Collection.or()) is working on multuple different indexes in parallell). Instead, use [sortBy()](Collection.sortBy()) and then slice the resulting array from requested offset.
