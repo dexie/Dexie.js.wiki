@@ -20,7 +20,7 @@ The populate event is fired during an onupgradeneeded event and before db.open()
     db.version(1).stores({friends: "id++,name,gender"});
     db.on("populate", function() {
         db.friends.add({name: "Josephina", gender: "unisex"});
-    };
+    });
     db.open();
 ```
 
