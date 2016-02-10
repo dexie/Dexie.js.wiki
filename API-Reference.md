@@ -16,7 +16,7 @@
 [All Pages](_pages)
 
 ### Addons, Adapters and Derived Work
-* [DerivedWork](DerivedWork)
+[Derived Work](DerivedWork)
 
 ### Typescript
 [Using Dexie with Typescript](Typescript)
