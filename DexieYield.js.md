@@ -1,6 +1,6 @@
 *NOTE: This page examplifies ES6 import style and referse to the latest version of the addon from the es6 branch, but you can already use Dexie.Yield.js in the master branch using browserify, requirejs or script includes.*
 
-If you target modern browsers like Chrome, Opera, Firefox or Edge, including Android WebView and Chrome for Mobile, or if you transpile your code from ES6 to ES5, there's no reason to not start using dexie-yield addon.
+If you target modern browsers like Chrome, Opera, Firefox or Edge, Android WebView or Chrome for Mobile, or if you transpile your code from ES6 to ES5, there's no reason to not start using dexie-yield addon.
 
 The principle is simple:
 
