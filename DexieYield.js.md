@@ -135,7 +135,7 @@ spawn(listFriends)
 
 ## Motivation
 
-You can also find the spawn() and sync() helpers other libs like Q, Task.js etc. The reason why we need yet another one, is because those will all
+You can also find the spawn() and async() helpers other libs like Q, Task.js etc. The reason why we need yet another one, is because those will all
 return their specific types of Promises, which in some browsers are incompatible with indexedDB transactions. That's also the main reason Dexie
 needs its own Promise implementation. Furthermore, Dexie Promises are capable of maintaining Promise-Specific Data (analogous to Thread-specific data)
 and utilize that for maintaining transaction scopes and reentrant transaction locks.
