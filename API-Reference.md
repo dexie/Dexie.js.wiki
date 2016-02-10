@@ -15,9 +15,8 @@
 ### All Methods
 [All Pages](_pages)
 
-### Addons
-* [Dexie.Observable.js](Dexie.Observable.js)
-* [Dexie.Syncable.js](Dexie.Syncable.js)
+### Addons, Adapters and Derived Work
+* [DerivedWork](DerivedWork)
 
 ### Typescript
 [Using Dexie with Typescript](Typescript)
