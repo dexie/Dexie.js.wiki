@@ -88,7 +88,7 @@ When using a module loader:
 ```js
 require(['Dexie','Dexie.Observable','Dexie.Syncable'], function (Dexie, dexieObservable, dexieSyncable) {
     var db1 = new Dexie('dbname', {
-        addons: [dexieObservable, dexieSyncable] // Always specify explicitely wich addons to include
+        addons: [dexieObservable, dexieSyncable] // Always specify explicitly wich addons to include
     });
     var db2 = new Dexie('dbname'); // No addons will be active even though they were required.
 });
