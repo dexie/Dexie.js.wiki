@@ -20,7 +20,7 @@ var db = new Dexie (databaseName, {addons: Array<Function> });
 ### Options
 
 <table>
-<tr><td>addons: Array&lt;DexieAddon&gt;</td><td>Explicitely define the addons to activate for this db instance</td></tr>
+<tr><td>addons: Array&lt;DexieAddon&gt;</td><td>Explicitly define the addons to activate for this db instance</td></tr>
 </table>
 
 If the 'addons' option is omitted, it will default to the value of [Dexie.addons](Dexie.addons).
