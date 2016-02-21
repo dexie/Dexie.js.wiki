@@ -1,4 +1,3 @@
-_New in v1.2. Not released yet_
 ### Syntax
 
     table.where(indexOrPrimKey).noneOf([key1, key2, keyN, ...])
@@ -40,3 +39,6 @@ Found: "{id:6,shoeSize:\"abc\"}"
 Found: "{id:8,shoeSize:[\"a\",\"b\",\"c\"]}"
 ```
 Note that only items where shoeSize points to a valid key will be included in the result. A valid key is a key of type string, number, Date or Array&lt;string | number | Date&gt;.
+
+### Practical Limitations
+Unlike anyOf(), noneOf() will launch a parallell query for each item being searched for so it is not suited for looking for large sets (as of Dexie v1.2).
