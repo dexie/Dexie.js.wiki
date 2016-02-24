@@ -23,10 +23,13 @@ Searches given index for given prefixes, ignoring case differences.
 ### Sample
 
 ```js
+// Define DB
 var db = new Dexie("friendsDB");
 db.version(1).stores({
     friends: '++id,fistName,lastName'
 });
+
+// Add some values
 db.friends.bulkAdd([{
     firstName: "Foo",
     lastName: "Barfly"
@@ -34,6 +37,8 @@ db.friends.bulkAdd([{
     firstName: "Bart",
     lastName: "Foofie"
 }]);
+
+// Query values
 db.friends.where('lastName').startsWithAnyOfIgnoreCase(['foo','bar']).toArray(function(result) {
     console.log("Found: " + result.lastName);
 });
