@@ -39,8 +39,9 @@ db.friends.bulkAdd([{
 }]);
 
 // Query values
-db.friends.where('lastName').startsWithAnyOfIgnoreCase(['foo','bar']).toArray(function(result) {
-    console.log("Found: " + result.lastName);
-});
+db.friends.where('lastName').startsWithAnyOfIgnoreCase(['foo','bar'])
+  .toArray(function(result) {
+      console.log("Found: " + result.lastName);
+  });
 
 ```
