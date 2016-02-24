@@ -19,3 +19,11 @@
 ### Remarks
 
 Returns a collection where index is within any of the given ranges.
+
+### Sample
+
+```js
+// Give children and elders a rebate of 50%:
+db.customers.where('age').inAnyRange([[0, 18], [65, Infinity]]).modify({Rebate: 1/2});
+
+```
