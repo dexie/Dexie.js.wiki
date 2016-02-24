@@ -18,3 +18,4 @@
 
 ### Remarks
 
+Returns a collection where index is within any of the given ranges.
