@@ -35,7 +35,7 @@ Returns a collection of objects where index equals given key
 #### [equalsIgnoreCase()](WhereClause.equalsIgnoreCase())
 Returns a collection of objects where index equals given string-key ignoring case differences
 
-#### [inAnyRange()](WhereClause.startsWithIgnoreCase())
+#### [inAnyRange()](WhereClause.inAnyRange())
 Returns a collection where index is within any of the given ranges.
 
 #### [noneOf()](WhereClause.noneOf())
