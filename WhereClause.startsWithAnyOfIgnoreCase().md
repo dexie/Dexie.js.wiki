@@ -16,3 +16,26 @@ _THIS METHOD IS PART OF NEXT RELEASE v1.3.0. CAN BE PREVIEWED IN BRANCH "es6"_
 
 [Collection](Collection) or [WriteableCollection](WriteableCollection) depending on table type
 
+### Remarks
+
+Searches given index for given prefixes, ignoring case differences.
+
+### Sample
+
+```js
+var db = new Dexie("friendsDB");
+db.version(1).stores({
+    friends: '++id,fistName,lastName'
+});
+db.friends.bulkAdd([{
+    firstName: "Foo",
+    lastName: "Barfly"
+},{
+    firstName: "Bart",
+    lastName: "Foofie"
+}]);
+db.friends.where('lastName').startsWithAnyOfIgnoreCase(['foo','bar']).toArray(function(result) {
+    console.log("Found: " + result.lastName);
+});
+
+```
