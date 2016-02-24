@@ -17,6 +17,9 @@ Returns a collection of objects where index is above or equal given key
 #### [anyOf()](WhereClause.anyOf())
 Returns a collection of objects where index is equal to any of the keys in given array
 
+#### [anyOfIgnoreCase()](WhereClause.anyOfIgnoreCase())
+Returns a collection of objects where index matches any of given strings, ignoring case differences.
+
 #### [below()](WhereClause.below())
 Returns a collection of objects where index is below given key
 
@@ -30,7 +33,10 @@ Returns a collection of objects where index is between given boundaries
 Returns a collection of objects where index equals given key
 
 #### [equalsIgnoreCase()](WhereClause.equalsIgnoreCase())
-Returns a collection of objects where index equals given string-key ignoring case differencies
+Returns a collection of objects where index equals given string-key ignoring case differences
+
+#### [inAnyRange()](WhereClause.startsWithIgnoreCase())
+Returns a collection where index is within any of the given ranges.
 
 #### [noneOf()](WhereClause.noneOf())
 Returns a collection where index equals anything but any of the keys in given array
@@ -45,7 +51,10 @@ Returns a collection of objects where index starts with given string-key
 Returns a collection of objects where index starts with any of the given strings
 
 #### [startsWithIgnoreCase()](WhereClause.startsWithIgnoreCase())
-Returns a collection of objects where index starts with given string-key ignoring case differencies
+Returns a collection of objects where index starts with given string-key ignoring case differences
+
+#### [startsWithAnyOfIgnoreCase()](WhereClause.startsWithAnyOfIgnoreCase())
+Returns a collection of objects where index starts with any of given strings, ignoring case differences
 
 ### See Also
 [Table.where()](Table.where()) - the method that returns a WhereClause instance.
