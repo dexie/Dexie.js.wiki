@@ -29,7 +29,7 @@ Given the following data:
 And the following query:
 ```js
 db.people.where('shoeSize').noneOf([10,11]).each(function(x) {
-    console.log("Found: + JSON.stringify(x));
+    console.log("Found: " + JSON.stringify(x));
 });
 ```
 We get the following result:
