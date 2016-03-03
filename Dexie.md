@@ -71,40 +71,30 @@ db.transaction('rw', db.friends, db.notes, function () {
 ### Sample: Instanciate a Dexie with custom addon
 ```js
 
+// Define the addon
 function myForEachAddon(db) {
    db.Collection.prototype.forEach = db.Collection.each;
 }
+// Register it (optional)
+Dexie.addons.push(myForEachAddon);
 
-var db = new Dexie('dbname', {addons: [myForEachAddon]});
-```
 
-### Note to addons
-
-If including Dexie using vanilla &lt;script&gt; includes, included addons will register themselves to [Dexie.addons](Dexie.addons) and be activated automatically for all instances of Dexie.
-
-If including Dexie as a AMD or CommonJS module, modules will not register themselves automatically. 
-
-When using a module loader:
-```js
-require(['Dexie','Dexie.Observable','Dexie.Syncable'], function (Dexie, dexieObservable, dexieSyncable) {
-    var db1 = new Dexie('dbname', {
-        addons: [dexieObservable, dexieSyncable] // Always specify explicitly wich addons to include
-    });
-    var db2 = new Dexie('dbname'); // No addons will be active even though they were required.
+// Use it:
+var db = new Dexie('dbname');
+db.version(1).stores({friends: 'name'});
+db.friends.clear();
+db.friends.bulkAdd([{name: "Foo"},{name: "Bar"}]);
+db.friends.where('name').anyOfIgnoreCase('foo','bar').forEach(friend => {
+	console.log(friend.name);
 });
-```
 
-But when using script includes:
-```html
-<script src="Dexie.js"></script>
-<script src="Dexie.Observable.js"></script>
-<script src="Dexie.Syncable.js"></script>
-<script>
-    var db1 = new Dexie('dbname'); // db1 will have the addons activated automatically
-    var db2 = new Dexie('dbname', {addons: []}); // db2 will not have any addon activated
-</script>
-```
+// Explicitely tell Dexie to not ignored any addons:
+var db2 = new Dexie('dbname', {addons: []});
 
+// Explicitely tell Dexie to use just your set of addons:
+var db3 = new Dexie('dbname', {addons: [myForEachAddon]});
+
+```
 
 ### Methods
 

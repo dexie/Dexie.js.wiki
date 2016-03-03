@@ -16,9 +16,9 @@ Enables two-way synchronization with remote database of any kind.
 In your HTML, make sure to include Dexie.js, Dexie.Observable.js, Dexie.Syncable.js and an implementation of [ISyncProtocol](Dexie.Syncable.ISyncProtocol).
 
     <html><head>
-        <script src="Dexie.js"></script>
-        <script src="Dexie.Observable.js"></script>
-        <script src="Dexie.Syncable.js"></script>
+        <script src="dexie.min.js"></script>
+        <script src="dexie-observable.min.js"></script>
+        <script src="dexie-syncable.min.js"></script>
         <script src="WebSocketSyncProtocol.js"></script> <!-- Example implementation of ISyncProtocol -->
         ...
     </head><body>
@@ -93,7 +93,7 @@ Get sync status for given URL.
 
 ### Source
 
-[Dexie.Syncable.js](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Syncable/Dexie.Syncable.js)
+[Dexie.Syncable.js](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Syncable/src/Dexie.Syncable.js)
 
 ### Description
 

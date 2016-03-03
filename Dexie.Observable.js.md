@@ -11,7 +11,7 @@ Observe changes to database - even when they happen in another browser window.
 
 ### Source
 
-[Dexie.Observable.js](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Observable/Dexie.Observable.js)
+[Dexie.Observable.js](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Observable/src/Dexie.Observable.js)
 
 ### Description
 
@@ -43,10 +43,10 @@ Parameters to your callback:
 
     <html>
       <head>
-        <script src="Dexie.js"></script>
-        <script src="Dexie.Observable.js"></script> <!-- Enable DB observation -->
+        <script src="dexie.min.js"></script>
+        <script src="dexie-observable.min.js"></script> <!-- Enable DB observation -->
         <script>
-            var db = new Dexie("Observable-test");
+            var db = new Dexie("ObservableTest");
             db.version(1).stores({
               friends: "$$uuid,name"
             });
