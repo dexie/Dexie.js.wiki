@@ -1,12 +1,12 @@
 ## Latest Stable
 
-[Dexie.js](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/dist/latest/Dexie.js)
+[dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
 
-[Dexie.min.js](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/dist/latest/Dexie.min.js)
+[dexie.min.js](https://npmcdn.com/dexie/dist/dexie.min.js)
 
-[Dexie.min.js.map](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/dist/latest/Dexie.min.js.map)
+[dexie.min.js.map](https://npmcdn.com/dexie/dist/dexie.min.js.map)
 
-[Dexie.d.ts](https://raw.githubusercontent.com/borisyankov/DefinitelyTyped/master/dexie/dexie.d.ts)
+[dexie.d.ts](https://npmcdn.com/dexie/dist/dexie.d.ts)
 
 ## Samples
 
