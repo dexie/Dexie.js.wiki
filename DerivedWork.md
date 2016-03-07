@@ -4,7 +4,6 @@ As a response to [this post](https://groups.google.com/forum/#!topic/dexiejs/set
 
 * [Dexie.Observable](Dexie.Observable.js)
 * [Dexie.Syncable](Dexie.Syncable.js)
-* [Dexie.Yield](Dexie.Yield.js)
 
 ## Known Adapters
 

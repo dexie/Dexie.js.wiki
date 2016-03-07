@@ -1,17 +1,21 @@
-*NOTE: This page examplifies ES6 import style and referse to the latest version of the addon from the es6 branch, but you can already use Dexie.Yield.js in the master branch using browserify, requirejs or script includes.*
-
-If you target modern browsers like Chrome, Opera, Firefox or Edge, Android WebView or Chrome for Mobile, or if you transpile your code from ES6 to ES5, there's no reason to not start using dexie-yield addon.
+If you target modern browsers like Chrome, Opera, Firefox or Edge, Android WebView or Chrome for Mobile,
+or if you transpile your code from ES6 to ES5, there's no reason to not start consuming promises using
+the **yield** keyword.
 
 The principle is simple:
 
-1. import 'dexie-yield'
+1. Use the latest version of Dexie (1.3 or later)
 2. Use spawn() or async() to enable a synchronous-like programming style.
-3. Each method that returns a Promise can be awaited using 'yield'. Exactly the same way as ES7's async/await is going to work. Dexie's spawn() method is to prefer due to it's compatibility with IndexedDB's transactions and Dexie's PSD scopes, which is not the case for async/await yet.
+3. Each method that returns a Promise can be awaited using **yield**.
+Exactly the same way as ES7's async/await is going to work.
+Dexie's **spawn()** method is to prefer due to it's compatibility with IndexedDB's transactions and Dexie's PSD scopes,
+which is not the case for async/await yet.
 
 ## Sample use
 ```js
-import {Dexie} from 'dexie';
-import {async, spawn} from 'dexie-yield';
+import Dexie from 'dexie';
+const async = Dexie.async;
+const spawn = Dexie.spawn;
 
 export var db = new Dexie('testdb');
 
@@ -71,7 +75,8 @@ spawn(function*() {
 ```js
 
 import Dexie from 'dexie';
-import {async, spawn} from 'dexie-yield';
+const async = Dexie.async;
+const spawn = Dexie.spawn;
 
 var db = new Dexie("myDB");
 db.version(1).stores({
@@ -97,7 +102,8 @@ whenever you need to do several transactions, or not use transactions at all.
 
 ```js
 import Dexie from 'dexie';
-import {async, spawn} from 'dexie-yield';
+const async = Dexie.async;
+const spawn = Dexie.spawn;
 
 ...
 
@@ -118,7 +124,8 @@ Another style is using spawn() instead of async(). Then you don't need to store 
 
 ```js
 import Dexie from 'dexie';
-import {async, spawn} from 'dexie-yield';
+const async = Dexie.async;
+const spawn = Dexie.spawn;
 
 ...
 
@@ -135,16 +142,10 @@ spawn(listFriends)
 
 ## Motivation
 
-You can also find the spawn() and async() helpers other libs like Q, Task.js etc. The reason why we need yet another one, is because those will all
+You can also find the spawn() and async() helpers other libs like Q, Task.js etc. The reason why we need 'yet another' one, is because those will all
 return their specific types of Promises, which in some browsers are incompatible with indexedDB transactions. That's also the main reason Dexie
 needs its own Promise implementation. Furthermore, Dexie Promises are capable of maintaining Promise-Specific Data (analogous to Thread-specific data)
 and utilize that for maintaining transaction scopes and reentrant transaction locks.
 
 However, the dexie-yield versions of async() and spawn() will adapt to any promise implementation by inspecting the first returned Promise instead of
 always generating a Dexie Promise.
-
-## References and Notices
-
-Source: [https://github.com/dfahlander/Dexie.js/tree/es6/addons/dexie-yield](https://github.com/dfahlander/Dexie.js/tree/es6/addons/dexie-yield)
-
-Will soon be incorporated into the master branch.

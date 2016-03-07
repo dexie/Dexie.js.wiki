@@ -30,10 +30,12 @@
  * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript)
  * [Tutorial about Dexie with Typescript](Typescript)
 
-#### Including Dexie as an AMD module (Dexie v1.1)
+#### Including Dexie as an AMD module
  * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/requirejs)
- * [Run in browser](https://rawgit.com/dfahlander/Dexie.js/master/samples/requirejs/app.html)
 
-#### Great simplification using ES6 yield (Dexie v1.1)
- * [Source](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Yield/test/tests-yield.html)
- * [Run in browser (chrome,ff,opera only)](https://rawgit.com/dfahlander/Dexie.js/master/addons/Dexie.Yield/test/tests-yield.html)
+#### Including Dexie with Browserify
+ * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/browserify)
+
+#### Great simplification using ES6 yield (Dexie v1.3)
+ * [Simplify with yield](Simplify-with-yield)
+ * [Source](https://github.com/dfahlander/Dexie.js/blob/master/test/tests-yield.js)
