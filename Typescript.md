@@ -1,4 +1,16 @@
-# Using Dexie with Typescript
+## Download and install dexie
+
+```
+npm install dexie --save-dev
+```
+
+## Import dexie
+```ts
+import Dexie from 'dexie';
+```
+Assuming you have moduleResolution: "node" in your tsconfig, this will work out-of-the-box. If you use requirejs, you'll have to configure
+your require locations.
+
 
 ## Create a Subclass
 
