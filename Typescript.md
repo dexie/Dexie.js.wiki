@@ -179,11 +179,9 @@ db.contacts.mapToClass(Contact);
 ```
 
 ## Putting it all together:
-An enhanced version of the above code is found under [samples/typescript](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript). Fork/clone Dexie and laborate with it locally.
+An enhanced version of the above code is found under [samples/typescript](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript). It uses tsc/babel/webpack as build sequence. Fork/clone Dexie and laborate with it locally.
 
-That sample uses ts/babel/webpack as build process. There's also [another simpler example](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript-simple) based on plain tsc and requirejs.
-
-
+There's also [another simpler example](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript-simple) based on plain tsc and requirejs.
 
 
 
