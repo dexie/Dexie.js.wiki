@@ -40,7 +40,8 @@
 
 #### Using Dexie with Typescript
  * [Using Dexie with Typescript](Typescript)
- * [Sample](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript)
+ * [Sample (simple)](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript-simple)
+ * [Sample (with async/await, babel and webpack)](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript)
 
 ## Previous Releases
 [Previous Releases](https://github.com/dfahlander/Dexie.js/releases)
