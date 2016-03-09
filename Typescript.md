@@ -179,9 +179,13 @@ db.contacts.mapToClass(Contact);
 ```
 
 ## Putting it all together:
+Fork/clone Dexie and laborate with it locally:
+
 https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript
+
 _NOTE: This sample is an updated version that uses async/await and babel/webpack_
 
-## Another very simple typescript sample (without babel or webpack)
+#### Another very simple typescript sample (without babel or webpack)
+
 https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript-simple
 
