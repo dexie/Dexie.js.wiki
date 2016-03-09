@@ -1,4 +1,4 @@
-This is a guide on how to use Dexie with typescript. If you just want to see working code, download [Dexie.js full repo](https://github.com/dfahlander/Dexie.js/archive/v1.3.2.zip) (or clone/fork it), and cd to [samples/typescript-simple](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript-simple) and follow its [README](https://github.com/dfahlander/Dexie.js/blob/master/samples/typescript-simple/README.md).
+This is a guide on how to use Dexie with typescript. If you just want to see working code, download or fork [the source](https://github.com/dfahlander/Dexie.js/archive/v1.3.2.zip) and cd to [samples/typescript-simple](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript-simple) or [samples/typescript](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript) and follow the README there.
 
 ## Download and install dexie
 
@@ -190,5 +190,4 @@ db.contacts.mapToClass(Contact);
 An enhanced version of the above code is found under [samples/typescript](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript). It uses tsc + babel + webpack as build sequence. Fork/clone Dexie and laborate with it locally.
 
 There's also [another simpler example](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript-simple) based on plain tsc and requirejs.
-
 
