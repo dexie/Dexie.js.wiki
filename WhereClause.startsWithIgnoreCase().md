@@ -1,3 +1,4 @@
+*Since v1.3.0*
 ### Syntax
 
     table.where(indexOrPrimKey).startsWithIgnoreCase(prefix)
