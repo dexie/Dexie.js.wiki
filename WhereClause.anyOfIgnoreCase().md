@@ -1,4 +1,4 @@
-*THIS METHOD IS PART OF NEXT RELEASE v1.3.0. CAN BE PREVIEWED IN BRANCH "es6"*
+*Since v1.3.0*
 
 ### Syntax
 
