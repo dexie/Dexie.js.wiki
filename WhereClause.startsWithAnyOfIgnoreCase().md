@@ -1,5 +1,4 @@
-_THIS METHOD IS PART OF NEXT RELEASE v1.3.0. CAN BE PREVIEWED IN BRANCH "es6"_
-
+_Since v1.3.0_
 ### Syntax
 
     table.where(indexOrPrimKey).startsWithAnyOfIgnoreCase(array) or
