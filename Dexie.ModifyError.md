@@ -1,7 +1,7 @@
 ### Inheritance Hierarchy
 
 * [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error)
-  * [DexieError](DexieError)
+  * [Dexie.DexieError](DexieError)
     * Dexie.ModifyError
 
 ### Description 
