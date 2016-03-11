@@ -10,7 +10,7 @@ Acts as the base class for exceptions that can be returned in rejected Dexie pro
 * [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error)
   * [SyntaxError](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError)
   * [TypeError](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError)
-  * DexieError
+  * Dexie.DexieError
     * [Dexie.ModifyError](Dexie.ModifyError)
     * [Dexie.OpenFailedError](Dexie.OpenFailedError)
     * [Dexie.VersionChangeError](Dexie.VersionChangeError)
