@@ -27,5 +27,21 @@ db.version(1).stores({
 });
 ```
 
+### Sample
+
+```js
+var db = new Dexie("test");
+db.version(1).stores({
+    raindrops: 'id,position'
+});
+var drops = [];
+for (var i=0;i<100000;++i) {
+    drops.push({id: i, position: [Math.random(),Math.random(),Math.random()]}),
+}
+db.raindrops.bulkAdd(drops).then(function() {
+    console.log("Done adding 100,000 raindrops all over the place");
+});
+
+```
 ### See Also
 [WriteableTable.add()](WriteableTable.add())
