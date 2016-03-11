@@ -15,7 +15,7 @@
 
 ### Remarks
 
-Add given array of objects to store.
+Add all given objects to the store.
 
 If you have a large number of objects to add to the object store, bulkAdd() is a little faster than doing add() in a loop. The object store needs to have inbound keys in order for bulkAdd to work - i.e. you're table schema must not start with an empty key.
 
