@@ -6,7 +6,7 @@
 
 ### Description 
 
-Rejected Dexie promises may provi
+Happens when a db operation has failed due to that database couldn't be opened.
 
 ### Sample
 
