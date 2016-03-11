@@ -1,4 +1,5 @@
 *Since 1.3.0*
+
 Adds objects to the object store.
 
 ### Syntax
