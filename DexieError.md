@@ -3,6 +3,7 @@
 ```js
 class DexieError extends Error {}
 ```
+Acts as the base class for exceptions that can be returned in rejected Dexie promises.
 
 ### Inheritance Hierarchy
 
@@ -36,4 +37,3 @@ class DexieError extends Error {}
     * [Dexie.TimeoutError](Dexie.TimeoutError)
     * [Dexie.QuotaExceededError](Dexie.QuotaExceededError)
     * [Dexie.DataClonError](Dexie.DataClonError)
-Acts as the base class for exceptions that can be returned in rejected Dexie promises.
