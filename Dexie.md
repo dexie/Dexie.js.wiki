@@ -38,9 +38,6 @@ db.version(1).stores({
     notes: "++id, title, date"
 });
 
-// Open Database
-db.open(); 
-
 // Interact With Database
 db.transaction('rw', db.friends, db.notes, function () {
 
