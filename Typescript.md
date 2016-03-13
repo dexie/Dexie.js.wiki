@@ -10,15 +10,7 @@ npm install dexie --save-dev
 ```ts
 import Dexie from 'dexie';
 ```
-Assuming you have moduleResolution: "node" in your tsconfig, this will work out-of-the-box. If you use requirejs, you'll have to configure
-your require locations.
-```
-require.config({
-    paths: {
-        "dexie": "https://npmcdn.com/dexie/dist/dexie"
-    }
-});
-```
+Assuming you have moduleResolution: "node" in your tsconfig, this will work out-of-the-box.
 
 ## Create a Subclass
 
