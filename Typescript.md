@@ -182,11 +182,13 @@ db.contacts.mapToClass(Contact);
 Async functions works perfectly well with Dexie. Only gotcha is that if you gonna do await calls from within a transaction scope, you need to make sure that typescript's 'awaiter' will pick Dexie.Promise instead of window.Promise during the entire transaction. Otherwise, transaction will commit too early and each await call will do stuff in new transactions instead.
 
 There are two ways to assure that Typescript's await engine will pick Dexie.Promises instead of window.Promise:
+
 A: (simplest): Declare `const Promise = Dexie.Promise;` in the top level of your module.
 ```js
 import Dexie from 'dexie';
 const Promise = Dexie.Promise;
 ```
+
 B: (when mixing promise types in the same module): Explicitely declare return type in the scope callback to db.transaction()
 ```js
 db.transaction('rw', db.friends, async () : Dexie.Promise<any> {
