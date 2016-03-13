@@ -36,4 +36,4 @@ Acts as the base class for exceptions that can be returned in rejected Dexie pro
     * [Dexie.AbortError](Dexie.AbortError)
     * [Dexie.TimeoutError](Dexie.TimeoutError)
     * [Dexie.QuotaExceededError](Dexie.QuotaExceededError)
-    * [Dexie.DataClonError](Dexie.DataClonError)
+    * [Dexie.DataCloneError](Dexie.DataClonError)
