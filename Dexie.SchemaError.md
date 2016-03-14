@@ -25,7 +25,7 @@ doSomeDatabaseWork().then(function(){
 });
 ```
 
-### Sample: switch(error.name)
+### Sample using switch(error.name)
 ```js
 db.on('error', function (error) {
     switch (error.name) {
