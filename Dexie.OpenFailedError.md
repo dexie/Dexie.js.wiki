@@ -8,7 +8,7 @@
 
 Happens when a db operation has failed due to that database couldn't be opened.
 
-### Sample
+### Sample using Promise.catch()
 
 ```js
 doSomeDatabaseWork().then(function(){
@@ -22,9 +22,20 @@ doSomeDatabaseWork().then(function(){
     // Other error such as a string was thrown
     console.error (e);
 });
-
 ```
 
+### Sample: switch(error.name)
+```js
+db.on('error', function (error) {
+    switch (error.name) {
+        case Dexie.errnames.OpenFailed:
+            console.log ("open failed");
+            break;
+        default:
+            console.log ("error: " + e.message);
+    }
+});
+```
 ### Properties
 
 <table>
