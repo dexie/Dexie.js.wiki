@@ -15,7 +15,7 @@ doSomeDatabaseWork().then(function(){
     // Success
 }).catch(Dexie.VersionChangeError, function (e) {
     // Failed with VersionChangeError
-    console.error ("open failed: " + e.message);
+    console.error ("VersionChange error: " + e.message);
 }).catch(Error, funtion (e) {
     // Any other error derived from standard Error
     console.error ("Error: " + e.message);
