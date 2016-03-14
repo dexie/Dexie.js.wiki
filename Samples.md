@@ -32,6 +32,7 @@
 
 #### Including Dexie as an AMD module
  * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/requirejs)
+ * [See it in action](https://rawgit.com/dfahlander/Dexie.js/master/samples/requirejs/app.html)
 
 #### Including Dexie with Browserify
  * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/browserify)

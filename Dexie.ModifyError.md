@@ -1,7 +1,8 @@
 ### Inheritance Hierarchy
 
 * [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error)
-  * Dexie.ModifyError
+  * [Dexie.DexieError](DexieError)
+    * Dexie.ModifyError
 
 ### Description 
 Error that may occur in [WriteableCollection.modify()](WriteableCollection.modify()) and [WriteableCollection.delete()](WriteableCollection.delete())

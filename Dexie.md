@@ -4,11 +4,7 @@ Dexie serves both as a class and as the module namespace. As class, it presents 
 
 ### Syntax
 ```js
-var db = new Dexie (databaseName);
-```
-or:
-```js
-var db = new Dexie (databaseName, {addons: Array<Function>, autoOpen: boolean });
+var db = new Dexie (databaseName, options);
 ```
 
 ### Parameters
@@ -21,7 +17,7 @@ var db = new Dexie (databaseName, {addons: Array<Function>, autoOpen: boolean })
 
 <table>
 <tr><td>addons: Array&lt;DexieAddon&gt;</td><td>Explicitly define the addons to activate for this db instance</td></tr>
-<tr><td>autoOpen: boolean</td><td>Whether or not database will open automatically on first query. Default true.</td></tr>
+<tr><td>autoOpen: boolean</td><td>Default true. Whether database will open automatically on first query.</td></tr>
 </table>
 
 If the 'addons' option is omitted, it will default to the value of [Dexie.addons](Dexie.addons).
@@ -29,11 +25,6 @@ If the 'addons' option is omitted, it will default to the value of [Dexie.addons
 ### Return Value
 
 [Dexie](Dexie)
-
-### Remarks
-
-Constructs the Dexie instance which represents a database connection. By default, the database will open on first
-query. If specifying {autoOpen: false} in the options, any query done before db.open() has been called, will fail.
 
 ### Sample
 
@@ -101,10 +92,6 @@ var db2 = new Dexie('dbname', {addons: []});
 
 // Explicitely tell Dexie to use just your set of addons:
 var db3 = new Dexie('dbname', {addons: [myForEachAddon]});
-
-// Tell Dexie not to autoOpen
-var db4 = new Dexie('dbname', {autoOpen: false});
-
 
 ```
 
