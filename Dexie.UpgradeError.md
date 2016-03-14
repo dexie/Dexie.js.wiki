@@ -29,7 +29,7 @@ doSomeDatabaseWork().then(function(){
 ```js
 db.on('error', function (error) {
     switch (error.name) {
-        case Dexie.errnames.Upgrade:
+        case Dexie.errnames.Upgrade: // errnames.Upgrade ==="UpgradeError"
             console.error ("Upgraded error");
             break;
         default:
