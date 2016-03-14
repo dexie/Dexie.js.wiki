@@ -33,7 +33,7 @@ db.on('error', function (error) {
             console.error ("Upgraded error");
             break;
         default:
-            console.error ("error: " + e.message);
+            console.error ("error: " + e);
     }
 });
 ```
