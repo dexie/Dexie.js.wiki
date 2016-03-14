@@ -45,3 +45,7 @@ db.on('error', function (error) {
 <tr><td>inner?</td><td>Inner exception instance (if any)</td></tr>
 <tr><td>stack</td><td>Can be present if the error was thown. If signaled, there wont be any call stack.</td></tr>
 </table>
+
+### See Also
+
+[Dexie.on.versionchange](Dexie.on.versionchange)
