@@ -14,6 +14,7 @@ Happens when a db operation has failed due to that database couldn't be opened.
 doSomeDatabaseWork().then(function(){
     // Success
 }).catch(Dexie.OpenFailedError, function (e) {
+    // Failed with OpenFailedError
     console.error ("open failed: " + e.message);
 }).catch(Error, funtion (e) {
     // Any other error derived from standard Error
