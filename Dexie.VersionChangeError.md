@@ -6,7 +6,7 @@
 
 ### Description 
 
-Happens when a db operation has failed due to that database couldn't be opened.
+Happens when another database instance deletes or upgrades the database so that the own instance had to be closed.
 
 ### Sample using Promise.catch()
 
@@ -30,10 +30,10 @@ doSomeDatabaseWork().then(function(){
 db.on('error', function (error) {
     switch (error.name) {
         case Dexie.errnames.VersionChange:
-            console.log ("open failed");
+            console.error ("VersionChanged error");
             break;
         default:
-            console.log ("error: " + e.message);
+            console.error ("error: " + e.message);
     }
 });
 ```
