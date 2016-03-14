@@ -6,7 +6,7 @@
 
 ### Description 
 
-Happens when another database instance deletes or upgrades the database so that the own instance had to be closed.
+Happens when another database instance deletes or upgrades the database so that the own instance had to be closed. The host wep app is probably not in sync with the latest version of the database. A typical solution is for the current web app to be updated from the server.
 
 ### Sample using Promise.catch()
 
