@@ -24,44 +24,116 @@ If calling this method before db.open() call, intelligent javascript editors lik
  * Structure argument only helps with code completion and documentation of the class. It will not instaniate properties on the instances returned from the database.
  * Given constructor function wont be invoked for instances returned from database. Only the inheritance chain will be applied so that methods attached to constructor.prototype can be called upon and the instanceof operator will return true for the constructor.
 
-### Sample
+### Sample (ES6)
 
-    function Car() {
-    }
+```js
+import Dexie from 'dexie';
 
-    function Friend() {
-    }
+var db = new Dexie("FriendsDB");
+db.version(1).stores({
+    friends: "++id,name,shoeSize,address.city"
+});
 
-    Friend.prototype.log = function () {
+class Friend {
+    log() {
         console.log(JSON.stringify(this));
     }
+}
 
-    var db = new Dexie("FriendsDB");
+db.friends.mapToClass (Friend);
 
-    // The stores() method just specify primary key and indexes
-    db.version(1).stores({
-        friends: "++id,name,shoeSize"
-    });
+db.friends.where("name").startsWithIgnoreCase("d").each(function(friend) {
+    assert (friend instanceof Friend);
+    friend.log();
+}).catch(function (e) {
+    console.error(e);
+});
+```
 
-    // Using a structure, you may specify non-indexed properties as well and their types
-    db.friends.mapToClass (Friend, {
-        name: String,
-        shoeSize: Number,
-        cars: [Car],
-        address: {
-            street: String,
-            city: String,
-            country: String
-        }        
-    });
+### Sample (ES5 with type structure)
 
-    db.open();
+```js
+function Friend() {
+}
 
-    db.friends.where("name").startsWithIgnoreCase("d").each(function(friend) {
-        friend.log();
-    }).catch(function (e) {
-        console.error(e);
-    });
+Friend.prototype.log = function () {
+    console.log(JSON.stringify(this));
+}
+
+var db = new Dexie("FriendsDB");
+
+// The stores() method just specify primary key and indexes
+db.version(1).stores({
+    friends: "++id,name,shoeSize,address.city"
+});
+
+// Using a structure, you may specify non-indexed properties as well and their types
+db.friends.mapToClass (Friend, {
+    name: String,
+    shoeSize: Number,
+    cars: [{
+        brand: String,
+        model: String
+    }],
+    address: {
+        street: String,
+        city: String,
+        country: String
+    }        
+});
+
+db.friends.where("name").startsWithIgnoreCase("d").each(function(friend) {
+    friend.log();
+}).catch(function (e) {
+    console.error(e);
+});
+```
+
+### Sample (Typescript)
+
+```ts
+import Dexie from 'dexie';
+
+export class FriendsDB extends Dexie {
+    friends: Dexie.Table<Friend, number>;
+
+    constructor() {
+        super("FriendsDB");
+        this.version(1).stores({
+            friends: "++id,name,shoeSize,address.city"
+        });
+        this.friends.mapToClass (Friend);
+    }
+}
+
+export class Friend {
+    name: string;
+    shoeSize: number;
+    cars: [{
+        brand: string,
+        model: string
+    }];
+    address: {
+        street: string,
+        city: string,
+        country: string
+    }
+
+    log() {
+        console.log(JSON.stringify(this));
+    }
+}
+
+db.friends.where("name").startsWithIgnoreCase("d").each(function(friend) {
+    assert (friend instanceof Friend);
+    friend.log();
+}).catch(function (e) {
+    console.error(e);
+});
+
+```
+
+
 
 ### See Also
 

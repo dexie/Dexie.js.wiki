@@ -8,7 +8,7 @@ var db = new Dexie (databaseName);
 ```
 or:
 ```js
-var db = new Dexie (databaseName, {addons: Array<Function> });
+var db = new Dexie (databaseName, {addons: Array<Function>, autoOpen: boolean });
 ```
 
 ### Parameters
@@ -21,6 +21,7 @@ var db = new Dexie (databaseName, {addons: Array<Function> });
 
 <table>
 <tr><td>addons: Array&lt;DexieAddon&gt;</td><td>Explicitly define the addons to activate for this db instance</td></tr>
+<tr><td>autoOpen: boolean</td><td>Whether or not database will open automatically on first query. Default true.</td></tr>
 </table>
 
 If the 'addons' option is omitted, it will default to the value of [Dexie.addons](Dexie.addons).
@@ -28,6 +29,11 @@ If the 'addons' option is omitted, it will default to the value of [Dexie.addons
 ### Return Value
 
 [Dexie](Dexie)
+
+### Remarks
+
+Constructs the Dexie instance which represents a database connection. By default, the database will open on first
+query. If specifying {autoOpen: false} in the options, any query done before db.open() has been called, will fail.
 
 ### Sample
 
@@ -40,9 +46,6 @@ db.version(1).stores({
     friends: "++id, name, age, isCloseFriend",
     notes: "++id, title, date"
 });
-
-// Open Database
-db.open(); 
 
 // Interact With Database
 db.transaction('rw', db.friends, db.notes, function () {
@@ -98,6 +101,10 @@ var db2 = new Dexie('dbname', {addons: []});
 
 // Explicitely tell Dexie to use just your set of addons:
 var db3 = new Dexie('dbname', {addons: [myForEachAddon]});
+
+// Tell Dexie not to autoOpen
+var db4 = new Dexie('dbname', {autoOpen: false});
+
 
 ```
 

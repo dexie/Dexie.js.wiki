@@ -24,9 +24,30 @@ The methods that may throw this error can perform mulpiple operations on a colle
 
 ### Sample 
 
-    db.friends.where('name').startsWith('a').delete ()
-    .catch(ModifyError, function (err) {
+```js
+db.friends.where('name').startsWith('a').delete ()
+    .catch(Dexie.ModifyError, function (err) {
         err.failures.forEach(function (failure) {
         console.error (failure.stack || failure.message);
-        });
     });
+});
+```
+
+With yield
+```js
+db.transaction('rw', db.friends, function* ()=> {
+    try {
+        var numDeleted = yield db.friends.where('name').startsWithIgnoreCase('a').delete();
+    } catch (err) {
+        if (err instanceof Dexie.ModifyError) {
+            // Handle ModifyErrors explicitely
+            err.failures.forEach(function (failure) {
+            console.error (failure.stack || failure.message);
+        } else {
+            // Rethrow error of other types to ensure transaction is cancelled.
+            throw e;
+        ]
+    }
+});
+
+```

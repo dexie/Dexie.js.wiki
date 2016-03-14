@@ -2,6 +2,19 @@ Observe changes to database - even when they happen in another browser window.
 
 **NOTE: This addon is still in alpha development**
 
+### Install
+```
+npm install dexie-observable
+```
+
+### Use
+```js
+import Dexie from 'dexie';
+import 'dexie-observable';
+
+// Use Dexie as normally - but you can also subscribe to db.on('changes').
+```
+
 ### Dependency Tree
 
  * [Dexie.Syncable.js](Dexie.Syncable.js)
@@ -40,46 +53,47 @@ Parameters to your callback:
 </table>
 
 #### Example:
+```html
+<html>
+    <head>
+    <script src="dexie.min.js"></script>
+    <script src="dexie-observable.min.js"></script> <!-- Enable DB observation -->
+    <script>
+        var db = new Dexie("ObservableTest");
+        db.version(1).stores({
+            friends: "$$uuid,name"
+        });
+        db.on('changes', function (changes) {
+            changes.forEach(function (change) {
+                switch (change.type) {
+                    case 1: // CREATED
+                        console.log('An object was created: ' + JSON.stringify(change.obj);
+                        break;
+                    case 2: // UPDATED
+                        console.log('An object with key ' + change.key + ' was updated with modifications: ' + JSON.stringify(change.mods));
+                        break;
+                    case 3: // DELETED
+                        console.log('An object was deleted: ' + JSON.stringify(change.oldObj);
+                        break;
+            });
+        });
+        db.open();
+        // Make an initial put() - will result in a CREATE-change:
+        db.friends.put({name: "Kalle"}).then(function(primKey) {
+            // Call put() with existing primary key - will result in an UPDATE-change:
+            db.friends.put({uuid: primKey, name: "Olle"}).then (function () {
+                // Call delete() will result in a DELETE-change:
+                db.friends.delete(primKey);
+            });
+        });
 
-    <html>
-      <head>
-        <script src="dexie.min.js"></script>
-        <script src="dexie-observable.min.js"></script> <!-- Enable DB observation -->
-        <script>
-            var db = new Dexie("ObservableTest");
-            db.version(1).stores({
-              friends: "$$uuid,name"
-            });
-            db.on('changes', function (changes) {
-                changes.forEach(function (change) {
-                    switch (change.type) {
-                        case 1: // CREATED
-                            console.log('An object was created: ' + JSON.stringify(change.obj);
-                            break;
-                        case 2: // UPDATED
-                            console.log('An object with key ' + change.key + ' was updated with modifications: ' + JSON.stringify(change.mods));
-                            break;
-                        case 3: // DELETED
-                            console.log('An object was deleted: ' + JSON.stringify(change.oldObj);
-                            break;
-                });
-            });
-            db.open();
-            // Make an initial put() - will result in a CREATE-change:
-            db.friends.put({name: "Kalle"}).then(function(primKey) {
-                // Call put() with existing primary key - will result in an UPDATE-change:
-                db.friends.put({uuid: primKey, name: "Olle"}).then (function () {
-                    // Call delete() will result in a DELETE-change:
-                    db.friends.delete(primKey);
-                });
-            });
-
-            // Result that will be logged:
-            // An object was created: {"uuid": "23bada36-d27a-4e78-a978-1ab3c4129cd0", name: "Kalle"}
-            // An object with key: 23bada36-d27a-4e78-a978-1ab3c4129cd0 was updated with modifications: {"name": "Olle"}
-            // An object was deleted: {"uuid": "23bada36-d27a-4e78-a978-1ab3c4129cd0", name: "Olle"}
-        </script>
-      </head>
-      <body>
-      </body>
-    </html>
+        // Result that will be logged:
+        // An object was created: {"uuid": "23bada36-d27a-4e78-a978-1ab3c4129cd0", name: "Kalle"}
+        // An object with key: 23bada36-d27a-4e78-a978-1ab3c4129cd0 was updated with modifications: {"name": "Olle"}
+        // An object was deleted: {"uuid": "23bada36-d27a-4e78-a978-1ab3c4129cd0", name: "Olle"}
+    </script>
+    </head>
+    <body>
+    </body>
+</html>
+```

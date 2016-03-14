@@ -25,10 +25,43 @@ If you want to log the error but still abort the transaction, you must encapsula
 
 ### Sample
 
-    db.orders.where("state").anyOf("finished", "discarded").or("date").below("2014-02-01").delete()
-             .then(function (deleteCount) {
-                 console.log( "Deleted " + deleteCount + " objects"):
-             });
+```js
+db.orders
+    .where("state").anyOf("finished", "discarded")
+    .or("date").below("2014-02-01")
+    .delete()
+    .then(function (deleteCount) {
+        console.log( "Deleted " + deleteCount + " objects"):
+    });
+```
+
+With yield (Supported since 2015 by Chrome, Firefox, Opera and Edge):
+
+```js
+db.transaction('rw', db.orders, function* () {
+    var deleteCount = yield db.orders
+        .where("state").anyOf("finished", "discarded")
+        .or("date").below("2014-02-01")
+        .delete();
+
+    console.log ("Successfully deleted " + deleteCount + " items");
+
+}).catch (e => {
+    console.error (e);
+});
+
+```
+
+With Typescript
+```ts
+async function myDeleteFunction () {
+    let deleteCount = await db.orders
+        .where("state").anyOf("finished", "discarded")
+        .or("date").below("2014-02-01")
+        .delete();
+}
+
+```
 
 ### Remarks
 
