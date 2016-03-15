@@ -112,3 +112,30 @@ doSomeDatabaseWork().then(function(){
 <tr><td>inner?: any</td><td>Inner exception instance (if any)</td></tr>
 <tr><td>stack?: string</td><td>Can be present if the error was thown. If signaled, there wont be any call stack.</td></tr>
 </table>
+
+### Catching Errors Affect Transaction
+
+If explicitely catching an error, the ongoing transaction will NOT abort. If that is not your desire, for example if you are just catching the error for logging purpose, you should rethrow the error after logging it.
+
+The catch effect also applies when using yield or async / await and a standard try..catch.
+
+### Sample of rethrowing error
+```js
+
+db.transaction('rw', db.friends, function() {
+    db.friends.add({id: 1, name: "Orvar", age: 3}).catch(function (e) {
+        console.error ("Could not add Orvar");
+        throw e; // Rethrowing so that transaction is indeed aborted.
+    });
+});
+
+// Or with yield
+db.transaction('rw', db.friends, function*() {
+    try {
+        yield db.friends.add({id: 1, name: "Orvar", age: 3});
+    } catch (e) {
+        console.error ("Could not add Orvar");
+        throw e; // Rethrowing so that transaction is indeed aborted.
+    });
+});
+```
