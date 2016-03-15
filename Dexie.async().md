@@ -46,5 +46,6 @@ var myAsyncFunction = Dexie.async(function* () {
     }
 });
 
-myAsyncFunction
+myAsyncFunction().catch(e => console.error(e));
+
 ```
