@@ -1,4 +1,5 @@
 *Since 1.3.0*
+*(Bugfixed in 1.3.4)*
 
 ### Syntax
 
