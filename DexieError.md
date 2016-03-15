@@ -76,6 +76,6 @@ db.on('error', function (error) {
 <table>
 <tr><td width="200">name: string</td><td>Name of the error</tr>
 <tr><td>message: string</td><td>Detailed message</td></tr>
-<tr><td>inner?</td><td>Inner exception instance (if any)</td></tr>
+<tr><td>inner?: any</td><td>Inner exception instance (if any)</td></tr>
 <tr><td>stack?: string</td><td>Can be present if the error was thown. If signaled, there wont be any call stack.</td></tr>
 </table>
