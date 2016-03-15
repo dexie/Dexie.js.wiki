@@ -11,9 +11,11 @@
 
 ### Return Value
 
-[Promise<>](Promise) 
+[Promise](Promise) 
 
-**NOTE: Promise will succeed even when some of the operations fail. 
+### Errors
+If some operations fail, bulkAdd will ignore those failures but return a rejected Promise with a 
+[Dexie.BulkError](Dexie.BulkError) referencing failures. If caller does not catch that error, transaction will abort. If caller wants to ignore the failes, the bulkAdd() operations must be catched explicitely.
 
 ### Remarks
 
@@ -44,6 +46,11 @@ for (var i=0;i<100000;++i) {
 }
 db.raindrops.bulkAdd(drops).then(function() {
     console.log("Done adding 100,000 raindrops all over the place");
+}).catch(Dexie.BulkError, function (e) {
+    // Explicitely catching the bulkAdd() operation makes those successful
+    // additions commit despite that there were errors.
+    console.error ("Some raindrops did not succeed. However, " +
+       100000-e.failures.length + " raindrops was added successfully");
 });
 
 ```
