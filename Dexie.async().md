@@ -18,7 +18,7 @@ Makes it possible to use async functions with modern browsers (Chrome, Firefox, 
 Table below shows how this maps to ES7 async / await.
 ```
                            +--------------------------------+--------------------------+
-                           | Using function*() and yield    | Using async / await      |
+  How to...                | Using function*() and yield    | Using async / await      |
 +--------------------------+--------------------------------+--------------------------+
 | Declare async function   | Dexie.async(function* () {});  | async function() {}      |
 +--------------------------+--------------------------------+--------------------------+
