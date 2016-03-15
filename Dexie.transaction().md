@@ -419,3 +419,30 @@ To make sure that stuff happends in a sequence, you would have to write somethin
 ```
 
 The example above shows how to run your queries in a sequence and wait for each one to finish. 
+
+### Async and Await
+
+Ecmascript 2016 (ES7) and Typescript both support async / await. When using with db.transaction(), make sure to declare `let Promise = Dexie.Promise` on the same level as you call db.transaction() or at any upper scope. Putting it on the top-level of your Dexie-facing module is good practice since you wont forget to declare it everywhere.
+
+#### ES7 and Typescript
+
+```js
+let Promise = Dexie.Promise; // Keep! Otherwise transaction scopes will break.
+db.transaction('rw', db.friends, async function() {
+    let friendId = await db.friends.add({name: "New Friend"});
+    let petId = await db.pets.add({name: "New Pet", kind: "snake"});
+    //...
+});
+```
+
+#### Today's modern browsers
+
+```js
+db.transaction('rw', db.friends, function*() {
+    var friendId = yield db.friends.add({name: "New Friend"});
+    var petId = yield db.pets.add({name: "New Pet", kind: "snake"});
+    //...    
+});
+```
+
+Read more about this in https://github.com/dfahlander/Dexie.js/wiki/Simplify-with-yield
