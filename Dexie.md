@@ -185,8 +185,14 @@ Shallow clones an object.
 #### [Dexie.deepClone()](Dexie.deepClone())
 Deep clones an object.
 
-#### [Dexie.fakeAutoComplete()](Dexie.fakeAutoComplete())
-Helps IDE know how you will call your callback.
+#### [Dexie.ignoreTransaction()](Dexie.ignoreTransaction())
+Create a a new scope where current transaction is ignored.
+
+#### [Dexie.async()](Dexie.async())
+Declare an async function in today's modern browsers (2015) without the need for a transpiler.
+
+#### [Dexie.spawn()](Dexie.spawn())
+Spawn an async function in today's modern browsers (2015) without the need for a transpiler.
 
 ### Static Properties
 
