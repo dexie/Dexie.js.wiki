@@ -46,8 +46,9 @@ var drops = [];
 for (var i=0;i<100000;++i) {
     drops.push({id: i, position: [Math.random(),Math.random(),Math.random()]}),
 }
-db.raindrops.bulkAdd(drops).then(function() {
+db.raindrops.bulkAdd(drops).then(function(lastKey) {
     console.log("Done adding 100,000 raindrops all over the place");
+    console.log("Last raindrop's id was: " + lastKey); // Will be 100000.
 }).catch(Dexie.BulkError, function (e) {
     // Explicitely catching the bulkAdd() operation makes those successful
     // additions commit despite that there were errors.
