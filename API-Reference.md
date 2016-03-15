@@ -1,5 +1,6 @@
-### All Classes
+### Classes
 * [Dexie](Dexie)
+* [DexieError](DexieError)
 * [Collection](Collection)
 * [IndexSpec](IndexSpec)
 * [ModifyError](Dexie.ModifyError)
