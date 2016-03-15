@@ -12,6 +12,7 @@ Acts as the base class for exceptions that can be returned in rejected Dexie pro
   * [TypeError](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError)
   * Dexie.DexieError
     * [Dexie.ModifyError](Dexie.ModifyError)
+    * [Dexie.BulkError](Dexie.BulkError)
     * [Dexie.OpenFailedError](Dexie.OpenFailedError)
     * [Dexie.VersionChangeError](Dexie.VersionChangeError)
     * [Dexie.SchemaError](Dexie.SchemaError)
