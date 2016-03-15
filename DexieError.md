@@ -37,3 +37,45 @@ Acts as the base class for exceptions that can be returned in rejected Dexie pro
     * [Dexie.TimeoutError](Dexie.TimeoutError)
     * [Dexie.QuotaExceededError](Dexie.QuotaExceededError)
     * [Dexie.DataCloneError](Dexie.DataClonError)
+
+### Sample
+
+```js
+doSomeDatabaseWork().then(function(){
+    // Success
+}).catch(Dexie.ModifyError, function (e) {
+    // Failed with ModifyError. Check out e.failures
+    console.error ("ModifyError occurred: " + e.failures.length +
+     " failures and " + e.successCount + " successful operations");
+}).catch(Dexie.DexieError, funtion (e) {
+    // Any other Dexie related error occurred
+    console.error ("Error: " + e.message);
+}).catch(funtion (e) {
+    // Other error such as a string was thrown
+    console.error (e);
+});
+```
+
+### Sample: switch(error.name)
+```js
+db.on('error', function (error) {
+    switch (error.name) {
+        case "UpgradeError": // or case Dexie.errnames.Upgrade: ...
+            console.error ("Upgrade error");
+            break;
+        case "ModifyError": // or case Dexie.errnames.Modify: ...
+            console.error ("Modify error");
+            break;
+        default:
+            console.error ("error: " + e);
+    }
+});
+```
+### Properties
+
+<table>
+<tr><td>name</td><td>Will always be Dexie.errnames.Upgrade === "UpgradeError"</tr>
+<tr><td>message</td><td>Detailed message</td></tr>
+<tr><td>inner?</td><td>Inner exception instance (if any)</td></tr>
+<tr><td>stack</td><td>Can be present if the error was thown. If signaled, there wont be any call stack.</td></tr>
+</table>
