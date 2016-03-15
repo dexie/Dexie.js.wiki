@@ -79,7 +79,9 @@ async function() {
 ```
 ### Sample: switch(error.name)
 ```js
-db.on('error', function (error) {
+doSomeDatabaseWork().then(function(){
+    // Success
+}).catch(function (error) {
     switch (error.name) {
         case "UpgradeError": // or case Dexie.errnames.Upgrade: ...
             console.error ("Upgrade error");
