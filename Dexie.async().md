@@ -17,19 +17,19 @@ Makes it possible to use async functions with modern browsers (Chrome, Firefox, 
 
 Table below shows how this maps to ES7 async / await.
 ```
-                           +--------------------------------+--------------------------+
-  How to...                | Using function*() and yield    | Using async / await      |
-+--------------------------+--------------------------------+--------------------------+
-| Declare async function   | Dexie.async(function* () {});  | async function() {}      |
-+--------------------------+--------------------------------+--------------------------+
-| Declare+execute function | Dexie.spawn(function* () {});  | (async function() {})()  |
-+--------------------------+--------------------------------+--------------------------+
-| await a Promise          | yield p;                       | await p;                 |
-+--------------------------+--------------------------------+--------------------------+
-| Declare Promise Generator| function* f (){}               | N/A                      |
-+--------------------------+-----------------------------------------------------------+
-| await Promise Generator  | yield* f();                    | N/A                      |
-+--------------------------+-----------------------------------------------------------+
+                         +--------------------------------+--------------------------+
+                         | Using function*() and yield    | Using async / await      |
+                         +--------------------------------+--------------------------+
+Declare async function   | Dexie.async(function* () {});  | async function() {}      |
+                         +--------------------------------+--------------------------+
+Declare+execute function | Dexie.spawn(function* () {});  | (async function() {})()  |
+                         +--------------------------------+--------------------------+
+Await a Promise          | yield p;                       | await p;                 |
+                         +--------------------------------+--------------------------+
+Declare Promise Generator| function* f (){}               | N/A                      |
+                         +-----------------------------------------------------------+
+Await Promise Generator  | yield* f();                    | N/A                      |
+                         +-----------------------------------------------------------+
 
 ```
 
