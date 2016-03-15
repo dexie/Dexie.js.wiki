@@ -13,7 +13,7 @@
 
 [Promise<LastKey>](Promise) 
 
-Returns with the resulting primary key of the last operation.
+Returns with the resulting primary key of the object that was last in given array.
 
 ### Errors
 If some operations fail, bulkAdd will ignore those failures but return a rejected Promise with a 
