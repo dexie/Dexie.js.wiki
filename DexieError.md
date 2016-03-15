@@ -89,6 +89,8 @@ doSomeDatabaseWork().then(function(){
         case "ModifyError": // or case Dexie.errnames.Modify: ...
             console.error ("Modify error");
             break;
+        case ...
+
         default:
             console.error ("error: " + e);
     }
