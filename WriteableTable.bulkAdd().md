@@ -11,7 +11,9 @@
 
 ### Return Value
 
-[Promise](Promise) 
+[Promise<LastKey>](Promise) 
+
+Returns with the resulting primary key of the last operation.
 
 ### Errors
 If some operations fail, bulkAdd will ignore those failures but return a rejected Promise with a 
