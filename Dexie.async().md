@@ -42,7 +42,7 @@ var myAsyncFunction = Dexie.async(function* () {
     try {
         yield Dexie.delete("TestDB");
         yield db.open();
-        db.foo.add({foo: "bar"}, 1);
+        yield db.foo.add({foo: "bar"}, 1);
         var items = yield db.foo.toArray();
         console.log(items.length);
     } finally {
