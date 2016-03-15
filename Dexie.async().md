@@ -35,10 +35,16 @@ Await Promise Generator  | yield* f();                    | N/A                 
 
 ### Sample
 
-    db.delete().then(function() {
-        console.log("Database successfully deleted");
-    }).catch(function (err) {
-        console.error("Could not delete database");
-    }).finally(function() {
-        // Do what should be done next...
-    });
+```js
+var myAsyncFunction = Dexie.async(function* () {
+    var db = new Dexie("TestDB");
+    try {
+        yield Dexie.delete("TestDB");
+        
+    } finally {
+        db.close();
+    }
+});
+
+myAsyncFunction
+```
