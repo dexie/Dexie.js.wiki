@@ -11,19 +11,23 @@
 
 ### Return Value
 
-[Promise](Promise)
+[Promise<>](Promise) 
+
+**NOTE: Promise will succeed even when some of the operations fail. 
 
 ### Remarks
 
 Add all given objects to the store.
 
-If you have a large number of objects to add to the object store, bulkAdd() is a little faster than doing add() in a loop. The object store needs to have inbound keys in order for bulkAdd to work - i.e. you're table schema must not start with an empty key.
+If you have a large number of objects to add to the object store, bulkAdd() is a little faster than doing add() in a loop. The object store needs to have inbound keys, or have auto-incemented keys in order for bulkAdd to work - i.e. you're table schema must not start with an empty string.
+
 
 ```js
 var db = new Dexie("test");
 db.version(1).stores({
-    tableWithInboundKeys: "id,x,y,z",
-    tableWithoutInboundKeys: ",x,y,z"
+    tableWithInboundKeys: "id,x,y,z", // ok
+    tableWithAutoIncNonInbound: "++,x,y,x", // ok 
+    tableWithoutInboundKeys: ",x,y,z" // not ok
 });
 ```
 
