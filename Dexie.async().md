@@ -15,6 +15,7 @@ var myAsyncFunction = Dexie.async(function* () {
 
 Makes it possible to use async functions with modern browsers (Chrome, Firefox, Opera and Edge) without the need of a transpiler.
 
+Table below shows how this maps to ES7 async / await.
 ```
 +--------------------------+--------------------------------+--------------------------+
 |                          | Using function*() and yield    | Using async / await      |
