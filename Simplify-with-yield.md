@@ -145,5 +145,4 @@ return their specific types of Promises, which in some browsers are incompatible
 needs its own Promise implementation. Furthermore, Dexie Promises are capable of maintaining Promise-Specific Data (analogous to Thread-specific data)
 and utilize that for maintaining transaction scopes and reentrant transaction locks.
 
-However, the dexie-yield versions of async() and spawn() will adapt to any promise implementation by inspecting the first returned Promise instead of
-always generating a Dexie Promise.
+However, the Dexie versions of async() and spawn() will adapt to any promise implementation so you can use it to consume other promises as well if you like.
