@@ -38,7 +38,9 @@ With yield
 ```js
 db.transaction('rw', db.friends, function* ()=> {
     try {
-        var numDeleted = yield db.friends.where('name').startsWithIgnoreCase('a').delete();
+        var numDeleted = yield db.friends
+                                 .where('name').startsWithIgnoreCase('a')
+                                 .delete();
     } catch (err) {
         if (err instanceof Dexie.ModifyError) {
             // Handle ModifyErrors explicitely
@@ -47,7 +49,7 @@ db.transaction('rw', db.friends, function* ()=> {
         } else {
             // Rethrow error of other types to ensure transaction is cancelled.
             throw e;
-        ]
+        }
     }
 });
 
