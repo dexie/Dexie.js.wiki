@@ -130,7 +130,7 @@ const spawn = Dexie.spawn;
 function* listFriends () {
 	var friends = yield db.friends.toArray();
 	return friends;
-});
+};
 
 spawn(listFriends)
 	.then(friends => console.log(JSON.stringify(friends)))
@@ -138,6 +138,66 @@ spawn(listFriends)
 
 ```
 
+## Calling Sub Functions
+There are two possible of structuring your code with sub functions.
+
+* Method 1: Declare each function with Dexie.async(). Declaring each function with async is most declarative but requires var declaration with function* expressions instead of function* statements.
+* Method 2: Just declare as function*. This method gives cleaner code, but it requires the jsdocs to clarify how they are supposed to be consumed. Generator functions are not always used for emulating async/await, so it cannot be assumed that they should be called via spawn() or yield*.
+
+### Method 1
+NOTE: Using ES5 style vars to make the samples work in todays browsers (March 2016).
+
+```js
+var async = Dexie.async;
+
+var incrementAge = async(function* (friendId) {
+    yield db.friends
+        .where('id').equals(friendId)
+        .modify(friend => ++friend.age);
+});
+
+var listFriends = async(function* () {
+	var friends = yield db.friends.toArray();
+	return friends;
+});
+
+var birthdays = async(function* () {
+    var friends = yield* listFriends();
+    for (var i=0; i<friends.length; ++) {
+        yield* incrementAge(friend.id);
+    }
+});
+
+```
+
+### Method 2
+Rule of thumb is:
+* Calling a generator function will give you an Iterable, not a Promise.
+* When awaiting a Promise (for example returned from Dexie API), use `yield`.
+* When awaiting an Iterable (the result from calling a function*), use `yield*`
+
+```js
+function* incrementAge(friendId) {
+    yield db.friends
+        .where('id').equals(friendId)
+        .modify(friend => ++friend.age);
+}
+
+function* listFriends () {
+    var friends = yield db.friends.toArray();
+    return friends;
+}
+
+function* birthdays() {
+    var friends = yield* listFriends();
+    for (var i=0; i<friends.length; ++) {
+        yield* incrementAge(friend.id);
+    }
+}
+
+Dexie.spawn(birthdays).catch(e => console.error (e));
+
+```
 ## Motivation
 
 You can also find the spawn() and async() helpers other libs like Q, Task.js etc. The reason why we need 'yet another' one, is because those will all
