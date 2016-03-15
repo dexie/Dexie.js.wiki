@@ -8,8 +8,6 @@ The principle is simple:
 2. Use spawn() or async() to enable a synchronous-like programming style.
 3. Each method that returns a Promise can be awaited using **yield**.
 Exactly the same way as ES7's async/await is going to work.
-Dexie's **spawn()** method is to prefer due to it's compatibility with IndexedDB's transactions and Dexie's PSD scopes,
-which is not the case for async/await yet.
 
 ## Sample use
 ```js
