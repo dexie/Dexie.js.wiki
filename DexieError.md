@@ -50,12 +50,12 @@ doSomeDatabaseWork().then(function(){
     // Failed with ModifyError. Check out e.failures
     //
     console.error ("ModifyError occurred: " + e.failures.length + " failures"); +
-}).catch(Dexie.DexieError, funtion (e) {
+}).catch(Dexie.DexieError, function (e) {
     //
     // Any other Dexie related error occurred
     //
     console.error ("Error: " + e.message);
-}).catch(funtion (e) {
+}).catch(function (e) {
     //
     // Other error such as a string was thrown
     //
