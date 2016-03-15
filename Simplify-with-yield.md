@@ -162,9 +162,9 @@ var listFriends = async(function* () {
 });
 
 var birthdays = async(function* () {
-    var friends = yield* listFriends();
+    var friends = yield listFriends();
     for (var i=0; i<friends.length; ++) {
-        yield* incrementAge(friend.id);
+        yield incrementAge(friends[i].id);
     }
 });
 
@@ -191,7 +191,7 @@ function* listFriends () {
 function* birthdays() {
     var friends = yield* listFriends();
     for (var i=0; i<friends.length; ++) {
-        yield* incrementAge(friend.id);
+        yield* incrementAge(friend[i].id);
     }
 }
 
