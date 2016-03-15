@@ -42,7 +42,9 @@ Acts as the base class for exceptions that can be returned in rejected Dexie pro
 
 ```js
 doSomeDatabaseWork().then(function(){
+    //
     // Success
+    //
 }).catch(Dexie.ModifyError, function (e) {
     //
     // Failed with ModifyError. Check out e.failures
