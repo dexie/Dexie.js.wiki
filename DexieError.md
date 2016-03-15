@@ -44,15 +44,20 @@ Acts as the base class for exceptions that can be returned in rejected Dexie pro
 doSomeDatabaseWork().then(function(){
     // Success
 }).catch(Dexie.ModifyError, function (e) {
+    //
     // Failed with ModifyError. Check out e.failures
-    console.error ("ModifyError occurred: " + e.failures.length +
-     " failures and " + e.successCount + " successful operations");
+    //
+    console.error ("ModifyError occurred: " + e.failures.length + " failures"); +
 }).catch(Dexie.DexieError, funtion (e) {
+    //
     // Any other Dexie related error occurred
+    //
     console.error ("Error: " + e.message);
 }).catch(funtion (e) {
+    //
     // Other error such as a string was thrown
-    console.error (e);
+    //
+    console.error ("Other unknown error catched: " + e);
 });
 ```
 
