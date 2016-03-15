@@ -24,11 +24,14 @@ The method that may throw this error can perform multiple operations on a table.
 ### Sample 
 
 ```js
-db.friends.bulkAdd([{id: "shouldBeUnique", name: "Foo", age: 99}, {id: "shouldBeUnique", name: "Bar", age 21}])
-    .catch(Dexie.BulkError, function (err) {
-        err.failures.forEach(function (failure) {
-            console.error (failure.message);
-        });
+db.friends.bulkAdd([
+    {id: "shouldBeUnique", name: "Foo", age: 99},
+    {id: "shouldBeUnique", name: "Bar", age 21}])
+.catch(Dexie.BulkError, function (err) {
+    err.failures.forEach(function (failure) {
+        console.error (failure.message);
     });
+});
 ```
+Note: Catching the error means that the successful operations will be saved. If not catching the error, all operations will be reverted and if there is an ongoing transaction, it will be aborted.
 
