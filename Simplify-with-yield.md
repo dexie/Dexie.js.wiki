@@ -198,6 +198,27 @@ function* birthdays() {
 Dexie.spawn(birthdays).catch(e => console.error (e));
 
 ```
+
+## How this maps to ES7 async / await
+
+Table below shows how this maps to ES7 async / await.
+```
+                         +--------------------------------+--------------------------+
+                         | Using function*() and yield    | Using async / await      |
+                         +--------------------------------+--------------------------+
+Declare async function   | Dexie.async(function* () {});  | async function() {}      |
+                         +--------------------------------+--------------------------+
+Declare+execute function | Dexie.spawn(function* () {});  | (async function() {})()  |
+                         +--------------------------------+--------------------------+
+Await a Promise          | yield p;                       | await p;                 |
+                         +--------------------------------+--------------------------+
+Declare Promise Generator| function* f (){}               | N/A                      |
+                         +-----------------------------------------------------------+
+Await Promise Generator  | yield* f();                    | N/A                      |
+                         +-----------------------------------------------------------+
+
+```
+
 ## Motivation
 
 You can also find the spawn() and async() helpers other libs like Q, Task.js etc. The reason why we need 'yet another' one, is because those will all
