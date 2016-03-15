@@ -74,7 +74,7 @@ db.on('error', function (error) {
 ### Properties
 
 <table>
-<tr><td>name</td><td>Will always be Dexie.errnames.Upgrade === "UpgradeError"</tr>
+<tr><td>name</td><td>Name of the error</tr>
 <tr><td>message</td><td>Detailed message</td></tr>
 <tr><td>inner?</td><td>Inner exception instance (if any)</td></tr>
 <tr><td>stack</td><td>Can be present if the error was thown. If signaled, there wont be any call stack.</td></tr>
