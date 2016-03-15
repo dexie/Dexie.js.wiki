@@ -69,7 +69,7 @@ spawn(function*() {
 
 
 ## Use in db.transaction()
-
+[Dexie.transaction()](Dexie.transaction()) will treat generator functions (function) so that it is possible to use yield for consuming promises.
 ```js
 
 import Dexie from 'dexie';
