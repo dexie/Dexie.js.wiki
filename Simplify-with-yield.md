@@ -142,7 +142,7 @@ spawn(listFriends)
 There are two possible of structuring your code with sub functions.
 
 * Method 1: Declare each function with Dexie.async(). Declaring each function with async is most declarative but requires var declaration with function* expressions instead of function* statements.
-* Method 2: Just declare as function*. This method gives cleaner code, but it requires the jsdocs to clarify how they are supposed to be consumed. Generator functions are not always used for emulating async/await, so it cannot be assumed that they should be called via spawn() or yield*.
+* Method 2: Just declare as `function* myFunc(){ ... }`. This method gives cleaner code, but it requires the jsdocs to clarify how they are supposed to be consumed. Generator functions are not always used for emulating async/await, so it cannot be assumed that they should be called via spawn() or yield*.
 
 ### Method 1
 NOTE: Using ES5 style vars to make the samples work in todays browsers (March 2016).
