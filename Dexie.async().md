@@ -38,11 +38,11 @@ Await Promise Generator  | yield* f();                    | N/A                 
 ```js
 var myAsyncFunction = Dexie.async(function* () {
     var db = new Dexie("TestDB");
-    db.version(1).stores({foo: '', bar: ''});
+    db.version(1).stores({foo: ',bar'});
     try {
         yield Dexie.delete("TestDB");
         yield db.open();
-        yield db.foo.add({foo: "bar"}, 1);
+        yield db.foo.add({bar: "foobar"}, 1);
         var items = yield db.foo.toArray();
         console.log(items.length);
     } finally {
