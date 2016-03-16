@@ -8,8 +8,6 @@ The principle is simple:
 2. Use spawn() or async() to enable a synchronous-like programming style.
 3. Each method that returns a Promise can be awaited using **yield**.
 Exactly the same way as ES7's async/await is going to work.
-Dexie's **spawn()** method is to prefer due to it's compatibility with IndexedDB's transactions and Dexie's PSD scopes,
-which is not the case for async/await yet.
 
 ## Sample use
 ```js
@@ -71,7 +69,7 @@ spawn(function*() {
 
 
 ## Use in db.transaction()
-
+[Dexie.transaction()](Dexie.transaction()) will treat generator functions (function) so that it is possible to use yield for consuming promises.
 ```js
 
 import Dexie from 'dexie';
@@ -132,11 +130,92 @@ const spawn = Dexie.spawn;
 function* listFriends () {
 	var friends = yield db.friends.toArray();
 	return friends;
-});
+};
 
 spawn(listFriends)
 	.then(friends => console.log(JSON.stringify(friends)))
 	.catch(e => console.error (e.stack));
+
+```
+
+## Calling Sub Functions
+There are two possible of structuring your code with sub functions.
+
+* Method 1: Declare each function with Dexie.async(). Declaring each function with async is most declarative but requires var declaration with function* expressions instead of function* statements.
+* Method 2: Just declare as `function* myFunc(){ ... }`. This method gives cleaner code, but it requires the jsdocs to clarify how they are supposed to be consumed. Generator functions are not always used for emulating async/await, so it cannot be assumed that they should be called via spawn() or yield*.
+
+### Method 1
+NOTE: Using ES5 style vars to make the samples work in todays browsers (March 2016).
+
+```js
+var async = Dexie.async;
+
+var incrementAge = async(function* (friendId) {
+    yield db.friends
+        .where('id').equals(friendId)
+        .modify(friend => ++friend.age);
+});
+
+var listFriends = async(function* () {
+	var friends = yield db.friends.toArray();
+	return friends;
+});
+
+var birthdays = async(function* () {
+    var friends = yield listFriends();
+    for (var i=0; i<friends.length; ++) {
+        yield incrementAge(friends[i].id);
+    }
+});
+
+```
+
+### Method 2
+Rule of thumb is:
+* Calling a generator function will give you an Iterable, not a Promise.
+* When awaiting a Promise (for example returned from Dexie API), use `yield`.
+* When awaiting an Iterable (the result from calling a function*), use `yield*`
+
+```js
+function* incrementAge(friendId) {
+    yield db.friends
+        .where('id').equals(friendId)
+        .modify(friend => ++friend.age);
+}
+
+function* listFriends () {
+    var friends = yield db.friends.toArray();
+    return friends;
+}
+
+function* birthdays() {
+    var friends = yield* listFriends();
+    for (var i=0; i<friends.length; ++) {
+        yield* incrementAge(friend[i].id);
+    }
+}
+
+Dexie.spawn(birthdays).catch(e => console.error (e));
+
+```
+
+## How this maps to ES7 async / await
+
+Table below shows how this maps to ES7 async / await.
+```
+                         +--------------------------------+--------------------------+
+                         | Using function*() and yield    | Using async / await      |
+                         +--------------------------------+--------------------------+
+Declare async function   | Dexie.async(function* () {});  | async function() {}      |
+                         +--------------------------------+--------------------------+
+Declare+execute function | Dexie.spawn(function* () {});  | (async function() {})()  |
+                         +--------------------------------+--------------------------+
+Await a Promise          | yield p;                       | await p;                 |
+                         +--------------------------------+--------------------------+
+Declare Promise Generator| function* f (){}               | N/A                      |
+                         +-----------------------------------------------------------+
+Await Promise Generator  | yield* f();                    | N/A                      |
+                         +-----------------------------------------------------------+
 
 ```
 
@@ -147,5 +226,4 @@ return their specific types of Promises, which in some browsers are incompatible
 needs its own Promise implementation. Furthermore, Dexie Promises are capable of maintaining Promise-Specific Data (analogous to Thread-specific data)
 and utilize that for maintaining transaction scopes and reentrant transaction locks.
 
-However, the dexie-yield versions of async() and spawn() will adapt to any promise implementation by inspecting the first returned Promise instead of
-always generating a Dexie Promise.
+However, the Dexie versions of async() and spawn() will adapt to any promise implementation so you can use it to consume other promises as well if you like.

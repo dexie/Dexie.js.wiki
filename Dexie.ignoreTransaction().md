@@ -1,6 +1,6 @@
 ### Syntax
 
-    Dexie.spawn(function() {
+    Dexie.ignoreTransaction(function() {
         // Launch a db operation or start a transaction.
     });
 
@@ -23,7 +23,7 @@ The method will set [Dexie.currentTransaction](Dexie.currentTransaction) to null
         // it's transactions.
         // To make sure we add the log entry using a fresh transaction, we
         // use the spawn() method:
-        Dexie.spawn(function() {
+        Dexie.ignoreTransaction(function() {
             db.logs.add({message: message, date: new Date()});
         });
     }

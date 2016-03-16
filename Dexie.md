@@ -146,29 +146,20 @@ Version of current database
 
 #### Static Methods
 
-#### [Dexie.defineClass()](Dexie.defineClass())
-Creates a function and populates its prototype with given structure.
+#### [Dexie.async()](Dexie.async())
+Declare an async function in today's modern browsers (2015) without the need for a transpiler.
+
+#### [Dexie.spawn()](Dexie.spawn())
+Spawn an async function in today's modern browsers (2015) without the need for a transpiler.
 
 #### [Dexie.delete()](Dexie.delete())
 Delete a database.
 
-#### [Dexie.exists()](Dexie.exists())
-Detect whether a database with the given name exists.
-
 #### [Dexie.getDatabaseNames()](Dexie.getDatabaseNames())
 List all database names at current origin.
 
-#### [Dexie.derive()](Dexie.derive())
-Fixes the prototype chain for OOP inheritance.
-
-#### [Dexie.extend()](Dexie.extend())
-Set given additional properties into given object.
-
-#### [Dexie.override()](Dexie.override())
-Override existing method and be able to call the original method.
-
-#### [Dexie.Events()](Dexie.Events())
-Create a set of events to subscribe to and fire.
+#### [Dexie.exists()](Dexie.exists())
+Detect whether a database with the given name exists.
 
 #### [Dexie.getByKeyPath()](Dexie.getByKeyPath())
 Retrieve a property from an object given a key path.
@@ -185,8 +176,23 @@ Shallow clones an object.
 #### [Dexie.deepClone()](Dexie.deepClone())
 Deep clones an object.
 
-#### [Dexie.fakeAutoComplete()](Dexie.fakeAutoComplete())
-Helps IDE know how you will call your callback.
+#### [Dexie.ignoreTransaction()](Dexie.ignoreTransaction())
+Create a a new scope where current transaction is ignored.
+
+#### [Dexie.override()](Dexie.override())
+Override existing method and be able to call the original method.
+
+#### [Dexie.defineClass()](Dexie.defineClass())
+Creates a function and populates its prototype with given structure.
+
+#### [Dexie.derive()](Dexie.derive())
+Fixes the prototype chain for OOP inheritance.
+
+#### [Dexie.extend()](Dexie.extend())
+Set given additional properties into given object.
+
+#### [Dexie.Events()](Dexie.Events())
+Create a set of events to subscribe to and fire.
 
 ### Static Properties
 
@@ -194,4 +200,7 @@ Helps IDE know how you will call your callback.
 Array of extended constructors.
 
 #### [version](Dexie.version)
+Contains the version number of Dexie.
+
+#### [semVer](Dexie.semVer)
 Contains the version number of Dexie.

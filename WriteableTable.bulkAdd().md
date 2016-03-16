@@ -1,4 +1,5 @@
 *Since 1.3.0*
+*(Bugfixed in 1.3.4)*
 
 ### Syntax
 
@@ -11,19 +12,27 @@
 
 ### Return Value
 
-[Promise](Promise)
+[Promise<LastKey>](Promise) 
+
+Returns with the resulting primary key of the object that was last in given array.
+
+### Errors
+If some operations fail, bulkAdd will ignore those failures but return a rejected Promise with a 
+[Dexie.BulkError](Dexie.BulkError) referencing failures. If caller does not catch that error, transaction will abort. If caller wants to ignore the failes, the bulkAdd() operations must be catched explicitely.
 
 ### Remarks
 
 Add all given objects to the store.
 
-If you have a large number of objects to add to the object store, bulkAdd() is a little faster than doing add() in a loop. The object store needs to have inbound keys in order for bulkAdd to work - i.e. you're table schema must not start with an empty key.
+If you have a large number of objects to add to the object store, bulkAdd() is a little faster than doing add() in a loop. The object store needs to have inbound keys, or have auto-incemented keys in order for bulkAdd to work - i.e. you're table schema must not start with an empty string.
+
 
 ```js
 var db = new Dexie("test");
 db.version(1).stores({
-    tableWithInboundKeys: "id,x,y,z",
-    tableWithoutInboundKeys: ",x,y,z"
+    tableWithInboundKeys: "id,x,y,z", // ok
+    tableWithAutoIncNonInbound: "++,x,y,x", // ok 
+    tableWithoutInboundKeys: ",x,y,z" // not ok
 });
 ```
 
@@ -38,8 +47,14 @@ var drops = [];
 for (var i=0;i<100000;++i) {
     drops.push({id: i, position: [Math.random(),Math.random(),Math.random()]}),
 }
-db.raindrops.bulkAdd(drops).then(function() {
+db.raindrops.bulkAdd(drops).then(function(lastKey) {
     console.log("Done adding 100,000 raindrops all over the place");
+    console.log("Last raindrop's id was: " + lastKey); // Will be 100000.
+}).catch(Dexie.BulkError, function (e) {
+    // Explicitely catching the bulkAdd() operation makes those successful
+    // additions commit despite that there were errors.
+    console.error ("Some raindrops did not succeed. However, " +
+       100000-e.failures.length + " raindrops was added successfully");
 });
 
 ```

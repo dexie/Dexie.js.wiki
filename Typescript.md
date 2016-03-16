@@ -3,7 +3,7 @@ This is a guide on how to use Dexie with typescript. If you just want to see wor
 ## Download and install dexie
 
 ```
-npm install dexie --save-dev
+npm install dexie --save
 ```
 
 ## Import dexie
