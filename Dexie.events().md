@@ -3,7 +3,7 @@ Create a set of events
 ### Sample
 
     function Car() {
-        this.on = Dexie.events(this, "move", "stop", "crash");
+        this.on = Dexie.Events(this, "move", "stop", "crash");
     }
 
     Car.prototype.move = function() {

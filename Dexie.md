@@ -167,7 +167,7 @@ Set given additional properties into given object.
 #### [Dexie.override()](Dexie.override())
 Override existing method and be able to call the original method.
 
-#### [Dexie.events()](Dexie.events())
+#### [Dexie.Events()](Dexie.Events())
 Create a set of events to subscribe to and fire.
 
 #### [Dexie.getByKeyPath()](Dexie.getByKeyPath())
