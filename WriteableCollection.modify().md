@@ -74,17 +74,34 @@ If you want to log the error but still abort the transaction, you must encapsula
 ### Sample Replacing Object
 The <i>this</i> pointer points to an object containing the property <i>value</i>. This is the same value as being sent as the first argument. To replace the object entirely you cannot use the value from the argument since <i>"by ref"</i> is not possible with javascript. Instead, use <i>this</i>.value = otherObj to change the reference, as sample code below shows:
 
-    // Replace friend with another friend:
-    db.friends.where("isKindToMe").equals("no").modify(function(value) {
-        this.value = new Friend({name: "Another Friend"});
-    });
+```js
+// Replace friend with another friend:
+db.friends.where("isKindToMe").equals("no").modify(function(value) {
+    this.value = new Friend({name: "Another Friend"});
+});
+```
+With arrow function (Supported since Dexie v1.3.4):
+```js
+db.friends.where("isKindToMe").equals("no").modify((value, ref) => {
+    ref.value = new Friend({name: "Another Friend"});
+});
+```
 
 ### Sample Deleting Object
 
-    // Delete all friends that have been mean.
-    db.friends.where("hasBeenMeanToMe").equals("yes").modify(function(value) {
-        delete this.value;
-    });
+```js
+// Delete all friends that have been mean.
+db.friends.where("hasBeenMeanToMe").equals("yes").modify(function(value) {
+    delete this.value;
+});
+```
+With arrow function (Supported since Dexie v1.3.4):
+```js
+// Delete all friends that have been mean.
+db.friends.where("hasBeenMeanToMe").equals("yes").modify((value, ref) => {
+    delete ref.value;
+});
+```
 
 The sample above is equivalent to:
 
