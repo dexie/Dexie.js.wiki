@@ -1,6 +1,8 @@
+NPM:
 ```
 npm install dexie --save
 ```
+Direct:
 
 [dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
 
