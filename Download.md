@@ -2,7 +2,7 @@ Via npm:
 ```
 npm install dexie --save
 ```
-Direct Download from npmcdb.com:
+Direct Download from npmcdn.com:
 
 [dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
 
