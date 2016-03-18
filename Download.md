@@ -2,17 +2,13 @@ Via npm:
 ```
 npm install dexie --save
 ```
-Direct Download from [npmcdn.com](https://npmcdn.com):
+Direct Download from *npmcdn.com*:
 
-[dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
+### [dexie.min.js](https://npmcdn.com/dexie/dist/dexie.min.js)
 
-[dexie.js.map](https://npmcdn.com/dexie/dist/dexie.js.map)
+### [dexie.min.js.map](https://npmcdn.com/dexie/dist/dexie.min.js.map)
 
-[dexie.min.js](https://npmcdn.com/dexie/dist/dexie.min.js)
-
-[dexie.min.js.map](https://npmcdn.com/dexie/dist/dexie.min.js.map)
-
-[dexie.d.ts](https://npmcdn.com/dexie/dist/dexie.d.ts)
+### [dexie.d.ts](https://npmcdn.com/dexie/dist/dexie.d.ts)
 
 ## Samples
 
