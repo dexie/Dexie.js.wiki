@@ -1,6 +1,9 @@
-Via npm:
+Via package managers:
 ```
 npm install dexie --save
+```
+```
+bower install dexie --save
 ```
 Direct Download from *npmcdn.com*:
 
