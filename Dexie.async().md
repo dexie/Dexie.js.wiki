@@ -53,3 +53,6 @@ var myAsyncFunction = Dexie.async(function* () {
 myAsyncFunction().catch(e => console.error(e));
 
 ```
+
+### See Also
+[Dexie.spawn()](Dexie.spawn())
