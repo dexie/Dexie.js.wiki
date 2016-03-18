@@ -1,4 +1,6 @@
-## Latest Stable
+```
+npm install dexie --save
+```
 
 [dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
 
@@ -9,11 +11,6 @@
 [dexie.min.js.map](https://npmcdn.com/dexie/dist/dexie.min.js.map)
 
 [dexie.d.ts](https://npmcdn.com/dexie/dist/dexie.d.ts)
-
-## NPM
-```
-npm install dexie --save
-```
 
 ## Samples
 
