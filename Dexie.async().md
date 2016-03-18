@@ -9,7 +9,7 @@ var myAsyncFunction = Dexie.async(function* () {
 
 ### Return Value
 
-[Promise](Promise)
+Function
 
 ### Description
 
