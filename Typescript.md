@@ -183,7 +183,7 @@ Async functions works perfectly well with Dexie. Only gotcha is that if you gonn
 
 There are two ways to assure that Typescript's await engine will pick Dexie.Promises instead of window.Promise:
 
-A: (simplest): Declare `const Promise = Dexie.Promise;` in the top level of your module.
+A: (simplest and works with ES7 as well): Declare `const Promise = Dexie.Promise;` in the top level of your module.
 ```js
 import Dexie from 'dexie';
 const Promise = Dexie.Promise;
