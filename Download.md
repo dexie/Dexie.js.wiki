@@ -1,4 +1,4 @@
-NPM:
+Via npm:
 ```
 npm install dexie --save
 ```
