@@ -53,3 +53,6 @@ Dexie.spawn(function* () {
 }).catch(e => console.error(e));
 
 ```
+### See Also
+[Dexie.async()](Dexie.async())
+
