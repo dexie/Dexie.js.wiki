@@ -12,7 +12,7 @@
 
 ## NPM
 ```
-npm install dexie
+npm install dexie --save
 ```
 
 ## Samples
