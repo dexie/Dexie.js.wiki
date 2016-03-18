@@ -1,13 +1,3 @@
-## NPM
-```
-npm install dexie
-```
-
-### Bower
-```
-bower install dexie
-```
-
 ## Latest Stable
 
 [dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
@@ -19,6 +9,11 @@ bower install dexie
 [dexie.min.js.map](https://npmcdn.com/dexie/dist/dexie.min.js.map)
 
 [dexie.d.ts](https://npmcdn.com/dexie/dist/dexie.d.ts)
+
+## NPM
+```
+npm install dexie
+```
 
 ## Samples
 
