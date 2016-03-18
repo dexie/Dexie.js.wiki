@@ -347,22 +347,21 @@ At a glance, it could seem like you could only be able to run one transaction at
 
 #### Spawning a parallell operation
 
-Once you have entered a transaction, any database operation done in the transaction will reuse the same transaction. If you want to explicitely spawn another top-level transaction from within your current scope, you could either add the "!" postfix to the mode, or use encapsulate the database operation with [Dexie.spawn()](Dexie.spawn()).
+Once you have entered a transaction, any database operation done in the transaction will reuse the same transaction. If you want to explicitely spawn another top-level transaction from within your current scope, you could either add the "!" postfix to the mode, or use encapsulate the database operation with [Dexie.ignoreTransaction()](Dexie.ignoreTransaction()).
 
 ```js
-
-    db.transaction('rw', db.friends, function () {
-        // Use Dexie.spawn() to launch a parallell
-        // transaction from within your current transaction.
-        db.transaction('r!', db.pets, function() {
-            // This transaction will run in parallell because using the "!" postfix.
-        });
-
-        // Spawn a transaction-less operation outside our transaction:
-        Dexie.spawn(function () {
-            db.pets.toArray(function (){}); // This operation launch in parallell because of Dexie.spawn()
-        });
+db.transaction('rw', db.friends, function () {
+    // Use Dexie.ignoreTransaction() to launch a parallell
+    // transaction from within your current transaction.
+    db.transaction('r!', db.pets, function() {
+        // This transaction will run in parallell because using the "!" postfix.
     });
+
+    // Spawn a transaction-less operation outside our transaction:
+    Dexie.ignoreTransaction(function () {
+        db.pets.toArray(function (){}); // Will launch in parallell due to Dexie.ignoreTransaction()
+    });
+});
 
 ```
 
