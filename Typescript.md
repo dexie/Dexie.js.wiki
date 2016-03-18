@@ -10,7 +10,7 @@ npm install dexie --save
 ```ts
 import Dexie from 'dexie';
 ```
-Assuming you have moduleResolution: "node" in your tsconfig, this will work out-of-the-box.
+Assuming you have moduleResolution: "node" in your tsconfig, this will work out-of-the-box. **Don't use tsd (DefinitelyTyped)** because we bundle dexie.d.ts with our npm package and tsc compiler will understand how to find it (it reads "typings" from package.json).
 
 ## Create a Subclass
 
