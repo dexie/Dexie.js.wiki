@@ -194,7 +194,7 @@ B: (when mixing promise types in the same module): Declare Promise in the same s
 ```js
 {
   let Promise = Dexie.Promise;
-  db.transaction('rw', db.friends, async () : Dexie.Promise<any> {
+  db.transaction('rw', db.friends, async () {
       // Transaction block
   });
 }
