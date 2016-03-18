@@ -1,4 +1,4 @@
-_NOTE: In old version (0.9.8) there was another method Dexie.spawn() with a different meaning. Than method has been renamed to [Dexie.ignoreTransaction()](Dexie.ignoreTransaction())_
+_NOTE: In old version (0.9.8) there was another method Dexie.spawn() with a different meaning. That method has been renamed to [Dexie.ignoreTransaction()](Dexie.ignoreTransaction())_
 
 ### Syntax
 
