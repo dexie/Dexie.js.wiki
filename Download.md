@@ -1,9 +1,9 @@
 Via package managers:
 ```
-npm install dexie --save
+npm install dexie
 ```
 ```
-bower install dexie --save
+bower install dexie
 ```
 Direct Download from *npmcdn.com*:
 
