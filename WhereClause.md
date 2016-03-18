@@ -59,3 +59,5 @@ Returns a collection of objects where index starts with any of given strings, ig
 ### See Also
 [Table.where()](Table.where()) - the method that returns a WhereClause instance.
 
+[Collection](Collection) - where you can continue filtering your query
+
