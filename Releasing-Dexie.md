@@ -7,9 +7,10 @@ Only for lead contributors with access to publish on npm.
 * Have nescessary npm packages installed globally (if any?... FIXTHIS)
 
 ## Release Procedure
-Before releasing
+Before releasing:
 
 1. CD to your development clone of the develop branch and update from master.
+
   ```
   git checkout develop
   git merge master develop
@@ -17,7 +18,10 @@ Before releasing
 2. Run unit tests in IE (or Edge), chrome (or opera) and firefox. TODO: Automate this throw browserstack.
 3. Run the unit test addons/Dexie.Observable/test/test-observable-dexie-tests.html in chrome at least. One test fails and explains why. TODO: Make the test succeed and make sure to automate this as well.
 
+Releasing:
+
 4. CD to your dedicated 'dexie-release' location.
+
   ```
   git checkout master
   git pull
