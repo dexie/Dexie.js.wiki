@@ -9,6 +9,15 @@ Only for lead contributors with access to publish on npm.
 ## Release Procedure
 Before releasing:
 
+1. Check if you have anything to push from develop to master. If so,
+  
+  First run unit tests if uncertain, then:
+
+  ```
+  git push origin develop
+  ```
+  Then, create pull request on https://github.com/dfahlander/Dexie.js/tree/develop, confirm and merge it.
+
 1. CD to your development clone of the develop branch and update from master.
 
   ```
@@ -17,8 +26,6 @@ Before releasing:
   ```
 2. Run unit tests in IE (or Edge), chrome (or opera) and firefox. TODO: Automate this throw browserstack.
 3. Run the unit test addons/Dexie.Observable/test/test-observable-dexie-tests.html in chrome at least. One test fails and explains why. TODO: Make the test succeed and make sure to automate this as well.
-4. git push origin develop
-5. Create pull request on https://github.com/dfahlander/Dexie.js/tree/develop, confirm and merge it.
 
 Releasing:
 
