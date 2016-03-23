@@ -11,7 +11,8 @@ Before releasing:
 
 1. Check if you have anything to push from develop to master. If so,
   
-  First run unit tests if uncertain, then:
+  * First run unit tests if uncertain, then,
+  * commit any changes to local develop branch, then:
 
   ```
   git push origin develop
