@@ -9,7 +9,7 @@ Only for lead contributors with access to publish on npm.
 ## Release Procedure
 Before releasing
 
-1. CD to your development clone of the develop branch and update from master:
+1. CD to your development clone of the develop branch and update from master.
   ```
   git checkout develop
   git merge master develop
