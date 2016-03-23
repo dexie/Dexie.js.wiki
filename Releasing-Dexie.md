@@ -17,7 +17,8 @@ Before releasing
   git pull
   git status      # should be clean
   tools/release.sh
-  # enter new version number. If prerelase, use a pre-release version such as "1.3.5-beta"
+  # enter new version number. If prerelase, use a pre-release version
+  # such as "1.3.5-beta"
   ```
   Tests will run via karma.
   Script will publish on npm and checkin dist builded files into github/releases branch.
