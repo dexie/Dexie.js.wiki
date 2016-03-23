@@ -6,7 +6,7 @@ Only for lead contributors with access to publish on npm.
 * Have a dedicated master clone on your hard drive, for example `/c/repos/dexie-release`
 * Have nescessary npm packages installed globally (if any?... FIXTHIS)
 
-## Release dexie
+## Release Procedure
 Before releasing
 
 1. Run unit tests in IE (or Edge), chrome (or opera) and firefox. TODO: Automate this throw browserstack.
