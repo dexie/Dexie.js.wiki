@@ -9,11 +9,17 @@ Only for lead contributors with access to publish on npm.
 ## Release Procedure
 Before releasing
 
-1. Run unit tests in IE (or Edge), chrome (or opera) and firefox. TODO: Automate this throw browserstack.
-2. Run the unit test addons/Dexie.Observable/test/test-observable-dexie-tests.html in chrome at least. One test fails and explains why. TODO: Make the test succeed and make sure to automate this as well.
-
-3. Do the following:
+1. CD to your development clone of the develop branch and update from master:
   ```
+  git checkout develop
+  git merge master develop
+  ```
+2. Run unit tests in IE (or Edge), chrome (or opera) and firefox. TODO: Automate this throw browserstack.
+3. Run the unit test addons/Dexie.Observable/test/test-observable-dexie-tests.html in chrome at least. One test fails and explains why. TODO: Make the test succeed and make sure to automate this as well.
+
+4. CD to your dedicated 'dexie-release' location.
+  ```
+  git checkout master
   git pull
   git status      # should be clean
   tools/release.sh
@@ -22,7 +28,7 @@ Before releasing
   ```
   Tests will run via karma.
   Script will publish on npm and checkin dist builded files into github/releases branch.
-4. Browse to https://github.com/dfahlander/Dexie.js/releases and edit the new tag so that it becomes a release. Write release notes based on the commit history.
+5. Browse to https://github.com/dfahlander/Dexie.js/releases and edit the new tag so that it becomes a release. Write release notes based on the commit history.
 
 ### If release.sh fails...
 ```
