@@ -1,6 +1,6 @@
 TL;DR
 
-This page contains the steps done when a new version of Dexie is to be released. This information is only possible to use for people with access to publish dexie on npm and that have write access to Dexie.js repo (which is currently only me).
+Only for lead contributors with access to publish on npm.
 
 ## Preparation
 * Have a dedicated master clone on your hard drive, for example `/c/repos/dexie-release`
