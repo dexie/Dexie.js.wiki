@@ -11,7 +11,7 @@
 #### Populate From Ajax
 
  * [Source](Dexie.on.populate#ajax-populate-sample)
- * [Run in browser] (https://rawgit.com/dfahlander/Dexie.js/master/samples/ajax-populate/populateFromAjaxCall.html)
+ * [Run in browser] (https://rawgit.com/dfahlander/Dexie.js/releases/samples/ajax-populate/populateFromAjaxCall.html)
 
 #### Open Existing Databases
 
