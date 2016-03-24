@@ -140,7 +140,7 @@ db.on('blocked', function () {
 });
 ```
 
-### 3. Use transaction() blocks wherever you gonna make more than one operation
+### 3. Use transaction() scopes wherever you gonna make more than one operation
 Whenever you are going to do more than a single operation on your database in a sequence, use a transaction. This will not only encapsulate your changes into an atomic operation, but also optimize your code! Internally, non-transactional operations also use a transaction but it is only used in the single operation, so if you surround your code withing a transaction, you will perform less costly operations in total.
 
 Using transactions gives you the following benefits:
@@ -205,7 +205,11 @@ If not rethrowing the error, Nils would be successfully added and transaction wo
 
 An alternate way of rethrowing the error is to replace `throw error;` with `return Promise.reject(error)`.
 
-### 5. (Optionally:) Declare Classes
+### 5. Don't use non-dexie Promise inside transactions
+
+Dexie.Promise is ES6 and A+ compliant, meaning that you can use any favourite promise together with Dexie. However, within transactions, DO NEVER use any other promise implementation than Dexie.Promise! Otherwise the effective transaction will be gone.
+
+### 6. (Optionally:) Declare Classes
 
 When you declare your object stores (`db.version(1).stores({...})`), you only specify nescessary indexes, not all properties. A good practice is to have a more detailed class declaration for your persistant classes. It will help the IDE with autocomplete making life easier for you while coding. Also, it is very good to have a reference somewhere of what properties are actually used on your objects.
 
