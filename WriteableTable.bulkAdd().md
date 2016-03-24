@@ -18,7 +18,7 @@ Returns with the resulting primary key of the object that was last in given arra
 
 ### Errors
 If some operations fail, bulkAdd will ignore those failures but return a rejected Promise with a 
-[Dexie.BulkError](Dexie.BulkError) referencing failures. If caller does not catch that error, transaction will abort. If caller wants to ignore the failes, the bulkAdd() operations must be catched explicitely.
+[Dexie.BulkError](Dexie.BulkError) referencing failures. If caller does not catch that error, transaction will abort. If caller wants to ignore the failes, the bulkAdd() operations must be catched. **NOTE: If you call bulkAdd() outside a transaction scope and an error occur on one of the operations, the successful operations will still be persisted to DB! If this is not desired, surround your call to bulkAdd() in a transaction and do not catch the bulkAdd() operation but just the transaction promise!**
 
 ### Remarks
 
