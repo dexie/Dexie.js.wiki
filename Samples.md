@@ -16,7 +16,7 @@
 #### Open Existing Databases
 
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/open-existing-db/dump-databases.html)
- * [Run in browser](https://rawgit.com/dfahlander/Dexie.js/master/samples/open-existing-db/dump-databases.html)
+ * [Run in browser](https://rawgit.com/dfahlander/Dexie.js/releases/samples/open-existing-db/dump-databases.html)
 
 #### Full Text Search
 
@@ -37,6 +37,7 @@
 #### Including Dexie with Browserify
  * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/browserify)
 
-#### Great simplification using ES6 yield (Dexie v1.3)
+#### Great simplification using ES6 yield (Dexie v1.3.x)
  * [Simplify with yield](Simplify-with-yield)
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/test/tests-yield.js)
+ * [Fiddle](https://jsfiddle.net/dfahlander/b7axqyjw/)
