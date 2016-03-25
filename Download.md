@@ -23,17 +23,17 @@ Direct Download from *npmcdn.com*:
 #### Simple Demo from [Codeproject](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB) and [Mozilla Hacks](https://hacks.mozilla.org/2014/06/breaking-the-borders-of-indexeddb/) Articles:
 
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/codeproject-article/DexieAlgorithmsSamples.html)
- * [Run in browser](https://rawgit.com/dfahlander/Dexie.js/master/samples/codeproject-article/DexieAlgorithmsSamples.html)
+ * [Run in browser](https://rawgit.com/dfahlander/Dexie.js/releases/samples/codeproject-article/DexieAlgorithmsSamples.html)
 
 #### Populate From Ajax
 
  * [Source](Dexie.on.populate#ajax-populate-sample)
- * [Run in browser] (https://rawgit.com/dfahlander/Dexie.js/master/samples/ajax-populate/populateFromAjaxCall.html)
+ * [Run in browser] (https://rawgit.com/dfahlander/Dexie.js/releases/samples/ajax-populate/populateFromAjaxCall.html)
 
 #### Open Existing Databases
 
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/open-existing-db/dump-databases.html)
- * [Run in browser](https://rawgit.com/dfahlander/Dexie.js/master/samples/open-existing-db/dump-databases.html)
+ * [Run in browser](https://rawgit.com/dfahlander/Dexie.js/releases/samples/open-existing-db/dump-databases.html)
 
 #### Full Text Search
 
@@ -44,9 +44,20 @@ Direct Download from *npmcdn.com*:
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/full-text-search/FullTextSearch2.js)
 
 #### Using Dexie with Typescript
- * [Using Dexie with Typescript](Typescript)
- * [Sample (simple)](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript-simple)
- * [Sample (with async/await, babel and webpack)](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript)
+ * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript)
+ * [Tutorial about Dexie with Typescript](Typescript)
+
+#### Including Dexie as an AMD module
+ * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/requirejs)
+ * [See it in action](https://rawgit.com/dfahlander/Dexie.js/master/samples/requirejs/app.html)
+
+#### Including Dexie with Browserify
+ * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/browserify)
+
+#### Great simplification using ES6 yield (Dexie v1.3.x)
+ * [Simplify with yield](Simplify-with-yield)
+ * [Fiddle](https://jsfiddle.net/dfahlander/b7axqyjw/)
+ * [Examples](https://github.com/dfahlander/Dexie.js/blob/master/test/tests-yield.js)
 
 ## Previous Releases
 [Previous Releases](https://github.com/dfahlander/Dexie.js/releases)
