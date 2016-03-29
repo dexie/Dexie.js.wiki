@@ -29,6 +29,17 @@ If callback is specified and operation succeeds, given callback will be called a
 
 If operation fails, returned promise will reject, calling any [Promise.catch()](Promise.catch()) callback.
 
+To sort in descending order, use [Collection.reverse()](Collection.reverse()) on the collection before calling sortBy().
+
+```js
+// Query by age but sort by name in descending order:
+db.friends
+  .where('age')
+  .above(25)
+  .reverse() 
+  .sortBy('name');
+```
+
 ### See Also
 
 [Table.orderBy()](Table.orderBy())
