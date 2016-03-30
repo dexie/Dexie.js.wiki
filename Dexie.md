@@ -200,7 +200,7 @@ Create a set of events to subscribe to and fire.
 Array of extended constructors.
 
 #### [version](Dexie.version)
-Contains the version number of Dexie.
+Contains the version number of Dexie as a numeric comparable decimal value.
 
 #### [semVer](Dexie.semVer)
-Contains the version number of Dexie.
+Contains the semantic version string from package.json.
