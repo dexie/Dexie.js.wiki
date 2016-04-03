@@ -26,6 +26,7 @@ This event is called whenever an object is about to be returned from database to
 * [Table.toArray()](Table.toArray())
 * [Table.each()](Table.each())
 * [Collection.toArray()](Collection.toArray())
+* [Collection.sortBy()](Collection.sortBy())
 * [Collection.each()](Collection.each())
 * [Collection.first()](Collection.first())
 * [Collection.last()](Collection.last())
