@@ -21,7 +21,19 @@ db.[tableName].hook('reading').unsubscribe(yourListenerFunction)
 
 ### Description
 
-This event is called whenever an object is about to be returned from database to the caller of Table.get() or any [Collection](Collection) method that results in a query execution.
+This event is called whenever an object is about to be returned from database to the caller of Table.get() or any [Collection](Collection) method that yields database objects, but not methods with a filtering or modification purpose such as [Table.filter()](Table.filter()) or [WriteableTable.modify()](WriteableTable.modify()). Specifically, hook('reading') will filter objects returned by:
+* [Table.get()](Table.get())
+* [Table.toArray()](Table.toArray())
+* [Table.each()](Table.each())
+* [Collection.toArray()](Collection.toArray())
+* [Collection.each()](Collection.each())
+* [Collection.first()](Collection.first())
+* [Collection.last()](Collection.last())
+
+But not for:
+* [Table.filter()](Table.filter())
+* [Collection.and()](Collection.and()) 
+* [WriteableCollection.modify()](WriteableCollection.modify())
 
 ### Error Handling
 
