@@ -1,7 +1,7 @@
 Since v1.2
 ### Syntax
 
-    db.exists(dnName)
+    Dexie.exists(dbName)
 
 ### Return Value
 
@@ -13,7 +13,8 @@ Checks whether a database with the given name exists or not. Returns a Promise t
 
 ### Sample
 ```js
-Dexie.exists("myDatabase").then(function(exists) {
+Dexie.exists("myDatabase")
+.then(function(exists) {
     if (exists)
         console.log("Database exists");
     else
