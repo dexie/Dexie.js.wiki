@@ -2,7 +2,7 @@
 
 Dexie is the main class and the default export in the [Dexie.js](http://dexie.org) library. An instance of the Dexie class represents an indexedDB database connection.
 
-### Hop-on, hop-off - no lock-in
+### Hop-on, hop-off. No lock-in.
 
 It is possible to open databasess even if they wasn't created via Dexie. The library will adapt to any existing indexedDB database and provide the simple api to work with your existing database. Dexie is not dependent on any proprietary meta data. Just plain indexedDB.
 
