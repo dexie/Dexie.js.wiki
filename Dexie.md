@@ -4,7 +4,7 @@ Dexie is the main class and the default export in the [Dexie.js](http://dexie.or
 
 ### Hop-on, hop-off. No lock-in.
 
-It is possible to open databasess even if they wasn't created via Dexie. The library will adapt to any existing indexedDB database and provide the simple api to work with your existing database. Dexie is not dependent on any proprietary meta data. Just plain indexedDB.
+With Dexie.js, you declare your database versions and their schemas in a minimalistic fashion instead of explicitly subscribing to the 'upgradeneeded' event. But it is also possible to open existing databasess even if they weren't created via Dexie. The library will adapt to any existing indexedDB database and provide the simple api to work with your existing database. Dexie is not dependent on any proprietary meta data. Just plain indexedDB.
 
 ### Syntax
 ```js
