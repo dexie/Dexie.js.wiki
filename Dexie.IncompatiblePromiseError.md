@@ -6,7 +6,7 @@
 
 ### Description 
 
-Happens when returning an incompatible Promise from a transaction scope. It is not possible to return a standard Promise, or third-library Promise from a transaction scope because the transaction scope is dependent on [Promise.PSD](Promise.PSD) in order to track the currently executing transaction.
+Happens when returning an incompatible Promise from a transaction scope.
 
 Dexie.Promises are compatible with other Promises, but in transaction scopes you must use Dexie.Promise only. Outside transaction scopes, you are free to mix with other promises but not in transaction scopes. The reason is that Dexie's transaction scope needs to do the following:
 
