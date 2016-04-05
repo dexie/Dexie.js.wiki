@@ -8,7 +8,7 @@
 
 Happens when returning an incompatible Promise from a transaction scope.
 
-Dexie.Promises are compatible with other Promises, but in transaction scopes you must use Dexie.Promise only. Outside transaction scopes, you are free to mix with other promises but not in transaction scopes. The reason is that Dexie's transaction scope needs to do the following:
+Dexie.Promises are compatible with other Promises, but in transaction scopes you must use Dexie.Promise only. Outside transaction scopes, you are free to mix with other promises. The reason is that Dexie's transaction scope needs to do the following:
 
 * Make sure indexedDB transactions aren't committed too early
 * Keep track of currently ongoing transaction for the particular scope.
