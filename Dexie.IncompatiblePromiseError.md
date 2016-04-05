@@ -43,7 +43,9 @@ db.transaction ('rw', db.friends, function() {
 
 ### Solution for async / await
 
-Easiest: Make your Dexie-facing module use Dexie.Promise for all async/await statements in current module.
+When using async / await, the standard sais that it should implicitly use the 'Promise' that is declared at the scope your async function is declared.
+
+Easiest Solution: Make your Dexie-facing module use Dexie.Promise for all async/await statements in current module.
 
 ```js
 import Dexie from 'dexie';
@@ -78,5 +80,4 @@ async function putFriends() {
 assert (putFriends() instanceof window.Promise); 
 
 ```
-
 
