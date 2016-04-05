@@ -30,18 +30,6 @@ db.transaction ('rw', db.friends, function() {
 ### When using async / await
 
 ```js
-function putFriends() {
-    let Promise = Dexie.Promise; // Make async use Dexie.Promise!
-    return db.transaction('rw', db.friends, async () => {
-        await db.friends.put({name: "Foo"});
-        await db.friends.put({name: "Bar"});
-    });
-});
-```
-
-...or:
-
-```js
 import Dexie from 'dexie';
 let Promise = Dexie.Promise; // Make async use Dexie.Promise
 
@@ -52,3 +40,17 @@ function putFriends() {
     });
 });
 ```
+
+...or just where you need it:
+
+```js
+{
+    let Promise = Dexie.Promise; // Make async use Dexie.Promise!
+    db.transaction('rw', db.friends, async () => {
+        await db.friends.put({name: "Foo"});
+        await db.friends.put({name: "Bar"});
+    });
+}
+```
+
+
