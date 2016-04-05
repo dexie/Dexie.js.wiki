@@ -33,7 +33,7 @@ db.transaction ('rw', db.friends, function() {
 import Dexie from 'dexie';
 let Promise = Dexie.Promise; // Make async use Dexie.Promise everywhere in current module
 
-function putFriends() {
+async function putFriends() {
     let result = await db.transaction('rw', db.friends, async () => {
         await db.friends.put({name: "Foo"});
         await db.friends.put({name: "Bar"});
@@ -49,9 +49,9 @@ function putFriends() {
 ```js
 import Dexie from 'dexie';
 
-function putFriends() {
+async function putFriends() {
 
-    let Promise = Dexie.Promise; // Make async/await work just within sub scopes from here
+    let Promise = Dexie.Promise; // Make async/await work with transactions below current scope
 
     await db.transaction('rw', db.friends, async () => {
         await db.friends.put({name: "Foo"});
