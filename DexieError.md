@@ -25,6 +25,7 @@ Acts as the base class for exceptions that can be returned in rejected Dexie pro
     * [Dexie.UnsupportedError](Dexie.UnsupportedError)
     * [Dexie.InternalError](Dexie.InternalError)
     * [Dexie.DatabaseClosedError](Dexie.DatabaseClosedError)
+    * [Dexie.IncompatiblePromiseError](Dexie.IncompatiblePromiseError)
     * [Dexie.UnknownError](Dexie.UnknownError)
     * [Dexie.ConstraintError](Dexie.ConstraintError)
     * [Dexie.DataError](Dexie.DataError)
