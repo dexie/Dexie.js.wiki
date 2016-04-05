@@ -31,7 +31,7 @@ db.transaction ('rw', db.friends, function() {
 
 ```js
 import Dexie from 'dexie';
-let Promise = Dexie.Promise; // Make async use Dexie.Promise
+let Promise = Dexie.Promise; // Make async use Dexie.Promise everywhere in current module
 
 function putFriends() {
     return db.transaction('rw', db.friends, async () => {
