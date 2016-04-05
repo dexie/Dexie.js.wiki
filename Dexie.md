@@ -8,11 +8,7 @@ With [Dexie.js](http://dexie.org), you write just a few lines of code to create 
 
 ### Syntax
 ```js
-var db = new Dexie (databaseName, options);
-db.version(1).stores({
-    students: '++id,firstName,lastName,&ssn,class',
-    classes: '++id,name'
-});
+var db = new Dexie (databaseName, options?);
 ```
 
 ### Parameters
