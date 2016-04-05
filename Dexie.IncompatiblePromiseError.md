@@ -29,6 +29,8 @@ db.transaction ('rw', db.friends, function() {
 
 ### Solution for async / await
 
+Make transactions work with async/await for the current module:
+
 ```js
 import Dexie from 'dexie';
 let Promise = Dexie.Promise; // Make async work with transactions in current module
@@ -42,7 +44,9 @@ async function putFriends() {
 
 ```
 
+
 ...or just where you need it:
+
 
 ```js
 import Dexie from 'dexie';
