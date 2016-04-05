@@ -43,7 +43,7 @@ function putFriends() {
 
 ```js
 import Dexie from 'dexie';
-let Promise = Dexie.Promise;
+let Promise = Dexie.Promise; // Make async use Dexie.Promise
 
 function putFriends() {
     return db.transaction('rw', db.friends, async () => {
