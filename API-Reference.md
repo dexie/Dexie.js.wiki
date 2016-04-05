@@ -108,7 +108,7 @@ db.transaction('rw', db.friends, function() {
 });
 ```
 
-In case no one was catching the transaction scope, the error will bubble up to the [db.on("error")](Dexie.on.error). It therefore is wise to always listen to that event if you have or might have code that never calls catch() at the end of the transaction scopes.
+All transaction promises should either be catched or returned to its caller. If this pattern isn't followed, [Promise.on('error')](Promise.on.error) will get triggered. When doing a database operation within a transaction you should only catch its promise if you want the transaction to commit despite the error.
 
 ```js
 db.on('error', function (err) {
