@@ -43,7 +43,7 @@ db.transaction ('rw', db.friends, function() {
 
 ### Solution for async / await
 
-When using async / await, the standard sais that it should implicitly use the 'Promise' that is declared at the scope your async function is declared.
+When using async / await, the standard sais that it should implicitly use the 'Promise' that is declared at the scope your async function is declared. This is also how it is implemented in both babel and typescript.
 
 Easiest Solution: Make your Dexie-facing module use Dexie.Promise for all async/await statements in current module.
 
