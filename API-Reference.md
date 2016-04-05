@@ -117,8 +117,8 @@ Dexie.Promise.on('error', function (err) {
 });
 ```
 
-#### Transaction abort on uncaught Promise
-When doing a database operation within a transaction you should only catch its promise if you want the transaction to commit despite the error. If you want to catch it for logging purpose, remember to rethrow the error.
+#### Rethrowing Errors to abort Transaction
+If you catch a Promise from a database operation within a transaction, the error won't abort the transaction unless you rethrow the error.
 
 ```js
 db.transaction('rw', db.friends, function() {
@@ -133,21 +133,22 @@ db.transaction('rw', db.friends, function() {
 
 #### Working With Transactions
 Whenever you want to do more than a single operation, you simplify your code by using transactions. By working with transactions, you get the following benefits:
-* If modifying database and any error occur - error event or exception of any kind - then every modification will be rolled back!
-* You may do all write operations synchonically without the need to wait for it to finish before starting the next one (see the 2nd example code below).
+* If modifying database and any error occur - error event or exception of any kind - then transaction will abort and every modification will be rolled back.
+* No need to handle promises if you don't like. Everything is encapsulated in the transaction so you can handle that instead.
+* You may do all write operations synchronically without the need to wait for it to finish before starting the next one. (see the 2nd example code below).
 * Even read-operations can be done the line after a write operations without waiting for write to finish - still your result will include all modifications. This is possible because all operations are queued when there is a pending write operation going on in current transaction.
 * Not a single error will just slip away - you catch all in the final catch() method - both error events and ordinary exceptions of any kind.
 
 Here is how you enter a transaction block:
 
 ```js
-db.transaction('rw', db.friends, db.pets, function() {
+db.transaction('rw', db.friends, db.pets, function () {
     // Any database error event that occur will abort transaction and
     // be sent to the catch() method below.
     // The exact same rule if any exception is thrown what so ever.
 
-    db.pets.add({name: 'Bamse', kind: 'cat'}).then(function (petId) {
-        db.friends.add({name: 'Kate', age: 89, pets: [petId]});
+    return db.pets.add({name: 'Bamse', kind: 'cat'}).then(function (petId) {
+        return db.friends.add({name: 'Kate', age: 89, pets: [petId]});
     });
 
 }).catch(function (error) {
@@ -186,14 +187,14 @@ When working with transactions, you may query a recent add(), put(), update(), d
 ```js
 db.friends.add({ name: "Ulla Bella", age: 87, isCloseFriend: 0 }).then(function () {
 
-    return db.friends.add({ name: "Elna", age: 99, isCloseFriend: 1 }).then(function (){
+    return db.friends.add({ name: "Elna", age: 99, isCloseFriend: 1 });
 
-        return db.friends.where("age").above(65).each(function (friend) {
+}).then(function (){
 
-            console.log("Retired friend: " + friend.name);
-
-        });
+    return db.friends.where("age").above(65).each(function (friend) {
+        console.log("Retired friend: " + friend.name);
     });
+
 }).catch(function (error) {
 
     console.error(error);
