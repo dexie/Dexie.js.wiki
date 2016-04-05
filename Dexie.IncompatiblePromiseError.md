@@ -38,6 +38,7 @@ function putFriends() {
         await db.friends.put({name: "Foo"});
         await db.friends.put({name: "Bar"});
     });
+
     ...
 });
 ```
