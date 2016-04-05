@@ -6,7 +6,7 @@
 
 ### Description 
 
-Happens when returning an incompatible Promise from a transaction scope. You need to verify that you are returning an instance of Dexie.Promise from your transaction scope.
+Happens when returning an incompatible Promise from a transaction scope. You need to verify that you are only using Dexie.Promises for all async code withing any transaction scope.
 
 Dexie.Promises are compatible with other Promises, but in transaction scopes you must use Dexie.Promise only. Outside transaction scopes, you are free to mix with other promises. The reason is that Dexie's transaction scope needs to do the following:
 
