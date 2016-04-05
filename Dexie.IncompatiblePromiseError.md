@@ -50,7 +50,7 @@ import Dexie from 'dexie';
 
 function putFriends() {
 
-    let Promise = Dexie.Promise; // Make async/await work in Transactions
+    let Promise = Dexie.Promise; // Make async/await work in transactions
 
     await db.transaction('rw', db.friends, async () => {
         await db.friends.put({name: "Foo"});
