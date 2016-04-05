@@ -15,11 +15,25 @@ Dexie.Promises are compatible with other Promises, but in transaction scopes you
 * Detect whether a promise was uncaught and if so, abort the transaction.
 
 ### Solution:
+
+Don't do:
+
+```js
+db.transaction ('rw', db.friends, function() {
+    return Promise.all ([ // Promise.all() doesn't work.
+        db.friends.put({name: "Foo"}),
+        db.friends.put({name: "Bar"})
+    ]);
+});
+
+```
+
+Instead, do:
+
 ```js
 
 db.transaction ('rw', db.friends, function() {
-    // Always use Dexie.Promise in the scope:
-    return Dexie.Promise.all ([  
+    return Dexie.Promise.all ([  // Always use Dexie.Promise in transaction scopes
         db.friends.put({name: "Foo"}),
         db.friends.put({name: "Bar"})
     ]);
