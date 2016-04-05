@@ -34,23 +34,29 @@ import Dexie from 'dexie';
 let Promise = Dexie.Promise; // Make async use Dexie.Promise everywhere in current module
 
 function putFriends() {
-    return db.transaction('rw', db.friends, async () => {
+    await db.transaction('rw', db.friends, async () => {
         await db.friends.put({name: "Foo"});
         await db.friends.put({name: "Bar"});
     });
+    ...
 });
 ```
 
 ...or just where you need it:
 
 ```js
-{
+import Dexie from 'dexie';
+
+function putFriends() {
     let Promise = Dexie.Promise; // Make async use Dexie.Promise in this block only.
-    db.transaction('rw', db.friends, async () => {
+    await db.transaction('rw', db.friends, async () => {
         await db.friends.put({name: "Foo"});
         await db.friends.put({name: "Bar"});
     });
+
+    ...
 }
+
 ```
 
 
