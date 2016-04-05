@@ -108,7 +108,7 @@ db.transaction('rw', db.friends, function() {
 });
 ```
 
-All transaction promises should either be catched or returned to its caller. If this pattern isn't followed, [Promise.on('error')](Promise.on.error) will get triggered. When doing a database operation within a transaction you should only catch its promise if you want the transaction to commit despite the error.
+All transaction promises should either be catched or returned to its caller. If this pattern isn't followed, [Promise.on('error')](Promise.on.error) will trigger. 
 
 ```js
 Dexie.Promise.on('error', function (err) {
@@ -117,6 +117,19 @@ Dexie.Promise.on('error', function (err) {
 });
 ```
 
+#### Transaction abort on uncaught Promise
+When doing a database operation within a transaction you should only catch its promise if you want the transaction to commit despite the error. If you want to catch it for logging purpose, remember to rethrow the error.
+
+```js
+db.transaction('rw', db.friends, function() {
+
+    db.friends.add({id: 1, name: "Foo"}).catch(function(e) {
+        console.error("Failed to add Foo friend");
+        throw e; // Rethrow to abort transaction.
+    });
+
+})
+```
 
 #### Working With Transactions
 Whenever you want to do more than a single operation, you simplify your code by using transactions. By working with transactions, you get the following benefits:
