@@ -29,7 +29,7 @@ db.transaction ('rw', db.friends, function() {
 
 ### Solution for async / await
 
-Make transactions work with async/await for the current module:
+Easiest: Make your Dexie-facing module use Dexie.Promise for all async/await statements in current module.
 
 ```js
 import Dexie from 'dexie';
@@ -44,9 +44,7 @@ async function putFriends() {
 
 ```
 
-
-...or just where you need it:
-
+If you want to mix with other promises in the same module, you can just declare Promise where needed - the same level as where you call db.transaction():
 
 ```js
 import Dexie from 'dexie';
