@@ -90,7 +90,11 @@ new Dexie('dbname').open().then(function (db) {
 
 // Define the addon
 function myForEachAddon(db) {
-   db.Collection.prototype.forEach = db.Collection.each;
+    db.Collection.prototype.forEach = function (callback) {
+        // Make the forEach() method just an alias of the existing
+        // each() method:
+        return this.each(callback);
+    });
 }
 // Register it (optional)
 Dexie.addons.push(myForEachAddon);
