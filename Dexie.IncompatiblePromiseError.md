@@ -27,7 +27,7 @@ db.transaction ('rw', db.friends, function() {
 
 ```
 
-### When using async / await
+### Solution for async / await
 
 ```js
 import Dexie from 'dexie';
