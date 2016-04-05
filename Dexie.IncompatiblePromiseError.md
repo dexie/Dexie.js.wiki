@@ -31,17 +31,15 @@ db.transaction ('rw', db.friends, function() {
 
 ```js
 import Dexie from 'dexie';
-let Promise = Dexie.Promise; // Make async use Dexie.Promise everywhere in current module
+let Promise = Dexie.Promise; // Make async work with transactions in current module
 
 async function putFriends() {
-    let result = await db.transaction('rw', db.friends, async () => {
+    await db.transaction('rw', db.friends, async () => {
         await db.friends.put({name: "Foo"});
         await db.friends.put({name: "Bar"});
     });
-
-    assert (result instanceof Dexie.Promise);
-    ...
 });
+
 ```
 
 ...or just where you need it:
@@ -58,10 +56,10 @@ async function putFriends() {
         await db.friends.put({name: "Foo"});
         await db.friends.put({name: "Bar"});
     });
-
-    assert (result instanceof window.Promise);
-    ...
 }
+
+// The final result will be standard promise. And this is ok.
+assert (putFriends() instanceof window.Promise); 
 
 ```
 
