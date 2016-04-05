@@ -31,8 +31,6 @@ db.transaction ('rw', db.friends, function() {
 
 ```js
 function putFriends() {
-    // Important! Have this line at same level as the call to db.transaction(),
-    // or at your module's top level.
     let Promise = Dexie.Promise; // Make async use Dexie.Promise!
     return db.transaction('rw', db.friends, async () => {
         await db.friends.put({name: "Foo"});
