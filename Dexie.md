@@ -103,9 +103,12 @@ db.transaction('rw', db.friends, function () {
 	db.friends.clear();
 	db.friends.bulkAdd([{name: "Foo"},{name: "Bar"}]);
 }).then(function() {
-	db.friends.where('name').anyOfIgnoreCase('foo','bar').forEach(friend => {
-		console.log(friend.name);
-	});
+	db.friends
+          .where('name')
+          .anyOfIgnoreCase('foo','bar')
+          .forEach(friend => {
+              console.log(friend.name);
+	  });
 }).catch(ex => {
 	console.error(ex);
 });
