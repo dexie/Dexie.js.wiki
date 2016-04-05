@@ -111,7 +111,7 @@ db.transaction('rw', db.friends, function() {
 All transaction promises should either be catched or returned to its caller. If this pattern isn't followed, [Promise.on('error')](Promise.on.error) will get triggered. When doing a database operation within a transaction you should only catch its promise if you want the transaction to commit despite the error.
 
 ```js
-db.on('error', function (err) {
+Dexie.Promise.on('error', function (err) {
     // Catch all uncatched DB-related errors and exceptions
     console.error(err);
 });
