@@ -34,11 +34,12 @@ import Dexie from 'dexie';
 let Promise = Dexie.Promise; // Make async use Dexie.Promise everywhere in current module
 
 function putFriends() {
-    await db.transaction('rw', db.friends, async () => {
+    let result = await db.transaction('rw', db.friends, async () => {
         await db.friends.put({name: "Foo"});
         await db.friends.put({name: "Bar"});
     });
 
+    assert (result instanceof Dexie.Promise);
     ...
 });
 ```
@@ -57,6 +58,7 @@ function putFriends() {
         await db.friends.put({name: "Bar"});
     });
 
+    assert (result instanceof window.Promise);
     ...
 }
 
