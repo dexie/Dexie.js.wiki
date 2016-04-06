@@ -13,8 +13,8 @@ To override the default behavior, your subscriber function must return false.
 ```js
 var db = new Dexie("MyDB");
 db.on("versionchange", function(event) {
-    if (!confirm ("Another page tries to upgrade the database to version " + event.newVersion +
-                  ". Accept?")) {
+    if (!confirm ("Another page tries to upgrade the database to version " +
+                  event.newVersion + ". Accept?")) {
         return false;
     }
 };
