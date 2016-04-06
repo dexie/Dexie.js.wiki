@@ -133,14 +133,13 @@ db.friends
 ```
 
 ```js
-db.gameSessions
-    .orderBy("score")
-    .reverse()
-    .limit(5)
-    .toArray(function(sessions) {
-        console.log (
-            "My 5 top sessions: " +
-            sessions.map(function (s) { return s.date }));
+db.friends
+    .filter(function (friend) {
+        return /a/i.test(friend.name);
+    })
+    .toArray()
+    .then(function (friendsContainingLetterA) {
+        ...
     });
 ```
 
@@ -163,6 +162,20 @@ db.friends
     .where('age').above(25)
     .or('shoeSize').below(8)
     .delete();
+```
+
+#### Retrieve TOP-X items
+
+```js
+db.gameSessions
+    .orderBy("score")
+    .reverse()
+    .limit(5)
+    .toArray(function(sessions) {
+        console.log (
+            "My 5 top sessions: " +
+            sessions.map(function (s) { return s.date }));
+    });
 ```
 
 
