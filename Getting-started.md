@@ -53,11 +53,14 @@
 
 ### NPM
 
+```
 npm install dexie
+```
 
 ### Bower
 
+```
 bower install dexie
-
+```
 
 
