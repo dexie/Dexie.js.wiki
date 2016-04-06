@@ -55,7 +55,7 @@ db.version(2).stores({
 }).upgrade(function () {
     return db.friends.modify(function (friend) {
         friend.firstName = friend.name.split(' ')[0];
-        friend.lastName = friend.name.splice(' ')[1];
+        friend.lastName = friend.name.split(' ')[1];
         friend.yearOfBirth = 2016 - friend.age;
         delete friend.name;
         delete friend.age;
