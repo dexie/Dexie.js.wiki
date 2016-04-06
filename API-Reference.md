@@ -49,7 +49,7 @@ db.version(1).stores({
 
 ```js
 db.version(2).stores({
-    friends: "++id,firstName,lastName,yearOfBirth", // Change indexes
+    friends: "++id, firstName, lastName, yearOfBirth", // Change indexes
     gameSessions: null // Delete table
 }).upgrade(function () {
     return db.friends.modify(function (friend) {
