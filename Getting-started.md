@@ -1,6 +1,6 @@
 ### Simple HTML
 
-1. [Download Dexie.js](https://raw.githubusercontent.com/dfahlander/Dexie.js/master/dist/latest/Dexie.js)
+1. [Download dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
 2. Create a HTML page
     
     ```html
