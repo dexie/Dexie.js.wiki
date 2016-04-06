@@ -43,25 +43,71 @@ db.open(); // After this line, database is ready to use.
 
 #### Add Items
 ```js
-db.friends.add({name: "Josephine", age: 21});
+db.friends.add({name: "Josephine", age: 21}) .then(...);
+```
+
+#### Update Items
+
+```js
+db.friends.put({id: 4, name: "Foo", age: 33}) .then(...);
+```
+
+```js
+db.friends.update(4, {name: "Bar"}) .then(...);
+```
+
+```js
+db.customers
+    .where("age")
+    .inAnyRange([ [0, 18], [65, Infinity] ])
+    .modify(function (customer) {
+        customer.price *= 0.5;
+    }) .then(...)
+```
+
+#### Delete items
+
+```js
+db.friends.delete(4) .then(...);
+```
+
+```js
+db.logEntries
+    .where('timestamp').below(Date.now() - 100000)
+    .delete()
+    .then(...);
 ```
 
 #### Query Items
 ```js
-db.friends.where("age").between(20, 25).each(function(friend) {
-    console.log("Found young friend: " + JSON.stringify(friend));
-});
+db.friends
+    .where("age").between(20, 25)
+    .offset(150)
+    .limit(25)
+    .toArray()
+    .then(function (friends) {
+        // 
+    });
 ```
 
-#####
 ```js
 db.friends
     .where("name").equalsIgnoreCase("josephine")
     .each(function(friend) {
         console.log("Found Josephine: " + JSON.stringify(friend));
+    }) .then(...);
+```
+
+```js
+db.friends
+    .where("name")
+    .startsWithAnyOfIgnoreCase(["a", "b", "c"])
+    .toArray()
+    .then (function (friends) {
+        ...
     });
 ```
-#####
+
 ```js
 db.gameSessions
     .orderBy("score")
@@ -72,6 +118,27 @@ db.gameSessions
             "My 5 top sessions: " +
             sessions.map(function (s) { return s.date }));
     });
+```
+
+#### Compound Indexes
+
+```js
+db.friends
+    .where('[firstName+lastName]')
+    .equals(["FooFirst", "FooLast"])
+    .first()
+    .then(function (fooFriend) {
+        ...
+    });
+```
+
+#### OR
+
+```js
+db.friends
+    .where('age').above(25)
+    .or('shoeSize').below(8)
+    .delete();
 ```
 
 Full list of query methods: [WhereClause](WhereClause)
