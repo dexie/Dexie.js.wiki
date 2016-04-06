@@ -20,7 +20,9 @@
                 //
                 // Open it
                 //
-                db.open();
+                db.open().catch(function (e) {
+                    alert ("Open failed: " + e);
+                });
 
                 //
                 // Put some data into it
