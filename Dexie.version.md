@@ -1,1 +1,16 @@
-Static property containing the version number of the Dexie library.
+Static property containing the version number of the Dexie library as a decimal number that is comparable.
+
+Dexie.version is the number representation of [Dexie.semVer](Dexie.semVer).
+
+<table>
+<tr><th>Dexie.semVer</th><th>Dexie.version</th></tr>
+<tr><td>1.0.0</td><td>1.0</td></tr>
+<tr><td>1.0.1</td><td>1.0001</td></tr>
+<tr><td>1.1.0</td><td>1.01</td></tr>
+<tr><td>1.3.4</td><td>1.0304</td></tr>
+</table>
+
+### Sample
+
+if (Dexie.version < 1.03) 
+    throw new Error("Dexie 1.3.0 or higher is required");
