@@ -45,6 +45,23 @@ db.version(1).stores({
 
 [Complete Syntax Documentation](Version.stores())
 
+#### Upgrade
+
+```js
+db.version(2).stores({
+    friends: "++id,firstName,lastName,yearOfBirth", // Change indexes
+    gameSessions: null // Delete table
+}).upgrade(function () {
+    return db.friends.modify(function (friend) {
+        friend.firstName = friend.name.split(' ')[0];
+        friend.lastName = friend.name.splice(' ')[1];
+        friend.yearOfBirth = 2016 - friend.age;
+        delete friend.name;
+        delete friend.age;
+    });
+});
+```
+
 #### Add Items
 ```js
 db.friends.add({name: "Josephine", age: 21})
