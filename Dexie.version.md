@@ -20,6 +20,6 @@ Dexie.version is the number representation of [Dexie.semVer](Dexie.semVer) calcu
 
 ```js
 if (Dexie.version < 1.03) 
-    throw new Error("Dexie 1.3.0 or higher is required");
+    throw new Error("Dexie v1.3.0 or higher is required");
 ```
 
