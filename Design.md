@@ -38,14 +38,14 @@ Dexie also supports queueing operations, meaning you can start using the databas
     db.pets.add({name: "Josephina", kind: "dog", fur: "too long right now"});
 ```
 
-_Note: `id++` means that the primary key is auto-incremented_
+_Note: `++id` (or `id++`) on the primary key means that it will be auto-incremented_
 _Note2: You only need to specify properties that you wish to index. The object store will allow any properties on your stored objects but you can only query them by indexed properties_
 
 As you can see, `db.friends` and `db.pets` are instances of [WriteableTable](WriteableTable) that you can operate on directly.
 
 [Table](Table) and [WriteableTable](WriteableTable) are the entrypoints for doing all operations to your object stores, such as querying, adding, putting, deleting, clearing and modifying your data.
 
-Since modern javascript IDEs now have very good code completion facilities (at least Visual Studio!), you get a benefit of coding by starting to type:
+If you are using Visual Studio 2013 or 2015, you'll get marvellous code completion when using Dexie because Visual Studio will run the code in background and detect everthing that Dexie puts on its api. You'll get a benefit of coding by starting to type:
 
 ![Code completion in VS2012 IDE](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion1.png)
 
@@ -55,7 +55,7 @@ And when typing ahead to friends, the IDE will guide you further:
 
 This also goes for Promise callbacks where your IDE will know the type of your input arguments to your callbacks.
 
-Why is this so important? It's because the chance of misspelling your objects become significantly lower! You will code faster and better.
+Why is this so important? It's because the chance of misspelling your objects become significantly lower! You will code faster and better. If you're on WebStorm, atom, sublime or visual studio code, they work differently. If you're using typescript, you'll get this on any IDE.
 
 ### Transactions
 
