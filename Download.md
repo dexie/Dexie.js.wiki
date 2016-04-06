@@ -7,9 +7,9 @@ bower install dexie
 ```
 Direct Download from *npmcdn.com*:
 
-### &nbsp;&nbsp;[dexie.min.js](https://npmcdn.com/dexie/dist/dexie.min.js)
+### &nbsp;&nbsp;[dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
 
-### &nbsp;&nbsp;[dexie.min.js.map](https://npmcdn.com/dexie/dist/dexie.min.js.map)
+### &nbsp;&nbsp;[dexie.js.map](https://npmcdn.com/dexie/dist/dexie.js.map)
 
 ### &nbsp;&nbsp;[dexie.d.ts](https://npmcdn.com/dexie/dist/dexie.d.ts)
 
