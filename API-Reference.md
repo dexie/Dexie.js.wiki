@@ -24,11 +24,13 @@
 
 ### Quick Reference 
 
-#### Instantiation
+#### Declare Database
 ```js
 var db = new Dexie("MyDatabase");
-db.version(1).stores({friends: "++id,name,age"});
-db.open(); // After this line, database is ready to use.
+db.version(1).stores({
+    friends: "++id,name,age"
+});
+
 ```
 #### Schema Syntax
 
@@ -43,17 +45,31 @@ db.open(); // After this line, database is ready to use.
 
 #### Add Items
 ```js
-db.friends.add({name: "Josephine", age: 21}) .then(...);
+db.friends.add({name: "Josephine", age: 21})
+    .then(...);
+```
+
+```js
+db.people.bulkAdd([{name: "Foo"},{name: "Bar"}])
+    .then(...);
 ```
 
 #### Update Items
 
 ```js
-db.friends.put({id: 4, name: "Foo", age: 33}) .then(...);
+db.friends.put({id: 4, name: "Foo", age: 33})
+    .then(...);
 ```
 
 ```js
-db.friends.update(4, {name: "Bar"}) .then(...);
+db.friends.bulkPut({id: 4, name: "Foo2", age: 34},{id:5, name: "Bar2", age: 44})
+    .then(...);
+```
+
+
+```js
+db.friends.update(4, {name: "Bar"})
+    .then(...);
 ```
 
 ```js
@@ -62,13 +78,20 @@ db.customers
     .inAnyRange([ [0, 18], [65, Infinity] ])
     .modify(function (customer) {
         customer.price *= 0.5;
-    }) .then(...)
+    })
+    .then(...)
 ```
 
 #### Delete items
 
 ```js
-db.friends.delete(4) .then(...);
+db.friends.delete(4)
+    .then(...);
+```
+
+```js
+db.friends.bulkDelete([1,2,4])
+    .then(...);
 ```
 
 ```js
@@ -95,7 +118,8 @@ db.friends
     .where("name").equalsIgnoreCase("josephine")
     .each(function(friend) {
         console.log("Found Josephine: " + JSON.stringify(friend));
-    }) .then(...);
+    })
+    .then(...);
 ```
 
 ```js
@@ -140,6 +164,7 @@ db.friends
     .or('shoeSize').below(8)
     .delete();
 ```
+
 
 Full list of query methods: [WhereClause](WhereClause)
 
