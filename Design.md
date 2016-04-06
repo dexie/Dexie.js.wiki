@@ -13,7 +13,9 @@ Dexie is both a class and a namespace. An instance of Dexie will represent a dat
     });
 
     // Open the database
-    db.open();
+    db.open().catch(function (e) {
+        console.error("Open failed: " + e);
+    });
 ```
 
 Dexie, as its backend indexedDB implementation, is an asynchronous database, meaning that any operation that requires a result won't be returned directly. Instead all such operations will return a [Promise](http://www.html5rocks.com/en/tutorials/es6/promises/).
