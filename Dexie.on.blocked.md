@@ -8,6 +8,8 @@ The "blocked" event occurs if database upgrade is blocked by another tab or brow
 
 By default, Dexie will close any connection and console.warn() when a "versionchange" event occurs, so if you're only using Dexie to open your database and not override the default behaviour of the ["versionchange"](Dexie.on.versionchange) event, this event will unlikely happen unless a page has hanged or is slow to respond.
 
+When the blocked event occur, the upgrade transaction has not yet failed. The upgrading will resume as soon as the blocker releases the database.
+
 ### Sample
 
     var db = new Dexie("MyDB");
