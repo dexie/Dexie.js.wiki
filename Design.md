@@ -55,7 +55,7 @@ And when typing ahead to friends, the IDE will guide you further:
 
 This also goes for Promise callbacks where your IDE will know the type of your input arguments to your callbacks.
 
-Why is this so important? It's because the chance of misspelling your objects become significantly lower! You will code faster and better. If you're on WebStorm, atom, sublime or visual studio code, they work differently. If you're using typescript, you'll get this on any IDE.
+Why is this so important? It's because the chance of misspelling your objects become significantly lower! You will code faster and better. However, if you're on WebStorm, atom, sublime or visual studio code, they work differently and you won't get this marvellous code completion :(. But if you're on typescript, you'll also get it on any typescript-supporting IDE.
 
 ### Transactions
 
