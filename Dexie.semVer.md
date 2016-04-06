@@ -2,7 +2,7 @@ Static property containing the semantic version string of the Dexie library.
 
 ### See also
 
-* [Dexie.version](Dexie.version)
+[Dexie.version](Dexie.version)
 
 <table>
 <tr><th>Dexie.semVer</th><th>Dexie.version</th></tr>
@@ -12,9 +12,3 @@ Static property containing the semantic version string of the Dexie library.
 <tr><td>"1.3.4"</td><td>1.0304</td></tr>
 </table>
 
-### Sample
-
-```js
-if (Dexie.version < 1.03) 
-    throw new Error("Dexie 1.3.0 or higher is required");
-```
