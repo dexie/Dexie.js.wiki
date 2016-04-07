@@ -3,10 +3,10 @@
 [![NPM Version][npm-image]][npm-url][![Tested with Browserstack](http://dexie.org/assets/images/tested-with-browserstack2.png)](https://www.browserstack.com)
 
 ```
-npm install dexie
+npm install dexie --save
 ```
 ```
-bower install dexie
+bower install dexie --save
 ```
 ### Direct Download
 
