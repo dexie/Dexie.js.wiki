@@ -3,12 +3,19 @@
 
 ### Syntax
 
-    table.bulkAdd(items)
+    table.bulkAdd(items, keys?)
 
 ### Parameters
 <table>
 <tr><td>items</td><td>Array of objects to add</td><td></td></tr>
+<tr><td>keys (optional)</td><td>Array of primary keys that corresponds to given items array</td><td></td></tr>
 </table>
+
+### When to use the keys argument
+
+* If your primary key is inbound, you MUST NOT provide the `keys` argument.
+* If primary key is non-inbound but auto-incremented, `keys` argument is optional.
+* If primary key is non-inbound and non-auto-incremented, `keys` argument is compulsory.
 
 ### Return Value
 
