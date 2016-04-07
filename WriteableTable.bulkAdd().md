@@ -65,4 +65,10 @@ db.raindrops.bulkAdd(drops).then(function(lastKey) {
 
 ```
 ### See Also
+[WriteableTable.bulkPut()](WriteableTable.bulkPut())
+
+[WriteableTable.bulkDelete()](WriteableTable.bulkDelete())
+
 [WriteableTable.add()](WriteableTable.add())
+
+
