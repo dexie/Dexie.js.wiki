@@ -69,3 +69,4 @@ WriteableCollection.delete() is equivalent to:
 
     WriteableCollection.modify(function () {delete this.value;});
 
+..but since version 1.3.6, WriteableCollection.delete() is much faster whan deleting using WritebaleCollection.modify().
