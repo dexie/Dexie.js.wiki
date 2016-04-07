@@ -3,8 +3,9 @@ Short Version:
 
 ```
 When you consume a Promise but not return a Promise, catch it!
-Everywhere else, don't catch promises unless you really have a way to
-handle them!
+Everywhere else, don't catch promises unless you handle them
+and expect further code to continue executing and transaction
+to commit!
 ```
 
 Long Version:
