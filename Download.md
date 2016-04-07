@@ -19,6 +19,12 @@ bower install dexie --save
 ```
 ## Samples
 
+#### Fiddles
+ * Dexie Fiddle: https://jsfiddle.net/dfahlander/3tf5r0cu/
+ * Sample from wiki: https://jsfiddle.net/dfahlander/qmr9L6L8/
+ * Open existing DB: https://jsfiddle.net/dfahlander/b8Levamm/
+ * Dexie with yield: https://jsfiddle.net/dfahlander/b7axqyjw/
+
 #### TODO list (by [Matt Andrews](https://mattandre.ws))
 
  * [Source](https://github.com/matthew-andrews/offline-todo-dexie/blob/gh-pages/application.js)
