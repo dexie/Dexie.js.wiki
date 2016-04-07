@@ -87,8 +87,10 @@ db.friends.put({id: 4, name: "Foo", age: 33})
 ```
 
 ```js
-db.friends.bulkPut([{id: 4, name: "Foo2", age: 34},{id:5, name: "Bar2", age: 44}])
-    .then(...);
+db.friends.bulkPut([
+    {id: 4, name: "Foo2", age: 34},
+    {id:5, name: "Bar2", age: 44}
+]).then(...);
 ```
 
 
