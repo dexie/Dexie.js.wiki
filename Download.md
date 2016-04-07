@@ -16,7 +16,7 @@
 ```
 npm install dexie --save
 ```
-or
+&nbsp;&nbsp;or
 ```
 bower install dexie --save
 ```
