@@ -17,6 +17,15 @@
 * If primary key is non-[inbound](inbound) but auto-incremented, `keys` argument is optional.
 * If primary key is non-[inbound](inbound) and non-auto-incremented, `keys` argument is compulsory.
 
+```js
+var db = new Dexie("test");
+db.version(1).stores({
+    tableWithInboundKeys: "id,x,y,z", // Don't provide "keys"
+    tableWithAutoIncNonInbound: "++,x,y,x", // Optionally provide "keys"
+    tableWithoutInboundKeys: ",x,y,z" // Always provide "keys"
+});
+```
+
 ### Return Value
 
 [Promise<LastKey>](Promise) 
@@ -31,17 +40,7 @@ If some operations fail, bulkAdd will ignore those failures but return a rejecte
 
 Add all given objects to the store.
 
-If you have a large number of objects to add to the object store, bulkAdd() is a little faster than doing add() in a loop. The object store needs to have inbound keys, or have auto-incemented keys in order for bulkAdd to work - i.e. you're table schema must not start with an empty string.
-
-
-```js
-var db = new Dexie("test");
-db.version(1).stores({
-    tableWithInboundKeys: "id,x,y,z", // ok
-    tableWithAutoIncNonInbound: "++,x,y,x", // ok 
-    tableWithoutInboundKeys: ",x,y,z" // not ok
-});
-```
+If you have a large number of objects to add to the object store, bulkAdd() is a little faster than doing add() in a loop.
 
 ### Sample
 
