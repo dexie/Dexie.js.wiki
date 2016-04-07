@@ -44,9 +44,10 @@ db.version(1).stores({
 db.transaction('rw', db.friends, db.notes, function* () {
 
     // Let's add some data to db:
-    yield db.friends.add({name: 'Camilla', age: 25, isCloseFriend: 1 });
-    yield db.friends.add({name: 'Ban Ki-moon', age: 70, isCloseFriend: 0 });
-    yield db.notes.add({
+    var friend1Id = yield db.friends.add({name: 'Camilla', age: 25, isCloseFriend: 1 });
+    var friend2Id = yield db.friends.add({name: 'Ban Ki-moon', age: 70, isCloseFriend: 0 });
+
+    var noteId = yield db.notes.add({
         title: 'Shop tomorrow',
         date: new Date(),
         items: ['milk', 'butter']
@@ -55,10 +56,9 @@ db.transaction('rw', db.friends, db.notes, function* () {
     // Let's query the db
     var closeFriends = yield db.friends
         .where('isCloseFriend').equals(1)
-        .limit(5)
         .toArray();
 
-    console.log("5 close friends:" + closeFriends.map(f => f.name));
+    console.log("Close friends:" + closeFriends.map(f => f.name));
 
     var toShop = yield db.notes
         .where('title').startsWithIgnoreCase ('shop')
