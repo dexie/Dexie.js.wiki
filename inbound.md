@@ -1,6 +1,6 @@
 A primary key is considered inbound if it's included in the objects.
 
-#### Examples of inbound table
+#### Examples of inbound primary key
 
 ```js
 db.version(1).stores({
@@ -21,7 +21,7 @@ db.version(1).stores({
 ```
 
 
-#### Example of non-inbound table
+#### Example of non-inbound primary key
 
 ```js
 db.version(1).stores({
