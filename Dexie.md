@@ -93,6 +93,7 @@ new Dexie('MyDatabase').open().then(function (db) {
     console.error ("Oh uh: " + e);
 });
 ```
+[Open sample in jsfiddle](https://jsfiddle.net/dfahlander/b8Levamm/)
 
 ### Sample: Instanciate a Dexie with custom addon
 ```js
