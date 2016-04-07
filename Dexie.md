@@ -1,6 +1,6 @@
 Dexie.js (Official home page: [dexie.org](http://dexie.org)) is a library that makes it super simple to use [indexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) - the standard client-side database in browsers. Read more about dexie on it's [README](https://github.com/dfahlander/Dexie.js/blob/master/README.md) or at the [home page](http://dexie.org).
 
-`Dexie` is the main class and the default export in the [Dexie.js](http://dexie.org) library. An instance of the Dexie class represents an indexedDB database connection.
+`Dexie` is the main class and the default export of the library. An instance of this class represents an indexedDB database connection.
 
 ### Syntax
 ```js
