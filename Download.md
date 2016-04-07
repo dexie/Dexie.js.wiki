@@ -1,4 +1,12 @@
-#### via package managers
+#### Direct download
+
+&nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
+
+&nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js.map](https://npmcdn.com/dexie/dist/dexie.js.map)
+
+&nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.d.ts](https://npmcdn.com/dexie/dist/dexie.d.ts)
+
+#### Install using a package manager
 
 [![NPM Version][npm-image]][npm-url][![Tested with Browserstack](http://dexie.org/assets/images/tested-with-browserstack2.png)](https://www.browserstack.com)
 
@@ -8,14 +16,6 @@ npm install dexie --save
 ```
 bower install dexie --save
 ```
-#### Direct download
-
-&nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
-
-&nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js.map](https://npmcdn.com/dexie/dist/dexie.js.map)
-
-&nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.d.ts](https://npmcdn.com/dexie/dist/dexie.d.ts)
-
 ## Samples
 
 #### TODO list (by [Matt Andrews](https://mattandre.ws))
