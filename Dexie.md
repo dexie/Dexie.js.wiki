@@ -37,24 +37,30 @@ var db = new Dexie("MyDatabase");
 // Define Database Schema
 db.version(1).stores({
     friends: "++id, name, age, isCloseFriend",
-    notes: "++id, title, date"
+    notes: "++id, title, date, *items"
 });
 
 // Interact With Database
-db.transaction('rw', db.friends, db.notes, function () {
+db.transaction('rw', db.friends, db.notes, function* () {
 
     // Let's add some data to db:
-    db.friends.add({name: 'Camilla', age: 25, isCloseFriend: 1 });
-    db.friends.add({name: 'Ban Ki-moon', age: 70, isCloseFriend: 0 });
-    db.notes.add({title: 'Shop tomorrow', date: new Date(), items: ['milk', 'butter']});
+    yield db.friends.add({name: 'Camilla', age: 25, isCloseFriend: 1 });
+    yield db.friends.add({name: 'Ban Ki-moon', age: 70, isCloseFriend: 0 });
+    yield db.notes.add({title: 'Shop tomorrow', date: new Date(), items: ['milk', 'butter']});
 
     // Let's query the db
-    db.friends.where('isCloseFriend').equals(1).each(function(friend) {
-        console.log("Found close friend: " + JSON.stringify(friend));
-    });
-    db.notes.where('title').startsWithIgnoreCase ('shop').each (function(note) {
-        console.log("Found shopping note: " + JSON.stringify(note));
-    });
+    var closeFriends = yield db.friends
+        .where('isCloseFriend').equals(1)
+        .limit(5)
+        .toArray();
+
+    console.log("5 close friends:" + closeFriends.map(f => f.name));
+
+    var toShop = yield db.notes
+        .where('title').startsWithIgnoreCase ('shop')
+        .toArray();
+
+    console.log("Shopping list: " + toShop.map(note => note.items));
 
 }).catch(function(err) {
 
