@@ -1,4 +1,4 @@
-[![NPM Version][npm-image]][npm-url] [![Build Status](https://travis-ci.org/dfahlander/Dexie.js.svg?branch=master)](https://travis-ci.org/dfahlander/Dexie.js)[![Tested with Browserstack](http://dexie.org/assets/images/tested-with-browserstack2.png)](https://www.browserstack.com)
+[![NPM Version][npm-image]][npm-url][![Tested with Browserstack](http://dexie.org/assets/images/tested-with-browserstack2.png)](https://www.browserstack.com)
 
 ### Via package managers
 ```
@@ -9,11 +9,11 @@ bower install dexie
 ```
 ### Direct Download
 
-### &nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
+&nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
 
-### &nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js.map](https://npmcdn.com/dexie/dist/dexie.js.map)
+&nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js.map](https://npmcdn.com/dexie/dist/dexie.js.map)
 
-### &nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.d.ts](https://npmcdn.com/dexie/dist/dexie.d.ts)
+&nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.d.ts](https://npmcdn.com/dexie/dist/dexie.d.ts)
 
 ## Samples
 
