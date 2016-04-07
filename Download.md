@@ -2,8 +2,6 @@
 
 &nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
 
-&nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js.map](https://npmcdn.com/dexie/dist/dexie.js.map)
-
 &nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.d.ts](https://npmcdn.com/dexie/dist/dexie.d.ts)
 
 
