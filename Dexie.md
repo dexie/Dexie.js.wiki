@@ -46,7 +46,11 @@ db.transaction('rw', db.friends, db.notes, function* () {
     // Let's add some data to db:
     yield db.friends.add({name: 'Camilla', age: 25, isCloseFriend: 1 });
     yield db.friends.add({name: 'Ban Ki-moon', age: 70, isCloseFriend: 0 });
-    yield db.notes.add({title: 'Shop tomorrow', date: new Date(), items: ['milk', 'butter']});
+    yield db.notes.add({
+        title: 'Shop tomorrow',
+        date: new Date(),
+        items: ['milk', 'butter']
+    });
 
     // Let's query the db
     var closeFriends = yield db.friends
