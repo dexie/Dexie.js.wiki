@@ -1,4 +1,4 @@
-### Via package managers
+#### Via package managers
 
 [![NPM Version][npm-image]][npm-url][![Tested with Browserstack](http://dexie.org/assets/images/tested-with-browserstack2.png)](https://www.browserstack.com)
 
@@ -8,7 +8,7 @@ npm install dexie --save
 ```
 bower install dexie --save
 ```
-### Direct Download
+#### Direct Download
 
 &nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
 
