@@ -1,17 +1,19 @@
-Via package managers:
+[![NPM Version][npm-image]][npm-url] [![Build Status](https://travis-ci.org/dfahlander/Dexie.js.svg?branch=master)](https://travis-ci.org/dfahlander/Dexie.js)[![Tested with Browserstack](http://dexie.org/assets/images/tested-with-browserstack2.png)](https://www.browserstack.com)
+
+### Via package managers
 ```
 npm install dexie
 ```
 ```
 bower install dexie
 ```
-Direct Download from *npmcdn.com*:
+### Direct Download
 
-### &nbsp;&nbsp;[dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
+### &nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
 
-### &nbsp;&nbsp;[dexie.js.map](https://npmcdn.com/dexie/dist/dexie.js.map)
+### &nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js.map](https://npmcdn.com/dexie/dist/dexie.js.map)
 
-### &nbsp;&nbsp;[dexie.d.ts](https://npmcdn.com/dexie/dist/dexie.d.ts)
+### &nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.d.ts](https://npmcdn.com/dexie/dist/dexie.d.ts)
 
 ## Samples
 
@@ -61,3 +63,6 @@ Direct Download from *npmcdn.com*:
 
 ## Previous Releases
 [Previous Releases](https://github.com/dfahlander/Dexie.js/releases)
+
+[npm-image]: https://img.shields.io/npm/v/dexie.svg?style=flat
+[npm-url]: https://npmjs.org/package/dexie
