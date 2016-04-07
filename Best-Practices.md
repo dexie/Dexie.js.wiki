@@ -92,7 +92,7 @@ function myFunc() {
 });
 ```
 
-Since Dexie v1.3.5, all uncaught Dexie.Promises will by default be logged to the console (using console.error()). You can override this behavior by subscribing to Dexie.Promise.on('error'):
+Since Dexie v1.3.6, all uncaught Dexie.Promises will by default be logged to the console (using console.error()). You can override this behavior by subscribing to Dexie.Promise.on('error'):
 ```js
 Dexie.Promise.on('error', function(err) {
     // Log to console or show en error indicator somewhere in your GUI...
