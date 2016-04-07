@@ -78,7 +78,7 @@ db.transaction('rw', db.friends, db.notes, function* () {
 ### Sample: Open existing database 'as is'
 
 ```js
-new Dexie('dbname').open().then(function (db) {
+new Dexie('MyDatabase').open().then(function (db) {
     console.log ("Found database: " + db.name);
     console.log ("Database version: " + db.verno);
     db.tables.forEach(function (table) {
