@@ -1,6 +1,6 @@
 #### Direct download
 
-[![Tested with Browserstack](http://dexie.org/assets/images/tested-with-browserstack2.png)](https://www.browserstack.com) [![NPM Version][npm-image]][npm-url]
+[![NPM Version][npm-image]][npm-url][![Tested with Browserstack](http://dexie.org/assets/images/tested-with-browserstack2.png)](https://www.browserstack.com) 
 
 &nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
 
