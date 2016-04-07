@@ -11,3 +11,11 @@ Promise
 ### Remarks
 
 Deletes given keys and returns a Promise that resolves when keys are deleted.
+
+### See also
+
+[WriteableTable.bulkAdd()](WriteableTable.bulkAdd())
+
+[WriteableTable.bulkPut()](WriteableTable.bulkPut())
+
+[WriteableTable.delete()](WriteableTable.delete())
