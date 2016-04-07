@@ -21,3 +21,5 @@ Deletes given keys and returns a Promise that resolves when keys are deleted.
 [WriteableTable.bulkPut()](WriteableTable.bulkPut())
 
 [WriteableTable.delete()](WriteableTable.delete())
+
+[WriteableCollection.delete()](WriteablCollection.delete())
