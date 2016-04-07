@@ -161,9 +161,7 @@ db.friends
 
 ```js
 db.friends
-    .filter(function (friend) {
-        return /a/i.test(friend.name);
-    })
+    .filter(friend => /a/i.test(friend.name))
     .toArray()
     .then(function (friendsContainingLetterA) {
         ...
