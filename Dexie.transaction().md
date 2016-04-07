@@ -312,7 +312,7 @@ Assume you have an external "Logger" component that is independant on anything e
 		this.log = function (message) {
             // Use the "!" postfix to ensure we work with our own transaction and never
             // reuse any ongoing transaction.
-			db.transaction('rw!', db.logentries, function () {
+			return db.transaction('rw!', db.logentries, function () {
 				db.logentries.add({message: message, date: new Date()});
 			});
 		}
@@ -325,7 +325,7 @@ Assume you have an external "Logger" component that is independant on anything e
 
 	db.transaction('rw', db.friends, function () {
         logger.log("Now adding hillary...");
-		db.friends.add({name: "Hillary"}).then(function() {
+		return db.friends.add({name: "Hillary"}).then(function() {
 			logger.log("Hillary was added");
 		});
 	}).then(function() {
@@ -355,11 +355,11 @@ db.transaction('rw', db.friends, function () {
     // transaction from within your current transaction.
     db.transaction('r!', db.pets, function() {
         // This transaction will run in parallell because using the "!" postfix.
-    });
+    }).catch(...);
 
     // Spawn a transaction-less operation outside our transaction:
     Dexie.ignoreTransaction(function () {
-        db.pets.toArray(function (){}); // Will launch in parallell due to Dexie.ignoreTransaction()
+        db.pets.toArray(function (){}).catch(...); // Will launch in parallell due to Dexie.ignoreTransaction()
     });
 });
 
@@ -373,7 +373,7 @@ Sample:
 
 ```js
 function logCarModels() {
-    db.transaction('r', db.cars, function() {
+    return db.transaction('r', db.cars, function() {
         db.cars
           .where('brand')
           .equals('Volvo')
@@ -413,6 +413,8 @@ To make sure that stuff happends in a sequence, you would have to write somethin
             });
       }).then (function (){
           // 3. Do something more...
+      }).catch (function (e) {
+          ...
       });
 
 ```
