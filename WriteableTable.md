@@ -27,6 +27,15 @@ Replace or insert object.
 #### [delete()](WriteableTable.delete())
 Delete an object from store.
 
+#### [bulkAdd()](WriteableTable.bulkAdd())
+Same as add() but takes array arguments and is optimized for adding a large number of objects.
+
+#### [bulkPut()](WriteableTable.bulkPut())
+Same as put() but takes array arguments and is optimized for putting a large number of objects.
+
+#### [bulkDelete()](WriteableTable.bulkDelete())
+Same as delete() but takes and array of keys and is optimized for deleting a large number of objects.
+
 #### [clear()](WriteableTable.clear())
 Clear all objects in store.
 
