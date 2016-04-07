@@ -22,4 +22,4 @@ Deletes given keys and returns a Promise that resolves when keys are deleted.
 
 [WriteableTable.delete()](WriteableTable.delete())
 
-[WriteableCollection.delete()](WriteablCollection.delete())
+[WriteableCollection.delete()](WriteableCollection.delete())
