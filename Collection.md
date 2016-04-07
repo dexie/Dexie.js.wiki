@@ -60,6 +60,9 @@ db.friends
 #### [and()](Collection.and())
 Add JS based criteria to collection
 
+#### [clone()](Collection.clone())
+Clone the query before manipulating it further
+
 #### [count()](Collection.count())
 Get the number of items in the collection
 
@@ -77,6 +80,9 @@ Execute query on the index or primary key being used and call a function for eac
 
 #### [eachUniqueKey()](Collection.eachUniqueKey())
 Execute query on the index or primary key being used and call a function for each unique key
+
+#### [filter()](Collection.filter())
+Filter objects
 
 #### [first()](Collection.first())
 Get the first item in the collection
@@ -96,6 +102,9 @@ Ignore N items before given offset and return the rest
 #### [or()](Collection.or())
 Logical OR operation
 
+#### [raw()](Collection.raw())
+Don't filter results through [reading hooks](Table.hook('reading'))
+
 #### [reverse()](Collection.reverse())
 Reverse the order of items.
 
@@ -110,4 +119,3 @@ Retrieve an array containing all unique keys of the collection (index or primary
 
 #### [until()](Collection.until())
 Ignores items occurring after given filter returns true.
-
