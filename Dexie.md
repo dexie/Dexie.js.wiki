@@ -44,8 +44,8 @@ db.version(1).stores({
 db.transaction('rw', db.friends, db.notes, function* () {
 
     // Let's add some data to db:
-    var friend1Id = yield db.friends.add({name: 'Camilla', age: 25, isCloseFriend: 1 });
-    var friend2Id = yield db.friends.add({name: 'Ban Ki-moon', age: 70, isCloseFriend: 0 });
+    var friend1Id = yield db.friends.add({name: 'Camilla', age: 25, isCloseFriend: 1});
+    var friend2Id = yield db.friends.add({name: 'Ban Ki-moon', age: 70, isCloseFriend: 0});
 
     var noteId = yield db.notes.add({
         title: 'Shop tomorrow',
