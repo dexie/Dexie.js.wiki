@@ -73,6 +73,7 @@ db.transaction('rw', db.friends, db.notes, function* () {
 
 });
 ```
+[Fiddle this sample](https://jsfiddle.net/dfahlander/qmr9L6L8/)
 
 ### Sample: Open existing database 'as is'
 
