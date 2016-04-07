@@ -8,7 +8,7 @@ npm install dexie --save
 ```
 bower install dexie --save
 ```
-#### direct download
+#### Direct download
 
 &nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
 
