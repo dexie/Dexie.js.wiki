@@ -1,4 +1,4 @@
-A primary key is considered inbound if it's included in the objects.
+A primary key is considered inbound if it's included in the stored objects.
 
 #### Examples of inbound primary key
 
