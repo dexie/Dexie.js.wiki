@@ -171,9 +171,9 @@ db.friends
 ```js
 db.friends
     .where('[firstName+lastName]')
-    .equals(["FooFirst", "FooLast"])
+    .equals(["Hillary", "Clinton"])
     .first()
-    .then(function (fooFriend) {
+    .then(function (hillary) {
         ...
     });
 ```
