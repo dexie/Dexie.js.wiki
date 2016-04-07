@@ -13,9 +13,9 @@
 
 #### When to use the keys argument
 
-* If your primary key is inbound, you MUST NOT provide the `keys` argument.
-* If primary key is non-inbound but auto-incremented, `keys` argument is optional.
-* If primary key is non-inbound and non-auto-incremented, `keys` argument is compulsory.
+* If your primary key is [inbound](inbound), you MUST NOT provide the `keys` argument.
+* If primary key is non-[inbound](inbound) but auto-incremented, `keys` argument is optional.
+* If primary key is non-[inbound](inbound) and non-auto-incremented, `keys` argument is compulsory.
 
 ### Return Value
 
