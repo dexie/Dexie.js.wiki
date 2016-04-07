@@ -1,3 +1,5 @@
+*Since v1.3.6*
+
 ### Syntax
 
 ```js
