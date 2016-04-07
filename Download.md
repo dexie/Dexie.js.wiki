@@ -1,6 +1,7 @@
+### Via package managers
+
 [![NPM Version][npm-image]][npm-url][![Tested with Browserstack](http://dexie.org/assets/images/tested-with-browserstack2.png)](https://www.browserstack.com)
 
-### Via package managers
 ```
 npm install dexie
 ```
