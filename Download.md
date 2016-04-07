@@ -1,13 +1,17 @@
+[![Tested with Browserstack](http://dexie.org/assets/images/tested-with-browserstack2.png)](https://www.browserstack.com)
+
 #### Direct download
 
 &nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
 
+&nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.min.js](https://npmcdn.com/dexie/dist/dexie.min.js)
+
+&nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.min.js.map](https://npmcdn.com/dexie/dist/dexie.min.js.map)
+
 &nbsp;&nbsp;[https://npmcdn.com/dexie/dist/dexie.d.ts](https://npmcdn.com/dexie/dist/dexie.d.ts)
 
 
-#### Install using a package manager
-
-[![NPM Version][npm-image]][npm-url][![Tested with Browserstack](http://dexie.org/assets/images/tested-with-browserstack2.png)](https://www.browserstack.com)
+#### Install using a package manager [![NPM Version][npm-image]][npm-url]
 
 ```
 npm install dexie --save
