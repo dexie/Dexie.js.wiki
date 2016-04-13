@@ -20,13 +20,12 @@ npm install dexie --save
 ```
 bower install dexie --save
 ```
-## Samples
 
-#### Try it now in your browser
+## Try it now in your browser
  * Dexie Fiddle: https://jsfiddle.net/dfahlander/3tf5r0cu/
  * Dexie with yield: https://jsfiddle.net/dfahlander/b7axqyjw/
- * Sample from wiki: https://jsfiddle.net/dfahlander/qmr9L6L8/
- * Open existing DB: https://jsfiddle.net/dfahlander/b8Levamm/
+
+## Samples
 
 #### TODO list (by [Matt Andrews](https://mattandre.ws))
 
@@ -71,6 +70,13 @@ bower install dexie --save
  * [Simplify with yield](Simplify-with-yield)
  * [Fiddle](https://jsfiddle.net/dfahlander/b7axqyjw/)
  * [Unit tests](https://github.com/dfahlander/Dexie.js/blob/master/test/tests-yield.js)
+
+#### Various jsfiddles
+ * Dexie Fiddle: https://jsfiddle.net/dfahlander/3tf5r0cu/
+ * Dexie with yield: https://jsfiddle.net/dfahlander/b7axqyjw/
+ * Sample from wiki: https://jsfiddle.net/dfahlander/qmr9L6L8/
+ * Open existing DB: https://jsfiddle.net/dfahlander/b8Levamm/
+
 
 ## Previous Releases
 [Previous Releases](https://github.com/dfahlander/Dexie.js/releases)
