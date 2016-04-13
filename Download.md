@@ -22,7 +22,7 @@ bower install dexie --save
 ```
 ## Samples
 
-#### Try it out
+#### Try it now in your browser
  * Dexie Fiddle: https://jsfiddle.net/dfahlander/3tf5r0cu/
  * Dexie with yield: https://jsfiddle.net/dfahlander/b7axqyjw/
  * Sample from wiki: https://jsfiddle.net/dfahlander/qmr9L6L8/
