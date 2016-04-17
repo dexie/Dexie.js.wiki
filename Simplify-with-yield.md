@@ -174,7 +174,7 @@ var birthdays = async(function* () {
 Rule of thumb is:
 * Calling a generator function will give you an Iterable, not a Promise.
 * When awaiting a Promise (for example returned from Dexie API), use `yield`.
-* When awaiting an Iterable (the result from calling a function*), use `yield*`
+* When awaiting an Iterable (the result from calling a `function*`), use `yield*`
 
 ```js
 function* incrementAge(friendId) {
