@@ -129,7 +129,7 @@ If you call another function, it will also be executing in the current transacti
 
 ```
 
-_**BUT**_ be aware that scope is lost in a single operation's [Promise](Promise) resolution:
+_**BUT**_ be aware that scope is lost if using non-indexedDB compatible Promises (like standard Promise):
 
 ```js
 db.transaction('rw', db.cars, function () {
@@ -150,7 +150,7 @@ db.transaction('rw', db.cars, function () {
 });
 ```
 
-so serializing operations is achieved by wrapping operations in their own transactions.
+so make sure to only use Dexie.Promise within a transaction scope.
 
 ### Accessing Transaction Object
 
