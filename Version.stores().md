@@ -38,8 +38,10 @@ db.open();
 <tr><td>++</td><td>Auto-incremented primary key</td></tr>
 <tr><td>&amp;</td><td>Unique index</td></tr>
 <tr><td>*</td><td>Multi-entry index</td></tr>
-<tr><td>[A+B]</td><td>Compound index</td></tr>
+<tr><td>[A+B]</td><td>Compound index or primary key</td></tr>
 </table>
+
+*Detail: Primary keys are always unique even if not marked to be so.*
 
 ### Detailed Schema Syntax
 The first entry in the schema string will always represent the primary key.
