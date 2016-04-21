@@ -1,25 +1,25 @@
 ### Syntax
 
 ```js
-    db.transaction(mode, table(s), function() {
+db.transaction(mode, table(s), function() {
 
-        //
-        // Transaction Scope
-        //
+    //
+    // Transaction Scope
+    //
 
-    }).then(function(result) {
+}).then(function(result) {
 
-        //
-        // Transaction Committed
-        //
+    //
+    // Transaction Committed
+    //
 
-    }).catch(function(error) {
+}).catch(function(error) {
 
-        //
-        // Transaction Failed
-        //
+    //
+    // Transaction Failed
+    //
 
-    });
+});
 ```
 
 ### Parameters
