@@ -63,8 +63,8 @@ This sample shows how to define the schema of a given version:
 ```js
 var db = new Dexie("FriendsAndPetsDatabase");
 db.version(1).stores({
-    users: "++id,name,&username,*email,address.city",
-    relations: "++,userId1,userId2,[userId1+userId2],relation"
+    users: "++id, name, &username, *email, address.city",
+    relations: "++, userId1, userId2, [userId1+userId2], relation"
 });
 db.open().catch(function (e) {
     console.error("Open failed: " + e.stack);
