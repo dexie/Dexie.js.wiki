@@ -60,12 +60,17 @@ _NOTE: keyPath represents a property name or a dotted path to a nestled property
 
 This sample shows how to define the schema of a given version:
 
-    var db = new Dexie("FriendsAndPetsDatabase");
-    db.version(1).stores({
-        users: "++id,name,&username,*email,address.city",
-        relations: "++,userId1,userId2,[userId1+userId2],relation"
-    });
-    db.open(); 
+```js
+var db = new Dexie("FriendsAndPetsDatabase");
+db.version(1).stores({
+    users: "++id,name,&username,*email,address.city",
+    relations: "++,userId1,userId2,[userId1+userId2],relation"
+});
+db.open().catch(function (e) {
+    console.error("Open failed: " + e.stack);
+}
+
+db.transaction('rw', db.users, function () {
 
     db.users.add({
         name: "Zlatan",
@@ -80,9 +85,16 @@ This sample shows how to define the schema of a given version:
         }
     });
 
-    db.users.where("email").startsWith("zlatan").distinct().each(function (user) {
-        console.log("Found user: " + user.name);
-    });
+    db.users.where("email").startsWith("zlatan")
+        .or("address.city").anyOf (["Malmö", "Stockholm", "Barcelona"])
+        .each(function (user) {
+            console.log("Found user: " + user.name);
+        });
+
+}).catch (function (e) {
+    console.error(e.stack);
+});
+```
 
 ### Detailed Sample Explained
 
