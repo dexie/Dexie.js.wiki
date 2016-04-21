@@ -41,7 +41,7 @@ db.open();
 <tr><td>[A+B]</td><td>Compound index or primary key</td></tr>
 </table>
 
-*Detail: Primary keys are always unique even if not marked to be so.*
+*Detail: Primary keys are implicitly marked as unique.*
 
 ### Detailed Schema Syntax
 The first entry in the schema string will always represent the primary key.
