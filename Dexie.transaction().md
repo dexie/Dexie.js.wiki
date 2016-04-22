@@ -182,7 +182,7 @@ Dexie supports nested transactions. A nested transaction must be in a compatible
 
 #### Limitations with Nested Transactions
 
-Rollback support in nested transactions rely on the rollback support of the parent transaction. This means that if a nested transaction fails, it will always abort the entire transaction. Normally, this is just fine and exactly what you would want to happen. But if you explicitly catch() the promise returned from the nested transaction, you could have expected only that transaction to rollback while the topmost transaction would commit. This is not supported, see example below that tries to clarify that:
+Rollback support in nested transactions rely on the rollback support of the parent transaction. This means that if a nested transaction fails, it will always abort the entire transaction. Normally, this is just fine and exactly what you would want to happen. But don't expect to prohibited abort by catching the nested transaction.
 
 ```js
 
