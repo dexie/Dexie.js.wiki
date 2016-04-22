@@ -182,7 +182,7 @@ Dexie supports nested transactions. A nested transaction must be in a compatible
 
 #### Limitations with Nested Transactions
 
-Rollback support in nested transactions rely on the rollback support of the parent transaction. This means that if a nested transaction fails, it will always abort the entire transaction. Normally, this is just fine and exactly what you would want to happen. But don't expect to prohibited abort by catching the nested transaction.
+Rollback support in nested transactions rely on the rollback support of the parent transaction; If a nested transaction fails, parent transaction will also fail. Normally, this is just fine and exactly what you would want to happen. But just  don't expect to prohibit parent from failing by catching the nested transaction. See sample:
 
 ```js
 
