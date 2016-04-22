@@ -103,7 +103,32 @@ Dexie.Promise.on('error', function(err) {
 ```
 Subscribing to this event overrides the default handler (that logs to console) so you should also log to console if you do. Note that when this event is triggered, your code has failed to catch a promise at the top of its chain, for example in an event handler that does not return a promise itself.
 
-### 2. Use transaction() scopes wherever you gonna make more than one operation
+### 2. Only use Dexie.Promise inside transactions!
+
+Dexie.Promise is ES6 and A+ compliant, meaning that you can use any favourite promise together with Dexie. However, within transactions, DO NEVER use any other promise implementation than Dexie.Promise! Otherwise the effective transaction will be gone.
+
+For example, if you want to use `Promise.all()` or `Promise.resolve()`, make sure to use those methods from `Dexie.Promise` instead:
+
+```js
+
+var Promise = Dexie.Promise; // Have this line where you do transactions
+
+db.transaction('rw', db.friends, db.pets, function () {
+    return Promise.resolve().then(function () {
+        return Promise.all([
+            db.friends.add({name: 'foo'}),
+            db.friends.add({name: 'bar'})
+        ]);
+    }).then (friendIds) {
+        return Promise.all(friendIds.map(function (id) {
+            // Give a cat to each added friend:
+            return db.pets.add({kind: "Cat", friendId: id});
+        });
+    });
+});
+```
+
+### 3. Use transaction() scopes wherever you gonna make more than one operation
 Whenever you are going to do more than a single operation on your database in a sequence, use a transaction. This will not only encapsulate your changes into an atomic operation, but also optimize your code! Internally, non-transactional operations also use a transaction but it is only used in the single operation, so if you surround your code withing a transaction, you will perform less costly operations in total.
 
 Using transactions gives you the following benefits:
@@ -153,7 +178,7 @@ Notes:
 * Also errors occurring in nested callbacks in the block will be catched by the catch() method.
 
 
-### 3. Rethrow errors if transaction should be aborted
+### 4. Rethrow errors if transaction should be aborted
 
 Saying this again.
 
@@ -174,22 +199,6 @@ db.transaction("rw", db.friends, function() {
 If not rethrowing the error, Nils would be successfully added and transaction would commit since the error is regarded as handled when you catch the database operation.
 
 An alternate way of rethrowing the error is to replace `throw error;` with `return Promise.reject(error)`.
-
-### 4. Don't use non-dexie Promise inside transactions
-
-Dexie.Promise is ES6 and A+ compliant, meaning that you can use any favourite promise together with Dexie. However, within transactions, DO NEVER use any other promise implementation than Dexie.Promise! Otherwise the effective transaction will be gone.
-
-For example, if you want to use `Promise.all()`, make sure to use `Dexie.Promise.all()` instead:
-
-```js
-var all = Dexie.Promise.all;
-db.transaction('rw', db.friends, function () {
-    return all([
-        db.friends.add({name: 'foo'}),
-        db.friends.add({name: 'bar'})
-    ]);
-});
-```
 
 ### 5. (Optionally:) Declare Classes
 
