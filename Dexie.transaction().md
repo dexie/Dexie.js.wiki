@@ -158,7 +158,7 @@ As long as you are within the transaction scope, the [Transaction](Transaction) 
 
 ### Nested Transactions
 
-Dexie supports nested transactions. A nested transaction must be in a compatible mode as its main transaction and all tables included in the nested transaction must also be included in its main transaction.
+Dexie supports nested transactions. A nested transaction must be in a compatible mode as its main transaction and all tables included in the nested transaction must also be included in its main transaction. Otherwise it will return a rejected promise.
 
 ```js
 
