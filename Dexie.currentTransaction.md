@@ -1,5 +1,3 @@
-_Since 0.9.8_
-
 ### Syntax
 
     var trans = Dexie.currentTransaction;
