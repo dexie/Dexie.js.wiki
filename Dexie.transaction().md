@@ -316,7 +316,7 @@ If your code must be independant on any ongoing transaction, you can override th
 
     db.transaction("rw?", db.Table, function () {
         // Use nested transaction only if compatible with ongoing, otherwise
-        // launch a parallell top-level transaction for this scope
+        // launch a top-level transaction for this scope
     });
 
 ```
