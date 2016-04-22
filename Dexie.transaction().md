@@ -38,32 +38,32 @@ db.transaction(mode, table(s), function() {
 ### Sample
 
 ```js
-    db.transaction('rw', db.friends, db.pets, function() {
+db.transaction('rw', db.friends, db.pets, function() {
 
-        //
-        // Transaction Scope
-        //
+    //
+    // Transaction Scope
+    //
 
-        db.friends.add({name: "New Friend"});
-        db.pets.add({name: "New Pet", kind: "snake"});
+    db.friends.add({name: "New Friend"});
+    db.pets.add({name: "New Pet", kind: "snake"});
 
-    }).then(function() {
+}).then(function() {
 
-        //
-        // Transaction Complete
-        //
+    //
+    // Transaction Complete
+    //
 
-        console.log("Transaction committed");
+    console.log("Transaction committed");
 
-    }).catch(function(err) {
+}).catch(function(err) {
 
-        //
-        // Transaction Failed
-        //
+    //
+    // Transaction Failed
+    //
 
-        console.error(err);
+    console.error(err.stack);
 
-    });
+});
 ```
 
 ### Return Value
@@ -178,6 +178,39 @@ Dexie 0.9.8 and later supports nested transactions. A nested transaction must be
         });
     });
 
+```
+
+#### Limitations with Nested Transactions
+
+Rollback support in nested transactions rely on the rollback support of the parent transaction. This means that if a nested transaction fails, it will always abort the entire transaction. Normally, this is just fine and exactly what you would want to happen. But if you explicitly catch() the promise returned from the nested transaction, you could have expected only that transaction to rollback while the topmost transaction would commit. This is not supported, see example below that tries to clarify that:
+
+```js
+
+// Topmost transaction:
+db.transaction('rw', db.friends, function() {
+
+    // Sub transaction:
+    db.transaction('rw', db.friends, function () {
+
+        db.friends.add({id: 1})
+            .catch(function (err) {
+                // This catch() would successfully prohibit abort from happening.
+            });
+
+        ...
+
+        db.friends.add({id: 1}); // will reject...
+
+    }).catch (function (err) {
+        // Catching sub-transaction promise.
+        // This will NOT prohibit parent transaction from aborting.
+    });
+
+}).then(function () {
+
+}).catch(function (err) {
+    // Transaction Failed!
+});
 ```
 
 #### The Beauty of Nested Transactions
