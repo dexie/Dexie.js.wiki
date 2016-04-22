@@ -2,10 +2,11 @@
 Short Version:
 
 ```
-When you consume a Promise but not return a Promise, catch it!
-Everywhere else, don't catch promises unless you handle them
-and expect further code to continue executing and transaction
-to commit!
+Top-level code (such as on event handlers) is where you should catch promises.
+Everywhere else, you should return you promises to your callers rather than
+catching them, unless:
+   ...you really handle the error (not just log it)
+   ...you just want to log it, but then also re-throw it. 
 ```
 
 Long Version:
@@ -59,13 +60,13 @@ somePromiseReturningFunc().catch(function (err) {
 
 Sometimes you really WANT to handle an explicit error because you know it can happen and you have a way to work around it.
 ```js
-function getFooFriend() {
-    return db.friends.where('[name+age]').equals(['foo',40]).toArray()
+function getHillary() {
+    return db.friends.where('[firstName+lastName]').equals(['Hillary', 'Clinton']).toArray()
           .catch('DataError', function (err) {
               // May fail in IE/Edge because it lacks support for compound keys.
               // Use a fallback method:
-              return db.friends.where('name').equals('foo')
-                       .and(function (f) { return f.age === 40; });
+              return db.friends.where('firstName').equals('Hillary')
+                       .and(function (friend) { return friend.lastName == 'Clinton'; });
           });
     });
 });
@@ -110,6 +111,7 @@ Using transactions gives you the following benefits:
 * Robustness: If any error occur, transaction will be rolled back!
 * Simpler code: You may do all operations sequencially - they get queued on the transaction.
 * One single line to catch them all - exceptions, errors wherever they occur.
+* You can just fire off database operations without handling returned promises. The transaction block will catch any error explicitely.
 * Faster execution
 * Remember that a browser can close down at any moment. Think about what would happen if the user closes the browser somewhere between your operations. Would that lead to an invalid state? If so, use a transaction - that will make all operations abort if browser is closed between operations.
 
@@ -117,22 +119,27 @@ Here is how you enter a transaction block:
 
 ```js
 db.transaction("rw", db.friends, db.pets, function() {
-    db.friends.add({name: "Måns", isCloseFriend: 1});
-    db.friends.add({name: "Nils", isCloseFriend: 1});
-    db.friends.add({name: "Jon", isCloseFriend: 1});
-    db.pets.add({name: "Josephina", kind: "dog"});
+    db.friends.add({name: "Måns", isCloseFriend: 1}); // unhandled promise = ok!
+    db.friends.add({name: "Nils", isCloseFriend: 1}); // unhandled promise = ok!
+    db.friends.add({name: "Jon", isCloseFriend: 1});  // unhandled promise = ok!
+    db.pets.add({name: "Josephina", kind: "dog"});    // unhandled promise = ok!
+    // If any of the promises above fails, transaction will abort and it's promise
+    // reject.
 
-    // Since we are in a transaction, we can query the table right away.
-    // If this was not in a transaction, we would have to wait for all three
-    // add() operations to complete before querying it if we would like to get
-    // the latest added data.
-    db.friends.where("isCloseFriend").equals(1).each(function(friend){
-        console.log("Found close friend: " + JSON.stringify(friend);
-        // Any database error event that occur will abort transaction and
-        // be sent to the catch() method below.
-        // The exact same rule if any exception is thrown what so ever.
-    });
+    // Since we are in a transaction, we can query the table right away and
+    // still get the results of the write operations above.
+    var promise = db.friends.where("isCloseFriend").equals(1).toArray();
+
+    // Make the transaction resolve with the last promise result
+    return promise;
+
+}).then(function (closeFriends) {
+
+    // Transaction complete.
+    console.log("My close friends: " + JSON.stringify(closeFriends));
+
 }).catch(function (error) {
+
     // Log or display the error.
     console.error(error);
     // Notice that when using a transaction, it's enough to catch
@@ -144,6 +151,7 @@ Notes:
 * `friends` and `pets` are objectStores registered using [Version.stores()](Version.stores()) method.
 * `"rw"` should be replaced with `"r"` if you are just going to read from database.
 * Also errors occurring in nested callbacks in the block will be catched by the catch() method.
+
 
 ### 3. Rethrow errors if transaction should be aborted
 
