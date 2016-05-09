@@ -78,6 +78,9 @@ Execute query and call a function for each item
 #### [eachKey()](Collection.eachKey())
 Execute query on the index or primary key being used and call a function for each key
 
+#### [eachPrimaryKey()](Collection.eachPrimaryKey())
+Execute query on the index and call a function for each primary key that corresponds to the index.
+
 #### [eachUniqueKey()](Collection.eachUniqueKey())
 Execute query on the index or primary key being used and call a function for each unique key
 
@@ -101,6 +104,9 @@ Ignore N items before given offset and return the rest
 
 #### [or()](Collection.or())
 Logical OR operation
+
+#### [primaryKeys()](Collection.primaryKeys())
+Retrieve an array containing all primary keys of the collection
 
 #### [raw()](Collection.raw())
 Don't filter results through [reading hooks](Table.hook('reading'))
