@@ -33,9 +33,9 @@ If operation fails, returned promise will reject, calling any [Promise.catch()](
 var all = Dexie.Promise.all;
 db.transaction('r', db.friends, function*(){
     //
-    // A simple logical AND operation based on multiple indices. Note: This sample is just for
-    // showing an example using primaryKeys() method. In real life, it would be better to
-    // use a compound index of [firstName+lastName] to resolve this kind of query!
+    // A simple logical AND operation based on multiple indices. Note: This sample is just
+    // for showing an example using primaryKeys() method. In real life, it would be better
+    // to use a compound index of [firstName+lastName] to resolve this kind of query!
     //
 
     // Search for friends where firstName = "hillary" and lastName = "clinton"
