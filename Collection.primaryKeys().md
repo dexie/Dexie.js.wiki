@@ -1,3 +1,5 @@
+*Since 1.4.0*
+
 ### Syntax
 
     collection.primaryKeys(callback)
