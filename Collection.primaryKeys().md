@@ -30,7 +30,6 @@ If operation fails, returned promise will reject, calling any [Promise.catch()](
 
 ```js
 
-var all = Dexie.Promise.all;
 db.transaction('r', db.friends, function*(){
     //
     // A simple logical AND operation based on multiple indices. Note: This sample is just
@@ -39,7 +38,7 @@ db.transaction('r', db.friends, function*(){
     //
 
     // Search for friends where firstName = "hillary" and lastName = "clinton"
-    var keys = yield all([
+    var keys = yield Dexie.Promise.all([
         db.friends.where('firstName').equalsIgnoreCase('hillary').primaryKeys(),
         db.friends.where('lastName').equalsIgnoreCase('clinton').primaryKeys()]);
 
