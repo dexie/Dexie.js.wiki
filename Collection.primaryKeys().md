@@ -18,7 +18,15 @@
 
 [Promise](Promise)
 
+### Performance Notes
+
+Similary to [Collection.keys()](Collection.keys()), this operation is faster than toArray() of several reasons. First because entire objects does not need to be instanciated (less data processsing). Secondly because the underlying database engine need not to do follow the primaryKey reference for each found item and load it (less disk IO).
+
+This method will use [IDBObjectStore.getAllKeys()](https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore/getAllKeys) / [IDBIndex.getAllKeys()](https://developer.mozilla.org/en-US/docs/Web/API/IDBIndex/getAllKeys) when available in the IndexedDB API to read all the primary keys. However, this optimation will only be used when collection is not [reversed](Collection.reverse()), [or:ed](Collection.or()) or utilize any Dexie algorithm such as [equalsIgnoreCase()](WhereClause.equalsIgnoreCase()), [anyOf()](WhereClause.anyOf()), etc. Only plain key ranges such as [below()](WhereClause.below()), [above()](WhereClause.above()), [between()](WhereClause.between()) and [equals()](WhereClause.equals()), optionally combined with a [limit](Collection.limit()).
+
 ### Remarks
+
+Selects primary keys of all items in the collection. 
 
 Given callback / returned Promise, will recieve an array containing all primary keys of the index being indexed in the collection.
 
