@@ -21,7 +21,7 @@ npm install dexie --save
 bower install dexie --save
 ```
 
-## Lab directly
+## Laborate directly in your browser
  * Dexie Fiddle: https://jsfiddle.net/dfahlander/3tf5r0cu/
  * Dexie with yield: https://jsfiddle.net/dfahlander/b7axqyjw/
 
