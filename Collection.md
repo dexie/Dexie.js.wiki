@@ -61,7 +61,7 @@ db.friends
 Add JS based criteria to collection
 
 #### [clone()](Collection.clone())
-Clone the query before manipulating it further
+Clone the query before manipulating it further (Does not clone database items).
 
 #### [count()](Collection.count())
 Get the number of items in the collection
