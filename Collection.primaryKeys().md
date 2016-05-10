@@ -18,7 +18,7 @@
 
 [Promise](Promise)
 
-### Performance Notes
+### Performance Notice
 
 Similary to [Collection.keys()](Collection.keys()), this operation is faster than toArray() of several reasons. First because entire objects does not need to be instanciated (less data processsing). Secondly because the underlying database engine need not to do follow the primaryKey reference for each found item and load it (less disk IO).
 
