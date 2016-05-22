@@ -105,7 +105,7 @@ Subscribing to this event overrides the default handler (that logs to console) s
 
 ### 2. Don't use other async APIs inside transactions!
 
-IndexedDB will commit a transaction as soon as it isn't used within a tick. This means that you MUST NOT call any other async API (at least not wait for it to finish) within a transaction scope. If you do, you will get a TransactionInactiveError thrown at you. This is a behaviour of IndexedDB that is hard to do anything about.
+IndexedDB will commit a transaction as soon as it isn't used within a tick. This means that you MUST NOT call any other async API (at least not wait for it to finish) within a transaction scope. If you do, you will get a TransactionInactiveError thrown at you as soon as you try to use the transaction after having waited for the other async API. This is a behaviour of IndexedDB that is hard to do anything about.
 
 ### 3. Only use Dexie.Promise inside transactions!
 
