@@ -70,20 +70,17 @@ db.version(2).stores({
 
 #### Add Items
 ```js
-db.friends.add({name: "Josephine", age: 21})
-    .then(...);
+db.friends.add({name: "Josephine", age: 21});
 ```
 
 ```js
-db.people.bulkAdd([{name: "Foo"},{name: "Bar"}])
-    .then(...);
+db.people.bulkAdd([{name: "Foo"},{name: "Bar"}]);
 ```
 
 #### Update Items
 
 ```js
-db.friends.put({id: 4, name: "Foo", age: 33})
-    .then(...);
+db.friends.put({id: 4, name: "Foo", age: 33});
 ```
 
 ```js
