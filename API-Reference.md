@@ -90,13 +90,12 @@ db.friends.put({id: 4, name: "Foo", age: 33})
 db.friends.bulkPut([
     {id: 4, name: "Foo2", age: 34},
     {id: 5, name: "Bar2", age: 44}
-]).then(...);
+]);
 ```
 
 
 ```js
-db.friends.update(4, {name: "Bar"})
-    .then(...);
+db.friends.update(4, {name: "Bar"});
 ```
 
 ```js
@@ -105,27 +104,23 @@ db.customers
     .inAnyRange([ [0, 18], [65, Infinity] ])
     .modify(function (customer) {
         customer.price *= 0.5;
-    })
-    .then(...)
+    });
 ```
 
 #### Delete items
 
 ```js
-db.friends.delete(4)
-    .then(...);
+db.friends.delete(4);
 ```
 
 ```js
-db.friends.bulkDelete([1,2,4])
-    .then(...);
+db.friends.bulkDelete([1,2,4]);
 ```
 
 ```js
 db.logEntries
     .where('timestamp').below(Date.now() - 100000)
-    .delete()
-    .then(...);
+    .delete();
 ```
 
 #### Query Items
@@ -192,7 +187,8 @@ db.gameSessions
     .orderBy("score")
     .reverse()
     .limit(5)
-    .toArray(function(sessions) {
+    .toArray()
+    .then(function(sessions) {
         console.log (
             "My 5 top sessions: " +
             sessions.map(function (s) { return s.date }));
