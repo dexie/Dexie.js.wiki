@@ -41,3 +41,10 @@
  * [Simplify with yield](Simplify-with-yield)
  * [Fiddle](https://jsfiddle.net/dfahlander/b7axqyjw/)
  * [Examples](https://github.com/dfahlander/Dexie.js/blob/master/test/tests-yield.js)
+
+#### Storing binary data
+ * [Fiddle](https://jsfiddle.net/dfahlander/kgsbbhca/)
+
+#### Preserving custom types using [Typeson](https://www.npmjs.com/package/typeson)]
+ * [Fiddle](https://jsfiddle.net/dfahlander/qacL14tu/)
+
