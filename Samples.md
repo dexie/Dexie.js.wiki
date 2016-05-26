@@ -45,6 +45,6 @@
 #### Storing binary data
  * [Fiddle](https://jsfiddle.net/dfahlander/kgsbbhca/)
 
-#### Preserving custom types using [typeson.encapsulate()](https://www.npmjs.com/package/typeson)
+#### Preserving custom types using [typeson](https://www.npmjs.com/package/typeson)
  * [Fiddle](https://jsfiddle.net/dfahlander/qacL14tu/)
 
