@@ -95,7 +95,7 @@ System.config({
         'dexie': 'node_modules/dexie/dist/dexie.js'
     },
     packages: {
-        'dexie': { format: 'amd' }
+        'dexie': { format: 'amd' } // or 'cjs'
     }
 });
 ```
