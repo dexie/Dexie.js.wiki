@@ -51,7 +51,7 @@ This guide tries to get you started for various module loaders and package manag
         </head>
     </html>
     ```
-3. Open your page in a modern browser such as Chrome, Opera, Firefox, IE10+, Edge or Safari 9. Note: IE/Edge will require the page to be put at a server, not local hard disk.
+3. Open your page in Chrome, Opera, Firefox, IE10+, Edge or Safari. Note: IE/Edge will require the page to be put at a server, not local hard disk.
 
 ### NPM
 
