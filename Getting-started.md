@@ -92,6 +92,7 @@ requirejs(['dexie'], function (Dexie) {
 npm install dexie --save
 ```
 
+systemjs.config.js
 ```js
 
 System.config({
@@ -109,5 +110,7 @@ System.config({
 * Use npm to install dexie `npm install dexie --save`
 * Make sure tsconfig has `{ moduleResolution: 'node' }`
 
-**DON'T** use tsd or typings to add dexie's type definitions. They are bundled with the lib and pointed out via package.json's `typings` property.
+#### How to obtain typings
+
+Typings are delivered with the package. **DON'T**:use tsd or typings to add dexie's type definitions. They are bundled with the lib and pointed out via package.json's `typings` property.
 
