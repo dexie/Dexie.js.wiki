@@ -88,6 +88,10 @@ requirejs(['dexie'], function (Dexie) {
 
 ### systemjs
 
+```
+npm install dexie --save
+```
+
 ```js
 
 System.config({
