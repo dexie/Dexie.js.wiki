@@ -63,4 +63,47 @@ npm install dexie
 bower install dexie
 ```
 
+### browserify
+
+```
+var Dexie = require('dexie');
+var db = new Dexie('dbname');
+...
+```
+
+### requirejs
+
+```js
+require.config({
+    paths: {
+        "dexie": "node_modules/dexie/dist/dexie" // or the bower location, or simply https://npmcdn.com/dexie/dist/dexie
+    }
+});
+
+requirejs(['dexie'], function (Dexie) {
+    var db = new Dexie('dbname');
+    ...
+});
+```
+
+### systemjs
+
+```js
+
+System.config({
+    map: {
+        'dexie': 'node_modules/dexie/dist/dexie.js'
+    },
+    packages: {
+        'dexie': { format: 'amd' }
+    }
+});
+```
+
+### typescript
+
+* Use npm to install dexie `npm install dexie --save`
+* Make sure tsconfig has `{ moduleResolution: 'node' }`
+
+**DON'T** use tsd or typings to add dexie's type definitions. They are bundled with the lib and pointed out via package.json's `typings` property.
 
