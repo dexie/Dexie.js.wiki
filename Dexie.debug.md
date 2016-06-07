@@ -16,13 +16,13 @@ Electron apps are served from `file:///` - urls, no matter whether it is develop
 
 Somewhere in your app:
 ```js
-require('dexie').debug = require('dexie-debug.json');
+require('dexie').debug = require('some-path/dexie-debug.json');
 ```
 
 Then in your build-step, overwrite 'dexie-debug' with `false` or `true` depending on the value of process.env.NODE_ENV.
 
 ```js
-fs.writeFile('dexie-debug.json', process.env.NODE_ENV === 'production' ? "false" : "true", err => {
+fs.writeFile('some-path/dexie-debug.json', process.env.NODE_ENV === 'production' ? "false" : "true", err => {
     if (err) throw err;
 });
 ```
