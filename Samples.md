@@ -8,6 +8,10 @@
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/codeproject-article/DexieAlgorithmsSamples.html)
  * [Run in browser](https://rawgit.com/dfahlander/Dexie.js/releases/samples/codeproject-article/DexieAlgorithmsSamples.html)
 
+#### Dexie with Electron
+
+* [Clone and play with it](https://github.com/dfahlander/Dexie.js/tree/master/samples/electron)
+
 #### Populate From Ajax
 
  * [Source](Dexie.on.populate#ajax-populate-sample)
