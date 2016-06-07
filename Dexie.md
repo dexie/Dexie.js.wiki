@@ -239,8 +239,12 @@ Create a set of events to subscribe to and fire.
 #### [addons](Dexie.addons)
 Array of extended constructors.
 
-#### [version](Dexie.version)
-Contains the version number of Dexie as a numeric comparable decimal value.
+#### [debug](Dexie.debug)
+Get / set debug mode.
 
 #### [semVer](Dexie.semVer)
 Contains the semantic version string from package.json.
+
+#### [version](Dexie.version)
+Contains the version number of Dexie as a numeric comparable decimal value.
+
