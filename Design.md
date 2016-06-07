@@ -146,6 +146,24 @@ So what are the rules to be aware of?
 
 Important to notice is that in case you got 50 tables and just need to add an index on one of them, you don't need to repeat all tables again in the new version-spec. Just specify an updated version of the table you need to alter. Indexes work differently though - they are dropped as soon as you don't specify them in a new versions.
 
+```js
+db.version(1).stores({
+    foo1: 'id,x,y,z',
+    foo2: 'id,x,y,z',
+    foo3: 'id,x,y,z'
+});
+// Delete index 'y' on 'foo1':
+db.version(2).stores({
+    foo1: 'id,x,z'
+});
+// Add index 'x2' on 'foo2':
+db.version(3).stores({
+    foo2: 'id, x, x2, y, z'
+});
+// Drop table 'foo3':
+db.version(4).stores({foo3: null});
+```
+
 How it is implemented?
 
 1. IndexedDB's `onupgradeneeded` event is fired
