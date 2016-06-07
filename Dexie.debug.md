@@ -22,7 +22,10 @@ require('dexie').debug = require('some-path/dexie-debug.json');
 Then in your build-step, overwrite 'dexie-debug' with `false` or `true` depending on the value of process.env.NODE_ENV.
 
 ```js
-fs.writeFile('some-path/dexie-debug.json', process.env.NODE_ENV === 'production' ? "false" : "true", err => {
-    if (err) throw err;
-});
+fs.writeFile(
+    'some-path/dexie-debug.json',
+    process.env.NODE_ENV === 'production' ? "false" : "true",
+    err => {
+        if (err) throw err;
+    });
 ```
