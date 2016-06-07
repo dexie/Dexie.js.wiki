@@ -126,7 +126,7 @@ Ok, that's nice. But what if you'd need to change the **data architecture**? Let
     db.version(2).stores({friends: "id++,name,shoeSize"};
     db.version(3).stores({friends: "id++,shoeSize,firstName,lastName"}).upgrade(function(t) {
         // An upgrade function for version 3 will upgrade data based on version 2.
-        t.friends.toCollection().modify(function(friend) {
+        return t.friends.toCollection().modify(function(friend) {
             // Modify each friend:
             friend.firstName = friend.name.split(' ')[0];
             friend.lastName = friend.name.split(' ')[1];
