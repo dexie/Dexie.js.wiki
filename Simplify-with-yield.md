@@ -1,11 +1,11 @@
-If you target modern browsers like Chrome, Opera, Firefox or Edge, Android WebView or Chrome for Mobile,
+Building chrome apps or Electron Desktop apps? Or just target modern browsers like Chrome, Opera, Firefox or Edge, Android WebView or Chrome for Mobile,
 or if you transpile your code from ES6 to ES5, there's no reason to not start consuming promises using
 the **yield** keyword.
 
 The principle is simple:
 
 1. Use the latest version of Dexie (1.3 or later)
-2. Use spawn() or async() to enable a synchronous-like programming style.
+2. Use Dexie.spawn() or Dexie.async() to enable a synchronous-like programming style.
 3. Each method that returns a Promise can be awaited using **yield**.
 Exactly the same way as ES7's async/await is going to work.
 
