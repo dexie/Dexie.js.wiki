@@ -10,7 +10,7 @@ The auto-detection of debug mode is perfect when developing internet-hosted web 
 
 ### Electron apps
 
-Electron apps are served from `file:///` - urls, no matter whether it is development or production. So Dexie.debug will defauilt to false for Electron apps. Therefore, you should always set `Dexie.debug = true;` in your Electron app while developing it, but not in production. Use a build step to set Dexie.debug to true/false depending on debug / production build.
+Electron apps are served from `file:///` - urls, no matter whether it is development or production. So Dexie.debug will default to false. Therefore, you should always set `Dexie.debug = true;` in your Electron app while developing it, but not in production. Use a build step to set Dexie.debug to true/false depending on debug / production build.
 
 ### Build-step sample for Electron apps
 
