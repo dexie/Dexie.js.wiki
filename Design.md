@@ -121,18 +121,18 @@ Voila, that's it. Your code can now do stuff like db.friends.where('shoeSize').b
 Ok, that's nice. But what if you'd need to change the **data architecture**? Let's say you want to split ´name´ into ´firstName´ and ´lastName´ and index those separate. Here's how you do it. (This time I present the entire code containing all versions, so you can see it in it's whole):
 
 ```js
-    var db = new Dexie("FriendsDB");
-    db.version(1).stores({friends: "id++,name"});
-    db.version(2).stores({friends: "id++,name,shoeSize"};
-    db.version(3).stores({friends: "id++,shoeSize,firstName,lastName"}).upgrade(function(t) {
-        // An upgrade function for version 3 will upgrade data based on version 2.
-        return t.friends.toCollection().modify(function(friend) {
-            // Modify each friend:
-            friend.firstName = friend.name.split(' ')[0];
-            friend.lastName = friend.name.split(' ')[1];
-            delete friend.name;
-        });
+var db = new Dexie("FriendsDB");
+db.version(1).stores({friends: "id++,name"});
+db.version(2).stores({friends: "id++,name,shoeSize"};
+db.version(3).stores({friends: "id++,shoeSize,firstName,lastName"}).upgrade(function(t) {
+    // An upgrade function for version 3 will upgrade data based on version 2.
+    return t.friends.toCollection().modify(function(friend) {
+        // Modify each friend:
+        friend.firstName = friend.name.split(' ')[0];
+        friend.lastName = friend.name.split(' ')[1];
+        delete friend.name;
     });
+});
 ```
 
 That's it. Your data will automatically upgrade for existing users.
