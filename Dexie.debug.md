@@ -1,6 +1,6 @@
 *Since 1.4.0*
 
-Gets or sets whether exception's stacks will have long-stack support. This is really useful when debugging your app, but can decrease performance a little in production.
+Gets or sets whether exception's stacks will have long-stack support. This is really useful when debugging your app, but can decrease performance a little in production. It is strongly recommended to turn this on while developing / debugging your application.
 
 ### Hosted web apps
 
