@@ -137,15 +137,20 @@ Ok, that's nice. But what if you'd need to change the **data architecture**? Let
 
 That's it. Your data will automatically upgrade for existing users.
 
-<i>Note: The `upgrade()` method will always supply the upgrade transaction as the first argument to the callback, `t`. The upgrade transaction is an instance of [Transaction](Transaction) opened with all available object stores in your current and previous version.</i>
+So what are the rules to be aware of?
 
-So how is this upgrade framework of Dexie implemented?
+* Keep old versions as long as there are code out there with them installed.
+* Create/drop/alter indexes or tables by adding a new `version(x)` with an updated `stores({...})` spec.
+* Tables are not deleted unless you specify `null` as the stores-specification for that table in a new version.
+* New versions need only to specify changed tables.
 
-1. indexedDB's `onupgradeneeded` event is fired
+Important to notice is that in case you got 50 tables and just need to add an index on one of them, you don't need to repeat all tables again in the new version-spec. Just specify an updated version of the table you need to alter. Indexes work differently though - they are dropped as soon as you don't specify them in a new versions.
+
+How it is implemented?
+
+1. IndexedDB's `onupgradeneeded` event is fired
 2. Dexie inspects what version is currently used. If no database present, Dexie initializes the last version directly by parsing the stores schema syntax and adding stores and indexes accordingly.
 3. If a previous version is installed, Dexie will filter out the diff between each version and add/remove stores and indexes sequencially. So also with any registered upgrader function.
-
-So how can Dexie know when an upgrader function has finished executing? It doesnt need to call back when finished. Well, Dexie will work similary to indexedDB spec, and automatically find out when no more database requests are pending before launching the next upgrader function.
 
 Error handling: If any error occur in any upgrade function in the sequence, the upgrade transaction will roll back and db.open() will fail. This means that data will under no cicumbstances be left half-upgraded.
 
