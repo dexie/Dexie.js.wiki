@@ -164,11 +164,14 @@ db.version(3).stores({
 db.version(4).stores({foo3: null});
 ```
 
-How it is implemented?
+The order of provided versions are not cruzial. You may begin with the last version if you like. Dexie will find sort the versions before opening the db and regard the max version provided as the target version.
 
-1. IndexedDB's `onupgradeneeded` event is fired
-2. Dexie inspects what version is currently used. If no database present, Dexie initializes the last version directly by parsing the stores schema syntax and adding stores and indexes accordingly.
-3. If a previous version is installed, Dexie will filter out the diff between each version and add/remove stores and indexes sequencially. So also with any registered upgrader function.
+Description of the open / upgrade sequence:
+
+1. User code calls db.open();
+2. If database is not present, or an earlier version was present, indexedDB's `onupgradeneeded` event is fired and taken care of by Dexie.
+3. Dexie inspects what version is currently used. If no database present, Dexie initializes the last version directly by parsing the stores schema syntax and adding stores and indexes accordingly. No upgrade() functions run in this case.
+4. If a previous version is installed, Dexie will filter out the diff between each version and add/remove stores and indexes sequencially. So also with any registered upgrader function.
 
 Error handling: If any error occur in any upgrade function in the sequence, the upgrade transaction will roll back and db.open() will fail. This means that data will under no cicumbstances be left half-upgraded.
 
