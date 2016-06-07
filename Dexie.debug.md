@@ -19,5 +19,5 @@ Somewhere in your app:
 require('dexie').debug = require('dexie-debug.json');
 ```
 
-Then in your build-step, overwrite 'dexie-debug' with `false` or `true` depending on build output.
+Then in your build-step, overwrite 'dexie-debug' with `false` or `true` depending on the value of process.env.NODE_ENV.
 
