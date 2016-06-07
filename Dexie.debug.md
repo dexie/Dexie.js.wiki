@@ -2,7 +2,7 @@
 
 Gets or sets whether exception's stacks will have long-stack support. This is really useful when debugging your app, but can decrease performance a little in production.
 
-### Web Apps
+### Hosted web apps
 
 If this property is not set, the mode will be detected by the url that serves your app (By reading location.href). If served from localhost or 127.0.0.1, Dexie.debug will be true by default. Else, it will be false.
 
