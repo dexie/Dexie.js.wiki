@@ -1,4 +1,4 @@
-Building chrome apps or Electron Desktop apps? Or just target modern browsers like Chrome, Opera, Firefox or Edge, Android WebView or Chrome for Mobile,
+Building Chrome apps, Firefox apps or Electron Desktop apps? Or just target modern browsers like Chrome, Opera, Firefox or Edge, Android WebView or Chrome for Mobile,
 or if you transpile your code from ES6 to ES5, there's no reason to not start consuming promises using
 the **yield** keyword.
 
