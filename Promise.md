@@ -23,7 +23,7 @@ Implementation of a Promise/A+ documented at <https://developer.mozilla.org/en-U
 
 ##### Mix with any [thenable](https://promisesaplus.com/#point-7) implementation:
 ```js
-db.cars.where('brand').equals('Volvo'}).then( function(cars) {
+db.cars.where('brand').equals('Volvo').then( function(cars) {
     // Post my cars to the server:
     return jQuery.ajax({
         url: "foobar",
@@ -43,11 +43,11 @@ new window.Promise(function(resolve, reject) {
     resolve("something");
 }).then(function (x) {
     console.log(x);
-    return db.cars.where('brand').equals('Volvo'});
+    return db.cars.where('brand').equals('Volvo');
 }).then( function(cars) {
     // Here we get the cars array from Dexie,
     // delivered throught the standard Promise implementation.
-    console.log(cars.join(JSON.stringify));
+    console.log(cars.join(JSON.stringify()));
 }).catch(function(error) {
     // Handle error standardized
 });
