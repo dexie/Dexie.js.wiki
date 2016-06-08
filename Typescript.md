@@ -76,8 +76,6 @@ export class MyAppDatabase extends Dexie {
 			emails: '++id, contactId, type, email',
 			phones: '++id, contactId, type, phone',
 		});
-
-		this.open();
 	}
 }
 
