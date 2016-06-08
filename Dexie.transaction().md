@@ -76,6 +76,8 @@ Start a database transaction.
 
 When accessing the database within the given scope function, any [Table](Table)-based operation will execute within the current transaction.
 
+*NOTE: As of v1.4.0+, the scope function will always be executed asynchronically. In previous versions, the scope function could be executed either directly (synchronically) or asynchronically depending on whether the database was ready, or if a parent transaction was locked. See [Issue #268](https://github.com/dfahlander/Dexie.js/issues/268)*.
+
 ### Transaction Scope
 
 The Transaction Scope is the places in your code where your transaction remains active. The obvious scope is of course your callback function to the transaction() method, but the scope will also extend to every callback (such as then(), each(), toArray(), ...) originated from any database operation. Here are some samples that clarifies the scope:
