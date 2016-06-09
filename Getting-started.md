@@ -52,9 +52,8 @@ This guide tries to get you started for various module loaders and package manag
     ```
 2. Open your page in Chrome, Opera, Firefox, IE10+, Edge or Safari. Note: IE/Edge will require the page to be put at a server, not local hard disk.
 
-That's all for how to get started the simplest possible way.
 
-Now let's dive into the *recommended* way to consume dexie - using `npm install`.
+That's all for how to get started! Done.
 
 ### NPM and webpack
 
