@@ -12,7 +12,7 @@ Exactly the same way as ES7's async/await is going to work.
 
 ## Sample use
 ```js
-import Dexie from 'dexie';
+const Dexie = require('dexie');
 const async = Dexie.async;
 const spawn = Dexie.spawn;
 
@@ -73,7 +73,7 @@ spawn(function*() {
 [Dexie.transaction()](Dexie.transaction()) will treat generator functions (function) so that it is possible to use yield for consuming promises.
 ```js
 
-import Dexie from 'dexie';
+const Dexie = require('dexie');
 const async = Dexie.async;
 const spawn = Dexie.spawn;
 
@@ -100,7 +100,7 @@ Marking a generator function as async() will make yield statements behave like E
 whenever you need to do several transactions, or not use transactions at all.
 
 ```js
-import Dexie from 'dexie';
+const Dexie = require('dexie');
 const async = Dexie.async;
 const spawn = Dexie.spawn;
 
@@ -122,7 +122,7 @@ listFriends()
 Another style is using spawn() instead of async(). Then you don't need to store your async functions in vars.
 
 ```js
-import Dexie from 'dexie';
+const Dexie = require ('dexie');
 const async = Dexie.async;
 const spawn = Dexie.spawn;
 
