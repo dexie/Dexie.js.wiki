@@ -16,7 +16,10 @@ db.friends.add({name: "Josephine", age: 21}).then(function(){
     return db.friends.add({name: "Simon", age: 3});
 }).then(function (id) {
     alert ("Simon got ID: " + id);
-    return db.friends.orderBy("age").reverse().toArray();
+    return db.friends
+             .orderBy("age")
+             .reverse()
+             .toArray();
 }).then(function (friends) {
     alert ("Friends in reverse age order: " + JSON.stringify(friends));
 }).catch (function (e) {
