@@ -1,12 +1,6 @@
-## Overview of packageing and module systems
-* npm with webpack (or browserify)
-* npm with requirejs
-* bower with requirejs
-* npm with ES6 modules
-* npm with typescript
-* systemjs
+## Overview of package- and module systems
 
-This list could go on and on. However, we'll not cover all cases here, but a few very important and commonly used systems. Let's start with the one I like most: npm and webpack.
+There are lots of package- and module systems to choose from. The market leader is npm. I would strongly recommend using npm and webpack as the base of your stack.
 
 ### NPM and webpack
 
