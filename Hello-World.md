@@ -27,3 +27,5 @@ db.friends.add({name: "Josephine", age: 21}).then(function(){
 });
 
 ```
+
+### [Back to Tutorial](https://github.com/dfahlander/Dexie.js/wiki/Tutorial)
