@@ -4,12 +4,12 @@ A plain HTML page with script includes is nice when just testing out something. 
 
 With NPM you keep track of versions and dependencies for your app. It's also a perfect platform to use when using commonjs modules and webpack.
 
-Start by initing your new npm package. CD to a brand new dir and do:
+Assuming you've already installed nodejs that bundles `npm` with it. Start by initing your new npm package. CD to a brand new dir and do:
 
 ```
 npm init
 ```
-Just press enter on all questions. Now you have a package.json file to work with.
+Just press enter on all questions. Now you have a package.json file to work with. 
 
 Install dexie:
 ```
