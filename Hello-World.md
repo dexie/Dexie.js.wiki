@@ -6,7 +6,7 @@ db.version(1).stores({
 });
 
 db.open().catch (function (e) {
-    alert ("Oh oh: " + e);
+    alert ("Oh oh: " + e.stack);
 });
 
 db.friends.add({name: "Josephine", age: 21}).then(function(){
