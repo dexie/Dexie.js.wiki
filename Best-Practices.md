@@ -295,3 +295,5 @@ File.prototype.save = function () {
 
 db.open();
 ```
+
+### [Back to Tutorial](https://github.com/dfahlander/Dexie.js/wiki/Tutorial)
