@@ -7,20 +7,11 @@ With NPM you keep track of versions and dependencies for your app. It's also a p
 Assuming you've already installed nodejs that bundles `npm` with it. Start by initing your new npm package. CD to a brand new dir and do:
 
 ```
+mkdir hello-dexie
+cd hello-dexie
 npm init
-```
-Just press enter on all questions. Now you have a package.json file to work with. 
-
-Install dexie:
-```
+# Just press enter on all questions to generate your package.json
 npm install dexie --save
-```
-This will modify your package.json to put dexie in the dependencies list.
-
-After having installed dexie via npm you can use whatever module system to consume it. However, I'm gonna show how to use webpack to include dexie as a commonjs module.
-
-Install webpack:
-```
 npm install webpack -g
 ```
 
