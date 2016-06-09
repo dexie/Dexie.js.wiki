@@ -1,4 +1,4 @@
-A plain HTML page with script includes is nice when just testing out something. But it becomes a hassle to build real apps without a module- and package system. There are lots of combinations of package- and module systems to choose from. The market leader is npm. For web apps, `npm + webpack` works perfectly well so let's start with that alternative.
+Dexie is distributed in the UMD format, which means that it supports both being included as a script tag, but also required as a CJS or AMD module. A plain HTML page with script includes is nice when just testing out something. But it becomes a hassle to build real apps without a module- and package system. There are lots of combinations of package- and module systems to choose from. For web apps, `npm + webpack` works perfectly well so let's start with that alternative.
 
 ### NPM and webpack
 
