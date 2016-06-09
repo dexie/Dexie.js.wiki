@@ -1,5 +1,3 @@
-## Overview of package- and module systems
-
 There are lots of package- and module systems to choose from. The market leader is npm. I would strongly recommend using npm and webpack as the base of your stack.
 
 ### NPM and webpack
