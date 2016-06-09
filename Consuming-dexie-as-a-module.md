@@ -1,6 +1,6 @@
 ### NPM and webpack
 
-NPM is nice so that you keep track of versions and dependencies for your app. It's also a perfect platform to use when using commonjs modules and webpack.
+With NPM you keep track of versions and dependencies for your app. It's also a perfect platform to use when using commonjs modules and webpack.
 
 Start by initing your new npm package. CD to a brand new dir and do:
 
