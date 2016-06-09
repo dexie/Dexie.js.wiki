@@ -59,7 +59,7 @@ Dexie.spawn(function*() {
     console.error ("Uh oh! " + err.stack);
 });
 ```
-*This script uses Dexie.spawn() and yield. You need a modern browser to open it. Read more about this on [Simplify with yield](https://github.com/dfahlander/Dexie.js/wiki/Simplify-with-yield).*
+*This script uses Dexie.spawn() and yield. You need a modern browser to open it. Note that Dexie does not require using the yield keyword, but it simplifies your code a lot if you do. Read more about this on [Simplify with yield](https://github.com/dfahlander/Dexie.js/wiki/Simplify-with-yield).*
 
 Now, create a HTML page:
 
