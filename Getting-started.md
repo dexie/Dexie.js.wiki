@@ -52,9 +52,13 @@ This guide tries to get you started for various module loaders and package manag
     ```
 2. Open your page in Chrome, Opera, Firefox, IE10+, Edge or Safari. Note: IE/Edge will require the page to be put at a server, not local hard disk.
 
+That's all for how to get started the simplest possible way.
+
+Now let's dive into the *recommended* way to consume dexie - using `npm install`.
+
 ### NPM and webpack
 
-If you're a nodejs user, dexie is preferrably downloaded via npm so that you keep track of versions and dependencies for your app.
+NPM is nice so that you keep track of versions and dependencies for your app. It's also a perfect platform to use when using commonjs modules and webpack.
 
 Start by initing your new npm package. CD to a brand new dir and do:
 
@@ -119,8 +123,10 @@ Dexie.spawn(function*() {
 }).catch (err => {
     console.error ("Uh oh! " + err.stack);
 });
+```
 
 Now, create a HTML page:
+
 index.html
 ```html
 <html>
