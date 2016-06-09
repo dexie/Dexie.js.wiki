@@ -10,9 +10,9 @@ db.open().catch (function (e) {
 });
 
 db.friends.add({name: "Josephine", age: 21}).then(function(){
-    db.friends.where("age").between(20, 30).each(function(friend) {
-        alert ("Found young friend: " + JSON.stringify(friend));
-    });
+    return db.friends.where("age").between(20, 30).toArray();
+}).then(function(friends) {
+    alert ("Found young friends: " + JSON.stringify(friends));
 });
 
 ```
