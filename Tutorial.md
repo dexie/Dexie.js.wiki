@@ -1,5 +1,7 @@
 [Getting started](Getting started)
 
+[Consuming dexie as a module](Consuming-dexie-as-a-module)
+
 [Architectural Overview](Design)
 
 [Hello World Example](Hello World)
