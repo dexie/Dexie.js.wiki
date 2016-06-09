@@ -163,6 +163,8 @@ bower install dexie --save
 
 ### requirejs
 
+requirejs doesn't find modules with tha magic that goes with npm and webpack. So you have to update your require config accordningly:
+
 ```js
 require.config({
     paths: {
@@ -170,6 +172,7 @@ require.config({
     }
 });
 
+// And to consume it:
 requirejs(['dexie'], function (Dexie) {
     var db = new Dexie('dbname');
     ...
@@ -177,6 +180,8 @@ requirejs(['dexie'], function (Dexie) {
 ```
 
 ### systemjs
+
+System.js is also not that magic as npm and webpack. You need to configure both its location and its module type. Here's how to do that:
 
 ```
 npm install dexie --save
@@ -195,10 +200,14 @@ System.config({
 });
 ```
 
-### typescript
+### Typescript
+
+With typescript it's super-easy. Just make sure you use npm to install dexie and that you have a tsconfig file with  `{ moduleResolution: 'node' }`.
 
 * Use npm to install dexie `npm install dexie --save`
 * Make sure tsconfig has `{ moduleResolution: 'node' }`
+
+That's it!
 
 #### How to obtain typings
 
