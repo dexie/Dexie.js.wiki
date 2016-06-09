@@ -2,13 +2,12 @@ This guide tries to get you started for various module loaders and package manag
 
 ### Simple HTML
 
-1. [Download dexie.js](https://npmcdn.com/dexie/dist/dexie.js)
-2. Create a HTML page
+1. Create a HTML page
     
     ```html
     <html>
         <head>
-            <script src="Dexie.js"></script>
+            <script src="https://npmcdn.com/dexie/dist/dexie.js"></script>
             <script>
                 //
                 // Define your database
@@ -51,26 +50,110 @@ This guide tries to get you started for various module loaders and package manag
         </head>
     </html>
     ```
-3. Open your page in Chrome, Opera, Firefox, IE10+, Edge or Safari. Note: IE/Edge will require the page to be put at a server, not local hard disk.
+2. Open your page in Chrome, Opera, Firefox, IE10+, Edge or Safari. Note: IE/Edge will require the page to be put at a server, not local hard disk.
 
-### NPM
+### NPM and webpack
 
+If you're a nodejs user, dexie is preferrably downloaded via npm so that you keep track of versions and dependencies for your app.
+
+Start by initing your new npm package. CD to a brand new dir and do:
+
+```
+npm init
+```
+Just press enter on all questions. Now you have a package.json file to work with.
+
+Install dexie:
 ```
 npm install dexie --save
 ```
+This will modify your package.json to put dexie in the dependencies list.
+
+After having installed dexie via npm you can use whatever module system to consume it. However, I'm gonna show how to use webpack to include dexie as a commonjs module.
+
+Install webpack:
+```
+npm install webpack -g
+```
+
+Write your javascript file (index.js or whatever) that uses dexie:
+
+index.js
+```js
+var Dexie = require('dexie');
+var db = new Dexie('hellodb');
+db.version(1).stores({
+    tasks: '++id,date,description,done'
+});
+
+Dexie.spawn(function*() {
+    var id = yield db.tasks.put({date: Date.now(), description: 'Test Dexie', done: 0});
+    console.log("Got id " + id);
+    // Now lets add a bunch of tasks
+    yield db.tasks.bulkPut([
+        {date: Date.now(), description: 'Test Dexie bulkPut()', done: 1},
+        {date: Date.now(), description: 'Finish testing Dexie bulkPut()', done: 1}
+    ]);
+    // Ok, so let's query it
+    
+    var tasks = yield db.tasks.where('done').above(0).toArray();
+    console.log("Completed tasks: " + JSON.stringify(tasks, 0, 2));
+
+    // Ok, so let's complete the 'Test Dexie' task.
+    yield db.tasks
+        .where('description')
+        .startsWithIgnoreCase('test dexi')
+        .modify({done: 1});
+
+    console.log ("All tasks should be completed now.");
+    console.log ("Now let's delete all old tasks:");
+
+    // And let's remove all old tasks:
+    yield db.tasks
+        .where('date')
+        .below(Date.now())
+        .delete();
+
+    console.log ("Done.");
+
+}).catch (err => {
+    console.error ("Uh oh! " + err.stack);
+});
+
+Now, create a HTML page:
+index.html
+```html
+<html>
+    <head>
+        <meta charset="utf-8">
+    </head>
+    <body>
+        <script type="text/javascript" src="bundle.js" charset="utf-8"></script>
+    </body>
+</html>
+```
+
+As you can see, the page just includes a file called bundle.js. That is the file that webpack will generate when doing the following command:
+
+```
+webpack ./index.js bundle.js
+```
+
+Now your done to open your web page in a browser. If you're on the Edge browser, you cant just open the page from your file system because it would block indexedDB. You could use the nice module `http-server` to start a local web server and access it from there.
+
+```
+npm install -g http-server
+http-server .
+```
+Now start a browser towards http://localhost:8080/ and press F12 to view the console log output.
+
 
 ### Bower
 
+Dexie can also be installed via bower.
+
 ```
 bower install dexie --save
-```
-
-### browserify
-
-```
-var Dexie = require('dexie');
-var db = new Dexie('dbname');
-...
 ```
 
 ### requirejs
