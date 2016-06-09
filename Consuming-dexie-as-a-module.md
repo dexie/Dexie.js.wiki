@@ -89,6 +89,8 @@ http-server .
 ```
 Now start a browser towards http://localhost:8080/ and press F12 to view the console log output.
 
+Done.
+
 
 ### Bower
 
