@@ -16,7 +16,7 @@ const Dexie = require('dexie');
 const async = Dexie.async;
 const spawn = Dexie.spawn;
 
-export var db = new Dexie('testdb');
+var db = new Dexie('testdb');
 
 db.version(1).stores({
     people: '++id,name,age',
