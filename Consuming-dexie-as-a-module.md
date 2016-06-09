@@ -1,4 +1,4 @@
-There are lots of package- and module systems to choose from. The market leader is npm. I would strongly recommend using npm and webpack as the base of your stack.
+A plain HTML page with script includes is nice when just testing out something. But it becomes a hassle to build real apps without a module- and package system. There are lots of combinations of package- and module systems to choose from. The market leader is npm. For web apps, `npm + webpack` works perfectly well so let's start with that alternative.
 
 ### NPM and webpack
 
