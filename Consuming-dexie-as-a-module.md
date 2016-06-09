@@ -87,7 +87,7 @@ Now your done to open your web page in a browser. If you're on the Edge browser,
 npm install -g http-server
 http-server .
 ```
-Now start a browser towards http://localhost:8080/ and press F12 to view the console log output.
+Now start a browser towards [http://localhost:8080/](http://localhost:8080/) and press F12 to view the console log output.
 
 Done.
 
