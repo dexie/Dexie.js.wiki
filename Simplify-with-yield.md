@@ -30,7 +30,7 @@ spawn(function*() {
     //
 
     // Add a person:
-    let id = yield db.people.add({name: 'Foo', age: 34});
+    var id = yield db.people.add({name: 'Foo', age: 34});
     // Add two assets that links to the newly added person:
     db.assets.bulkAdd([
         {assetName: "car", ownerId: id},
@@ -38,10 +38,10 @@ spawn(function*() {
     ]);
 
     // Now, list all people and their assets:
-    let people = yield db.people.toArray();
-    for (let i=0; i<people.length; ++i) {
+    var people = yield db.people.toArray();
+    for (var i=0; i<people.length; ++i) {
 
-        let assets = yield db.assets
+        var assets = yield db.assets
                 .where('ownerId').equals(people[i].id)
                 .toArray();
 
