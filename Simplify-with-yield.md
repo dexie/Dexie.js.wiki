@@ -32,7 +32,7 @@ spawn(function*() {
     // Add a person:
     var id = yield db.people.add({name: 'Foo', age: 34});
     // Add two assets that links to the newly added person:
-    db.assets.bulkAdd([
+    yield db.assets.bulkAdd([
         {assetName: "car", ownerId: id},
         {assetName: "house", ownerId: id}
     ]);
