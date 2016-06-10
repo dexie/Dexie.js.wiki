@@ -171,6 +171,13 @@ db.friends
 
 ```js
 db.friends
+    .where('age')
+    .inAnyRange([[0,18], [65, Infinity]])
+    .modify({discount: 0.5});
+```
+
+```js
+db.friends
     .filter(friend => /a/i.test(friend.name))
     .toArray()
     .then(function (friendsContainingLetterA) {
