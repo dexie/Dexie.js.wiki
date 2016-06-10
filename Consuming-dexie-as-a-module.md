@@ -146,6 +146,27 @@ With typescript and npm, it's super-easy. Just make sure to:
 * Use npm to install dexie `npm install dexie --save`
 * Make sure tsconfig has `{ moduleResolution: 'node' }`
 
+In your code, import dexie and subclass it:
+
+```ts
+import Dexie from 'dexie';
+
+class MyDatabase extends Dexie {
+    contacts: Dexie.Table<IContact, number>; // number = type of the primkey
+}
+
+interface IContact {
+    id?: number,
+    first: string,
+    last: string
+}
+
+var db = new MyDatabase('myDb');
+db.version(1).stores({
+    contacts: '++id,first,last'
+});
+
+```
 That's it! Typings are delivered with the package. **DON'T**:use tsd or typings to add dexie's type definitions. They are bundled with the lib and pointed out via package.json's `typings` property.
 
 
