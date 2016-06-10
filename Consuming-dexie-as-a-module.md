@@ -1,6 +1,6 @@
 Dexie is distributed in the UMD format, which means that it supports both being included as a script tag, but also required as a CJS or AMD module.
 
-A plain HTML page with script includes is nice when just testing out something. But it becomes a hassle to build real apps without a module- and package system. There are lots of combinations of package- and module systems to choose from. For web apps, `npm + webpack` works perfectly well so let's start with that alternative.
+Vanilla scripts are nice when testing out something. But a module-based approach is better in the long term and package manager helps you keep track of your dependencies. There are lots of combinations of package- and module systems to choose from. For web apps, `npm + webpack` works perfectly well so let's start with that alternative.
 
 ### NPM and webpack
 
