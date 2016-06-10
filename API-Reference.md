@@ -70,6 +70,9 @@ db.version(2).stores({
 
 #### Class Binding
 ```js
+// Example: Make each friend instance have an age property so that
+// application code targeting version 1 still works in version 2.
+
 class Friend {
     get age() {
         return moment(Date.now()).diff (this.birthDate, 'years');
