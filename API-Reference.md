@@ -271,9 +271,9 @@ function addComment(friendId, comment) {
 function spreadYourLove() {
     // Make an atomic change:
     return db.transaction('rw', db.friends, function* () {
-        var friends = yield getCloseFriends();
+        var goodFriendKeys = yield getCloseFriends().primaryKeys();
         yield Dexie.Promise.all(
-            friends.map(f => addComment(f.id, "I like you!"))
+            goodFriendKeys.map(id => addComment(id, "I like you!"))
         );
     });
 }
