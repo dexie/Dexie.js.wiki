@@ -28,7 +28,7 @@
 ```js
 var db = new Dexie("MyDatabase");
 db.version(1).stores({
-    friends: "++id,name,age",
+    friends: "++id,name,age,*tags",
     gameSessions: "id,score",
     ...
 });
