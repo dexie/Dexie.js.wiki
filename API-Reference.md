@@ -68,7 +68,7 @@ db.version(2).stores({
 });
 ```
 
-#### Map to Class
+#### Map to class
 ```js
 class Friend {
     get age() {
