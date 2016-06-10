@@ -206,6 +206,26 @@ db.gameSessions
     });
 ```
 
+#### Yielding Promises
+
+```js
+Dexie.spawn(function*() {
+    var id = yield db.friends.add({name: 'Simon', age: 3});
+    console.log("Simon got id: " + id);
+
+    var oldFriends = yield db.friends.where('age').above(75).toArray();
+    console.log("Old friends: " + oldFriends.map(f => f.name));
+
+    var addedPetIds = yield db.transaction('rw', db.friends, function* () {
+        // Give a dog to all friends over 8 years old:
+        var keys = yield db.friends.where('age').above(8).primaryKeys();
+        return yield Dexie.Promise.all(keys.map(id => db.pets.add({kind: 'dog', ownerId: id}));
+    });
+
+}).catch (function (err) {
+    console.error (err.stack);
+});
+```
 
 Full list of query methods: [WhereClause](WhereClause)
 
