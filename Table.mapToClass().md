@@ -16,7 +16,7 @@ Same constructor function as given as argument.
 
 ### Remarks
 
-Makes any object extracted from this table become `instanceof` your given constructor function so that prototype methods and properties are possible to call on the extracted objects. Works with both ES5 and ES6 classes. Under the hood, the raw database objects are shallow cloned into a new instance of your class constructed via Object.create(YourClass.prototype).
+Makes any object extracted from this table become `instanceof` your given constructor function so that prototype methods and properties are possible to call on the extracted objects. Works with both ES5 and ES6 classes. Under the hood, the raw database objects are [shallow-cloned](https://en.wikipedia.org/wiki/Object_copying#Shallow_copy) into a new instance of your class constructed via Object.create(YourClass.prototype).
 
 Applies only to instances returned by [Table.get()](Table.get()), [Table.toArray()](Table.toArray()), [Table.each()](Table.each()), [Collection.toArray()](Collection.toArray()), [Collection.each()](Collection.each()), [Collection.first()](Collection.first()), [Collection.last()](Collection.last()) but not for callbacks that are part of the filtering query: [Collection.filter()](Collection.filter()), [Collection.and()](Collection.and()) and [Collection.modify()](Collection.modify()) or if [Collection.raw()](Collection.raw()) is being used. In all the latter cases, the methods will emit plain javascript Object instances directly from the database without cloning it into an instance of the mapped class.
 
