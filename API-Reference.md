@@ -255,7 +255,7 @@ birthDay(2).catch(err => console.error(err.stack));
 #### Ongoing Transaction
 
 ```js
-function getCloseFriends() {
+function closeFriends() {
     return db.friends.where('isCloseFriend').equals(1);
 }
 
@@ -271,9 +271,9 @@ function addComment(friendId, comment) {
 function spreadYourLove() {
     // Make an atomic change:
     return db.transaction('rw', db.friends, function* () {
-        var goodFriendKeys = yield getCloseFriends().primaryKeys();
+        var closeFriendKeys = yield closeFriends().primaryKeys();
         yield Dexie.Promise.all(
-            goodFriendKeys.map(id => addComment(id, "I like you!"))
+            closeFriendKeys.map(id => addComment(id, "I like you!"))
         );
     });
 }
