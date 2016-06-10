@@ -183,7 +183,7 @@ db.friends
     .where('[firstName+lastName]')
     .equals(["Hillary", "Clinton"])
     .first()
-    .then(function (hillary) {
+    .then(function (president) {
         ...
     });
 ```
