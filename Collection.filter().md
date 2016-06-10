@@ -16,3 +16,11 @@ This Collection instance (**this**)
 ### Remarks
 
 This method is identical to [Collection.and()](Collection.and())
+
+### Sample
+
+```js
+db.friends.orderBy('age').filter(function (friend) {
+    return friend.name === "Foo";
+});
+```
