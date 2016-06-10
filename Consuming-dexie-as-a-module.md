@@ -152,7 +152,7 @@ In your code, import dexie and subclass it:
 import Dexie from 'dexie';
 
 class MyDatabase extends Dexie {
-    contacts: Dexie.Table<IContact, number>; // number = type of the primkey
+    contacts: Dexie.Table<IContact, number>;
 }
 
 interface IContact {
