@@ -49,12 +49,12 @@ db.version(1).stores({
 
 ```js
 db.version(1).stores({
-    friends: "++id,name,age",
+    friends: "++id,name,age,*tags",
     gameSessions: "id,score"
 });
 
 db.version(2).stores({
-    friends: "++id, [firstName+lastName], yearOfBirth", // Change indexes
+    friends: "++id, [firstName+lastName], yearOfBirth, *tags", // Change indexes
     gameSessions: null // Delete table
 
 }).upgrade(function () {
