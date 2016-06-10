@@ -256,7 +256,7 @@ birthDay(2).catch(err => console.error(err.stack));
 
 ```js
 function getCloseFriends() {
-    return db.friends.where('isCloseFriend').above(0);
+    return db.friends.where('isCloseFriend').equals(1);
 }
 
 function addComment(friendId, comment) {
