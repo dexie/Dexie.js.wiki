@@ -253,6 +253,7 @@ birthDay(2).catch(err => console.error(err.stack));
 ```
 
 #### Ongoing Transaction
+
 ```js
 function getCloseFriends() {
     return db.friends.where('isCloseFriend').above(0);
@@ -267,12 +268,27 @@ function addComment(friendId, comment) {
         });
 }
 
-// Make an atomic change:
-db.transaction('rw', db.friends, function* () {
-    var friends = yield getCloseFriends(); // Execute in my transaction
-    yield Dexie.Promise.all(
-        friends.map(f => addComment(f.id, "I like you!")) // also within my transaction
-    );
+function spreadYourLove() {
+    // Make an atomic change:
+    return db.transaction('rw', db.friends, function* () {
+        var friends = yield getCloseFriends();
+        yield Dexie.Promise.all(
+            friends.map(f => addComment(f.id, "I like you!"))
+        );
+    });
+}
+
+```
+
+#### Nested Transaction
+
+```js
+
+db.transaction('rw', db.friends, db.diary, function*() {
+    yield spreadYourLove();
+    yield db.diary.log({date: Date.now(), text: "Today I successfully spread my love});
+}).catch (err => {
+    console.error ("I failed to spread my love :( " + err.stack);
 });
 
 ```
