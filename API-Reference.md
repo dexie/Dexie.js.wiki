@@ -232,6 +232,18 @@ Dexie.spawn(function*() {
 });
 ```
 
+```js
+var birthday = Dexie.async(function* (friendId) {
+    yield db.friends
+        .where('id')
+        .equals(friendId)
+        .modify(friend => {friend.age++;});
+});
+
+birthDay(1).catch(err => console.error(err.stack));
+
+```
+
 Full list of query methods: [WhereClause](WhereClause)
 
 Additional query options: [Collection methods](WriteableCollection)
