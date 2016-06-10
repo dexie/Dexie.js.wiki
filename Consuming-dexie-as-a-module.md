@@ -153,6 +153,13 @@ import Dexie from 'dexie';
 
 class MyDatabase extends Dexie {
     contacts: Dexie.Table<IContact, number>;
+
+    constructor () {
+        super("myDb");
+        this.version(1).stores({
+            contacts: '++id,first,last'
+        });
+    }
 }
 
 interface IContact {
@@ -162,8 +169,9 @@ interface IContact {
 }
 
 var db = new MyDatabase('myDb');
-db.version(1).stores({
-    contacts: '++id,first,last'
+
+db.open().catch(err => {
+    console.error(`Open failed: ${err.stack}`);
 });
 
 ```
