@@ -217,10 +217,12 @@ Dexie.spawn(function*() {
     var oldFriends = yield db.friends.where('age').above(75).toArray();
     console.log("Old friends: " + oldFriends.map(f => f.name));
 
+    // Give a dog to all friends over 8 years old:
     var addedPetIds = yield db.transaction('rw', db.friends, function* () {
-        // Give a dog to all friends over 8 years old:
+        // Get primary keys to all friends that should get a dog:
         var primaryKeys = yield db.friends.where('age').above(8).primaryKeys();
         return yield Dexie.Promise.all(
+            // Add a new dog and set its foreign key to the friend in question.
             primaryKeys.map(friendId => db.pets.add({kind: 'dog', ownerId: friendId})
         );
     });
