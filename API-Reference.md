@@ -286,7 +286,7 @@ function spreadYourLove() {
 
 db.transaction('rw', db.friends, db.diary, function*() {
     yield spreadYourLove();
-    yield db.diary.log({date: Date.now(), text: "Today I successfully spread my love});
+    yield db.diary.log({date: Date.now(), text: "Today I successfully spread my love"});
 }).catch (err => {
     console.error ("I failed to spread my love :( " + err.stack);
 });
