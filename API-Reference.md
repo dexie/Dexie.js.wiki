@@ -242,7 +242,7 @@ var birthday = Dexie.async(function* (friendId) {
         });
 });
 
-birthDay(1).catch(err => console.error(err.stack));
+birthDay(2).catch(err => console.error(err.stack));
 
 ```
 
