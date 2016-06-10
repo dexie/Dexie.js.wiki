@@ -146,11 +146,7 @@ With typescript and npm, it's super-easy. Just make sure to:
 * Use npm to install dexie `npm install dexie --save`
 * Make sure tsconfig has `{ moduleResolution: 'node' }`
 
-That's it!
-
-#### How to obtain typings
-
-Typings are delivered with the package. **DON'T**:use tsd or typings to add dexie's type definitions. They are bundled with the lib and pointed out via package.json's `typings` property.
+That's it! Typings are delivered with the package. **DON'T**:use tsd or typings to add dexie's type definitions. They are bundled with the lib and pointed out via package.json's `typings` property.
 
 
 ### [Back to Tutorial](https://github.com/dfahlander/Dexie.js/wiki/Tutorial)
