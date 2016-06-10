@@ -218,9 +218,9 @@ Dexie.spawn(function*() {
 
     var addedPetIds = yield db.transaction('rw', db.friends, function* () {
         // Give a dog to all friends over 8 years old:
-        var keys = yield db.friends.where('age').above(8).primaryKeys();
+        var primaryKeys = yield db.friends.where('age').above(8).primaryKeys();
         return yield Dexie.Promise.all(
-            keys.map(id => db.pets.add({kind: 'dog', ownerId: id})
+            primaryKeys.map(friendId => db.pets.add({kind: 'dog', ownerId: friendId})
         );
     });
 
