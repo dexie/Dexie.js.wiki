@@ -169,5 +169,6 @@ db.version(1).stores({
 ```
 That's it! Typings are delivered with the package. **DON'T**:use tsd or typings to add dexie's type definitions. They are bundled with the lib and pointed out via package.json's `typings` property.
 
+See also [Dexie Typescript Tutorial](Typescript)
 
 ### [Back to Tutorial](https://github.com/dfahlander/Dexie.js/wiki/Tutorial)
