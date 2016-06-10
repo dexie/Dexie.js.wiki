@@ -15,3 +15,5 @@
 [Using Dexie with Typescript](Typescript)
 
 [Building Addons](Building Addons)
+
+[API Reference (with quick reference)](API-Reference)
