@@ -208,6 +208,7 @@ db.gameSessions
 
 #### Yielding Promises
 
+spawn()
 ```js
 Dexie.spawn(function*() {
 
@@ -232,6 +233,7 @@ Dexie.spawn(function*() {
 });
 ```
 
+async()
 ```js
 var birthday = Dexie.async(function* (friendId) {
     yield db.friends
