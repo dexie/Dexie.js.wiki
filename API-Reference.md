@@ -57,6 +57,7 @@ db.version(2).stores({
     gameSessions: null // Delete table
 
 }).upgrade(function () {
+    // Will only be executed if a version below 2 was installed.
     return db.friends.modify(function (friend) {
         friend.firstName = friend.name.split(' ')[0];
         friend.lastName = friend.name.split(' ')[1];
