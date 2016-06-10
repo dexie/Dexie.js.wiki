@@ -192,7 +192,8 @@ db.friends
 db.friends
     .where('age').above(25)
     .or('shoeSize').below(8)
-    .delete();
+    .or('interests').anyOf('sports', 'pets', 'cars')
+    .modify(friend => friend.tags.push("marketing target"));
 ```
 
 #### Retrieve TOP-X items
