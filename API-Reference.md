@@ -257,7 +257,10 @@ birthDay(2).catch(err => console.error(err.stack));
 
 ```js
 function goodFriends() {
-    return db.friends.where('isCloseFriend').equals(1);
+    return db.friends
+        .where('tags') // multiEntry
+        .equals('closeFriend')
+        .distinct();
 }
 
 function addComment(friendId, comment) {
