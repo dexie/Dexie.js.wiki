@@ -252,6 +252,31 @@ birthDay(2).catch(err => console.error(err.stack));
 
 ```
 
+#### Ongoing Transaction
+```js
+function getCloseFriends() {
+    return db.friends.where('isCloseFriend').above(0);
+}
+
+function addComment(friendId, comment) {
+    return db.friends
+        .where('id')
+        .equals(friendId)
+        .modify(friend => {
+            friend.comments.push(comment);
+        });
+}
+
+// Make an atomic change:
+db.transaction('rw', db.friends, function* () {
+    var friends = yield getCloseFriends(); // Execute in my transaction
+    yield Dexie.Promise.all(
+        friends.map(f => addComment(f.id, "I like you!")) // also within my transaction
+    );
+});
+
+```
+
 Full list of query methods: [WhereClause](WhereClause)
 
 Additional query options: [Collection methods](WriteableCollection)
