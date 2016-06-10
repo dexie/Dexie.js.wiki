@@ -237,7 +237,9 @@ var birthday = Dexie.async(function* (friendId) {
     yield db.friends
         .where('id')
         .equals(friendId)
-        .modify(friend => {friend.age++;});
+        .modify(friend => {
+            friend.age++;
+        });
 });
 
 birthDay(1).catch(err => console.error(err.stack));
