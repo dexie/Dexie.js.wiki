@@ -141,7 +141,7 @@ System.config({
 
 ### Typescript
 
-With typescript it's super-easy. Just make sure you use npm to install dexie and that you have a tsconfig file with  `{ moduleResolution: 'node' }`.
+With typescript and npm, it's super-easy. Just make sure to:
 
 * Use npm to install dexie `npm install dexie --save`
 * Make sure tsconfig has `{ moduleResolution: 'node' }`
