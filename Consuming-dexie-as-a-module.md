@@ -149,8 +149,10 @@ With typescript and npm, it's super-easy. Just make sure to:
 In your code, import dexie and subclass it:
 
 ```ts
+// Import Dexie
 import Dexie from 'dexie';
 
+// Subclass it
 class MyDatabase extends Dexie {
     contacts: Dexie.Table<IContact, number>;
 
@@ -168,8 +170,10 @@ interface IContact {
     last: string
 }
 
+// Instanciate it
 var db = new MyDatabase('myDb');
 
+// Open it
 db.open().catch(err => {
     console.error(`Open failed: ${err.stack}`);
 });
