@@ -259,8 +259,7 @@ birthDay(2).catch(err => console.error(err.stack));
 function goodFriends() {
     return db.friends
         .where('tags')
-        .equals('close-friend')
-        .distinct(); // If someone has multiple 'close-friend' tags.
+        .equals('close-friend');
 }
 
 function addComment(friendId, comment) {
