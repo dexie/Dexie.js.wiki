@@ -236,8 +236,8 @@ Dexie.Promise.on('error', function (err) {
 });
 ```
 
-#### Rethrowing Errors to abort Transaction
-If you catch a Promise from a database operation within a transaction, the error won't abort the transaction unless you rethrow the error.
+#### Catching means Handling!
+If you catch a Promise from a database operation within a transaction, it will be considered to be handled and the transaction will not be aborted. This could be a common pitfall when people catch promises within transactions just to log  it but expecting the transaction to abort. Solution: re-throw the errors that you don't handle!
 
 ```js
 db.transaction('rw', db.friends, function() {
