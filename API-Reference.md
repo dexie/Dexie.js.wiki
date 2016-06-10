@@ -73,7 +73,7 @@ db.version(2).stores({
 class Friend {
     // Prototype method
     save() {
-        return db.friends.put(this); // Will only save own props. Not these.
+        return db.friends.put(this); // Will only save own props.
     }
 
     // Prototype property
