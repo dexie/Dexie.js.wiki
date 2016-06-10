@@ -280,10 +280,11 @@ function spreadYourLove() {
 
 ```
 
-#### Nested Transaction
+#### Parent Transaction
 
 ```js
-
+// Make one large atomic change that calls other
+// functions that already use a transaction.
 db.transaction('rw', db.friends, db.diary, function*() {
     yield spreadYourLove();
     yield db.diary.log({date: Date.now(), text: "Today I successfully spread my love"});
