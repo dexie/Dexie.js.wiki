@@ -18,7 +18,7 @@ Same constructor function as given as argument.
 
 Makes any object extracted from this table be instanceof your given constructor function. You could extend the prototype of the given constructor with methods that will be available on all objects returned by the database.
 
-If calling this method before db.open() call, intelligent javascript editors like Visual Studio 2012+ and IntelliJ will be able to do autocomplete for all objects returned by the database, based on the prototype of the constructor and on given structure.
+Applies only to instances returned by [Table.get()](Table.get()), [Table.toArray()](Table.toArray()), [Table.each()](Table.each()), [Collection.toArray()](Collection.toArray()), [Collection.each()](Collection.each()), [Collection.first()](Collection.first()), [Collection.last()](Collection.last()) but not for callbacks that are part of the filtering query: [Collection.filter()](Collection.filter()), [Collection.and()](Collection.and()) and [Collection.modify()](Collection.modify()) or if [Collection.raw()](Collection.raw()) is being used. In all the latter cases, the methods will emit plain javascript Object instances directly from the database without cloning it into an instance of the mapped class.
 
 ### NOTICE!
  * Structure argument only helps with code completion and documentation of the class. It will not instaniate properties on the instances returned from the database.
