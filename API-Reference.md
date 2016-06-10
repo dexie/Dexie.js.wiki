@@ -61,11 +61,23 @@ db.version(2).stores({
     return db.friends.modify(function (friend) {
         friend.firstName = friend.name.split(' ')[0];
         friend.lastName = friend.name.split(' ')[1];
-        friend.yearOfBirth = 2016 - friend.age;
+        friend.birthDate = new Date(new Date().getFullYear() - friend.age, 0);
         delete friend.name;
         delete friend.age;
     });
 });
+```
+
+### Class Binding
+```js
+class Friend {
+    get age() {
+        return moment(Date.now()).diff (this.birthDate, 'years');
+    }
+}
+
+db.friends.mapToClass(Friend);
+
 ```
 
 #### Add Items
