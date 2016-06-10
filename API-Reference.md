@@ -210,6 +210,7 @@ db.gameSessions
 
 ```js
 Dexie.spawn(function*() {
+
     var id = yield db.friends.add({name: 'Simon', age: 3});
     console.log("Simon got id: " + id);
 
