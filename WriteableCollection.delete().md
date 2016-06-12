@@ -31,7 +31,7 @@ db.orders
     .or("date").below("2014-02-01")
     .delete()
     .then(function (deleteCount) {
-        console.log( "Deleted " + deleteCount + " objects"):
+        console.log( "Deleted " + deleteCount + " objects");
     });
 ```
 
