@@ -27,7 +27,7 @@ db.version(1).stores({
     tasks: '++id,date,description,done'
 });
 
-// Don't be confused over spawn() and yield here. It's not required for using Dexie,
+// Don't be confused over Dexie.spawn() and yield here. It's not required for using Dexie,
 // but it really simplifies the code. If you're a Promise Ninja, use vanilla promise
 // style instead.
 Dexie.spawn(function*() {
