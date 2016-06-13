@@ -4,7 +4,7 @@
 
 [Architectural Overview](Design)
 
-[Hello World Example](Hello World)
+[Migrating existing db to Dexie](Migrating-existing-db-to-dexie)
 
 [Live Samples](Samples)
 
