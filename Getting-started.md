@@ -2,7 +2,7 @@ Dexie.js can be consumed as a module. But let's skip that for now and just show 
 
 ### Hello World
 
-1. Copy this code to and save as HTML
+1. Copy this code to and save as 'hellodexie.html'
     
     ```html
     <html>
