@@ -15,7 +15,7 @@ Dexie.js can be consumed as a module. But let's skip that for now and just show 
                 //
                 // Define your database
                 //
-                var db = new Dexie("FriendDatabase");
+                var db = new Dexie("friend_database");
                 db.version(1).stores({
                     friends: 'name,shoeSize',
                     // ...add more stores (tables) here...
