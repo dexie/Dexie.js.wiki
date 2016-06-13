@@ -1,4 +1,4 @@
-This guide tries to get you started for various module loaders and package managers. But we start by showing how to get started without any other library - just your browser and a simple HTML editor.
+Let's go right on with a simple HTML page with some JS code that saves stuff to IndexedDB. You don't need anything else than just a web browser and a simple HTML editor.
 
 ### Simple HTML
 
