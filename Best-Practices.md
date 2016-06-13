@@ -125,9 +125,10 @@ Dexie.Promise.on('error', function(err) {
     // Log to console or show en error indicator somewhere in your GUI...
     console.error('Uncaught Promise: ' + (err.stack || err));
     $('#appErrorLabel').text(err.message || err);
+    return false; // Don't call the default handler.
 });
 ```
-Subscribing to this event overrides the default handler (that logs to console) so you should also log to console if you do. Note that when this event is triggered, your code has failed to catch a promise at the top of its chain, for example in an event handler that does not return a promise itself.
+Subscribing to this event overrides the default handler (that logs to console) if you return false from your handler. Note that when this event is triggered, your code has failed to catch a promise at the top of its chain, for example in an event handler that does not return a promise itself.
 
 ### 3. Don't use other async APIs inside transactions!
 
