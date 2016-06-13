@@ -41,8 +41,8 @@ It's bad practice to this everywhere:
 function somePromiseReturningFunc() {
     return db.friends.add({
         name: 'foo',
-        age: 40})
-    .catch (function (err) {
+        age: 40
+    }).catch (function (err) {
         console.log(err);
     });
 }
@@ -52,7 +52,8 @@ It's much better to do just this:
 function somePromiseReturningFunc() {
     return db.friends.add({
         name: 'foo',
-        age: 40});
+        age: 40
+    });
     // Don't catch! The caller wouldn't find out that an error occurred if you do!
     // We are returning a Promise, aren't we? Let caller catch it instead!
 }
