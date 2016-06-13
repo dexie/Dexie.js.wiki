@@ -47,7 +47,7 @@ As you can see, `db.friends` and `db.pets` are instances of [WriteableTable](Wri
 
 If you are using Visual Studio 2013 or 2015, you'll get marvellous code completion when using Dexie because Visual Studio will run the code in background and detect everthing that Dexie puts on its api. You'll get a benefit of coding by starting to type:
 
-![Code completion in VS2012+ IDE](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion1.png)
+![Code completion in VS2012 IDE](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion1.png)
 
 And when typing ahead to friends, the IDE will guide you further:
 
