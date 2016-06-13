@@ -41,7 +41,7 @@ Finished dumping databases
 
 You can always go back to not using Dexie if you later on decides so, or you could run parts of the code through Dexie and parts thourhg the raw indexedDB API or other wrapper. This applies to simple wrappers - not [PouchDB](https://pouchdb.com) or [Lovefield](https://github.com/google/lovefield), that will depend on managing their metadata.
 
-When un-migrating, just be aware of the [version multiplied by 10](https://github.com/dfahlander/Dexie.js/issues/59) thingie. If you're on version(2) in Dexie, your raw database would be on version 20.
+If un-migrating, just be aware of the [version multiplied by 10](https://github.com/dfahlander/Dexie.js/issues/59) thingie. If you're on version(2) in Dexie, your raw database would be on version 20.
 
 
 Happy migration!
