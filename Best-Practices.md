@@ -2,7 +2,8 @@
 
 Make sure you learn at least the basic practices of A+ promises before diving too deep into Dexie.
 
-Look at the following sample:
+Here's a little test. Please review the code below and then ask yourself if you understood what it was doing...
+
 ```js
 function doSomething() {
     // Important: Understand why we use 'return' here and what we actually return!
