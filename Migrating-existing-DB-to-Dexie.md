@@ -19,17 +19,8 @@ Dumping Databases
 =================
 var db = new Dexie('tasks');
 db.version(0.2).stores({
-    todos: 'id,description,date,done'
-});
-
-var db = new Dexie('someDB');
-db.version(3).stores({
-    someTable: '++id,someIndex'
-});
-
-var db = new Dexie('todos-dexie');
-db.version(1).stores({
-    todo: '_id'
+    tasks: 'id,description,date,done',
+    notes: '++id,taskId,note'
 });
 
 Finished dumping databases
