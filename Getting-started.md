@@ -59,4 +59,11 @@ That's all for how to get started! Done.
 
 #### [Consuming dexie as a module](consuming dexie as a module)
 
-[Back to Tutorial](https://github.com/dfahlander/Dexie.js/wiki/Tutorial)
+or
+
+#### [Look at some other cool samples](https://github.com/dfahlander/Dexie.js/wiki/Samples)
+
+or
+
+#### [Back to Tutorial](https://github.com/dfahlander/Dexie.js/wiki/Tutorial)
+
