@@ -188,4 +188,14 @@ That's it! Typings are delivered with the package. **DON'T**:use tsd or typings 
 
 See also [Dexie Typescript Tutorial](Typescript)
 
-### [Back to Tutorial](https://github.com/dfahlander/Dexie.js/wiki/Tutorial)
+### Next steps
+
+#### [Look at some other cool samples](https://github.com/dfahlander/Dexie.js/wiki/Samples)
+
+or
+
+#### [Migrating existing DB to Dexie](Migrating-existing-DB-to-Dexie)
+
+or
+
+#### [Back to Tutorial](https://github.com/dfahlander/Dexie.js/wiki/Tutorial)
