@@ -55,7 +55,7 @@ And when typing ahead to friends, the IDE will guide you further:
 
 This also goes for Promise callbacks where your IDE will know the type of your input arguments to your callbacks.
 
-If you're using webstorm, vscode, sublime or atom, you won't get this superb code completion unless you are coding typescript :(. Hope to improve this with using jsdoc in the dexie soure in a future version. Code completion makes you code faster and better.
+If you're using webstorm, vscode, sublime or atom, you won't get this superb code completion unless you are coding typescript :(. Hope to improve this with using jsdoc in the dexie soure in a future version. Code completion makes you code faster and better, so I'm eager to fix it. Pull request anyone ;)
 
 ### Transactions
 
