@@ -12,7 +12,7 @@ That's all. After that, you may even use Dexie and your own raw indexedDB code /
 
 # What you will see
 
-A log window will display the Dexie-code to cut/paste into your app to get up running with Dexie and your existing database schema. It will show something like the following:
+A log window will display your existing database schema in Dexie format. Copy and paste that into your app code to get up running with Dexie. It will show something like the following:
 
 ```
 Dumping Databases
