@@ -1,4 +1,4 @@
-Dexie is distributed in the UMD format, which means that it supports both being included as a script tag, but also required as a CJS or AMD module.
+Dexie is written in ES6 and distributed in the UMD format. It can be consumed either as a plain script tag, required as a CJS, AMD or ES6 module.
 
 Vanilla scripts are nice when testing out something. But a module-based approach is better in the long term and package manager helps you keep track of your dependencies. There are lots of combinations of package- and module systems to choose from. For web apps, `npm + webpack` works perfectly well so let's start with that alternative.
 
@@ -96,6 +96,12 @@ Now start a browser towards [http://localhost:8080/](http://localhost:8080/) and
 
 Done.
 
+### ES6 and rollup
+
+```js
+import Dexie from 'dexie';
+```
+The es6 version is located on https://npmcdn.com/dexie@latest/dist/dexie.es6.js but rollup will read the esnext:main attribute in package.json, so you don't need to know that.
 
 ### Bower
 
