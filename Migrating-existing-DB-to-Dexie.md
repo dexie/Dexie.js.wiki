@@ -43,7 +43,7 @@ You can always go back to not using Dexie if you later on decides so, or you cou
 
 If un-migrating, just be aware of the [version multiplied by 10](https://github.com/dfahlander/Dexie.js/issues/59) thingie. If you're on version(2) in Dexie, your raw database would be on version 20.
 
-*DISCLAIMBER: If you've been using an indexedDB libraries that maintains complementary metadata ([PouchDB](https://pouchdb.com) and [Lovefield](https://github.com/google/lovefield) for example), be cautious that those libs may not work well after having played with their data using Dexie.*
+*DISCLAIMBER: If you've been using an indexedDB libraries that maintains complementary metadata ([PouchDB](https://pouchdb.com) and [Lovefield](https://github.com/google/lovefield) for example), be cautious that those libs may not embrace manipulating databases outside their control.*
 
 Happy migration!
 
