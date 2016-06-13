@@ -32,4 +32,6 @@ That's all. You may even use Dexie and your existing wrapper in parallell if you
 
 Happy migration!
 
+*NOTE: Dexie version will have a version number divided by 10. Just so you know. [Here's](https://github.com/dfahlander/Dexie.js/issues/59) an explanation for that.
+
 #### [Back to tutorial](Tutorial)
