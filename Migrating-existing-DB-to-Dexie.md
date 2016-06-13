@@ -41,7 +41,7 @@ Finished dumping databases
 
 You can always go back to not using Dexie if you later on decides so, or you could run parts of the code through Dexie and parts thourhg the raw indexedDB API or other wrapper. This applies to simple wrappers - not [PouchDB](https://pouchdb.com) or [Lovefield](https://github.com/google/lovefield), that will depend on managing their metadata.
 
-Also, if you've been using [Dexie.Syncable](Dexie.Syncable.js) / [Dexie.Observable](Dexie.Observable.js), they also save metadata that they need to continue maintaining.
+If you've been using a Dexie addon like [Dexie.Syncable](Dexie.Syncable.js) or [Dexie.Observable](Dexie.Observable.js), their metadata will get stale if you un-migrate so it's best to delete those object stores if so.
 
 Just be aware of the [version multiplied by 10](https://github.com/dfahlander/Dexie.js/issues/59) thingie. If you're on version(2) in Dexie, your raw database would be on version 20.
 
