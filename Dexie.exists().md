@@ -12,12 +12,12 @@ Since v1.2
 Checks whether a database with the given name exists or not. Returns a Promise that resolves with true or false.
 
 **IMPORTANT NOTICE**
-You normally won't need this method! Dexie will automatically check the following on `db.open()`:
+You normally won't need this method! Dexie will automatically detect if database creation or upgrade is needed. The following checks are made withing `db.open()`:
 * If database does not exists, Dexie will create it automatically.
 * If database exists but on a previous version, Dexie will upgrade it for you.
 * If database exists on the declared version, Dexie will just open it for you.
 
-So, don't do stuff like:
+So, DON'T do stuff like:
 ```js
 Dexie.exists('my-database').then(function (exists) {
     if (!exists) {
