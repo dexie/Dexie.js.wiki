@@ -10,6 +10,7 @@ Dexie.Promise.on("error", myGlobalErrorHandler);
 
 function myGlobalErrorHandler(error) {
     console.error(error);
+    return false; // Returning false will prevent the default handler from being called.
 }
 ```
 
@@ -25,12 +26,18 @@ Dexie.Promise.on("error").unsubscribe(myGlobalErrorHandler);
 </table>
 
 ### Remarks
-This event will fire whenever a Dexie.Promise instance was rejected and not directly catched.
+This event will fire whenever a Dexie.Promise instance was rejected bug never catched. Returning false from your handler will prevent any earlier registered handler from being called. By default there is a handler that logs each unhandled promise to the console with `console.warn()`. Your handler will execute before the default handler. If you want to silence the default handler, return false from your handler.
 
 ### Sample
 
 ```js
-Dexie.Promise.on("error", function (e) { console.error (e.stack || e); });
+Dexie.Promise.on("error", function (e) {
+    var errorLabel = document.getElementByIf('errorLabel');
+    if (errorLabel) {
+        errorLabel.innerText = e.stack || e;
+        return false;
+    }
+});
 
 new Dexie.Promise(function () {
     throw "Oops!";
