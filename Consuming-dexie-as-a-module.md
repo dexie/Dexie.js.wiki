@@ -190,7 +190,7 @@ See also [Dexie Typescript Tutorial](Typescript)
 
 ### Next steps
 
-#### [Look at some other cool samples](https://github.com/dfahlander/Dexie.js/wiki/Samples)
+#### [Look at some samples](https://github.com/dfahlander/Dexie.js/wiki/Samples)
 
 or
 
