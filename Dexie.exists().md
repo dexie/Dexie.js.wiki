@@ -38,13 +38,14 @@ db.open().catch(function (err) {
 
 
 ### Sample
+As said, this method is never needed in normal scenarios. But if you of some reason just want to find out if a database exists without actually using it, you could do something like the following:
+
 ```js
-Dexie.exists("myDatabase")
-.then(function(exists) {
+Dexie.exists("myDatabase").then(function(exists) {
     if (exists)
         console.log("Database exists");
     else
-        console.log("Database doesnt exist");
+        console.log("Database doesn't exist");
 }).catch(function (error) {
     console.error("Oops, an error occurred when trying to check database existance");
 });
