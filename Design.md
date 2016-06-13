@@ -47,7 +47,7 @@ As you can see, `db.friends` and `db.pets` are instances of [WriteableTable](Wri
 
 If you are using Visual Studio 2013 or 2015, you'll get marvellous code completion when using Dexie because Visual Studio will run the code in background and detect everthing that Dexie puts on its api. You'll get a benefit of coding by starting to type:
 
-![Code completion in VS2012 IDE](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion1.png)
+![Code completion in VS2012+ IDE](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion1.png)
 
 And when typing ahead to friends, the IDE will guide you further:
 
@@ -55,7 +55,7 @@ And when typing ahead to friends, the IDE will guide you further:
 
 This also goes for Promise callbacks where your IDE will know the type of your input arguments to your callbacks.
 
-Why is this so important? It's because the chance of misspelling your objects become significantly lower! You will code faster and better. However, if you're on WebStorm, atom, sublime or visual studio code, they work differently and you won't get this marvellous code completion :(. But if you're on typescript, you'll also get it on any typescript-supporting IDE.
+If you're using webstorm, vscode, sublime or atom, you won't get this superb code completion unless you are coding typescript :(. Hope to improve this with using jsdoc in the dexie soure in a future version. Code completion makes you code faster and better.
 
 ### Transactions
 
