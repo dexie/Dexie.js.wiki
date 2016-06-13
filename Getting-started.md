@@ -7,7 +7,11 @@ Dexie.js can be consumed as a module. But let's skip that for now and just show 
     ```html
     <html>
         <head>
-            <script src="https://npmcdn.com/dexie/dist/dexie.js"></script>
+
+            <!-- Include Dexie -->
+            <script src="https://npmcdn.com/dexie@latest/dist/dexie.js"></script>
+
+            <!-- Write some code --->
             <script>
                 //
                 // Define your database
