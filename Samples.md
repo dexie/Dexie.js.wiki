@@ -46,6 +46,12 @@
  * [Fiddle](https://jsfiddle.net/dfahlander/b7axqyjw/)
  * [Examples](https://github.com/dfahlander/Dexie.js/blob/master/test/tests-yield.js)
 
+#### Various jsfiddles
+ * Dexie Fiddle: https://jsfiddle.net/dfahlander/3tf5r0cu/
+ * Dexie with yield: https://jsfiddle.net/dfahlander/b7axqyjw/
+ * Sample from wiki: https://jsfiddle.net/dfahlander/qmr9L6L8/
+ * Open existing DB: https://jsfiddle.net/dfahlander/b8Levamm/
+
 #### Storing binary data
  * [Fiddle](https://jsfiddle.net/dfahlander/kgsbbhca/)
 
