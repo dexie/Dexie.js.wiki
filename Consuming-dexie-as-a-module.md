@@ -133,7 +133,7 @@ npm install rollup -g
 rollup main.js -o bundle.js
 ```
 
-The es6 version is located on https://npmcdn.com/dexie@latest/dist/dexie.es6.js but rollup will read the esnext:main attribute in package.json, so you don't need to know that.
+The es6 version is located on https://npmcdn.com/dexie@latest/src/Dexie.js but rollup will read the jsnext:main attribute in package.json, so it's enough to just import 'dexie'.
 
 
 ### Bower
