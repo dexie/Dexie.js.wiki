@@ -17,9 +17,9 @@ A log window will display your existing database schema in Dexie format. Copy an
 ```
 Dumping Databases
 =================
-var db = new Dexie('MyDB');
-db.version(1).stores({
-    friends: '++id,name,shoeSize'
+var db = new Dexie('tasks');
+db.version(0.2).stores({
+    todos: 'id,description,date,done'
 });
 
 var db = new Dexie('someDB');
