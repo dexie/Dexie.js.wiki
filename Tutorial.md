@@ -1,4 +1,4 @@
-[Getting started](Getting started)
+[Getting started](Getting-started)
 
 [Consuming dexie as a module](Consuming-dexie-as-a-module)
 
