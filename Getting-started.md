@@ -52,7 +52,7 @@ Dexie.js can be consumed as a module. But let's skip that for now and just show 
         </head>
     </html>
     ```
-2. Open the file in Chrome, Opera or Firefox. *IE, Edge and Safari will require the page to be served from an http or https origin.*
+2. Open the file in Chrome, Opera or Firefox. *If you need to test on IE, Edge or Safari, make sure to serve the page over http or https*
 
 3. An alert box sais "Nicolas has shoe size 8".
 
