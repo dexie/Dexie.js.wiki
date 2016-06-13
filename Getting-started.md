@@ -1,4 +1,4 @@
-Let's go right on with a simple HTML page with some JS code that saves stuff to IndexedDB. You don't need anything else than just a web browser and a simple HTML editor.
+Dexie can be consumed as a module. But let's skip that for now and just show the simplest possible setup. You will just need a text editor and a web browser.
 
 ### Simple HTML
 
