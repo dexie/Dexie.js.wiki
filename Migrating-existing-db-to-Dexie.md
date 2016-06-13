@@ -7,4 +7,4 @@ A log window will display the Dexie-code required to open it.
 
 That's all. Happy migration!
 
-[Back to tutorial](Tutorial)
+#### [Back to tutorial](Tutorial)
