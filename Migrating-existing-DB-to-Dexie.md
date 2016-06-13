@@ -7,7 +7,7 @@ Dexie can open any indexedDB database, no matter if you've created it via raw in
 
 That's all. You may even use Dexie and your existing wrapper in parallell if you like.
 
-*NOTE: Dexie version will have a version number divided by 10. Just so you know. [Here's an explanation](https://github.com/dfahlander/Dexie.js/issues/59) for that.*
+*NOTE: Dexie will use the version number divided by 10. Just so you know. [Here's an explanation](https://github.com/dfahlander/Dexie.js/issues/59) for that.*
 
 
 ### What will I see?
