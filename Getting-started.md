@@ -2,7 +2,7 @@ Dexie.js can be consumed as a module. But let's skip that for now and just show 
 
 ### Hello World
 
-1. Create a HTML page
+1. Copy this code to and save as HTML
     
     ```html
     <html>
@@ -52,7 +52,7 @@ Dexie.js can be consumed as a module. But let's skip that for now and just show 
         </head>
     </html>
     ```
-2. Open your page in Chrome, Opera, Firefox, IE10+, Edge or Safari. Note: IE/Edge will require the page to be put at a server, not local hard disk.
+2. Open the file in Chrome, Opera or Firefox. *IE, Edge and Safari will require the page to be served from an http or https origin.*
 
 
 That's all it takes to get started!
