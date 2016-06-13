@@ -1,6 +1,6 @@
 Dexie.js can be consumed as a module. But let's skip that for now and just show the simplest possible setup. You will just need a text editor and a web browser.
 
-### Simple HTML
+### Hello World
 
 1. Create a HTML page
     
