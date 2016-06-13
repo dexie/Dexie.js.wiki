@@ -52,7 +52,5 @@
  * Sample from wiki: https://jsfiddle.net/dfahlander/qmr9L6L8/
  * Open existing DB: https://jsfiddle.net/dfahlander/b8Levamm/
  * Storing Binary Data: https://jsfiddle.net/dfahlander/kgsbbhca/
-
-#### Preserving custom types using [typeson](https://www.npmjs.com/package/typeson)
- * [Fiddle](https://jsfiddle.net/dfahlander/qacL14tu/)
+ * Preserving custom types using [typeson](https://www.npmjs.com/package/typeson): https://jsfiddle.net/dfahlander/qacL14tu/
 
