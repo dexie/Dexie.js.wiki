@@ -8,8 +8,7 @@ Here's a little test. Please review the code below and then ask yourself if you 
 function doSomething() {
     // Important: Understand why we use 'return' here and what we actually return!
     return db.friends.where('name').startsWith('A').first().then(function (aFriend) {
-        // Important: Understand what 'return' means here!
-        return aFriend.id;
+        return aFriend.id; // Important: Understand what 'return' means here!
     }).then (function (aFriendsId) {
         // Important: Understand what it means to return another Promise here:
         return fetch ('https://blablabla/friends/' + aFriendsId);
