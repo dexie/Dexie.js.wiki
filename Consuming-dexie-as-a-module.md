@@ -98,10 +98,47 @@ Done.
 
 ### ES6 and rollup
 
+main.js:
 ```js
 import Dexie from 'dexie';
+
+var db = new Dexie('mydb');
+db.version(1).stores({foo: 'id'});
+
+db.foo.put({id: 1, bar: 'hello rollup'}).then(id => {
+    return db.foo.get(id);
+}).then (item => {
+    alert ("Found: " + item.bar);
+}).catch (err => {
+    alert ("Error: " + (err.stack || err));
+});
 ```
+
+index.html
+```html
+<html>
+    <head>
+        <meta charset="utf-8">
+    </head>
+    <body>
+        <script type="text/javascript" src="bundle.js" charset="utf-8"></script>
+    </body>
+</html>
+```
+
+Console commands:
+```
+mkdir hello-rollup
+cd hello-rollup
+npm init
+# Just press enter on all questions to generate your package.json
+npm install dexie --save
+npm install rollup -g
+rollup main.js -o bundle.js
+```
+
 The es6 version is located on https://npmcdn.com/dexie@latest/dist/dexie.es6.js but rollup will read the esnext:main attribute in package.json, so you don't need to know that.
+
 
 ### Bower
 
