@@ -41,6 +41,4 @@ Found: "{id:8,shoeSize:[\"a\",\"b\",\"c\"]}"
 Note that id 4, 5 and 7 wasn't included in the result. This is because indexedDB uses sparse indexes and will not index records where a key is invalid. A valid key is a key of type string, number, Date or Array&lt;string | number | Date&gt;.
 
 ### Practical Limitations
-In Dexie version &lt; 1.3.0, WhereClause.noneOf() will launch a parallell query for each item being searched for so it is not suited for looking for large sets. This has been improved in Dexie v1.3.0 (can be previewed in branch "es6").
-
-Also notice that WhereClause.noneOf() will NOT find records with invalid keys, such as null, booleans, undefined etc. It can only search keys that indexedDB supports: string, number, Date or Array&lt;string | number | Date&gt;.
+Again, notice that WhereClause.noneOf() will NOT find records with invalid keys, such as null, booleans, undefined etc. It can only search keys that indexedDB supports: string, number, Date or Array&lt;string | number | Date&gt;.
