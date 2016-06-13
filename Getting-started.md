@@ -55,7 +55,7 @@ Dexie.js can be consumed as a module. But let's skip that for now and just show 
 2. Open your page in Chrome, Opera, Firefox, IE10+, Edge or Safari. Note: IE/Edge will require the page to be put at a server, not local hard disk.
 
 
-That's all for how to get started!
+That's all it takes to get started!
 
 
 ### Next steps
