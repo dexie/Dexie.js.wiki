@@ -27,6 +27,9 @@ db.version(1).stores({
     tasks: '++id,date,description,done'
 });
 
+// Don't be confused over spawn() and yield here. It's not required for using Dexie,
+// but it really simplifies the code. If you're a Promise Ninja, use vanilla promise
+// style instead.
 Dexie.spawn(function*() {
     var id = yield db.tasks.put({date: Date.now(), description: 'Test Dexie', done: 0});
     console.log("Got id " + id);
