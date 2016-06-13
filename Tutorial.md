@@ -4,11 +4,11 @@
 
 [Architectural Overview](Design)
 
+[Live Samples](Samples)
+
 [Best Practices](Best Practices)
 
 [Migrating existing DB to Dexie](Migrating-existing-DB-to-dexie)
-
-[Live Samples](Samples)
 
 [Schema Definition Syntax](Version.stores())
 
