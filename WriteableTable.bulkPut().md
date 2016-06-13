@@ -39,7 +39,7 @@ If some operations fail, bulkPut() will ignore those failures but return a rejec
 
 Add all given objects to the store.
 
-If you have a large number of objects to add to the object store, bulkPut() is a little faster than doing put() in a loop. Mainly because it only has to get called back for the last onsuccess of all indexedDB requests.
+If you have a large number of objects to add to the object store, bulkPut() is faster than doing put() in a loop. Mainly because it only has to get called back for the last onsuccess of all indexedDB requests.
 
 ### Sample
 
