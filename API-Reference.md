@@ -117,9 +117,7 @@ db.friends.update(4, {name: "Bar"});
 db.customers
     .where("age")
     .inAnyRange([ [0, 18], [65, Infinity] ])
-    .modify(function (customer) {
-        customer.price *= 0.5;
-    });
+    .modify({discount: 0.5});
 ```
 
 #### Delete items
