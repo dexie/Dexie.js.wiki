@@ -126,7 +126,7 @@ index.html
 </html>
 ```
 
-Console commands:
+Shell:
 ```
 mkdir hello-rollup
 cd hello-rollup
