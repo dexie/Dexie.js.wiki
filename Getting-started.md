@@ -65,5 +65,9 @@ or
 
 or
 
+#### [Migrating existing DB to Dexie](Migrating-existing-DB-to-Dexie)
+
+or
+
 #### [Back to Tutorial](https://github.com/dfahlander/Dexie.js/wiki/Tutorial)
 
