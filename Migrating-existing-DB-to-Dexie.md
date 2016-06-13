@@ -39,7 +39,7 @@ Finished dumping databases
 
 # Un-migrate
 
-You can always go back to raw indexedDB code whenever you want. Or run parts of the code through Dexie and parts by calling the raw indexedDB API. Just be aware of the [version multiplied by 10](https://github.com/dfahlander/Dexie.js/issues/59) thingie. If you're on version(2) in Dexie, your raw database would be on version 20.
+You can always go back to raw indexedDB code if you prefer, or run parts of the code through Dexie and parts thourhg the raw indexedDB API. Just be aware of the [version multiplied by 10](https://github.com/dfahlander/Dexie.js/issues/59) thingie. If you're on version(2) in Dexie, your raw database would be on version 20.
 
 
 Happy migration!
