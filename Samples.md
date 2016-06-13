@@ -10,7 +10,7 @@
 
 #### Dexie with Electron
 
-* [Clone and play with it](https://github.com/dfahlander/Dexie.js/tree/master/samples/electron)
+* [Minimal Electron App](https://github.com/dfahlander/Dexie.js/tree/master/samples/electron)
 
 #### Populate From Ajax
 
