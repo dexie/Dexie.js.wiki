@@ -27,6 +27,7 @@ Finished dumping databases
 ==========================
 
 ```
+Just copy that code into your app and start querying your existing data with Dexie.
 
 # Un-migrate
 
