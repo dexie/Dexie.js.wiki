@@ -2,9 +2,7 @@
 
 Make sure you learn at least the basic practices of A+ promises before diving too deep into Dexie.
 
-Look at the following sample. If there are any of the "Understand" that you don't understand, read the following article: 
-* https://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html
-
+Look at the following sample:
 ```js
 function doSomething() {
     // Important: Understand why we use 'return' here and what we actually return!
@@ -17,6 +15,11 @@ function doSomething() {
     });
 }
 ```
+
+Was there any of the "Understand" parts that you didn't understand? Then you would benefit from learning a little about promises. This will be useful knowledge whatever lib you'll be using. Some links to dive into:
+
+* http://www.html5rocks.com/en/tutorials/es6/promises/
+* https://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html
 
 ### 2. Be wise when catching promises!
 Short Version:
