@@ -4,13 +4,13 @@
 
 [Architectural Overview](Design)
 
+[Best Practices](Best Practices)
+
 [Migrating existing DB to Dexie](Migrating-existing-DB-to-dexie)
 
 [Live Samples](Samples)
 
 [Schema Definition Syntax](Version.stores())
-
-[Best Practices](Best Practices)
 
 [Using Dexie with Typescript](Typescript)
 
