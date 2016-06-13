@@ -1,4 +1,3 @@
-Since v1.2
 ### Syntax
 
     Dexie.exists(dbName)
