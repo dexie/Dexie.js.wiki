@@ -1,7 +1,16 @@
+### Migration Instructions
+
 Dexie can open any indexedDB database, no matter if you've created it via raw indexedDB or another indexedDB wrapper. It's very simple:
 
 1. Publish [this](https://github.com/dfahlander/Dexie.js/blob/master/samples/open-existing-db/dump-databases.html) HTML page somewhere in the same origin as your app resides (such as http://locahost:8080/dexie-migrate-temp/dump-databases.html).
 2. Use Chrome or Opera to navigate to your existing app (to ensure it will create the database). Then just navigate to the dump-database.html page.
+
+That's all. You may even use Dexie and your existing wrapper in parallell if you like.
+
+*NOTE: Dexie version will have a version number divided by 10. Just so you know. [Here's](https://github.com/dfahlander/Dexie.js/issues/59) an explanation for that.*
+
+
+### What will I see?
 
 A log window will display the Dexie-code required to open it. It will show something like the following:
 
@@ -28,10 +37,6 @@ Finished dumping databases
 
 ```
 
-That's all. You may even use Dexie and your existing wrapper in parallell if you like.
-
 Happy migration!
-
-*NOTE: Dexie version will have a version number divided by 10. Just so you know. [Here's](https://github.com/dfahlander/Dexie.js/issues/59) an explanation for that.*
 
 #### [Back to tutorial](Tutorial)
