@@ -1,4 +1,24 @@
-### 1. Be wise when catching promises!
+### 1. Understand Promises
+
+Make sure you learn at least the basic practices of A+ promises before diving too deep into Dexie.
+
+Look at the following sample. If there are any of the "Understand" that you don't understand, read the following article: 
+* https://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html
+
+```js
+function doSomething() {
+    // Important: Understand why we use 'return' here and what we actually return!
+    return db.friends.where('name').startsWith('A').first().then(function (aFriend) {
+        // Important: Understand what 'return' means here!
+        return aFriend.id;
+    }).then (function (aFriendsId) {
+        // Important: Understand what it means to return another Promise here:
+        return fetch ('https://blablabla/friends/' + aFriendsId);
+    });
+}
+```
+
+### 2. Be wise when catching promises!
 Short Version:
 
 ```
@@ -103,11 +123,11 @@ Dexie.Promise.on('error', function(err) {
 ```
 Subscribing to this event overrides the default handler (that logs to console) so you should also log to console if you do. Note that when this event is triggered, your code has failed to catch a promise at the top of its chain, for example in an event handler that does not return a promise itself.
 
-### 2. Don't use other async APIs inside transactions!
+### 3. Don't use other async APIs inside transactions!
 
 IndexedDB will commit a transaction as soon as it isn't used within a tick. This means that you MUST NOT call any other async API (at least not wait for it to finish) within a transaction scope. If you do, you will get a TransactionInactiveError thrown at you as soon as you try to use the transaction after having waited for the other async API. This is a behaviour of IndexedDB that is hard to do anything about.
 
-### 3. Only use Dexie.Promise inside transactions!
+### 4. Only use Dexie.Promise inside transactions!
 
 Dexie.Promise is ES6 and A+ compliant, meaning that you can use any favourite promise together with Dexie. However, within transactions, DO NEVER use any other promise implementation than Dexie.Promise! Otherwise the effective transaction will be gone.
 
@@ -132,7 +152,7 @@ db.transaction('rw', db.friends, db.pets, function () {
 });
 ```
 
-### 4. Use transaction() scopes wherever you gonna make more than one operation
+### 5. Use transaction() scopes wherever you gonna make more than one operation
 Whenever you are going to do more than a single operation on your database in a sequence, use a transaction. This will not only encapsulate your changes into an atomic operation, but also optimize your code! Internally, non-transactional operations also use a transaction but it is only used in the single operation, so if you surround your code withing a transaction, you will perform less costly operations in total.
 
 Using transactions gives you the following benefits:
@@ -182,7 +202,7 @@ Notes:
 * Also errors occurring in nested callbacks in the block will be catched by the catch() method.
 
 
-### 5. Rethrow errors if transaction should be aborted
+### 6. Rethrow errors if transaction should be aborted
 
 Saying this again.
 
@@ -204,7 +224,7 @@ If not rethrowing the error, Nils would be successfully added and transaction wo
 
 An alternate way of rethrowing the error is to replace `throw error;` with `return Promise.reject(error)`.
 
-### 6. (Optionally:) Declare Classes
+### 7. (Optionally:) Declare Classes
 
 When you declare your object stores (`db.version(1).stores({...})`), you only specify nescessary indexes, not all properties. A good practice is to have a more detailed class declaration for your persistant classes. It will help the IDE with autocomplete making life easier for you while coding. Also, it is very good to have a reference somewhere of what properties are actually used on your objects.
 
