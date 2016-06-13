@@ -55,7 +55,7 @@ Dexie.js can be consumed as a module. But let's skip that for now and just show 
     ```
 2. Open the file in Chrome, Opera or Firefox. *If you need to test on IE, Edge or Safari, make sure to serve the page over http or https*
 
-3. If everything works, an alert box pops up saying `Nicolas has shoe size 8`.
+3. You should see an alert box pops up saying `Nicolas has shoe size 8`.
 
 
 ### Next steps
