@@ -285,7 +285,6 @@ File.prototype.save = function () {
 db.folders.mapToClass(Folder);
 db.files.mapToClass(File);
 
-db.open();
 ```
 
 ##### Method 2: Use [defineClass()](Table.defineClass())
@@ -320,7 +319,6 @@ File.prototype.save = function () {
     return db.files.put(this);
 }
 
-db.open();
 ```
 
 ### [Back to Tutorial](https://github.com/dfahlander/Dexie.js/wiki/Tutorial)
