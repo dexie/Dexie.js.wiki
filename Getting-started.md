@@ -55,7 +55,6 @@ Dexie.js can be consumed as a module. But let's skip that for now and just show 
 
 That's all for how to get started!
 
-Done.
 
 ### Next steps
 
