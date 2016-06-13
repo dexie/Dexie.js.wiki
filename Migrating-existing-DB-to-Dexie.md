@@ -10,7 +10,7 @@ That's all. After that, you may even use Dexie and your own raw indexedDB code /
 *NOTE: Dexie will use the version number divided by 10. Nothing to be afraid of. It just is like that. [Here's an explanation](https://github.com/dfahlander/Dexie.js/issues/59).*
 
 
-# What will I see?
+# What you will see?
 
 A log window will display the Dexie-code required to open it. It will show something like the following:
 
