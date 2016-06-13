@@ -144,6 +144,8 @@ Dexie can also be installed via bower.
 bower install dexie --save
 ```
 
+It will show up in bower_components. You'll have to configure requirejs accordningly, see requirejs below.
+
 ### requirejs
 
 requirejs doesn't find modules with tha magic that goes with npm and webpack. So you have to update your require config accordningly:
