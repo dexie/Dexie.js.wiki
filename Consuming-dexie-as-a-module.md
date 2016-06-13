@@ -96,7 +96,7 @@ Now start a browser towards [http://localhost:8080/](http://localhost:8080/) and
 
 Done.
 
-### npm and rollup
+### NPM and rollup
 
 main.js:
 ```js
