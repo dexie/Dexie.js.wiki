@@ -128,10 +128,6 @@ index.html
 
 Shell:
 ```
-mkdir hello-rollup
-cd hello-rollup
-npm init
-# Just press enter on all questions to generate your package.json
 npm install dexie --save
 npm install rollup -g
 rollup main.js -o bundle.js
