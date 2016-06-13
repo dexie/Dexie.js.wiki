@@ -28,6 +28,8 @@ Finished dumping databases
 
 ```
 
-That's all. You may even use Dexie and your existing wrapper in parallell if you like. Happy migration!
+That's all. You may even use Dexie and your existing wrapper in parallell if you like.
+
+Happy migration!
 
 #### [Back to tutorial](Tutorial)
