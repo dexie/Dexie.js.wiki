@@ -4,7 +4,7 @@
 
 [Architectural Overview](Design)
 
-[Migrating existing db to Dexie](Migrating-existing-db-to-dexie)
+[Migrating existing DB to Dexie](Migrating-existing-DB-to-dexie)
 
 [Live Samples](Samples)
 
