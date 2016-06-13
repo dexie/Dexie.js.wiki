@@ -40,4 +40,5 @@ Found: "{id:3,shoeSize:11}"
 Found: "{id:6,shoeSize:\"abc\"}"
 Found: "{id:8,shoeSize:[\"a\",\"b\",\"c\"]}"
 ```
-Note that number 4 was not included in the result beause it hadn't a valid `shoeSize` key so it's not indexed. A valid key is a key of type string, number, Date or Array&lt;string | number | Date&gt;.
+Note that number 4 was not included in the result beause it hadn't a valid `shoeSize` key so it's not indexed. A valid key is a key of type string, number, Date or Array&lt;string | number | Date&gt;. Booleans, null and undefined are NOT valid indexedDB keys.
+
