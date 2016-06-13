@@ -15,7 +15,9 @@ Represents an ECMAScript 6 compliant Promise/A+ implementation.
 
 ### Description
 
-Implementation of a Promise/A+ documented at <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise>. See also [Best Practices - Understand Promises](https://github.com/dfahlander/Dexie.js/wiki/Best-Practices#1-understand-promises.)
+Implementation of a Promise/A+ documented at <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise>.
+
+See also [Best Practices - Understand Promises](https://github.com/dfahlander/Dexie.js/wiki/Best-Practices#1-understand-promises.)
 
 ### Interopability
 
