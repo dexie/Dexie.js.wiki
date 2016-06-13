@@ -38,7 +38,7 @@ Found: "{id:1,shoeSize:9}"
 Found: "{id:6,shoeSize:\"abc\"}"
 Found: "{id:8,shoeSize:[\"a\",\"b\",\"c\"]}"
 ```
-Note that only items where shoeSize points to a valid key will be included in the result. A valid key is a key of type string, number, Date or Array&lt;string | number | Date&gt;.
+Note that id 4, 5 and 7 wasn't included in the result. This is because only items where shoeSize points to a valid key will be included in the result. A valid key is a key of type string, number, Date or Array&lt;string | number | Date&gt;.
 
 ### Practical Limitations
 In Dexie version &lt; 1.3.0, WhereClause.noneOf() will launch a parallell query for each item being searched for so it is not suited for looking for large sets. This has been improved in Dexie v1.3.0 (can be previewed in branch "es6").
