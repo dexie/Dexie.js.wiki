@@ -217,7 +217,7 @@ db.gameSessions
 ```
 
 #### Joining
-'''js
+```js
 var db = new Dexie('music');
 db.version(1).stores({
     genres: '++id,name',
@@ -247,7 +247,7 @@ var getBands = Dexie.async (function* (namePrefix) {
 
     return bands;
 });
-'''
+```
 
 #### Yielding Promises
 
