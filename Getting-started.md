@@ -59,6 +59,7 @@ Dexie.js can be consumed as a module. But let's skip that for now and just show 
 4. Play with this file. Change some code and see what happens.
 
 
+
 ### Next steps
 
 #### [Consuming dexie as a module](consuming dexie as a module)
