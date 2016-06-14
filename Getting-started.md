@@ -56,6 +56,8 @@ Dexie.js can be consumed as a module. But let's skip that for now and just show 
 
 3. You should see an alert box pops up saying `Nicolas has shoe size 8`.
 
+Use your text editor try changing some code to see what happens and you're up running with Dexie.js.
+
 
 ### Next steps
 
