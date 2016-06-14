@@ -39,7 +39,7 @@ db.version(1).stores({
 <tr><td>++</td><td>Auto-incremented primary key</td></tr>
 <tr><td>&amp;</td><td>Unique</td></tr>
 <tr><td>*</td><td>Multi-entry index</td></tr>
-<tr><td>[A+B]</td><td>Compound indexes</td></tr>
+<tr><td>[A+B]</td><td>Compound index</td></tr>
 </table>
 
 [Complete Syntax Documentation](Version.stores())
