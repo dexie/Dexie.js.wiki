@@ -216,6 +216,39 @@ db.gameSessions
     });
 ```
 
+#### Joining
+'''js
+var db = new Dexie('music');
+db.version(1).stores({
+    genres: '++id,name',
+    albums: '++id,name,year,*tracks',
+    bands: '++id,name,*albumIds,genreId'
+});
+
+var all = Dexie.Promise.all;
+
+var getBands = Dexie.async (function* (namePrefix) {
+
+    var bands = yield db.bands
+        .where ('name')
+        .startsWithIgnoreCase (namePrefix)
+        .toArray();
+
+    yield all (bands.map (band =>
+      all([
+        db.genres.get (band.genreId),
+        db.albums.where('id')
+          .anyOf (band.albumIds)
+          .toArray ()
+      ]).then (result => {
+        [band.genre, band.albums] = result;
+      });
+    ));
+
+    return bands;
+});
+'''
+
 #### Yielding Promises
 
 spawn()
