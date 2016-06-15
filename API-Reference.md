@@ -237,7 +237,7 @@ function getBandsStartingWithA () {
 
     .then (bands => {
 
-        // Join in foreign keys as navigation properties
+        // Set genre and albums as direct properties on each result
         return all (bands.map (band =>
           all([
             db.genres.get (band.genreId),
