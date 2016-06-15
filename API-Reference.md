@@ -232,7 +232,7 @@ function getBandsStartingWithA () {
     // Query
     return db.bands
         .where ('name')
-        .startsWithIgnoreCase ('A')
+        .startsWith ('A')
         .toArray()
 
     .then (bands => {
