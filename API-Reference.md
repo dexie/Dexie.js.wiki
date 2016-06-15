@@ -234,6 +234,7 @@ function getBandsStartingWithA () {
         .where ('name')
         .startsWithIgnoreCase ('A')
         .toArray()
+
     .then (bands => {
 
         // Join in foreign keys as navigation properties
