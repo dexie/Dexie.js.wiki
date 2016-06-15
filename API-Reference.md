@@ -227,26 +227,29 @@ db.version(1).stores({
 
 var all = Dexie.Promise.all;
 
-var getBands = Dexie.async (function* (namePrefix) {
+function getBandsStartingWithA () {
 
-    var bands = yield db.bands
+    // Query
+    return db.bands
         .where ('name')
-        .startsWithIgnoreCase (namePrefix)
-        .toArray();
+        .startsWithIgnoreCase ('A')
+        .toArray()
+    .then (bands => {
 
-    yield all (bands.map (band =>
-      all([
-        db.genres.get (band.genreId),
-        db.albums.where('id')
-          .anyOf (band.albumIds)
-          .toArray ()
-      ]).then (result => {
-        [band.genre, band.albums] = result;
-      });
-    ));
-
-    return bands;
-});
+        // Join in foreign keys as navigation properties
+        return all (bands.map (band =>
+          all([
+            db.genres.get (band.genreId),
+            db.albums.where('id')
+              .anyOf (band.albumIds)
+              .toArray ()
+          ]).then (result => {
+            [band.genre, band.albums] = result;
+            return band;
+          });
+        ));
+    });
+}
 ```
 
 #### Yielding Promises
