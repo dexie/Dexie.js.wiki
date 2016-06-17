@@ -14,8 +14,8 @@ Did you write something base on Dexie? Feel free to list it here. This wiki is o
 * [angular-dexie-bind](https://github.com/nhahn/angular-dexie-bind)
 
 ## Blogs and Samples
+* [Dexie.js - Because IndexedDB should be Awesome](http://blogs.bytecode.com.au/glen/2016/01/11/dexie.html) by [Glen Smith](http://blogs.bytecode.com.au/glen/about/)
+* [IndexedDB and Dexie](http://blog.marcoliceti.xyz/indexeddb-and-dexie-js/) by [Marco Liceti](http://blog.marcoliceti.xyz/author/marco/)
 * [Beatiful Angular 2 Todo app](https://www.angularattack.com/entries/1729-invincible)
 * [Investigations of Query Binding for AngularJS and IndexedDB](http://www.pauleveritt.org/angular-dexie-todo/)
-* [IndexedDB and Dexie](http://blog.marcoliceti.xyz/indexeddb-and-dexie-js/) by [Marco Liceti](http://blog.marcoliceti.xyz/author/marco/)
-* [Dexie.js - Because IndexedDB should be Awesome](http://blogs.bytecode.com.au/glen/2016/01/11/dexie.html) by [Glen Smith](http://blogs.bytecode.com.au/glen/about/)
 
