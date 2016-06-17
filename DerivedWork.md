@@ -11,3 +11,5 @@ As a response to [this post](https://groups.google.com/forum/#!topic/dexiejs/set
 * [ngDexie](https://github.com/FlussoBV/NgDexie)
 * [angular-dexie-bind](https://github.com/nhahn/angular-dexie-bind)
 
+## Sample Apps
+* http://www.pauleveritt.org/angular-dexie-todo/
