@@ -1,3 +1,8 @@
+#### Angular2 Smart Todo (by [Harsh](https://github.com/Harshdand))
+This beatiful app was built as an entry to the Angularattack 2016 competition. Unfortunately we don't have the source. 
+ * [See it in action](http://invincible.2016.angularattack.io)
+ * [About](https://www.angularattack.com/entries/1729-invincible)
+
 #### TODO list (by [Matt Andrews](https://mattandre.ws))
 
  * [Source](https://github.com/matthew-andrews/offline-todo-dexie/blob/gh-pages/application.js)
