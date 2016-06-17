@@ -12,4 +12,4 @@ As a response to [this post](https://groups.google.com/forum/#!topic/dexiejs/set
 * [angular-dexie-bind](https://github.com/nhahn/angular-dexie-bind)
 
 ## Blogs and Samples
-* http://www.pauleveritt.org/angular-dexie-todo/
+* [Investigations of Query Binding for AngularJS and IndexedDB](http://www.pauleveritt.org/angular-dexie-todo/)
