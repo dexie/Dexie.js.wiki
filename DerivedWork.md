@@ -13,5 +13,5 @@ As a response to [this post](https://groups.google.com/forum/#!topic/dexiejs/set
 
 ## Blogs and Samples
 * [Investigations of Query Binding for AngularJS and IndexedDB](http://www.pauleveritt.org/angular-dexie-todo/)
-* [Beatiful ng2 Todo app](https://www.angularattack.com/entries/1729-invincible)
+* [Beatiful Angular 2 Todo app](https://www.angularattack.com/entries/1729-invincible)
 
