@@ -6,7 +6,7 @@
 
 [Samples](Samples)
 
-[QA database](https://github.com/dfahlander/Dexie.js/issues?utf8=✓&q=is%3Aissue%20label%3Aquestion)
+[Questions And Answers](https://github.com/dfahlander/Dexie.js/issues?utf8=✓&q=is%3Aissue%20label%3Aquestion)
 
 [Addons, Adapters and Derived Work](DerivedWork)
 
