@@ -13,4 +13,5 @@
 
 ### NOTES
 
-The current transaction state will affect the resulting WriteableTable instance returned. So do not store the result of this property somewhere else beacuse then it stop executing its operations within the current transaction scope at the time you do operations on it. See [this post](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!topic/dexiejs/KMscUiu5pSg) that explains a bit of that.
+In Dexie version < 1.4.0, the current transaction state did affect the resulting WriteableTable instance returned. Since version 1.4.0 and above, you can store the resulting table and reuse it whenever you need it. It will adapt to the ongoing transaction when being used.
+
