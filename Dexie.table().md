@@ -13,5 +13,5 @@
 
 ### NOTES
 
-In Dexie version < 1.4.0, the current transaction state did affect the resulting WriteableTable instance returned. Since version 1.4.0 and above, you can store the resulting table and reuse it whenever you need it. It will adapt to the ongoing transaction when being used.
+In Dexie version < 1.4.0, the current transaction state did affect the resulting WriteableTable instance returned. Since version 1.4.0 and above, always the same table instance will be returned, so it is now safe to store the resulting table in a variable and use it whenever you need it.
 
