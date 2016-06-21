@@ -23,7 +23,9 @@ When open is called, your Dexie instance start interacting with the backend inde
 ```js
 var db = new Dexie("FriendDatabase", {autoOpen: false});
 db.version(1).stores({friends: "++id,name,age,isCloseFriend"});
-db.open();
+db.open().catch (function (err) {
+    console.error('Failed to open db: ' + (err.stack || err));
+});
     
 // Even though open() is asynchronic, you can already now start interact with the database.
 // The operations will be pending until open() completes. If open() succeeds, the operations below 
