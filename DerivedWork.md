@@ -18,6 +18,7 @@ Did you write something based on Dexie? Feel free to list it here. This wiki is 
 * [IndexedDB and Dexie](http://blog.marcoliceti.xyz/indexeddb-and-dexie-js/) by [Marco Liceti](http://blog.marcoliceti.xyz/author/marco/)
 * [Beatiful Angular 2 Todo app](https://www.angularattack.com/entries/1729-invincible)
 * [Investigations of Query Binding for AngularJS and IndexedDB](http://www.pauleveritt.org/angular-dexie-todo/)
+* [Full Text Search sample using lunr](https://gist.github.com/nolanlawson/6f69f4a573c1da862e92)
 
 ## Products
 * [Minbrowser](https://minbrowser.github.io/min/)
