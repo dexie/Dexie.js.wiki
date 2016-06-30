@@ -25,8 +25,8 @@
 #### Full Text Search
 
  * [Source](https://github.com/dfahlander/Dexie.js/blob/master/samples/full-text-search/FullTextSearch.js)
- * [using lunr](https://gist.github.com/nolanlawson/6f69f4a573c1da862e92)
- * [finding documents containing multiple words](https://github.com/dfahlander/Dexie.js/issues/281)
+ * [Using lunr](https://gist.github.com/nolanlawson/6f69f4a573c1da862e92)
+ * [Finding documents containing multiple words](https://github.com/dfahlander/Dexie.js/issues/281)
 
 #### Full Text Search (IE compatible)
 
