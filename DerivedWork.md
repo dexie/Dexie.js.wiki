@@ -19,3 +19,6 @@ Did you write something base on Dexie? Feel free to list it here. This wiki is o
 * [Beatiful Angular 2 Todo app](https://www.angularattack.com/entries/1729-invincible)
 * [Investigations of Query Binding for AngularJS and IndexedDB](http://www.pauleveritt.org/angular-dexie-todo/)
 
+## Products
+* [minbrowser](https://minbrowser.github.io/min/)
+
