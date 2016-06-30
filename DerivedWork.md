@@ -1,6 +1,6 @@
 As a response to [this post](https://groups.google.com/forum/#!topic/dexiejs/setTIzdbXqk), I hereby start a list of known addons, adapters and other derived work.
 
-Did you write something base on Dexie? Feel free to list it here. This wiki is open.
+Did you write something based on Dexie? Feel free to list it here. This wiki is open.
 
 ## Known Addons
 
