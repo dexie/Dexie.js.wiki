@@ -43,7 +43,7 @@
 #### Including Dexie with Browserify
  * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/browserify)
 
-#### Great simplification using ES6 yield (Dexie v1.3.x)
+#### Great simplification using ES6 yield
  * [Simplify with yield](Simplify-with-yield)
  * [Fiddle](https://jsfiddle.net/dfahlander/b7axqyjw/)
  * [Examples](https://github.com/dfahlander/Dexie.js/blob/master/test/tests-yield.js)
