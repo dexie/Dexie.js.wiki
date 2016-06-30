@@ -20,5 +20,5 @@ Did you write something base on Dexie? Feel free to list it here. This wiki is o
 * [Investigations of Query Binding for AngularJS and IndexedDB](http://www.pauleveritt.org/angular-dexie-todo/)
 
 ## Products
-* [minbrowser](https://minbrowser.github.io/min/)
+* [Minbrowser](https://minbrowser.github.io/min/)
 
