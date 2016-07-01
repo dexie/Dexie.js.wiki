@@ -1,5 +1,6 @@
 ### The Dexie Class
-Dexie is both a class and a namespace. An instance of Dexie will represent a database connection. As namespace, it is used as an export area for functions, utilities and classes. In a simple HTML browser environment this means that including "Dexie.js" will only add one property to window: window.Dexie. If you are utilizing a module environment like webpack or require.js, Dexie will be what you get when requiring it. Here's an example how to use Dexie once you've included it:
+
+Dexie is both a class and a namespace. An instance of Dexie will represent a database connection. As namespace, it is used as an export area for functions, utilities, and classes. In a simple HTML browser environment this means that including "Dexie.js" will only add one property to window: window.Dexie. If you are utilizing a module environment like webpack or require.js, Dexie will be what you get when requiring it. Here's an example how to use Dexie once you've included it:
 
 ```js
     // Create your instance
@@ -20,7 +21,7 @@ Dexie is both a class and a namespace. An instance of Dexie will represent a dat
 
 Dexie, as its backend indexedDB implementation, is an asynchronous database, meaning that any operation that requires a result won't be returned directly. Instead all such operations will return a [Promise](http://www.html5rocks.com/en/tutorials/es6/promises/).
 
-Dexie also supports queueing operations, meaning you can start using the database directly after db.open() has been called even if open() has not finished yet. In case open() fails, queued operations will immediately fail with the error event from the open request. This means that you don't need to do catch() on db.open() since the error will be catched by any request towards the database.
+Dexie also supports queuing operations, meaning you can start using the database directly after db.open() has been called even if open() has not finished yet. In case open() fails, queued operations will immediately fail with the error event from the open request. This means that you don't need to do catch() on db.open() since the error will be caught by any request towards the database.
 
 ### The Table Classes
 
@@ -43,9 +44,9 @@ _Note2: You only need to specify properties that you wish to index. The object s
 
 As you can see, `db.friends` and `db.pets` are instances of [WriteableTable](WriteableTable) that you can operate on directly.
 
-[Table](Table) and [WriteableTable](WriteableTable) are the entrypoints for doing all operations to your object stores, such as querying, adding, putting, deleting, clearing and modifying your data.
+[Table](Table) and [WriteableTable](WriteableTable) are the entry points for doing all operations to your object stores, such as querying, adding, putting, deleting, clearing and modifying your data.
 
-If you are using Visual Studio 2013 or 2015, you'll get marvellous code completion when using Dexie because Visual Studio will run the code in background and detect everthing that Dexie puts on its api. You'll get a benefit of coding by starting to type:
+If you are using Visual Studio 2013 or 2015, you'll get marvelous code completion when using Dexie because Visual Studio will run the code in background and detect everything that Dexie puts on its api. You can see some benefits of coding if you start to type:
 
 ![Code completion in VS2012 IDE](https://dl.dropboxusercontent.com/u/8907080/dexie/codecompletion1.png)
 
@@ -79,13 +80,14 @@ Here is how you enter a transaction block:
 ```
 
 Notes:
-* 'friends' and 'pets' are objectStores registered using [version()](Dexie.version()) method.
+* 'friends' and 'pets' are objectStores registered using the [version()](Dexie.version()) method.
 * Replace `"rw"` with `"r"` if you are just going to read from the stores.
 * Also errors occurring in nested callbacks in the block will be catched by the catch() method.
 * It is also possible to prohibit the transaction from being aborted by [catching](Promise#catch) specific errors. (See [Dexie.transaction()](Dexie.transaction()) ).
 
 #### Transaction Lifetime
-IndexedDB transactions are short-lived. Remember that! :) A transaction is auto-committed once you do not do anything with it within a javascript tick. So, if you do setTimeout(cb, 0) anywhere, don't expect your transaction to live! The only way of keeping a transaction alive between ticks is to perform a database operation on it. Then it will live until that operation fails (catch()) or succeeds (then()). You can then do another operation to keep it alive some more time, etc. However, keeping a transaction alive like that is not a good coding practice. There might be situations where you would interact with an ajax server and wish to keep the transaction alive between the ajax calls. In that situation, it is better to emulate atomicity differently than in a transaction because keeping a transaction alive will block the database.
+
+IndexedDB transactions are short-lived. Remember that! :) A transaction is auto-committed once you do not do anything with it within a javascript tick. So, if you do `setTimeout(cb, 0)` anywhere, don't expect your transaction to live! The only way of keeping a transaction alive between ticks is to perform a database operation on it. Then it will live until that operation fails (catch()) or succeeds (then()). You can then do another operation to keep it alive some more time, etc. However, keeping a transaction alive like that is not a good coding practice. There might be situations where you would interact with an ajax server and wish to keep the transaction alive between the ajax calls. In that situation, it is better to emulate atomicity differently than in a transaction because keeping a transaction alive will block the database.
 
 There is no commit() method on transactions, because it is not needed since it will auto-commit if no errors occur. You can abort() it however.
 
@@ -100,7 +102,7 @@ Lets say you initially have the following database schema:
     db.version(1).stores({friends: "id++,name"});
 ```
 
-This schema only specifies a primary key "id" that is auto-incremented, and an index on the property "name". App may store other properties as well, such as `phone`, `email` etc but it will not be indexed:
+This schema only specifies a primary key "id" that is auto-incremented, and an index on the property "name". Your app may store other properties as well, such as `phone`, `email` etc but it will not be indexed:
 
 ```js
     db.friends.put({
@@ -111,14 +113,14 @@ This schema only specifies a primary key "id" that is auto-incremented, and an i
     });
 ```
 
-Let's say that you publish your app and people starts using it. After a while, your user requests a new feature - to be able to search for friends with a certian shoeSize. But you have not indexed shoeSize in your schema, so how do you add that index to the next version of your app? Here's how:
+Let's say that you publish your app and people starts using it. After a while, your user requests a new feature - to be able to search for friends with a certain shoeSize. But you have not indexed shoeSize in your schema, so how do you add that index to the next version of your app? Here's how:
 
 1. Keep the line `db.version(1).stores({friends: "id++,name"});` - **Never touch it as long as there are users out there with that version running!**
 2. Instead, add a new line to your code: `db.version(2).stores({friends: "id++,name,shoeSize"});`.
 
 Voila, that's it. Your code can now do stuff like db.friends.where('shoeSize').between(37,39), which would fail in version 1.
 
-Ok, that's nice. But what if you'd need to change the **data architecture**? Let's say you want to split ´name´ into ´firstName´ and ´lastName´ and index those separate. Here's how you do it. (This time I present the entire code containing all versions, so you can see it in it's whole):
+OK, that's nice. But what if you'd need to change the **data architecture**? Let's say you want to split ´name´ into ´firstName´ and ´lastName´ and index those separate. Here's how you do it. (This time I present the entire code containing all versions, so you can see it in it's whole):
 
 ```js
 var db = new Dexie("FriendsDB");
@@ -164,20 +166,20 @@ db.version(3).stores({
 db.version(4).stores({foo3: null});
 ```
 
-The order of provided versions are not cruzial. You may begin with the last version if you like. Dexie will find sort the versions before opening the db and regard the max version provided as the target version.
+The order of provided versions is not crucial. You may begin with the last version if you like. Dexie will sort the versions before opening the db and regard the max version provided as the target version.
 
 Description of the open / upgrade sequence:
 
 1. User code calls db.open();
 2. If database is not present, or an earlier version was present, indexedDB's `onupgradeneeded` event is fired and taken care of by Dexie.
 3. Dexie inspects what version is currently used. If no database present, Dexie initializes the last version directly by parsing the stores schema syntax and adding stores and indexes accordingly. No upgrade() functions run in this case.
-4. If a previous version is installed, Dexie will filter out the diff between each version and add/remove stores and indexes sequencially. So also with any registered upgrader function.
+4. If a previous version is installed, Dexie will filter out the diff between each version and add/remove stores and indexes sequentially. So also with any registered upgrader function.
 
-Error handling: If any error occur in any upgrade function in the sequence, the upgrade transaction will roll back and db.open() will fail. This means that data will under no cicumbstances be left half-upgraded.
+Error handling: If any error occur in any upgrade function in the sequence, the upgrade transaction will roll back and db.open() will fail. This means that data will under no circumstances be left half-upgraded.
 
 ### Change Tracking
 
-With Dexie it's possible control and monitor each database change. No matter which method being used for data manipulation, Dexie may tell whether a CREATE, UPDATE or DELETE is about to happen and offer the hook callbacks to manipulate the change if requested. It is also possible to hook into READ operations; to provide a proxy function that will be called whenever an object has been read from database and is about to be delivered to caller.
+With Dexie it's possible to control and monitor each database change. No matter which method is being used for data manipulation, Dexie may tell whether a CREATE, UPDATE or DELETE is about to happen and offer the hook callbacks to manipulate the change if requested. It is also possible to hook into READ operations; to provide a proxy function that will be called whenever an object has been read from database and is about to be delivered to caller.
 
 #### The CRUD Hooks ([CREATE](Table.hook('creating')), [READ](Table.hook('reading')), [UPDATE](Table.hook('updating')), [DELETE](Table.hook('deleting')))
 
@@ -215,7 +217,8 @@ In case your database need initial data in order to work - data that must only b
 Here's also an example of how to populate data from an ajax call: [Ajax Populate Sample](Dexie.on.populate#ajax-populate-sample) 
 
 ### Promises
-Dexie comes with its own implementation of [Promise](Promise) based on [promise-light](https://github.com/taylorhakes/promise-light) by [Taylor Hakes](https://github.com/taylorhakes) that is Promise/A+ and ECMAScript 6 compliant. A Promise has a then() method which is called when operation completes or fails. The first argument to the then() method is the `complete` callback and the second is the `fail` callback. In ECMAScript 6, a catch() method is added as a shortcut for then(null, fn) - catching failures - this makes it possible to utilize then() as a success-method only and catch() as an error method only, making your code more readable. Dexie's implementation of Promise also has a finally() method that is called whether or not the opration fails or completes. All asynchronic methods in Dexie returns a Promise instance and this makes the API way more easy to use and makes error handling more robust.
+
+Dexie comes with its own implementation of [Promise](Promise) based on [promise-light](https://github.com/taylorhakes/promise-light) by [Taylor Hakes](https://github.com/taylorhakes) that is Promise/A+ and ECMAScript 6 compliant. A Promise has a then() method which is called when operation completes or fails. The first argument to the then() method is the `complete` callback and the second is the `fail` callback. In ECMAScript 6, a catch() method is added as a shortcut for then(null, fn) - catching failures - this makes it possible to utilize then() as a success-method only and catch() as an error method only, making your code more readable. Dexie's implementation of Promise also has a finally() method that is called whether or not the operation fails or completes. All asynchronous methods in Dexie returns a Promise instance and this makes the API way more easy to use and makes error handling more robust.
 
 How to use Promise line by line:
 
@@ -306,7 +309,7 @@ Example of an advanced where() query:
 
 ### [AND](Collection.and()) and [OR](Collection.or())
 
-Native indexedDB has no support for logical AND or OR operations. Dexie implements this in two different manner, which makes sense for their different purpuses in regard to performance. Dexie implements logical OR by executing two different requests simultaniously and act on the union of these request (more about this in [this article](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB) ).
+Native indexedDB has no support for logical AND or OR operations. Dexie implements this in two different manner, which makes sense for their different purposes in regard to performance. Dexie implements logical OR by executing two different requests simultaneously and act on the union of these request (more about this in [this article](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB) ).
 
 The `or()` method takes a string argument and then works the same as `where()`, whereas the `and()` method takes a function argument (a filter) and filters the results in an iteration sequence.
 
