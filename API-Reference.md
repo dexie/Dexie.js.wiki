@@ -25,7 +25,7 @@
 ### Knowledge Base
 [Questions and Answers](https://github.com/dfahlander/Dexie.js/issues?utf8=✓&q=is%3Aissue%20label%3Aquestion)
 
-### Quick Reference 
+# Quick Reference 
 
 #### Declare Database
 ```js
