@@ -2,11 +2,17 @@ Return a collection of all items in table ordered by given index.
 
 ### Syntax
 
-    table.orderBy(index)
+```javascript
+table.orderBy(index)
+```
 
 ### Parameters
+
 <table>
-<tr><td>index: String</td><td>Primary key or index to use for sorting. Special string ":id" will always order by the primary key.</td></tr>
+  <tr>
+    <td>index: String</td>
+    <td>The primary key or index to use for sorting. The special string ":id" will always order by the primary key.</td>
+  </tr>
 </table>
 
 ### Return Value
@@ -15,8 +21,11 @@ Return a collection of all items in table ordered by given index.
 
 ### Remarks
 
-Returns an unfiltered collection sorted by the index or primary key that is specified in given argument. Note that you can only specify an indexed property here or the primary key. If you want 
-to sort by an unindexed proptery, use [Collection.sortBy()](Collection.sortBy()) instead.
+Returns an unfiltered collection sorted by the index or primary key given by `index`. Note that `index` can only be an indexed property or the primary key. If you want to sort by an un-indexed property, then use [Collection.sortBy()](Collection.sortBy()) instead.
+
+### Sample
+
+See the sample in [Table.offset()](Table.offset()).
 
 ### See Also
 
