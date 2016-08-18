@@ -1,6 +1,8 @@
 ### Syntax
 
-    db.on("versionchange", function (event) {});
+```js
+db.on("versionchange", function (event) {});
+```
 
 ### Description
 
