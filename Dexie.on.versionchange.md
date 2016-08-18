@@ -10,7 +10,7 @@ The "versionchange" event occurs if another indexedDB database instance needs to
 
 To override the default behavior, your subscriber function must return false.
 
-### Explanation
+### NOTE
 
 After an upgrade has been made from another window, your current window will run on code that is written for the new model that has been upgraded to. A webapp should typically update itself when this event occur. For a singe-page application this normally means reloading the current location to refresh the HTML and JS code from server.
 
