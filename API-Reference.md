@@ -73,7 +73,7 @@ db.version(2).stores({
     });
 });
 ```
-[Read more about database versioning](#database-versioning)
+[Read more about database versioning](Design#database-versioning)
 
 #### Class Binding
 ```js
