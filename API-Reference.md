@@ -14,7 +14,7 @@
 * [WriteableTable](WriteableTable) extends [Table](Table)
 
 ### [Cheat Sheet](#quick-reference)
-Jump directly to the [Quick Reference](#quick-reference)
+Jump directly to [Quick Reference](#quick-reference)
 
 ### All Methods
 [All Pages](_pages)
