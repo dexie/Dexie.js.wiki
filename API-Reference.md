@@ -95,22 +95,27 @@ db.friends.mapToClass(Friend);
 [Table.mapToClass()](Table.mapToClass())
 
 #### Add Items
+[WriteableTable.add()](WriteableTable.add())
+
 ```js
 db.friends.add({name: "Josephine", age: 21});
 ```
-[WriteableTable.add()](WriteableTable.add())
+
+[WriteableTable.bulkAdd()](WriteableTable.bulkAdd())
 
 ```js
 db.people.bulkAdd([{name: "Foo"},{name: "Bar"}]);
 ```
-[WriteableTable.bulkAdd()](WriteableTable.bulkAdd())
 
 #### Update Items
+
+[WriteableTable.put()](WriteableTable.put())
 
 ```js
 db.friends.put({id: 4, name: "Foo", age: 33});
 ```
-[WriteableTable.put()](WriteableTable.put())
+
+[WriteableTable.bulkPut()](WriteableTable.bulkPut())
 
 ```js
 db.friends.bulkPut([
@@ -118,12 +123,14 @@ db.friends.bulkPut([
     {id: 5, name: "Bar2", age: 44}
 ]);
 ```
-[WriteableTable.bulkPut()](WriteableTable.bulkPut())
+
+[WriteableTable.update()](WriteableTable.update())
 
 ```js
 db.friends.update(4, {name: "Bar"});
 ```
-[WriteableTable.update()](WriteableTable.update())
+
+[WriteableCollection.modify()](WriteableCollection.modify())
 
 ```js
 db.customers
@@ -131,26 +138,28 @@ db.customers
     .inAnyRange([ [0, 18], [65, Infinity] ])
     .modify({discount: 0.5});
 ```
-[WriteableCollection.modify()](WriteableCollection.modify())
 
 #### Delete items
+
+[WriteableTable.delete()](WriteableTable.delete())
 
 ```js
 db.friends.delete(4);
 ```
-[WriteableTable.delete()](WriteableTable.delete())
+
+[WriteableTable.bulkDelete()](WriteableTable.bulkDelete())
 
 ```js
 db.friends.bulkDelete([1,2,4]);
 ```
-[WriteableTable.bulkDelete()](WriteableTable.bulkDelete())
+
+[WriteableCollection.delete()](WriteableCollection.delete())
 
 ```js
 db.logEntries
     .where('timestamp').below(Date.now() - 100000)
     .delete();
 ```
-[WriteableCollection.delete()](WriteableCollection.delete())
 
 #### Query Items
 ```js
@@ -163,9 +172,6 @@ db.friends
         // 
     });
 ```
-[Table.where()](Table.where())
-[WhereClause](WhereClause)
-[Collection](Collection)
 
 ```js
 db.friends
@@ -175,9 +181,6 @@ db.friends
     })
     .then(...);
 ```
-[Table.where()](Table.where())
-[WhereClause](WhereClause)
-[Collection](Collection)
 
 ```js
 db.friends
@@ -188,9 +191,8 @@ db.friends
         ...
     });
 ```
-[Table.where()](Table.where())
-[WhereClause](WhereClause)
-[Collection](Collection)
+
+Reference: [Table.where()](Table.where()) [WhereClause](WhereClause) [Collection](Collection)
 
 ```js
 db.friends
@@ -198,9 +200,8 @@ db.friends
     .inAnyRange([[0,18], [65, Infinity]])
     .modify({discount: 0.5});
 ```
-[Table.where()](Table.where())
-[WhereClause](WhereClause)
-[WriteableCollection.modify()](WriteableCollection.modify())
+
+Reference: [Table.where()](Table.where()) [WhereClause](WhereClause) [WriteableCollection.modify()](WriteableCollection.modify())
 
 ```js
 db.friends
@@ -210,7 +211,7 @@ db.friends
         ...
     });
 ```
-[Table.filter()](Table.filter())
+Reference: [Table.filter()](Table.filter())
 
 ```js
 db.friends
@@ -221,7 +222,9 @@ db.friends
         ...
     });
 ```
-[Compound Index](Compound Index)
+[Read more about compound Index](Compound Index)
+
+[Collection.or()](Collection.or())
 
 ```js
 db.friends
@@ -230,7 +233,6 @@ db.friends
     .or('interests').anyOf('sports', 'pets', 'cars')
     .modify(friend => friend.tags.push("marketing-target"));
 ```
-[Collection.or()](Collection.or())
 
 #### Retrieve TOP-X items
 
@@ -246,9 +248,7 @@ db.gameSessions
             sessions.map(function (s) { return s.date }));
     });
 ```
-[Table.orderBy()](Table.orderBy())
-[Collection.reverse()](Collection.reverse())
-[Collection.limit()](Collection.limit())
+Reference: [Table.orderBy()](Table.orderBy()) [Collection.reverse()](Collection.reverse()) [Collection.limit()](Collection.limit())
 
 #### Joining
 ```js
