@@ -13,8 +13,8 @@
 * [WriteableCollection](WriteableCollection) extends [Collection](Collection)
 * [WriteableTable](WriteableTable) extends [Table](Table)
 
-### Cheat Sheet
-Jump directly to the [cheat-sheet](#quick-reference)
+### [Cheat Sheet](#quick-reference)
+Jump directly to the [Quick Reference](#quick-reference)
 
 ### All Methods
 [All Pages](_pages)
