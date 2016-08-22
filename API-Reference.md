@@ -73,6 +73,7 @@ db.version(2).stores({
     });
 });
 ```
+[Read more about database versioning](#database-versioning)
 
 #### Class Binding
 ```js
@@ -91,21 +92,25 @@ class Friend {
 db.friends.mapToClass(Friend);
 
 ```
+[Table.mapToClass()](Table.mapToClass())
 
 #### Add Items
 ```js
 db.friends.add({name: "Josephine", age: 21});
 ```
+[Table.add()](Table.add())
 
 ```js
 db.people.bulkAdd([{name: "Foo"},{name: "Bar"}]);
 ```
+[Table.bulkAdd()](Table.bulkAdd())
 
 #### Update Items
 
 ```js
 db.friends.put({id: 4, name: "Foo", age: 33});
 ```
+[Table.put()](Table.put())
 
 ```js
 db.friends.bulkPut([
@@ -113,11 +118,12 @@ db.friends.bulkPut([
     {id: 5, name: "Bar2", age: 44}
 ]);
 ```
-
+[Table.bulkPut()](Table.bulkPut())
 
 ```js
 db.friends.update(4, {name: "Bar"});
 ```
+[Table.update()](Table.update())
 
 ```js
 db.customers
@@ -125,22 +131,26 @@ db.customers
     .inAnyRange([ [0, 18], [65, Infinity] ])
     .modify({discount: 0.5});
 ```
+[WriteableCollection.modify()](WriteableCollection.modify())
 
 #### Delete items
 
 ```js
 db.friends.delete(4);
 ```
+[Table.delete()](Table.delete())
 
 ```js
 db.friends.bulkDelete([1,2,4]);
 ```
+[Table.bulkDelete()](Table.bulkDelete())
 
 ```js
 db.logEntries
     .where('timestamp').below(Date.now() - 100000)
     .delete();
 ```
+[WriteableCollection.delete()](WriteableCollection.delete())
 
 #### Query Items
 ```js
@@ -153,6 +163,9 @@ db.friends
         // 
     });
 ```
+[Table.where()](Table.where())
+[WhereClause](WhereClause)
+[Collection](Collection)
 
 ```js
 db.friends
@@ -162,6 +175,9 @@ db.friends
     })
     .then(...);
 ```
+[Table.where()](Table.where())
+[WhereClause](WhereClause)
+[Collection](Collection)
 
 ```js
 db.friends
@@ -172,6 +188,9 @@ db.friends
         ...
     });
 ```
+[Table.where()](Table.where())
+[WhereClause](WhereClause)
+[Collection](Collection)
 
 ```js
 db.friends
@@ -179,6 +198,9 @@ db.friends
     .inAnyRange([[0,18], [65, Infinity]])
     .modify({discount: 0.5});
 ```
+[Table.where()](Table.where())
+[WhereClause](WhereClause)
+[WriteableCollection.modify()](WriteableCollection.modify())
 
 ```js
 db.friends
@@ -188,6 +210,7 @@ db.friends
         ...
     });
 ```
+[Table.filter()](Table.filter())
 
 ```js
 db.friends
@@ -198,6 +221,7 @@ db.friends
         ...
     });
 ```
+[Compound Index](Compound Index)
 
 ```js
 db.friends
@@ -206,6 +230,7 @@ db.friends
     .or('interests').anyOf('sports', 'pets', 'cars')
     .modify(friend => friend.tags.push("marketing-target"));
 ```
+[Collection.or()](Collection.or())
 
 #### Retrieve TOP-X items
 
@@ -221,6 +246,9 @@ db.gameSessions
             sessions.map(function (s) { return s.date }));
     });
 ```
+[Table.orderBy()](Table.orderBy())
+[Collection.reverse()](Collection.reverse())
+[Collection.limit()](Collection.limit())
 
 #### Joining
 ```js
@@ -261,7 +289,7 @@ function getBandsStartingWithA () {
 
 #### Yielding Promises
 
-spawn()
+[spawn()](Dexie.spawn())
 ```js
 Dexie.spawn(function*() {
 
@@ -286,7 +314,7 @@ Dexie.spawn(function*() {
 });
 ```
 
-async()
+[async()](Dexie.async())
 ```js
 var birthday = Dexie.async(function* (friendId) {
     yield db.friends
