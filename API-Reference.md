@@ -19,6 +19,10 @@ Jump directly to [Quick Reference](#quick-reference)
 ### All Methods
 [All Pages](_pages)
 
+### Operators & filters
+* [WhereClause](WhereClause)
+* [WriteableCollection](WriteableCollection)
+
 ### Addons, Adapters and Derived Work
 [Derived Work](DerivedWork)
 
@@ -362,6 +366,8 @@ function spreadYourLove() {
 
 ```
 
+Reference: [Dexie.transaction()](Dexie.transaction())
+
 #### Parent Transaction
 
 ```js
@@ -376,9 +382,7 @@ db.transaction('rw', db.friends, db.diary, function*() {
 
 ```
 
-Full list of query methods: [WhereClause](WhereClause)
-
-Additional query options: [Collection methods](WriteableCollection)
+Reference: [Dexie.transaction()](Dexie.transaction())
 
 #### Working with Asynchronic APIs
 Dexie.js is an asynchronic API. In synchronic APIs, errors are normally handled using exceptions. This is very convinient because you code on without doing error checking everywhere and instead catch exceptions on a higher level. Asynchronic APIs normally use success- and error events to signal back when operation complete. Since indexedDB uses a combination of exceptions and error events to notify the caller, it is quite cumbersome to code against it using correct error handling - you need both to do try..catch and request.onerror for each and every request. Dexie.js solves this by working with ECMAScript6 compliant [Promises](http://www.html5rocks.com/en/tutorials/es6/promises/) making error handling as easy as it is on a synchronous API with try..catch error handling.
