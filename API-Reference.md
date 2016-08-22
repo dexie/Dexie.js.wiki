@@ -6,7 +6,7 @@
 * [ModifyError](Dexie.ModifyError)
 * [Promise](Promise)
 * [Table](Table)
-* [TableSchema](TableSchema)
+* [TableSchema](TableSchema)<
 * [Transaction](Transaction)
 * [Version](Version)
 * [WhereClause](WhereClause)
@@ -199,7 +199,7 @@ db.friends
     });
 ```
 
-Reference: [Table.where()](Table.where()) [WhereClause](WhereClause) [Collection](Collection)
+References: [Table.where()](Table.where()), [WhereClause](WhereClause), [Collection](Collection)
 
 ```js
 db.friends
@@ -208,7 +208,7 @@ db.friends
     .modify({discount: 0.5});
 ```
 
-Reference: [Table.where()](Table.where()) [WhereClause](WhereClause) [WriteableCollection.modify()](WriteableCollection.modify())
+References: [Table.where()](Table.where()), [WhereClause](WhereClause), [WriteableCollection.modify()](WriteableCollection.modify())
 
 ```js
 db.friends
@@ -229,7 +229,7 @@ db.friends
         ...
     });
 ```
-[Read more about compound Index](Compound Index)
+[Read more about compound index](Compound Index)
 
 ```js
 db.friends
@@ -255,7 +255,7 @@ db.gameSessions
             sessions.map(function (s) { return s.date }));
     });
 ```
-Reference: [Table.orderBy()](Table.orderBy()) [Collection.reverse()](Collection.reverse()) [Collection.limit()](Collection.limit())
+References: [Table.orderBy()](Table.orderBy()), [Collection.reverse()](Collection.reverse()), [Collection.limit()](Collection.limit())
 
 #### Joining
 ```js
