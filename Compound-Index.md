@@ -60,6 +60,6 @@ If your app needs to support several ways of sorting, you can add several combin
 
 ```js
 db.version(x).stores({
-    people: '++id, [firstName+lastName], [lastName+firstName]' // Support sorting by either prop.
+    people: '++id, [firstName+lastName], [lastName+firstName]' // Sorting by either prop
 });
 ```
