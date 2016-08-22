@@ -92,7 +92,7 @@ class Friend {
 db.friends.mapToClass(Friend);
 
 ```
-[Table.mapToClass()](Table.mapToClass())
+Reference: [Table.mapToClass()](Table.mapToClass())
 
 #### Add Items
 [WriteableTable.add()](WriteableTable.add())
