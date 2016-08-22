@@ -95,27 +95,27 @@ db.friends.mapToClass(Friend);
 Reference: [Table.mapToClass()](Table.mapToClass())
 
 #### Add Items
-[WriteableTable.add()](WriteableTable.add())
 
 ```js
 db.friends.add({name: "Josephine", age: 21});
 ```
 
-[WriteableTable.bulkAdd()](WriteableTable.bulkAdd())
+Reference: [WriteableTable.add()](WriteableTable.add())
 
 ```js
 db.people.bulkAdd([{name: "Foo"},{name: "Bar"}]);
 ```
 
-#### Update Items
+Reference: [WriteableTable.bulkAdd()](WriteableTable.bulkAdd())
 
-[WriteableTable.put()](WriteableTable.put())
+
+#### Update Items
 
 ```js
 db.friends.put({id: 4, name: "Foo", age: 33});
 ```
 
-[WriteableTable.bulkPut()](WriteableTable.bulkPut())
+Reference: [WriteableTable.put()](WriteableTable.put())
 
 ```js
 db.friends.bulkPut([
@@ -124,13 +124,13 @@ db.friends.bulkPut([
 ]);
 ```
 
-[WriteableTable.update()](WriteableTable.update())
+Reference: [WriteableTable.bulkPut()](WriteableTable.bulkPut())
 
 ```js
 db.friends.update(4, {name: "Bar"});
 ```
 
-[WriteableCollection.modify()](WriteableCollection.modify())
+Reference: [WriteableTable.update()](WriteableTable.update())
 
 ```js
 db.customers
@@ -139,27 +139,30 @@ db.customers
     .modify({discount: 0.5});
 ```
 
-#### Delete items
+Reference: [WriteableCollection.modify()](WriteableCollection.modify())
 
-[WriteableTable.delete()](WriteableTable.delete())
+
+#### Delete items
 
 ```js
 db.friends.delete(4);
 ```
 
-[WriteableTable.bulkDelete()](WriteableTable.bulkDelete())
+Reference: [WriteableTable.delete()](WriteableTable.delete())
 
 ```js
 db.friends.bulkDelete([1,2,4]);
 ```
 
-[WriteableCollection.delete()](WriteableCollection.delete())
+Reference: [WriteableTable.bulkDelete()](WriteableTable.bulkDelete())
 
 ```js
 db.logEntries
     .where('timestamp').below(Date.now() - 100000)
     .delete();
 ```
+
+Reference: [WriteableCollection.delete()](WriteableCollection.delete())
 
 #### Query Items
 ```js
@@ -224,8 +227,6 @@ db.friends
 ```
 [Read more about compound Index](Compound Index)
 
-[Collection.or()](Collection.or())
-
 ```js
 db.friends
     .where('age').above(25)
@@ -233,6 +234,8 @@ db.friends
     .or('interests').anyOf('sports', 'pets', 'cars')
     .modify(friend => friend.tags.push("marketing-target"));
 ```
+
+Reference: [Collection.or()](Collection.or())
 
 #### Retrieve TOP-X items
 
