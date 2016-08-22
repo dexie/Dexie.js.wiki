@@ -43,7 +43,23 @@ IE 8, IE 9, Edge <= 38 and Safari <= 9 does not support compound indexes or prim
 
 If an index is compound using "[firstName+lastName]", [Table.orderBy()](Table.orderBy()) will sort the contents based on firstName first and lastname secondary. Reverse the order of the compound entries to sort by lastName first. The sorting does not only apply when using "orderBy()" but also when using a [WhereClause](WhereClause) targeting the compound index, such as:
 
-```
+
+```js
+db.version(x).stores({
+    people: '++id, [lastName+firstName]'
+});
+
 db.people.where('[lastName+firstName']).between(['A', ''], ['B','').toArray();
 ```
+
 The above query will list all people who has a lastName starting with letter 'A'. Result will be sorted by lastName first and firstName secondly when people have the same lastName but different firstName. Notice that you cannot use that compound key to sort by firstName first. Must add another index with a reversed order of the properties to accomplish that. Notice also that if any person lacks either of the properties, it will not be contained in the result. Compound indexes will only index objects that has valid keys for all contained keypaths.
+
+# Multiple Combinations 
+
+If your app needs to support several ways of sorting, you can add several combinations of the same properties, thus adding several indexes based on different combinations of the order of your properties.
+
+```js
+db.version(x).stores({
+    people: '++id, [firstName+lastName], [lastName+firstName]' // Support sorting by either prop.
+});
+```
