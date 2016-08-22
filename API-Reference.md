@@ -366,7 +366,7 @@ function spreadYourLove() {
 
 ```
 
-The above code snippet shows that you can reuse "transactionless" code (function goodFriends() and addComment()) but execute it within a transaction (spreadYourLove()).
+*The above code snippet shows that you can reuse "transactionless" code (function goodFriends() and addComment()) but execute it within a transaction (spreadYourLove()).*
 
 Reference: [Dexie.transaction()](Dexie.transaction())
 
@@ -383,7 +383,7 @@ db.transaction('rw', db.friends, db.diary, function*() {
 });
 
 ```
-The above snipped shows that you can also reuse code that is indeed transaction-aware, but encapsulate several such functions in an overall umbrella-transaction.
+*The above snippet shows that you can also reuse code that is indeed transaction-aware, but encapsulate several such functions in an overall umbrella-transaction.*
 
 Reference: [Dexie.transaction()](Dexie.transaction())
 
