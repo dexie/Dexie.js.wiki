@@ -98,19 +98,19 @@ db.friends.mapToClass(Friend);
 ```js
 db.friends.add({name: "Josephine", age: 21});
 ```
-[Table.add()](Table.add())
+[WriteableTable.add()](WriteableTable.add())
 
 ```js
 db.people.bulkAdd([{name: "Foo"},{name: "Bar"}]);
 ```
-[Table.bulkAdd()](Table.bulkAdd())
+[WriteableTable.bulkAdd()](WriteableTable.bulkAdd())
 
 #### Update Items
 
 ```js
 db.friends.put({id: 4, name: "Foo", age: 33});
 ```
-[Table.put()](Table.put())
+[WriteableTable.put()](WriteableTable.put())
 
 ```js
 db.friends.bulkPut([
@@ -118,12 +118,12 @@ db.friends.bulkPut([
     {id: 5, name: "Bar2", age: 44}
 ]);
 ```
-[Table.bulkPut()](Table.bulkPut())
+[WriteableTable.bulkPut()](WriteableTable.bulkPut())
 
 ```js
 db.friends.update(4, {name: "Bar"});
 ```
-[Table.update()](Table.update())
+[WriteableTable.update()](WriteableTable.update())
 
 ```js
 db.customers
@@ -138,12 +138,12 @@ db.customers
 ```js
 db.friends.delete(4);
 ```
-[Table.delete()](Table.delete())
+[WriteableTable.delete()](WriteableTable.delete())
 
 ```js
 db.friends.bulkDelete([1,2,4]);
 ```
-[Table.bulkDelete()](Table.bulkDelete())
+[WriteableTable.bulkDelete()](WriteableTable.bulkDelete())
 
 ```js
 db.logEntries
