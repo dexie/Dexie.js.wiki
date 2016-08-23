@@ -127,7 +127,10 @@ db.transaction('rw', db.friends, function () {
     console.error(ex);
 });
 
-// Explicitely tell Dexie to not ignored any addons:
+// Open normally. Registered addons will be invoked automatically.
+var db1 = new Dexie('dbname');
+
+// Explicitely tell Dexie to ignore registered addons:
 var db2 = new Dexie('dbname', {addons: []});
 
 // Explicitely tell Dexie to use just your set of addons:
