@@ -76,7 +76,8 @@ function myDataOperations() {
 }
 ```
 
-But on an event handler or other root-level scope, always catch! Why?! Because you are the last one to catch it since you are not returning Promise:
+But on an event handler or other root-level scope, always catch! Why?! Because you are the last one to catch it since you are NOT returning Promise! You have no caller that expects a promise and you are the sole responsible of catching and informing the user about any error. If you don't catch it anywhere, an error will end-up in the global [Dexie.Promise.on.error](Promise.on.error) handler and logged to the console as a warning (unless you override [Dexie.Promise.on.error](Promise.on.error)).
+
 ```js
 somePromiseReturningFunc().catch(function (err) {
     $('#appErrorLabel').text(err);
