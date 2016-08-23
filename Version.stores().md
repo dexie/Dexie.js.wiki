@@ -43,7 +43,7 @@ The first entry in the schema string will always represent the primary key.
 <tr><td>[keyPath1+keyPath2]</td><td>Compound</td><td>Defining a compound index for keyPath1 and keyPath2</td></tr>
 </table>
 
-_NOTE: keyPath represents a property name or a dotted path to a nestled property._
+_NOTE: keyPath represents a property name or a dotted path to a nested property._
 
 ### Sample
 
