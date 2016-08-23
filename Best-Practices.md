@@ -108,7 +108,7 @@ function myFunc() {
         return db.friends.add({name: 'foo'});
     }).catch(function (err) {
         console.error("Failed to add foo!: " + err);
-        throw err; // Re-throw the error!
+        throw err; // Re-throw the error to abort flow!
     }).then(function(id){
         return db.pets.add({name: 'bar', daddy: id});
     }).catch(function (err) {
@@ -120,7 +120,8 @@ function myFunc() {
 });
 ```
 
-Since Dexie v1.3.6, all uncaught Dexie.Promises will by default be logged to the console (using console.warn()). You can override this behavior by subscribing to Dexie.Promise.on('error'):
+All uncaught Dexie.Promises will by default be logged to the console (using console.warn()). You can override this behavior by subscribing to [Dexie.Promise.on('error')](Promise.on.error):
+
 ```js
 Dexie.Promise.on('error', function(err) {
     // Log to console or show en error indicator somewhere in your GUI...
@@ -135,9 +136,9 @@ Subscribing to this event overrides the default handler (that logs to console) i
 
 IndexedDB will commit a transaction as soon as it isn't used within a tick. This means that you MUST NOT call any other async API (at least not wait for it to finish) within a transaction scope. If you do, you will get a TransactionInactiveError thrown at you as soon as you try to use the transaction after having waited for the other async API. This is a behaviour of IndexedDB that is hard to do anything about.
 
-### 4. Only use Dexie.Promise inside transactions!
+### 4. Stick to Dexie.Promise and never use another Promises within transactions!
 
-Dexie.Promise is ES6 and A+ compliant, meaning that you can use any favourite promise together with Dexie. However, within transactions, DO NEVER use any other promise implementation than Dexie.Promise! Otherwise the effective transaction will be gone.
+[Dexie.Promise](Promise) is ES6 and A+ compliant, meaning that you can use any favourite promise together with Dexie. However, within transactions, DO NEVER use any other promise implementation than Dexie.Promise! Otherwise the effective transaction will be gone.
 
 For example, if you want to use `Promise.all()` or `Promise.resolve()`, make sure to use those methods from `Dexie.Promise` instead:
 
