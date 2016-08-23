@@ -11,7 +11,7 @@ Delete object from store.
 
 ### Return Value
 
-[Promise](Promise) that resolves successfully no matter if a record was deleted or not. Rejection happens when the provided key is not a valid key (not a Number, String, Date or Array<Number | String | Date>).
+[Promise](Promise) that resolves successfully with an undefined result, no matter if a record was deleted or not. Rejection happens when the provided key is not a valid key (not a Number, String, Date or Array<Number | String | Date>) or if the current transaction is readonly or inactive.
 
 ### Remarks
 
