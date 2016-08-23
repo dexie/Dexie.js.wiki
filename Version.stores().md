@@ -16,22 +16,6 @@ Specifies tables to be added, altered or deleted in this version. Each key in th
 
 Please refer to [Database Versioning](Design#database-versioning) that explains how to add, alter or remove a table using the Versioning framework in Dexie.
 
-### Sample
-
-```js
-var db = new Dexie('MyDatabase');
-db.version(1).stores({
-    friends: '++id,name,shoeSize', // Primary Key is auto-incremented (++id)
-    pets: 'id, name, kind',        // Primary Key is not auto-incremented (id)
-    cars: '++, name',              // Primary Key auto-incremented but not inbound
-    enemies: ',name,*weaknesses',  // Primary key is neither inbound nor auto-incr
-                                   // 'weaknesses' contains an array of keys (*)
-    users: 'meta.ssn, addr.city',  // Dotted keypath refers to nestled property 
-    people: '[name+ssn], &ssn'     // Compound primary key. Unique index ssn
-});
-db.open();
-```
-
 ### Schema Syntax
 
 <table>
@@ -60,6 +44,21 @@ The first entry in the schema string will always represent the primary key.
 </table>
 
 _NOTE: keyPath represents a property name or a dotted path to a nestled property._
+
+### Sample
+
+```js
+var db = new Dexie('MyDatabase');
+db.version(1).stores({
+    friends: '++id,name,shoeSize', // Primary Key is auto-incremented (++id)
+    pets: 'id, name, kind',        // Primary Key is not auto-incremented (id)
+    cars: '++, name',              // Primary Key auto-incremented but not inbound
+    enemies: ',name,*weaknesses',  // Primary key is neither inbound nor auto-incr
+                                   // 'weaknesses' contains an array of keys (*)
+    users: 'meta.ssn, addr.city',  // Dotted keypath refers to nestled property 
+    people: '[name+ssn], &ssn'     // Compound primary key. Unique index ssn
+});
+```
 
 ### Detailed Sample
 
