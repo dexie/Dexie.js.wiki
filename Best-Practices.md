@@ -28,7 +28,7 @@ Short Version:
 
 ```
 Top-level code (such as on event handlers) is where you should catch promises.
-Everywhere else, you should return you promises to your callers rather than
+Everywhere else, you should return promises to your callers rather than
 catching them, unless:
    ...you really handle the error (not just log it)
    ...you just want to log it, but then also re-throw it. 
