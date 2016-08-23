@@ -127,6 +127,10 @@ db.transaction('rw', db.friends, function () {
     console.error(ex);
 });
 
+```
+
+How *options* tells how to apply addons:
+```js
 // Open normally. Registered addons will be invoked automatically.
 var db1 = new Dexie('dbname');
 
