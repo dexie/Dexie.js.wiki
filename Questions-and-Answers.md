@@ -6,9 +6,11 @@
 
 # Ask a Question
 
+Please ask all your questions on stackoverflow. We get noticed on all questions tagged with the dexie tag and chances are also greater that you get answers from other dexie users as well.
+
 * [Ask on stackoverflow tagged 'dexie'](http://stackoverflow.com/questions/ask?tags=dexie)
 
 # File a bug
 
-* [github issues](https://github.com/dfahlander/Dexie.js/issues)
+* [File a bug](https://github.com/dfahlander/Dexie.js/issues/new)
 
