@@ -18,6 +18,6 @@
 
 [All Pages](_pages)
 
-[stackoverflow questions tagged 'dexie'](http://stackoverflow.com/questions/tagged/dexie)
+[stackoverflow questions tagged [dexie]](http://stackoverflow.com/questions/tagged/dexie)
 
 ****
