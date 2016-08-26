@@ -6,7 +6,8 @@
 
 # Ask a Question
 
-* [stackoverflow](http://stackoverflow.com/questions/tagged/dexie)
+* [stackoverflow](http://stackoverflow.com/questions/ask)
+Remember to tag your question with ***dexie***
 
 # File a bug
 
