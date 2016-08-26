@@ -13,5 +13,5 @@ Please ask all your questions on stackoverflow. We get noticed on all questions 
 # File a bug
 
 Found a bug or issue?
-* [File your issue](https://github.com/dfahlander/Dexie.js/issues/new)
+* [File it here](https://github.com/dfahlander/Dexie.js/issues/new)
 
