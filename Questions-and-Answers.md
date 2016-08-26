@@ -1,7 +1,7 @@
 # Questions and Answers
 
-* [List stackoverflow questions tagged 'dexie'](http://stackoverflow.com/questions/tagged/dexie)
-* [List github issues tagged 'question'](https://github.com/dfahlander/Dexie.js/issues?utf8=✓&q=is%3Aissue%20label%3Aquestion)
+* [[dexie] on stackoverflow](http://stackoverflow.com/questions/tagged/dexie)
+* [github issues marked as questions](https://github.com/dfahlander/Dexie.js/issues?utf8=✓&q=is%3Aissue%20label%3Aquestion)
 * [Visit our google group](https://groups.google.com/forum/#!forum/dexiejs)
 
 # Ask a Question
