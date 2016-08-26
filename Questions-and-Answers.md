@@ -1,12 +1,12 @@
 # Questions and Answers
 
-* [stackoverflow#dexie](http://stackoverflow.com/questions/tagged/dexie)
-* [github issues#question](https://github.com/dfahlander/Dexie.js/issues?utf8=✓&q=is%3Aissue%20label%3Aquestion)
+* [stackoverflow tagged 'dexie'](http://stackoverflow.com/questions/tagged/dexie)
+* [github issues tagged 'question'](https://github.com/dfahlander/Dexie.js/issues?utf8=✓&q=is%3Aissue%20label%3Aquestion)
 * [dexie google group](https://groups.google.com/forum/#!forum/dexiejs)
 
 # Ask a Question
 
-* [stackoverflow#dexie](http://stackoverflow.com/questions/ask?tags=dexie)
+* [stackoverflow tagged 'dexie'](http://stackoverflow.com/questions/ask?tags=dexie)
 
 # File a bug
 
