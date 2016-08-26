@@ -30,7 +30,7 @@ Jump directly to [Quick Reference](#quick-reference)
 [Using Dexie with Typescript](Typescript)
 
 ### Knowledge Base
-[Questions and Answers](Questions and Answers)
+[Questions and Answers](Questions-and-Answers)
 
 # Quick Reference 
 
