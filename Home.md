@@ -18,6 +18,6 @@
 
 [All Pages](_pages)
 
-[Forum (google groups)](https://groups.google.com/forum/#!forum/dexiejs)
+[stackoverflow questions tagged 'dexie'](http://stackoverflow.com/questions/tagged/dexie)
 
 ****
