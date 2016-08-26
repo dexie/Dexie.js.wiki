@@ -16,6 +16,6 @@
 
 [Building Addons](Building Addons)
 
-[Questions and Answers](https://github.com/dfahlander/Dexie.js/issues?utf8=✓&q=is%3Aissue%20label%3Aquestion)
+[Questions and Answers](Questions-and-Answers)
 
 [API Reference (with quick reference)](API-Reference)
