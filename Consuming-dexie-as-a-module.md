@@ -216,7 +216,7 @@ interface IContact {
     last: string
 }
 
-// Instanciate it
+// Instantiate it
 var db = new MyDatabase('myDb');
 
 // Open it
@@ -231,7 +231,7 @@ See also [Dexie Typescript Tutorial](Typescript)
 
 ### Next steps
 
-#### [Arhitectural Overview](https://github.com/dfahlander/Dexie.js/wiki/Design)
+#### [Architectural Overview](https://github.com/dfahlander/Dexie.js/wiki/Design)
 
 or
 
