@@ -138,7 +138,7 @@ IndexedDB will commit a transaction as soon as it isn't used within a tick. This
 
 ### 4. Stick to Dexie.Promise and never use another Promises within transactions!
 
-[Dexie.Promise](Promise) is ES6 and A+ compliant, meaning that you can use any favourite promise together with Dexie. However, within transactions, DO NEVER use any other promise implementation than Dexie.Promise! Otherwise the effective transaction will be gone.
+[Dexie.Promise](Promise) is ES6 and A+ compliant, meaning that you can use any favourite promise together with Dexie. However, within transactions, DO NOT use any other promise implementation than Dexie.Promise! Otherwise the effective transaction will be gone.
 
 For example, if you want to use `Promise.all()` or `Promise.resolve()`, make sure to use those methods from `Dexie.Promise` instead:
 
