@@ -9,7 +9,7 @@ Dexie.js can be consumed as a module. But let's skip that for now and just show 
     <html>
         <head>
             <!-- Include Dexie -->
-            <script src="https://npmcdn.com/dexie@latest/dist/dexie.js"></script>
+            <script src="https://unpkg.com/dexie@latest/dist/dexie.js"></script>
 
             <script>
                 //
