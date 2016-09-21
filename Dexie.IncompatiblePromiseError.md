@@ -43,41 +43,22 @@ db.transaction ('rw', db.friends, function() {
 
 ### Solution for async / await
 
-When using async / await, the standard proposal states that it should implicitly use the 'Promise' that is declared at the scope your async function is declared. This is also how it is implemented in both babel and typescript.
-
-Easiest Solution: Make your Dexie-facing module use Dexie.Promise for all async/await statements in current module.
+Due to the incompability between indexedDB and native Promise, async / await should be avoided in all cases where there might be
+an overall transaction. Instead, use Dexie.spawn()/yield.
 
 ```js
 import Dexie from 'dexie';
-let Promise = Dexie.Promise; // Make async work with transactions in current module
 
-async function putFriends() {
-    await db.transaction('rw', db.friends, async () => {
-        await db.friends.put({name: "Foo"});
-        await db.friends.put({name: "Bar"});
+function putFriends() {
+    return Dexie.spawn(()=> {
+        yield db.transaction('rw', db.friends, function* () {
+            yield db.friends.put({name: "Foo"});
+            yield db.friends.put({name: "Bar"});
+        });
     });
 });
 
 ```
 
-If you want to mix with other promises in the same module, you can just declare Promise where needed - the same level as where you call db.transaction():
-
-```js
-import Dexie from 'dexie';
-
-async function putFriends() {
-
-    // Make async/await work with transactions below current scope
-    let Promise = Dexie.Promise;
-
-    await db.transaction('rw', db.friends, async () => {
-        await db.friends.put({name: "Foo"});
-        await db.friends.put({name: "Bar"});
-    });
-}
-
-// The final result will be standard promise. And this is ok.
-assert (putFriends() instanceof window.Promise); 
-
-```
+The resulting Promise CAN be awaited using await, but it will make any ongoing transaction fire off.
 

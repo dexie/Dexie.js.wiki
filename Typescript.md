@@ -176,28 +176,6 @@ To inform Dexie about the table/class mapping, use [Table.mapToClass()](Table.ma
 db.contacts.mapToClass(Contact);
 ```
 
-## async and await
-Async functions works perfectly well with Dexie. Only gotcha is that if you gonna do await calls from within a transaction scope, you need to make sure that typescript's 'awaiter' will pick Dexie.Promise instead of window.Promise during the entire transaction. Otherwise, transaction will commit too early and each await call will do stuff in new transactions instead.
-
-There are two ways to assure that Typescript's await engine will pick Dexie.Promises instead of window.Promise. These two methods both works with ECMASCRIPT 2016's async functions as well!
-
-A: (simplest): Declare `let Promise = Dexie.Promise;` in the top level of your module.
-```js
-import Dexie from 'dexie';
-let Promise = Dexie.Promise;
-```
-
-B: (when mixing promise types in the same module): Declare Promise in the same scope that you'r async function resides:
-
-```js
-{
-  let Promise = Dexie.Promise;
-  db.transaction('rw', db.friends, async () {
-      // Transaction block
-  });
-}
-```
-
 ## Putting it all together:
 An enhanced version of the above code is found under [samples/typescript](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript). It uses tsc + babel + webpack as build sequence. Fork/clone Dexie and laborate with it locally.
 

@@ -52,17 +52,6 @@ db.transaction('rw', db.orders, function* () {
 
 ```
 
-With Typescript
-```ts
-async function myDeleteFunction () {
-    let deleteCount = await db.orders
-        .where("state").anyOf("finished", "discarded")
-        .or("date").below("2014-02-01")
-        .delete();
-}
-
-```
-
 ### Remarks
 
 WriteableCollection.delete() is equivalent to:

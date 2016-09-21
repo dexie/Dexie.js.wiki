@@ -65,27 +65,6 @@ doSomeDatabaseWork().then(function(){
 });
 ```
 
-### Sample (ES7)
-
-```js
-async function() {
-    try {
-        await doSomeDatabaseWork();
-    } catch (e) {
-        if (e instanceof Dexie.ModifyError) {
-            // Failed with ModifyError. Check out e.failures
-            console.error ("ModifyError occurred: " + e.failures.length +
-             " failures and " + e.successCount + " successful operations");
-        } else if (e instanceof Dexie.DexieError) {
-            // Any other Dexie related error occurred
-            console.error ("Error: " + e.message);
-        } else {
-            // Other error such as a string was thrown
-            console.error (e);
-        }
-    }
-}
-```
 ### Sample: switch(error.name)
 ```js
 doSomeDatabaseWork().then(function(){

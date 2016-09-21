@@ -460,18 +460,8 @@ The example above shows how to run your queries in a sequence and wait for each 
 
 ### Async and Await
 
-Ecmascript 2016 (ES7) and Typescript both support async / await. When using with db.transaction(), make sure to declare `let Promise = Dexie.Promise` on the same level as you call db.transaction() or at any upper scope. Putting it on the top-level of your Dexie-facing module is good practice since you wont forget to declare it everywhere.
-
-#### ES7 and Typescript
-
-```js
-let Promise = Dexie.Promise; // Keep! Otherwise transaction scopes will break.
-db.transaction('rw', db.friends, async function() {
-    let friendId = await db.friends.add({name: "New Friend"});
-    let petId = await db.pets.add({name: "New Pet", kind: "snake"});
-    //...
-});
-```
+Due to the incompability between indexedDB and native Promise, async / await should be avoided in all cases where there might be
+an overall transaction. Instead, use Dexie.spawn()/yield.
 
 #### Today's modern browsers
 
