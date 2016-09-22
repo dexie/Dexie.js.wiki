@@ -49,7 +49,7 @@ db.version(x).stores({
     people: '++id, [lastName+firstName]'
 });
 
-db.people.where('[lastName+firstName']).between(['A', ''], ['B','').toArray();
+db.people.where('[lastName+firstName']).between(['A', ''], ['B','']).toArray();
 ```
 
 The above query will list all people who has a lastName starting with letter 'A'. Result will be sorted by lastName first and firstName secondly when people have the same lastName but different firstName. Notice that you cannot use that compound key to sort by firstName first. Must add another index with a reversed order of the properties to accomplish that. Notice also that if any person lacks either of the properties, it will not be contained in the result. Compound indexes will only index objects that has valid keys for all contained keypaths.
