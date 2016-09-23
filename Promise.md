@@ -114,7 +114,7 @@ This implementation is a fork of promise-light (<https://github.com/taylorhakes/
 
 Modified by David Fahlander to be indexedDB compliant (See discussion: <https://github.com/promises-aplus/promises-spec/issues/45>).
 
-This implementation will resolve/reject the promise directly without going through setTimeout(fn, 0) when it's not needed. The use of setTimeout(fn,0) is only needed if resolve() / reject() was called in same tick as the constructor. The behavior is still 100% Promise/A+ compliant and the caller of new Promise() can be certain that the promise wont be triggered the lines after constructing the promise. 
+This implementation executes a virtual microtick engine when possible, that replaces the need for calling setImmediate (), setTimeout(), etc.. This is a must when dealing with indexedDB transactions since native promises don't cope with indexedDB transactions in neither Firefox, Edge or Safari (as of September 2016). It does this without sacrificing A+ compliance since the microtick engine can be considered part of the host system and is invisible and undetectable from the user. Libraries providing promises must explicitly opt in for the virtual microtick engine. Consumers need not to know about it.
 
 This topic was also discussed in the following thread: <https://github.com/promises-aplus/promises-spec/issues/45> and this implementation solves that issue.
 
