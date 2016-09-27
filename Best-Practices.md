@@ -218,7 +218,7 @@ Saying this again.
 When you catch database operations explicitely for logging purpose, transaction will not abort unless you rethrow the error or return the rejected Promise.
 
 ```js
-db.transaction("rw", db.friends, function() {
+db.transaction("rw", db.friends, function () {
     return Dexie.Promise.all([
         db.friends.add ({name: "Måns", isCloseFriend: 1})
           .catch(function (error) {
@@ -229,7 +229,11 @@ db.transaction("rw", db.friends, function() {
           }),
         db.friends.add ({name: "Nils", isCloseFriend: 1})
    ]);
-}).catch(...)
+}).then(function () {
+    // transaction committed
+}).catch(function (error) {
+    // transaction failed
+});
 ```
 If not rethrowing the error, Nils would be successfully added and transaction would commit since the error is regarded as handled when you catch the database operation.
 
