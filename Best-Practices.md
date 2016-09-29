@@ -36,7 +36,7 @@ catching them, unless:
 
 Long Version:
 
-It's bad practice to this everywhere:
+It's bad practice to do this everywhere:
 ```js
 function somePromiseReturningFunc() {
     return db.friends.add({
