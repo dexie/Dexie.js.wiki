@@ -25,6 +25,7 @@ The Dexie instance that created the transaction.
 Backend transaction instance
 
 #### tables : Object
+*Deprecated. See [Deprecations](Deprecations)*
 Map between table names and [Table](Table) instances
 
 #### storeNames : Array<String>
@@ -47,6 +48,7 @@ The callback function passed to db.transaction(). For Transactions that has been
 Abort the transaction.
 
 #### [table()](Transaction.table())
+*Deprecated. Use [Dexie.table()](Dexie.table()) instead*
 Get a [Table](Table) or [WriteableTable](WriteableTable) instance representing one of your object stores specified in [Version.stores()](Version.stores()). [Table](Table) is returned if the transaction was opened in "r" (readonly) mode. [WriteableTable](WriteableTable) will be returned if the transaction was opened in "rw" (readwrite) mode. If transaction is a versionchange transaction (happens only in your registered upgraders and callbacks to on("populate"), the returned instance will be [WriteableTable](WriteableTable).
 
 ### See Also
