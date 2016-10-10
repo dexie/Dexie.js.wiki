@@ -25,12 +25,12 @@ Deprecated since Dexie v1.5
 
 Reason: It's just a rarely used sugar for trans.on('error', callback).
 
-Workaround: Use [Transaction.on('error', callback')](Transaction.on.error)
+Workaround: Use [Transaction.on('error', callback)](Transaction.on.error)
 
 ## Transaction.complete(callback)
 Deprecated since Dexie v1.5
 
 Reason: It's just a rarely used sugar for trans.on('complete', callback).
 
-Workaround: Use [Transaction.on('complete', callback')](Transaction.on.error)
+Workaround: Use [Transaction.on('complete', callback)](Transaction.on.error)
 
