@@ -3,7 +3,7 @@ Deprecated since v1.5.0
 
 Obsolete since: v2.0.0
 
-Reason: This event gave the false impression that it would trigger on any error, but ordinary errors such as application exceptions did always slip away. It is always better to subscribe to 'unhandledrejection' so that not any promise of any kind can slip away unnoticed.
+Reason: This event gave the false impression that it would trigger on any error, but ordinary errors such as application exceptions would slip away unless they happened within a transaction. It is always better to subscribe to 'unhandledrejection' so that not any promise of any kind can slip away unnoticed.
 
 Workaround: Do window.addEventListener('unhandledrejection', function callback (event) {}), where event has the properties 'reason' and 'promise'. This is the standard way of catching unhandled native promise rejections as well.
 
