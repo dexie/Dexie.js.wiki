@@ -7,6 +7,15 @@ Reason: This event gave the false impression that it would trigger on any error,
 
 Workaround: Do window.addEventListener('unhandledrejection', function callback (event) {}), where event has the properties 'reason' and 'promise'. This is the standard way of catching unhandled native promise rejections as well.
 
+## [Promise.on.error](Promise.on.error)
+Deprecated since v1.5.0
+
+Obsolete since: v2.0.0
+
+Reason: There is now a standardized event for this, called 'unhandledrejection', see https://developer.mozilla.org/en-US/docs/Web/API/WindowEventHandlers/onunhandledrejection. From Dexie v1.5.0 and forth, use window.addEventListener('unhandledrejection', callback) instead.
+
+Workaround: Do window.addEventListener('unhandledrejection', function callback (event) {}), where event has the properties 'reason' (which is the error) and 'promise' (which is the failed promise instance).
+
 ## Transaction.error (callback)
 Deprecated since v1.5.0
 
