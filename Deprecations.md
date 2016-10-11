@@ -5,7 +5,7 @@ Obsolete since: v2.0.0
 
 Reason: It's just a rarely used sugar for trans.on('error', callback).
 
-Workaround: Use [Transaction.on('error', callback)](Transaction.on.error)
+Workaround: Use [trans.on('error', callback)](Transaction.on.error)
 
 ## Transaction.complete (callback)
 Deprecated since Dexie v1.5
@@ -14,7 +14,7 @@ Obsolete since: v2.0.0
 
 Reason: It's just a rarely used sugar for trans.on('complete', callback).
 
-Workaround: Use [Transaction.on('complete', callback)](Transaction.on.complete)
+Workaround: Use [trans.on('complete', callback)](Transaction.on.complete)
 
 ## Transaction.table (tableName)
 Deprecated since v1.5.0
@@ -25,7 +25,7 @@ Reason: Returned table is no longer bound to given transaction. As of Dexie 1.4,
 instance per ObjectStore in the database.
 
 
-Workaround: Use [Dexie.table()](Dexie.table()) instead the same way you would have used Transaction.table().
+Workaround: Use [db.table()](Dexie.table()) instead the same way you would have used Transaction.table().
 
 ## Transaction.tables
 Deprecated since v1.5.0
