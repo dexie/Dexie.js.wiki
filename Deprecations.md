@@ -25,7 +25,7 @@ Reason: Returned table is no longer bound to given transaction. As of Dexie 1.4,
 instance per ObjectStore in the database.
 
 
-Workaround: Use [db.table()](Dexie.table()) instead the same way you would have used Transaction.table().
+Workaround: Use [db.table()](Dexie.table()) instead the same way you would have used trans.table().
 
 ## Transaction.tables
 Deprecated since v1.5.0
