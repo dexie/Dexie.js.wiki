@@ -3,7 +3,7 @@ Deprecated since v1.5.0
 
 Obsolete since: v2.0.0
 
-Reason: It's just a rarely used sugar for trans.on('error', callback).
+Reason: It's just a rarely used sugar for trans.on('error', callback). Was never documented on wiki and has never been used in any sample or unit test.
 
 Workaround: Use [trans.on('error', callback)](Transaction.on.error)
 
@@ -12,7 +12,7 @@ Deprecated since Dexie v1.5
 
 Obsolete since: v2.0.0
 
-Reason: It's just a rarely used sugar for trans.on('complete', callback).
+Reason: It's just a rarely used sugar for trans.on('complete', callback). Was never documented on wiki and has never been used in any sample or unit test.
 
 Workaround: Use [trans.on('complete', callback)](Transaction.on.complete)
 
