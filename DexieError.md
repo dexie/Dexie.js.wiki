@@ -37,8 +37,14 @@ Acts as the base class for exceptions that can be returned in rejected Dexie pro
     * [Dexie.TransactionInactiveError](Dexie.TransactionInactiveError)
     * [Dexie.UnknownError](Dexie.UnknownError)
     * [Dexie.UnsupportedError](Dexie.UnsupportedError)
-    * [Dexie.UpgradeError](Dexie.UpgradeError)
-    * [Dexie.VersionChangeError](Dexie.VersionChangeError)
+    * [Dexie.InternalError](Dexie.InternalError)
+    * [Dexie.DatabaseClosedError](Dexie.DatabaseClosedError)
+    * *[Dexie.IncompatiblePromiseError](Dexie.IncompatiblePromiseError)  (Obsolete since v2.0.0)*
+    * [Dexie.UnknownError](Dexie.UnknownError)
+    * [Dexie.ConstraintError](Dexie.ConstraintError)
+    * [Dexie.DataError](Dexie.DataError)
+    * [Dexie.TransactionInactiveError](Dexie.TransactionInactiveError)
+    * [Dexie.ReadOnlyError](Dexie.ReadOnlyError)
     * [Dexie.VersionError](Dexie.VersionError)
 
 ### Sample
@@ -48,14 +54,14 @@ doSomeDatabaseWork().then(function(){
     //
     // Success
     //
-}).catch(Dexie.ModifyError, function (e) {
+}).catch('ModifyError', function (e) {
     //
     // Failed with ModifyError. Check out e.failures
     //
     console.error ("ModifyError occurred: " + e.failures.length + " failures"); +
-}).catch(Dexie.DexieError, function (e) {
+}).catch('ConstraintError', function (e) {
     //
-    // Any other Dexie related error occurred
+    // Failed with ConstraintError
     //
     console.error ("Error: " + e.message);
 }).catch(function (e) {
@@ -66,28 +72,6 @@ doSomeDatabaseWork().then(function(){
 });
 ```
 
-### Sample (ES6)
-
-```js
-Dexie.spawn(function*(){
-    try {
-        yield doSomeDatabaseWork();
-    } catch (e) {
-        if (e instanceof Dexie.ModifyError) {
-            // Failed with ModifyError. Check out e.failures
-            console.error ("ModifyError occurred: " + e.failures.length +
-             " failures and " + e.successCount + " successful operations");
-        } else if (e instanceof Dexie.DexieError) {
-            // Any other Dexie related error occurred
-            console.error ("Error: " + e.message);
-        } else {
-            // Other error such as a string was thrown
-            console.error (e);
-        }
-    }
-});
-
-```
 ### Sample: switch(error.name)
 ```js
 doSomeDatabaseWork().then(function(){

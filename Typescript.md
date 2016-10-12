@@ -176,6 +176,16 @@ To inform Dexie about the table/class mapping, use [Table.mapToClass()](Table.ma
 db.contacts.mapToClass(Contact);
 ```
 
+## async and await
+Async functions works perfectly well with Dexie as of v2.0.
+
+```js
+await db.transaction('rw', db.friends, async () {
+	// Transaction block
+	let numberOfOldFriends = await db.friends.where('age').above(75).toArray();
+});
+```
+
 ## Putting it all together:
 An enhanced version of the above code is found under [samples/typescript](https://github.com/dfahlander/Dexie.js/tree/master/samples/typescript). It uses tsc + babel + webpack as build sequence. Fork/clone Dexie and laborate with it locally.
 

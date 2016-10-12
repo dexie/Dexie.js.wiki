@@ -470,6 +470,16 @@ Async functions can be used with Dexie with the following caveats:
 
 #### Dexie 2.x
 You can use async await without any quirks. It works perfectly well with both native async functions (possible to enable in Edge and Chrome) as well as transpiled async await (Typescript - any version, Babel - any version). For transpiled async await, the end code will survive indexedDB transactions no matter browser (including IE 10). However, when using native async await, the browser will invoke native promises instead of Dexie.Promise. This would break transactions in Safari, IE and Firefox. Luckily though, Edge and Chrome are the only one supporting native async functions and both of them also have compatibility between their indexedDB implementation and their native promises. Dexie can maintain its zones (holding current transaction) between native await expressions as well as between transpiled await expressions.
+ 
+```js
+await db.transaction('rw', db.friends, async function() {
+    let friendId = await db.friends.add({name: "New Friend"});
+    let petId = await db.pets.add({name: "New Pet", kind: "snake"});
+    //...
+});
+```
+
+The above code works with Dexie v2.0.0 in Typescript or babel with ES2016 preset. Also works in natively in Chrome and Edge when turning on experimental javascript features.
 
 #### Spawn / yield
 This is a poor-man's alternative to async functions but it is more widely supported by today's browsers:
