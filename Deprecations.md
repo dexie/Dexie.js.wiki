@@ -62,7 +62,7 @@ db.version(x).upgrade (trans =>
 
 After:
 ```js
-db.version(x).upgrade (trans =>
+db.version(x).upgrade (() =>
     db.friends.toCollection().modify(friend => friend.upgraded = true);
 });
 ```
