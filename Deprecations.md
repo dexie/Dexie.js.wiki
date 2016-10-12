@@ -53,6 +53,20 @@ Reason: Collection of tables are no longer bound to given transaction.
 
 Workaround: Use db.[tableName] instead. It might seem unsafe to pick the table from the global db instance when you really wanted to access the transaction, but dexie keeps track of the currently ongoing transaction by using its own [zone system](Promise.PSD). Multiple transaction can still execute in parallell and you'll still be able to access your specific transaction in each zone.
 
+Before:
+```js
+db.version(x).upgrade (trans =>
+    trans.friends.toCollection().modify(friend => friend.upgraded = true);
+});
+```
+
+After:
+```js
+db.version(x).upgrade (trans =>
+    db.friends.toCollection().modify(friend => friend.upgraded = true);
+});
+```
+
 ## [Transaction.tables](https://github.com/dfahlander/Dexie.js/wiki/Transaction#tables--object)
 Deprecated since v1.5.0
 
