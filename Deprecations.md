@@ -39,10 +39,10 @@ Deprecated since v1.5.0
 
 Will go obsolete in: v3.0.0
 
-Reason: Returned table is no longer bound to given transaction. As of Dexie 1.4, there are only a single WriteableTable
-instance per ObjectStore in the database.
+Reason: Returned table is no longer bound to given transaction. As of Dexie 1.4, there are only a single Table
+instance per ObjectStore in the database. 
 
-Workaround: Use [db.table()](Dexie.table()) instead the same way you would have used trans.table().
+Workaround: Use [db.table()](Dexie.table()) instead the same way you would have used trans.table(). It might seem unsafe to pick the table from the global db instance when you really wanted to access the transaction, but dexie keeps track of the currently ongoing transaction by using its own [zone system](Promise.PSD). Multiple transaction can still execute in parallell and you'll still be able to access your specific transaction in each zone.
 
 ## Transaction.[tableName]
 Deprecated since v1.5.0
@@ -51,14 +51,14 @@ Will go obsolete in: v3.0.0
 
 Reason: Collection of tables are no longer bound to given transaction.
 
-Workaround: Use db.[tableName] instead. It can feel unsafe to pick the table from the db instance when you really want to access the transaction, but dexie keeps track of the currently ongoing transaction by using its own [zone system](Promise.PSD).
+Workaround: Use db.[tableName] instead. It might seem unsafe to pick the table from the global db instance when you really wanted to access the transaction, but dexie keeps track of the currently ongoing transaction by using its own [zone system](Promise.PSD). Multiple transaction can still execute in parallell and you'll still be able to access your specific transaction in each zone.
 
 ## [Transaction.tables](https://github.com/dfahlander/Dexie.js/wiki/Transaction#tables--object)
 Deprecated since v1.5.0
 
 Will go obsolete in: v3.0.0
 
-Reason: Collection of tables are no longer bound to given transaction.
+Reason: Collection of tables are no longer bound to given transaction. It might seem unsafe to pick the table from the global db instance when you really wanted to access the transaction, but dexie keeps track of the currently ongoing transaction by using its own [zone system](Promise.PSD). Multiple transaction can still execute in parallell and you'll still be able to access your specific transaction in each zone.
 
 Workaround: See code snipped below:
 
