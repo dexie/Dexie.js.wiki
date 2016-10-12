@@ -108,10 +108,10 @@ The main reason for not using it within transactions is due to an [incompatibili
 ### Events
 
 #### [onuncatched](Promise.onuncatched)
-*Deprecated. Use [window.addEventListener('unhandledrejection')](unhandledrejection)*
+*Deprecated. Use [window.addEventListener('unhandledrejection')](unhandledrejection event)*
 
 #### [Promise.on('error')](Promise.on.error)
-*Deprecated. Use [window.addEventListener('unhandledrejection')](unhandledrejection)*
+*Deprecated. Use [window.addEventListener('unhandledrejection')](unhandledrejection event)*
 
 ### Implementation Details
 
