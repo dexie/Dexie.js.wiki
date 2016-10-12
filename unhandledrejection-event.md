@@ -11,7 +11,7 @@ From Dexie v1.5.0, you can use this standardized event to log or display unhandl
 function handler (event) {
     event.preventDefault(); // Prevents default handler (would log to console).
     let reason = event.reason;
-    console.warn(`Unhandled promise rejection: ${reason && (reason.stack || reason)}`);
+    console.warn('Unhandled promise rejection: ' + (reason && (reason.stack || reason))');
 };
 
 window.addEventListener ('unhandledrejection', handler);
@@ -21,17 +21,11 @@ window.addEventListener ('unhandledrejection', handler);
 Alternatively, if you're at your app's bootstrap code and never plan to remove the event listener, use a simpler approach:
 
 ```js
-window.onunhandledrejection = event => {
+window.onunhandledrejection = function (event) {
     event.preventDefault();
     let reason = event.reason;
-    console.warn(`Unhandled promise rejection: ${reason && (reason.stack || reason)}`);
+    console.warn('Unhandled promise rejection: ' + (reason && (reason.stack || reason))');
 };
-```
-
-With jQuery;
-
-```js
-$(window).on('unhandledrejection', handler);
 ```
 
 ### Compatibility
