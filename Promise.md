@@ -100,7 +100,6 @@ The main reason for not using it within transactions is due to an [incompatibili
 #### [Promise.race()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 
 #### [Promise.newPSD()](Promise.PSD)
-*Semi-deprecated. Prepare to switch
 
 ### Static Properties
 
