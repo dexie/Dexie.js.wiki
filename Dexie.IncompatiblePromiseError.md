@@ -5,8 +5,11 @@
     * Dexie.IncompatiblePromiseError
 
 ### Description 
+*Obsolete since Dexie 2.0.0*
 
-Happens when returning an incompatible Promise from a transaction scope. You need to verify that you are only using Dexie.Promises for all async code withing any transaction scope.
+**This error is removed in Dexie v2.x because from that version and forward, native promises are accepted to return from a transaction scope.**
+
+Happens only in Dexie v1.x when returning an incompatible Promise from a transaction scope. You need to verify that you are only using Dexie.Promises for all async code withing any transaction scope.
 
 Dexie.Promises are compatible with other Promises, but in transaction scopes you must use Dexie.Promise only. Outside transaction scopes, you are free to mix with other promises. The reason is that Dexie's transaction scope needs to do the following:
 
