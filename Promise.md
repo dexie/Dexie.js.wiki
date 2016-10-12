@@ -1,4 +1,4 @@
-Represents an ECMAScript 6 compliant Promise/A+ implementation.
+Represents an ECMAScript 6 compliant Promise/A+ implementation. All Dexie methods that returns a Promise will return a Dexie.Promise rather than native Promise.
 
 ### Syntax
 
@@ -18,6 +18,9 @@ Represents an ECMAScript 6 compliant Promise/A+ implementation.
 Implementation of a Promise/A+ documented at <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise>.
 
 See also [Best Practices - Understand Promises](https://github.com/dfahlander/Dexie.js/wiki/Best-Practices#1-understand-promises.)
+
+### Why we don't use native Promise
+Native promises are not compliant with indexedDB transactions on Safari nor Firefox (as of October 2016). On IE11 there is no native promise, so bundling a Dexie.Promise makes Dexie possible to run on IE without polyfilling Promise. In a future when IE browser reaches a very low usage and both Firefox and Safari has an IndexedDB transaction handling that is compatible with its native Promise, Dexie will switch to use native Promise.
 
 ### Interopability
 
@@ -105,8 +108,10 @@ The main reason for not using it within transactions is due to an [incompatibili
 ### Events
 
 #### [onuncatched](Promise.onuncatched)
+*Deprecated. Use [window.addEventListener('unhandledrejection')](unhandledrejection)*
 
 #### [Promise.on('error')](Promise.on.error)
+*Deprecated. Use [window.addEventListener('unhandledrejection')](unhandledrejection)*
 
 ### Implementation Details
 
@@ -114,8 +119,8 @@ This implementation is a fork of promise-light (<https://github.com/taylorhakes/
 
 Modified by David Fahlander to be indexedDB compliant (See discussion: <https://github.com/promises-aplus/promises-spec/issues/45>).
 
-This implementation executes a virtual microtick engine when possible, that replaces the need for calling setImmediate (), setTimeout(), etc.. This is a must when dealing with indexedDB transactions since native promises don't cope with indexedDB transactions in neither Firefox, Edge or Safari (as of September 2016). It does this without sacrificing A+ compliance since the microtick engine can be considered part of the host system and is invisible and undetectable from the user. Libraries providing promises must explicitly opt in for the virtual microtick engine. Consumers need not to know about it.
+This implementation executes a virtual Micro Task engine when possible, that replaces the need for calling setImmediate (), setTimeout(), etc.. This is a must when dealing with indexedDB transactions since native promises don't cope with indexedDB transactions in neither Firefox, Edge or Safari (as of September 2016). It does this without sacrificing A+ compliance since the microtick engine can be considered part of the host system and is invisible and undetectable from the user. Libraries providing promises must explicitly opt in for the virtual microtick engine. Consumers need not to know about it.
 
-This topic was also discussed in the following thread: <https://github.com/promises-aplus/promises-spec/issues/45> and this implementation solves that issue.
+This topic was also discussed in the following thread: <https://github.com/promises-aplus/promises-spec/issues/45>.
 
 See also <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise>
