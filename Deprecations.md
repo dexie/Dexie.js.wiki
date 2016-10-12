@@ -34,7 +34,7 @@ Reason: It's just a rarely used sugar for trans.on('complete', callback). Was ne
 
 Workaround: Use [trans.on('complete', callback)](Transaction.on.complete)
 
-## Transaction.table (tableName)
+## [Transaction.table (tableName)](Transaction.table())
 Deprecated since v1.5.0
 
 Will go obsolete in: v3.0.0
@@ -42,10 +42,18 @@ Will go obsolete in: v3.0.0
 Reason: Returned table is no longer bound to given transaction. As of Dexie 1.4, there are only a single WriteableTable
 instance per ObjectStore in the database.
 
-
 Workaround: Use [db.table()](Dexie.table()) instead the same way you would have used trans.table().
 
-## Transaction.tables
+## Transaction.[tableName]
+Deprecated since v1.5.0
+
+Will go obsolete in: v3.0.0
+
+Reason: Collection of tables are no longer bound to given transaction.
+
+Workaround: Use db.[tableName] instead. It can feel unsafe to pick the table from the db instance when you really want to access the transaction, but dexie keeps track of the currently ongoing transaction by using its own [zone system](Promise.PSD).
+
+## [Transaction.tables](https://github.com/dfahlander/Dexie.js/wiki/Transaction#tables--object)
 Deprecated since v1.5.0
 
 Will go obsolete in: v3.0.0
