@@ -49,7 +49,7 @@ Deprecated since v1.5.0
 
 Will go obsolete in: v3.0.0
 
-Reason: Collection of tables are no longer bound to given transaction.
+Reason: Tables are no longer bound to given transaction.
 
 Workaround: Use db.[tableName] instead. 
 
