@@ -462,6 +462,9 @@ The example above shows how to run your queries in a sequence and wait for each 
 
 Async functions can be used with Dexie with the following caveats:
 
+* Natively supported only by latest versions of Chrome and Edge and only if turning on experimental javascript features.
+* Some quirks and but's when using Dexie version 1.x, see below:
+
 #### Dexie 1.x
 * Need to set `let Promise = Dexie.Promise` at the same level as the async function is defined. Only works with Typescript < v2.0 and older versions of babel.
 
