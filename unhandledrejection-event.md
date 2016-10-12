@@ -37,5 +37,3 @@ $(window).on('unhandledrejection', handler);
 ### Compatibility
 Even though this event is only natively supported by the newest Chromium and Edge browsers, the samples above will still work on all browsers including IE10, IE11, Safari, Chrome, Opera, Firefox and Edge if you are using Dexie promises, because unhandled Dexie Promises will manually trigger this event.
 
-Bluebird promises does also support this event on non-natively supported environments.
-
