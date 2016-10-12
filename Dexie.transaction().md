@@ -460,8 +460,13 @@ The example above shows how to run your queries in a sequence and wait for each 
 
 ### Async and Await
 
-Due to the incompability between indexedDB and native Promise, async / await should be avoided in all cases where there might be
-an overall transaction. Instead, use Dexie.spawn()/yield.
+Async functions can be used with Dexie with the following caveats:
+
+#### Dexie 1.x
+* Need to set `let Promise = Dexie.Promise` at the same level as the async function is defined. Only works with Typescript < v2.0 and older versions of babel.
+
+#### Dexie 2.x
+You can use async await without any quirks. It should work perfectly well with both native async functions (possible to enable in Edge and Chrome) as well as transpiled async await (Typescript - any version, Babel - any version).
 
 #### Today's modern browsers
 
