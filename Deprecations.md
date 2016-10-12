@@ -55,15 +55,15 @@ Workaround: Use db.[tableName] instead. It might seem unsafe to pick the table f
 
 Before:
 ```js
-db.version(x).upgrade (trans =>
-    trans.friends.toCollection().modify(friend => friend.upgraded = true);
+db.version(x).upgrade (function (trans) {
+    trans.friends.toCollection().modify({upgraded: true});
 });
 ```
 
 After:
 ```js
-db.version(x).upgrade (() =>
-    db.friends.toCollection().modify(friend => friend.upgraded = true);
+db.version(x).upgrade (function () {
+    db.friends.toCollection().modify({upgraded: true});
 });
 ```
 
