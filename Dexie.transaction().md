@@ -466,7 +466,7 @@ Async functions can be used with Dexie with the following caveats:
 * Need to set `let Promise = Dexie.Promise` at the same level as the async function is defined. Only works with Typescript < v2.0 and older versions of babel.
 
 #### Dexie 2.x
-You can use async await without any quirks. It should work perfectly well with both native async functions (possible to enable in Edge and Chrome) as well as transpiled async await (Typescript - any version, Babel - any version).
+You can use async await without any quirks. It should work perfectly well with both native async functions (possible to enable in Edge and Chrome) as well as transpiled async await (Typescript - any version, Babel - any version). NOTE: As of writing, Dexie 2.0.0 is still in beta and so far, I've only confirmed the compatibility with native async functions in Chrome and Edge (part of the unit test suite). In theory, it should also work with Typescript and babel as well as in Angular2 apps, but we need to confirm it.
 
 #### Today's modern browsers
 
