@@ -29,3 +29,6 @@ fs.writeFile(
         if (err) throw err;
     });
 ```
+
+## Dexie.debug = 'dexie'
+By default, error stacks will ignore all stack frames coming from dexie.js or dexie.min.js. In case you want to include those stack frames, set `Dexie.debug = 'dexie'`. This will make your stacks more verbose, but can be useful when posting a ticket to this repo.
