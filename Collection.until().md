@@ -1,8 +1,10 @@
-Ignores items occurring after given filter returns true.
+Stop iterating the collection once given filter returns true.
 
 ### Syntax
 
-    collection.until(filterFunction, bIncludeStopEntry)
+```js
+collection.until(filterFunction, bIncludeStopEntry)
+```
 
 ### Parameters
 <table>
@@ -13,6 +15,24 @@ Ignores items occurring after given filter returns true.
 ### Remarks
 
 Works similary to [limit()](Collection.limit()) but rather than specifying a number, you specify a filter function to execute on each item and when it returns true, the iteration will stop.
+
+### Sample
+
+```js
+let cancelled = false;
+
+function getLogs() {
+    return db.logEntries
+        .where('date').between(yesterday, today)
+        .until(()=>cancelled)
+        .toArray();
+}
+
+// To cancel the iteration, set cancelled = true
+function cancel() {
+    cancelled = true;
+}
+```
 
 ### Return Value
 
