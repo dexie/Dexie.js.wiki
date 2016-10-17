@@ -22,6 +22,7 @@ Works similary to [limit()](Collection.limit()) but rather than specifying a num
 let cancelled = false;
 
 function getLogs() {
+    cancelled = false;
     return db.logEntries
         .where('date').between(yesterday, today)
         .until(()=>cancelled)
