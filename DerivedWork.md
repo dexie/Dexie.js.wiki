@@ -22,4 +22,5 @@ Did you write something based on Dexie? Feel free to list it here. This wiki is 
 
 ## Products
 * [Minbrowser](https://minbrowser.github.io/min/)
+* [wire](https://wire.com)
 
