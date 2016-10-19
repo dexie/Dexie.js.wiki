@@ -85,3 +85,10 @@ trans.storeNames.map(name => db.table(name))
 Note: The workaround returns Array<WriteablTable> whilst Transaction.tables property contained a map between
 table names and instances.
 
+## WriteableTable and WriteableCollection
+
+Obsolete since: v2.0.0
+
+Reason: Part of general diet of the dexie code base. Since version 1.4.0, Table instances are singletons per table type and no more dynamically created per transaction. There's no need to separate between WriteableTable and Table anymore. 
+
+Workaround: For normal apps, this has no complications at all, but if you're writing an addon that extends WriteableTable or WriteableCollection, you'll need to change that to extend Table and Collection instead.
