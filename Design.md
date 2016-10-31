@@ -120,7 +120,7 @@ Let's say that you publish your app and people starts using it. After a while, y
 
 Voila, that's it. Your code can now do stuff like db.friends.where('shoeSize').between(37,39), which would fail in version 1.
 
-OK, that's nice. But what if you'd need to change the **data architecture**? Let's say you want to split ´name´ into ´firstName´ and ´lastName´ and index those separate. Here's how you do it. (This time I present the entire code containing all versions, so you can see it in it's whole):
+OK, that's nice. But what if you'd need to change the **data architecture**? Let's say you want to split `name` into `firstName` and `lastName` and index those separate. Here's how you do it. (This time I present the entire code containing all versions, so you can see it in it's whole):
 
 ```js
 var db = new Dexie("FriendsDB");
