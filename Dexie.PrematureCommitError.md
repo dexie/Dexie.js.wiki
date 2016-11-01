@@ -49,7 +49,8 @@ db.transaction('r', db.friends, function () {
     ]);
 });
 ```
-*Or with async:*
+
+#### THIS IS ALSO OK:
 ```js
 db.transaction('r', db.friends, async () => {
     // In Dexie 2.0, it's ok to use the global Promise (Promise.all() in this case)
@@ -62,8 +63,8 @@ db.transaction('r', db.friends, async () => {
 
 Since Dexie 2.0, you may use the global Promise within transactions, since it will always be temporary patched within the transaction zone. But interactions with non-Dexie API:s must only be done outside transactions. For example if you need to fetch data from a REST API, do that before entering the transaction. And if you need to call REST API based on a database query, do that when your transaction completes.
 
+#### THIS IS OK:
 ```js
-
 async function sample() {
     let restData = await fetch(someUrl);
     let dbResult = await db.transaction('rw', db.someTable, async ()=> {
