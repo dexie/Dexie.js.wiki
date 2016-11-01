@@ -1,4 +1,4 @@
-Promise.PSD is a custom [Zone system](https://github.com/domenic/zones) that Dexie to maintain ongoing transactions. Unlike other zone implementations, Dexie's zones are unobtrusive, meaning that the zone system does not require monkey-patching of your entire application. Dexie is not dependant on zone.js or any other zone implementation.
+Dexie.Promise.PSD is a custom [Zone system](https://github.com/domenic/zones) that Dexie to maintain ongoing transactions. Unlike other zone implementations, Dexie's zones are unobtrusive, meaning that the zone system does not require monkey-patching of your entire application. Dexie is not dependant on zone.js or any other zone implementation.
 
 ### Syntax
 
