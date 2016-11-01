@@ -121,4 +121,3 @@ console.log(JSON.stringify(snoopy));
 ```
 *The two transactions can run in parallell. [Zones](Promise.PSD) will make sure that each time someone uses a table, it will be invoked using that current transaction of that particular flow of async calls.*
 
-I intentionally mix async and non-async functions in the last sample just so clarify that both are acceptable.
