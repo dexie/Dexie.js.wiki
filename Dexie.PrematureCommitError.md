@@ -13,8 +13,7 @@ This exception will be thrown when the indexedDB transaction commits before the 
 1. Make sure to never call other async APIs from within a transaction
 2. Always use the global Promise (or Dexie.Promise) inside transactions.
 
-For example, don't do these things:
-
+#### NOT OK:
 ```js
 db.transaction ('rw', db.friends, () => {
     return fetch(someUrl); // fetch() is a non-indexedDB async API.
@@ -29,6 +28,7 @@ db.transaction ('rw', db.friends, () => {
 *Dont call setTimeout() or any other async API from inside a transaction.*
 
 
+#### NOT OK:
 ```js
 let Promise = require('bluebird');
 db.transaction('r', db.friends, () => {
@@ -39,7 +39,22 @@ db.transaction('r', db.friends, () => {
 ```
 *Don't use 3-rd part promises within transactions. Must only use Dexie.Promise or the built-in promise (window.Promise / self.Promise / global.Promise) within transactions.*
 
-Interactions with API:s other than Dexie's should be done outside transactions. For example if you need to fetch data from a REST API, do that before entering the transaction. And if you need to call REST API based on a database query, do that when your transaction completes.
+#### THIS IS OK (in Dexie 2.0.0 and above):
+```js
+db.transaction('r', db.friends, async () => {
+    // In Dexie 2.0, it's ok to use the global Promise (Promise.resolve() in this case)
+    let twoFriends = await Promise.all([
+        db.friends.get(1),
+        db.friends.get(2)
+    ]);
+
+    // It's ok to await a promise that resolves directly, even if it's async.
+    let dummy = await Promise.resolve(42); // Also ok.
+    let dummy2 = await 42; // Also ok.
+});
+```
+
+Since Dexie 2.0, you may use the global Promise within transactions, since it will always be temporary patched within the transaction zone. But interactions with non-Dexie API:s must only be done outside transactions. For example if you need to fetch data from a REST API, do that before entering the transaction. And if you need to call REST API based on a database query, do that when your transaction completes.
 
 ```js
 
