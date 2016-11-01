@@ -90,7 +90,7 @@ It's also OK to run several different database transactions in parallell. Transa
 ```js
 let [drdree, snoopy] = await Promise.all([
 
-    db.transaction('r', db.friends, db.friendAddresses, () => {
+    db.transaction('r', db.friends, db.friendAddresses, async () => {
         let friend = await db.friends.get("drdree");
         friend.addresses = await db.friendAddresses
             .where('friendId').equals(friend.id)
