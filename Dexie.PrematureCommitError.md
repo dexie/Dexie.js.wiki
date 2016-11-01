@@ -85,7 +85,7 @@ async function sample() {
     await fetch(someUrl, {method: 'POST', body: dbResult});
 }
 ```
-In this trivial sync-sample, the fetch() API is only called from outside the transaction.
+In this trivial sync-sample, the fetch() API is only called from outside the transaction. The sample applies also to XMLHttpRequest, jQuery Ajax and any other asynchronic API except the Dexie API.
 
 ### Parallell transactions
 
