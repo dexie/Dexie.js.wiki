@@ -66,7 +66,11 @@ Since Dexie 2.0, you may use the global Promise within transactions, since it wi
 #### THIS IS OK:
 ```js
 async function sample() {
+
+    // First, you fetch:
     let restData = await fetch(someUrl);
+
+    // Then, you do the transaction:
     let dbResult = await db.transaction('rw', db.someTable, async ()=> {
         let changedItems = await db.someTable
             .where('changeDate').above(lastSyncDate)
@@ -76,6 +80,8 @@ async function sample() {
 
         return changedItems;
     });
+
+    // When transaction has finally completed, you can interact with fetch again:
     await fetch(someUrl, {method: 'POST', body: dbResult});
 }
 ```
