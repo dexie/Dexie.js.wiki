@@ -99,9 +99,9 @@ let [drdree, snoopy] = await Promise.all([
         return friend;
     }),
 
-    db.transaction('r', db.pets, db.petOwners, () => {
+    db.transaction('r', db.pets, db.friends, () => {
         return db.pets.get("snoopy").then (snoopy => {
-            return db.petOwners.get(snoopy.ownerId).then(owner => {
+            return db.friends.get(snoopy.ownerId).then(owner => {
                 snoopy.owner = owner;
                 return snoopy;
             });
@@ -113,4 +113,6 @@ let [drdree, snoopy] = await Promise.all([
 console.log(JSON.stringify(drdree));
 console.log(JSON.stringify(snoopy));
 ```
-*The two transactions can run in parallell. [Zones](Promise.PSD) will make sure that each time someone uses a table, it will be invoked using that current transaction.
+*The two transactions can run in parallell. [Zones](Promise.PSD) will make sure that each time someone uses a table, it will be invoked using that current transaction of that particular flow of async calls.*
+
+I intentionally mix async and non-async functions in the last sample just so clarify that both are acceptable.
