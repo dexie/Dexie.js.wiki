@@ -1,3 +1,5 @@
+Promise.PSD is a custom [Zone system](https://ecmascript-daily.github.io/2016/03/21/stage-0-domenic-zones-zones-proposal-for-javascript) that Dexie to maintain ongoing transactions. Unlike other zone implementations, Dexie's zones are unobtrusive, meaning that the zone system does not require monkey-patching of your entire application. Dexie is not dependant on zone.js or any other zone implementation.
+
 ### Syntax
 
 ```js
