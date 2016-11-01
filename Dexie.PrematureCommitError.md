@@ -80,3 +80,37 @@ async function sample() {
 }
 ```
 In this trivial sync-sample, the fetch() API is only called from outside the transaction.
+
+### Parallell transactions
+
+It's also OK to run several different database transactions in parallell. Transactions are maintained using [zones](Promise.PSD).
+
+#### THIS IS OK:
+
+```js
+let [drdree, snoopy] = await Promise.all([
+
+    db.transaction('r', db.friends, db.friendAddresses, () => {
+        let friend = await db.friends.get("drdree");
+        friend.addresses = await db.friendAddresses
+            .where('friendId').equals(friend.id)
+            .toArray();
+
+        return friend;
+    }),
+
+    db.transaction('r', db.pets, db.petOwners, () => {
+        return db.pets.get("snoopy").then (snoopy => {
+            return db.petOwners.get(snoopy.ownerId).then(owner => {
+                snoopy.owner = owner;
+                return snoopy;
+            });
+        });
+    })
+
+]);
+
+console.log(JSON.stringify(drdree));
+console.log(JSON.stringify(snoopy));
+```
+*The two transactions can run in parallell. [Zones](Promise.PSD) will make sure that each time someone uses a table, it will be invoked using that current transaction.
