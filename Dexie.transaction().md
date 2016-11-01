@@ -86,38 +86,38 @@ The Transaction Scope is the places in your code where your transaction remains 
 
     db.transaction('r', db.friends, db.pets, function() {
 
-        // WITHIN SCOPE!
+        // WITHIN ZONE!
 
         db.friends.where('name').equals('David').first(function(friend) {
 
-            // WITHIN SCOPE!
+            // WITHIN ZONE!
 
             db.pets.where('daddy').anyOf(friend.pets).each(function(pet) {
                 
-                // WITHIN SCOPE!
+                // WITHIN ZONE!
 
             });
         });
 
         setTimeout(function() {
 
-            // NOT WITHIN SCOPE! (because setTimeout() is a non-Dexie async function)
+            // NOT WITHIN ZONE! (because Dexie's zone system does not support setTimeout())
 
         }, 0);
 
     }).then(function() {
 
-        // Transaction committed. NOT WITHIN SCOPE!
+        // Transaction committed. NOT WITHIN ZONE!
 
     }).catch(function(err) {
 
-        // Transaction aborted. NOT WITHIN SCOPE!
+        // Transaction aborted. NOT WITHIN ZONE!
 
     });
 
 ```
 
-If you call another function, it will also be executing in the current transaction scope:
+If you call another function, it will also be executing in the current transaction zone:
 
 ```js
 
@@ -126,33 +126,33 @@ If you call another function, it will also be executing in the current transacti
     });
 
     function externalFunction () {
-        db.friends.add({name: "my friend"}); // WITHIN SCOPE!
+        db.friends.add({name: "my friend"}); // WITHIN ZONE!
     }
 
 ```
 
-_**BUT**_ be aware that scope is lost if using non-indexedDB compatible Promises (like standard Promise):
+_**BUT**_ be aware that zone is lost if using non-indexedDB compatible Promises (like standard Promise):
 
 ```js
+let Bluebird = require('bluebird');
 db.transaction('rw', db.cars, function () {
     //
     // Transaction block
     //
-    db.cars.put({id: 3}).then (function() {
+    return db.cars.put({id: 3}).then (function() {
         // Avoid returning other kinds of promises here:
-        return new window.Promise(function(resolve, reject){
+        return new Bluebird(function(resolve, reject){
             resolve();
         });
     }).then(function() {
-        // You'll successfully end-up here, but any further call to db
-        // will fail with "Transaction Inactive" error.
-        return db.cars.get(3); // WILL FAIL WITH TRANSACTION INACTIVE!
+        // You'll be outside the zone here, unless you use Dexie.Promise or window.Promise.
+        return db.cars.get(3);
     });
 
-});
+}); // Transaction will fail with 'PrematureCommitError' (as of Dexie 2.0.0)
 ```
 
-so make sure to only use Dexie.Promise within a transaction scope.
+so make sure to only use Dexie.Promise within a transaction zone. In Dexie 2.0, it's ok to use the global Promise within transaction zones, because it is patched for transaction-safety within the zone.
 
 ### The Auto-Commit Behavior of IndexedDB Transactions
 
@@ -160,7 +160,7 @@ IndexedDB will commit a transaction as soon as it isn't used within a tick. This
 
 ### Accessing Transaction Object
 
-As long as you are within the transaction scope, the [Transaction](Transaction) object is returned using the [Dexie.currentTransaction](Dexie.currentTransaction) [Promise-static](Promise.PSD) property.
+As long as you are within the transaction zone, the [Transaction](Transaction) object is returned using the [Dexie.currentTransaction](Dexie.currentTransaction) [Promise-static](Promise.PSD) property.
 
 ### Nested Transactions
 
@@ -170,15 +170,15 @@ Dexie supports nested transactions. A nested transaction must be in a compatible
 
     db.transaction('rw', db.friends, db.pets, db.cars, function () {
 
-        // MAIN TRANSACTION SCOPE
+        // MAIN TRANSACTION ZONE
 
         db.transaction('rw', db.friends, db.cars, function () {
 
-            // SUB TRANSACTION SCOPE
+            // SUB TRANSACTION ZONE
 
             db.transaction('r', db.friends, function () {
 
-                // SUB- of SUB-TRANSACTION SCOPE
+                // SUB- of SUB-TRANSACTION ZONE
 
             });
         });
