@@ -26,7 +26,7 @@ db.transaction ('rw', db.friends, () => {
     });
 });
 ```
-*Dont call setTimeout() or any other async API from inside a transaction.
+*Dont call setTimeout() or any other async API from inside a transaction.*
 
 
 ```js
