@@ -80,7 +80,7 @@ When accessing the database within the given scope function, any [Table](Table)-
 
 ### Transaction Scope
 
-The Transaction Scope is the places in your code where your transaction remains active. I'll sometimes refer to it as the Transaction *Zone*. The obvious scope is of course your callback function to the transaction() method, but the scope will also extend to every callback (such as then(), each(), toArray(), ...) originated from any database operation. Here are some samples that clarifies the scope:
+The Transaction Scope is the places in your code where your transaction remains active. I'll sometimes refer to it as the Transaction [*Zone*](Promise.PSD). The obvious scope is of course your callback function to the transaction() method, but the scope will also extend to every callback (such as then(), each(), toArray(), ...) originated from any database operation. Here are some samples that clarifies the scope:
 
 ```js
 
