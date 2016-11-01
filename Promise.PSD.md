@@ -39,7 +39,7 @@ In Dexie, PSD is used for:
 Thread-specific Data is one-dimentional. You can set Thread-static property that will be set for the currently running thread. PSD is a tree (or stack on most cases) where each new PSD acts as a stack frame that will derive from its parent. This makes PSD data automatically disappear when a Promise.newPSD() goes out of scope. This is also nescessary since Promise chains (unlike threads) can all root down the the same promise but be forked on certain frames.
 
 ### Difference from Angular's Zone.js
-Dexie's zone system is unobtrusive, meaning that it does not require your application to include a monkey-patching script at the top of the HTML page. Dexie's zone system only maintains zones between promises and does not propagate zones into other async apis, such as setTimeout() etc. The API is also more lightweight and differs from [Zone.js](https://github.com/angular/zone.js/) and the [TC39 Zone proposal](https://github.com/domenic/zones).
+Dexie's zone system is unobtrusive, meaning that it does not require your application to include a monkey-patching script at the top of the HTML page. Dexie's zone system only maintains zones between promises and does not propagate zones into other async apis, such as setTimeout() etc. The API is also more lightweight. Currently, the API differs a lot from [Zone.js](https://github.com/angular/zone.js/) as well as the [TC39 Zone proposal](https://github.com/domenic/zones).
 
 ### Non-Standard
 
