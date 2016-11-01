@@ -1,6 +1,6 @@
 Dexie.Promise.PSD is a custom [Zone system](https://github.com/domenic/zones) to maintain ongoing transactions. Unlike other zone implementations, Dexie's zones are unobtrusive, meaning that the zone system does not require monkey-patching of your entire application. Dexie is not dependant on zone.js or any other zone implementation.
 
-As of Dexie 2.0.0-beta.4, this zone system is also capable of maintaining zones between native await expressions (can be tested in Chrome 55 or Edge 14 (with experimental flags on)).
+As of Dexie 2.0.0-beta.4, this zone system is also capable of maintaining zones between await expressions (transpiled or native. Native support is tested with Chrome 55 beta and Edge 14 with experimental flags on. Transpiled support is tested with babel and typescript).
 
 ### Syntax
 
