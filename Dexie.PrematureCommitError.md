@@ -41,9 +41,19 @@ db.transaction('r', db.friends, () => {
 
 #### THIS IS OK (in Dexie 2.0.0 and above):
 ```js
+db.transaction('r', db.friends, function () {
+    // In Dexie 2.0, it's ok to use the global Promise (Promise.all() in this case)
+    return Promise.all([
+        db.friends.get(1),
+        db.friends.get(2)
+    ]);
+});
+```
+*Or with async:*
+```js
 db.transaction('r', db.friends, async () => {
     // In Dexie 2.0, it's ok to use the global Promise (Promise.all() in this case)
-    let twoFriends = await Promise.all([
+    return await Promise.all([
         db.friends.get(1),
         db.friends.get(2)
     ]);
