@@ -47,10 +47,6 @@ db.transaction('r', db.friends, async () => {
         db.friends.get(1),
         db.friends.get(2)
     ]);
-
-    // It's ok to await a promise that resolves directly, even if it's async.
-    let dummy = await Promise.resolve(42); // Also ok.
-    let dummy2 = await 42; // Also ok.
 });
 ```
 
