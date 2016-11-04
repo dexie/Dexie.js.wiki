@@ -6,8 +6,8 @@ Did you write something based on Dexie? Feel free to list it here. This wiki is 
 
 * [Dexie.Observable](Dexie.Observable.js)
 * [Dexie.Syncable](Dexie.Syncable.js)
-* [Dexie-mongoify](https://github.com/YuriSolovyov/Dexie-mongoify)
-* [dexie-relationships](https://github.com/ignasbernotas/dexie-relationships)
+* [Dexie-mongoify](https://github.com/YuriSolovyov/Dexie-mongoify) *MongoDB style API for Dexie*
+* [dexie-relationships](https://github.com/ignasbernotas/dexie-relationships) *Declare and query data with foreign keys*
 
 ## Known Adapters
 
