@@ -1,6 +1,7 @@
 Enables two-way synchronization with remote database of any kind.
 
 **NOTE: This addon is still in alpha development, and has been so for quite a while ;) **
+
 *I personally use it on a production application but it is in need of a code cleanup, as with dexie-observable.* 
 
 ### Dependency Tree
