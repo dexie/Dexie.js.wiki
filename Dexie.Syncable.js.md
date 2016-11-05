@@ -13,6 +13,13 @@ Enables two-way synchronization with remote database of any kind.
 ### Tutorial
 
 #### 1. Include Required Sources
+
+Install over npm
+```
+npm install dexie
+npm install dexie-observable
+npm install dexie-syncable
+```
 Make sure to include dexie.js, dexie-observable.js, dexie-syncable.js and an implementation of [ISyncProtocol](Dexie.Syncable.ISyncProtocol).
 
 ```js
@@ -33,13 +40,6 @@ Or if using plain html:
         ...
     </head><body>
     </body></html>
-```
-
-Install over npm
-```
-npm install dexie
-npm install dexie-observable
-npm install dexie-syncable
 ```
 
 
