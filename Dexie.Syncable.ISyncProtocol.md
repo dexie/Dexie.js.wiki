@@ -1,3 +1,5 @@
+Interface to implement for use with [Dexie.Syncable](Dexie.Syncable.js).
+
 ### Interface
 
 interface **ISyncProtocol** {<br/>
