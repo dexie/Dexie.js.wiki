@@ -13,16 +13,35 @@ Enables two-way synchronization with remote database of any kind.
 ### Tutorial
 
 #### 1. Include Required Sources
-In your HTML, make sure to include Dexie.js, Dexie.Observable.js, Dexie.Syncable.js and an implementation of [ISyncProtocol](Dexie.Syncable.ISyncProtocol).
+Make sure to include dexie.js, dexie-observable.js, dexie-syncable.js and an implementation of [ISyncProtocol](Dexie.Syncable.ISyncProtocol).
 
+```js
+import Dexie from 'dexie';
+import 'dexie-observable';
+import 'dexie-syncable';
+import 'your-sync-protocol-implementation';
+```
+
+Or if using plain html:
+
+```html
     <html><head>
-        <script src="dexie.min.js"></script>
+        <script src="dexie.js"></script>
         <script src="dexie-observable.min.js"></script>
         <script src="dexie-syncable.min.js"></script>
         <script src="WebSocketSyncProtocol.js"></script> <!-- Example implementation of ISyncProtocol -->
         ...
     </head><body>
     </body></html>
+```
+
+Install over npm
+```
+npm install dexie
+npm install dexie-observable
+npm install dexie-syncable
+```
+
 
 #### 2. Use UUID based Primary Keys ($$)
 Two way replication requires not to use auto-incremented keys if any sync node should be able to create objects no matter offline or online. Dexie.Syncable comes with a new syntax when defining your store schemas: the double-dollar prefix ($$). Similary to the ++ prefix in Dexie (meaining auto-incremented primary key), the double-dollar prefix means that the key will be given a universally unique identifier (UUID), in string format (For example "9cc6768c-358b-4d21-ac4d-58cc0fddd2d6").
