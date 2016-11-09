@@ -95,7 +95,7 @@ new Dexie('MyDatabase').open().then(function (db) {
 ```
 [Open sample in jsfiddle](https://jsfiddle.net/dfahlander/b8Levamm/)
 
-### Sample: Instanciate a Dexie with custom addon
+### Sample: Instantiate a Dexie with custom addon
 ```js
 
 // Define the addon
