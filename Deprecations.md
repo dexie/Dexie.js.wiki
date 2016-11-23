@@ -34,61 +34,26 @@ Reason: It's just a rarely used sugar for trans.on('complete', callback). Was ne
 
 Workaround: Use [trans.on('complete', callback)](Transaction.on.complete)
 
-## [Transaction.table (tableName)](Transaction.table())
-Deprecated since v1.5.0
-
-Will go obsolete in: v3.0.0
-
-Reason: Returned table is no longer bound to given transaction. As of Dexie 1.4, there are only a single Table
-instance per ObjectStore in the database. 
-
-Workaround: Use [db.table()](Dexie.table()) instead the same way you would have used trans.table(). It might seem unsafe to pick the table from the global db instance when you really wanted to access the transaction, but dexie keeps track of the currently ongoing transaction by using its own [zone system](Promise.PSD). Multiple transaction can still execute in parallell and you'll still be able to access your specific transaction in each zone.
-
-## Transaction.[tableName]
-Deprecated since v1.5.0
-
-Will go obsolete in: v3.0.0
-
-Reason: Tables are no longer bound to given transaction.
-
-Workaround: Use db.[tableName] instead. 
-
-Before:
-```js
-db.version(x).upgrade (function (trans) {
-    trans.friends.toCollection().modify({upgraded: true});
-});
-```
-
-After:
-```js
-db.version(x).upgrade (function () {
-    db.friends.toCollection().modify({upgraded: true});
-});
-```
-
-*It might seem unsafe to pick the table from the global db instance when you really wanted to access the transaction, but dexie keeps track of the currently ongoing transaction by using its own [zone system](Promise.PSD). Multiple transaction can still execute in parallell and you'll still be able to access your specific transaction in each zone.*
-
 ## [Transaction.tables](https://github.com/dfahlander/Dexie.js/wiki/Transaction#tables--object)
 Deprecated since v1.5.0
 
 Will go obsolete in: v3.0.0
 
-Reason: Collection of tables are no longer bound to given transaction. It might seem unsafe to pick the table from the global db instance when you really wanted to access the transaction, but dexie keeps track of the currently ongoing transaction by using its own [zone system](Promise.PSD). Multiple transaction can still execute in parallell and you'll still be able to access your specific transaction in each zone.
+Reason: Transaction-bound tables are created runtime using trans.table(tableName) or property getters for trans[tableName]. The Transaction constructor will no longer create those instances in advance. This is to optimize the Transaction constructor. Because of that, we cannot provide a tables property containing eagerly instanciated Table instances.
 
 Workaround: See code snipped below:
 
 ```js
-trans.storeNames.map(name => db.table(name))
+trans.storeNames.map(name => trans.table(name))
 ```
 
-Note: The workaround returns Array<WriteablTable> whilst Transaction.tables property contained a map between
+Note: The workaround returns Array<Table> whilst Transaction.tables property contained a map between
 table names and instances.
 
 ## WriteableTable and WriteableCollection
 
 Obsolete since: v2.0.0
 
-Reason: Part of general diet of the dexie code base. Since version 1.4.0, Table instances are singletons per table type and no more dynamically created per transaction. There's no need to separate between WriteableTable and Table anymore. 
+Reason: Part of general diet of the dexie code base. Since version 1.4.0, Table instances are singletons per table type and no more dynamically created (unless you use Transaction.prototype.table(), which will still return a transaction-bound table as of Dexie 2.0.0-beta.5). There's no need to separate between WriteableTable and Table anymore. 
 
 Workaround: For normal apps, this has no complications at all, but if you're writing an addon that extends WriteableTable or WriteableCollection, you'll need to change that to extend Table and Collection instead.
