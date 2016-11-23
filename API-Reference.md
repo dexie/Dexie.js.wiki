@@ -280,21 +280,13 @@ db.version(1).stores({
 function getBandsStartingWithA () {
 
     // Query
-    return db.bands
-        .where ('name')
-        .startsWith ('A')
-        .toArray()
-
-    .then (bands => {
-
-        // Set genre and albums as direct properties on each result
+    return db.bands.where('name').startsWith('A').toArray(bands => {
         return Promise.all (bands.map (band =>
           Promise.all([
             db.genres.get (band.genreId),
-            db.albums.where('id')
-              .anyOf (band.albumIds)
-              .toArray ()
+            db.albums.where('id').anyOf(band.albumIds).toArray()
           ]).then (result => {
+            // Set genre and albums as direct properties on each result
             [band.genre, band.albums] = result;
             return band;
           });
