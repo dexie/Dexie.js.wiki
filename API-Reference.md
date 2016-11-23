@@ -223,13 +223,22 @@ Reference: [Table.filter()](Table.filter())
 ```js
 db.friends
     .where('[firstName+lastName]')
-    .equals(["Hillary", "Clinton"])
+    .equals(["Angela", "Merkel"])
     .first()
-    .then(function (president) {
+    .then(function (forbundskansler) {
         ...
     });
 ```
 [Read more about compound index](Compound Index)
+
+```js
+db.friends
+    .where('[firstName+lastName]')
+    .between([["Angela", ""], ["Angela", "\uffff"])
+    .toArray(function (angelasSortedByLastName) {
+        // This query is equal to "select * from friends where firstName='Angela' order by lastName"
+    });
+```
 
 ```js
 db.friends
