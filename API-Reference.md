@@ -235,8 +235,10 @@ db.friends
 db.friends
     .where('[firstName+lastName]')
     .between([["Angela", ""], ["Angela", "\uffff"])
-    .toArray(function (angelasSortedByLastName) {
-        // This query is equal to "select * from friends where firstName='Angela' order by lastName"
+    .toArray()
+    .then(function (angelasSortedByLastName) {
+        // This query is equal to:
+        //   "select * from friends where firstName='Angela' order by lastName"
     });
 ```
 
