@@ -277,8 +277,6 @@ db.version(1).stores({
     bands: '++id,name,*albumIds,genreId'
 });
 
-var all = Dexie.Promise.all;
-
 function getBandsStartingWithA () {
 
     // Query
@@ -290,8 +288,8 @@ function getBandsStartingWithA () {
     .then (bands => {
 
         // Set genre and albums as direct properties on each result
-        return all (bands.map (band =>
-          all([
+        return Promise.all (bands.map (band =>
+          Promise.all([
             db.genres.get (band.genreId),
             db.albums.where('id')
               .anyOf (band.albumIds)
