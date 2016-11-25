@@ -3,9 +3,10 @@ Start filtering the object store by creating a [WhereClause](WhereClause) instan
 ### Syntax
 
 ```javascript
+// Dexie 1.x and 2.x:
 table.where(indexOrPrimaryKey)
 
-// Dexie 2.0:
+// Dexie 2.x only:
 table.where(keyPathArray);
 table.where({keyPath1: value1, keyPath2: value2, ...});
 ```
