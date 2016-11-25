@@ -50,6 +50,15 @@ If operation fails, returned promise will reject, calling any [Promise.catch()](
 
 ### Sample
 ```js
+db.friends.get(1, function (firstFriend) {
+    alert ("Friend with id 1: " + firstFriend.name);
+});
+
+db.friends.get(1).then (function (firstFriend) {
+    alert ("Friend with id 1: " + firstFriend.name);
+});
+
 let firstFriend = await db.friends.get(1);
+
 let austinPowers = await db.friends.get({firstName: "Austin", lastName: "Powers"});
 ```
