@@ -67,6 +67,8 @@ db.friends.get({firstName: "Austin", lastName: "Powers"}, austin => {
     //..
 });
 
-let firstFriend = await db.friends.get(1);
-
+async function foo() {
+    let firstFriend = await db.friends.get(1);
+    console.log(firstFriend);
+}
 ```
