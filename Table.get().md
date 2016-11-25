@@ -3,7 +3,7 @@
 ```js
 table.get(primaryKey, callback);
 
-// Dexie 2.0.0 only:
+// Dexie 2.0.0:
 table.get({keyPath1: value1, keyPath2: value2, ...}, callback);
 ```
 
