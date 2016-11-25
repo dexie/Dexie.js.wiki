@@ -69,5 +69,4 @@ db.friends.get({firstName: "Austin", lastName: "Powers"}, austin => {
 
 let firstFriend = await db.friends.get(1);
 
-let austinPowers = await db.friends.get({firstName: "Austin", lastName: "Powers"});
 ```
