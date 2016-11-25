@@ -17,7 +17,7 @@ Acts as the base class for exceptions that can be returned in rejected Dexie pro
     * [Dexie.DatabaseClosedError](Dexie.DatabaseClosedError)
     * [Dexie.DataCloneError](Dexie.DataClonError)
     * [Dexie.DataError](Dexie.DataError)
-    * [Dexie.IncompatiblePromiseError](Dexie.IncompatiblePromiseError)
+    * *[Dexie.IncompatiblePromiseError](Dexie.IncompatiblePromiseError)  (Obsolete since v2.0.0)*
     * [Dexie.InternalError](Dexie.InternalError)
     * [Dexie.InvalidAccessError](Dexie.InvalidAccessError)
     * [Dexie.InvalidArgumentError](Dexie.InvalidArgumentError)
@@ -37,14 +37,6 @@ Acts as the base class for exceptions that can be returned in rejected Dexie pro
     * [Dexie.TransactionInactiveError](Dexie.TransactionInactiveError)
     * [Dexie.UnknownError](Dexie.UnknownError)
     * [Dexie.UnsupportedError](Dexie.UnsupportedError)
-    * [Dexie.InternalError](Dexie.InternalError)
-    * [Dexie.DatabaseClosedError](Dexie.DatabaseClosedError)
-    * *[Dexie.IncompatiblePromiseError](Dexie.IncompatiblePromiseError)  (Obsolete since v2.0.0)*
-    * [Dexie.UnknownError](Dexie.UnknownError)
-    * [Dexie.ConstraintError](Dexie.ConstraintError)
-    * [Dexie.DataError](Dexie.DataError)
-    * [Dexie.TransactionInactiveError](Dexie.TransactionInactiveError)
-    * [Dexie.ReadOnlyError](Dexie.ReadOnlyError)
     * [Dexie.VersionError](Dexie.VersionError)
 
 ### Sample
