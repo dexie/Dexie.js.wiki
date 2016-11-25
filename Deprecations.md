@@ -1,3 +1,5 @@
+*NOTICE: The deprecation of Transaction.table() and Transaction[table] is taken back (un-deprecated) and will be continously maintained in 2.0.0-beta.5 and forward. There are no plans to ever deprecated them. From now on, these will return transaction-bound tables that don't take Dexie.currentTransaction into account when being operated on.*
+
 ## [Dexie.on.error / db.on('error')](Dexie.on.error)
 Deprecated since v1.5.0
 
