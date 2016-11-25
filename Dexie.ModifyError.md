@@ -5,7 +5,7 @@
     * Dexie.ModifyError
 
 ### Description 
-Error that may occur in [WriteableCollection.modify()](WriteableCollection.modify()) and [WriteableCollection.delete()](WriteableCollection.delete())
+Error that may occur in [Collection.modify()](Collection.modify()) and [Collection.delete()](Collection.delete())
 
 The methods that may throw this error can perform mulpiple operations on a collection.  Therefore this error object will contain an array of the errors the occurred during the failed operations. 
 

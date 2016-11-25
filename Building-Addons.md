@@ -34,7 +34,7 @@ Dexie.addons.push(ForEachAddon);
 
 
 #### Understanding where Dexie classes reside
-Dexie classes such as Collection, Table, WriteableTable are created in the closure scope of the Dexie constructor. To extend the prototypes you must work with an instance of Dexie. See example above.
+Dexie classes such as Collection, Table are created in the closure scope of the Dexie constructor. To extend the prototypes you must work with an instance of Dexie. See example above.
 
 #### Overriding existing methods
 To override an existing method on any class, you can just change its current value to your own function. A handy function for overriding is the Dexie.override() function. Example:
@@ -61,7 +61,7 @@ All inner classes (Collection, WhereClause, Table, Transaction, etc) use prototy
 So to extend or override methods on the main class (Dexie), you should change the property on the given db instance that your addon retrieves in its first argument. For all other internal classes, such as Collection, WhereClause, Table, etc, all methods are prototyped, so you can override the prototype of it.
 
 #### Creating Subclasses
-Another way to extend dexie is to derive from it or make your extension create new classes that derives from existing ones. For example, you could derive from Table or WriteableTable and then override the protected method db._tableFactory() method and create your instance there.
+Another way to extend dexie is to derive from it or make your extension create new classes that derives from existing ones. For example, you could derive from Table and then override the protected method db._tableFactory() method and create your instance there.
 
 #### Alternate way of doing an addon
 Instead of registering into Dexie.addons, you could instead create a derived class and call it something else. Example:

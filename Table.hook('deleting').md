@@ -29,7 +29,7 @@ db.[tableName].hook('deleting').unsubscribe(yourListenerFunction)
 
 ### Description
 
-This event is called whenever an object is about to be deleted from the database no matter which method is used. Methods that may delete objects are WriteableTable.delete(), WriteableTable.clear(), WriteableCollection.delete() but also WriteableCollection.modify() since it might be used for deleting objects as well.
+This event is called whenever an object is about to be deleted from the database no matter which method is used. Methods that may delete objects are Table.delete(), Table.clear(), Collection.delete() but also Collection.modify() since it might be used for deleting objects as well.
 
 A subscriber may use the given `transaction` object to do additional operations on the database. The chain of operations can be considered atomic since the subscriber can work on the same transaction as being used for deleting the object. 
 

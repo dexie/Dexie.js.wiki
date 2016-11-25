@@ -31,7 +31,7 @@ db.[tableName].hook('updating').unsubscribe(yourListenerFunction)
 
 ### Description
 
-This event is called whenever an existing database object is about to be updated (through any of the following methods: [put()](WriteableTable.put()), [update()](WriteableTable.update()) or [modify()](WriteableCollection.modify()). Calling [put()](WriteableTable.put()) will only result in an <i>updating</i> event in case it results in replacing an existing object, otherwise, if [put()](WriteableTable.put()) results in an object creation, the <i>creating</i> event will be triggered
+This event is called whenever an existing database object is about to be updated (through any of the following methods: [put()](Table.put()), [update()](Table.update()) or [modify()](Collection.modify()). Calling [put()](Table.put()) will only result in an <i>updating</i> event in case it results in replacing an existing object, otherwise, if [put()](Table.put()) results in an object creation, the <i>creating</i> event will be triggered
 
 A subscriber may use the given `transaction` object to do additional operations on the database. The chain of operations can be considered atomic since the subscriber can work on the same transaction as being used for updating the object. If any exception or database error event occur, the entire transaction will abort.
 

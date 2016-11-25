@@ -28,7 +28,7 @@ db.[tableName].hook('creating').unsubscribe(yourListenerFunction)
 
 ### Description
 
-This event is called whenever an object is being added into the database no matter which method is used. When calling [WriteableTable.add()](WriteableTable.add()), it will always be called. But when calling [WriteableTable.put()](WriteableTable.put()) it will only be called if the operation results in an object creation. If it would result in replacing an existing object, hook('updating') will be triggered.
+This event is called whenever an object is being added into the database no matter which method is used. When calling [Table.add()](Table.add()), it will always be called. But when calling [Table.put()](Table.put()) it will only be called if the operation results in an object creation. If it would result in replacing an existing object, hook('updating') will be triggered.
 
 A subscriber may use the given `transaction` object to do additional operations on the database. The chain of operations can be considered atomic since the subscriber can work on the same transaction as being used for creating the object. If any exception or database error event occur, the entire transaction will abort.
 

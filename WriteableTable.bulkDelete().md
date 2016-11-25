@@ -1,25 +1,4 @@
-*Since v1.3.6*
+Content has been moved to [Table.bulkDelete()](Table.bulkDelete())
 
-### Syntax
+In Dexie v2, WriteableTable was incorporated into Table. There's no difference in usage, so this new documentation also applies to Dexie 1.x.
 
-```js
-db.table.bulkDelete(keys : Array)
-```
-
-### Return Value
-
-Promise
-
-### Remarks
-
-Deletes given keys and returns a Promise that resolves when keys are deleted.
-
-### See also
-
-[WriteableTable.bulkAdd()](WriteableTable.bulkAdd())
-
-[WriteableTable.bulkPut()](WriteableTable.bulkPut())
-
-[WriteableTable.delete()](WriteableTable.delete())
-
-[WriteableCollection.delete()](WriteableCollection.delete())

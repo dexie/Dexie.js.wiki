@@ -1,14 +1,3 @@
-Return a collection of all items in table.
+Content has been moved to [Table.toCollection()](Table.toCollection())
 
-### Syntax
-
-    table.toCollection()
-
-### Return Value
-
-[WriteableCollection](WriteableCollection)
-
-### Remarks
-
-Returns an unfiltered collection containing all objects in the store.
-
+In Dexie v2, WriteableTable was incorporated into Table.

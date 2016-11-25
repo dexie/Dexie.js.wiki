@@ -11,7 +11,7 @@ _Since v1.2_
 
 ### Return Value
 
-[Collection](Collection) or [WriteableCollection](WriteableCollection) depending on table type
+[Collection](Collection)
 
 ### Remarks
 Queries the collection for all valid values that does not match given value. Note that you will only find values that are valid indexedDB keys.

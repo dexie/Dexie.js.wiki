@@ -13,7 +13,7 @@ _Since v1.3.0_
 
 ### Return Value
 
-[Collection](Collection) or [WriteableCollection](WriteableCollection) depending on table type
+[Collection](Collection)
 
 ### Remarks
 

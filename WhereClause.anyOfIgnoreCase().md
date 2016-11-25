@@ -14,7 +14,7 @@
 
 ### Return Value
 
-[Collection](Collection) or [WriteableCollection](WriteableCollection) depending on table type
+[Collection](Collection)
 
 ### Remarks
 Search an index for keys that matches any of given strings, ignoring case differences.

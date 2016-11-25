@@ -25,7 +25,7 @@ Dexie also supports queuing operations, meaning you can start using the database
 
 ### The Table Classes
 
-[Table](Table) and its subclass [WriteableTable](WriteableTable) represents an object store. Table instances can be transactional or non-transactional. On your Dexie instance you will have direct access to non-transactional instances of WriteableTable for each object store you have [defined in your schema](Version.stores()).
+[Table](Table) represents an object store. On your Dexie instance you will have direct access to instances of Table for each object store you have [defined in your schema](Version.stores()).
 
 ```js
     var db = new Dexie("FriendsAndPetsDB");
@@ -42,9 +42,9 @@ Dexie also supports queuing operations, meaning you can start using the database
 _Note: `++id` (or `id++`) on the primary key means that it will be auto-incremented_
 _Note2: You only need to specify properties that you wish to index. The object store will allow any properties on your stored objects but you can only query them by indexed properties_
 
-As you can see, `db.friends` and `db.pets` are instances of [WriteableTable](WriteableTable) that you can operate on directly.
+As you can see, `db.friends` and `db.pets` are instances of [Table](Table) that you can operate on directly.
 
-[Table](Table) and [WriteableTable](WriteableTable) are the entry points for doing all operations to your object stores, such as querying, adding, putting, deleting, clearing and modifying your data.
+[Table](Table) is the entry points for doing all operations to your object stores, such as querying, adding, putting, deleting, clearing and modifying your data.
 
 If you are using Visual Studio 2013 or 2015, you'll get marvelous code completion when using Dexie because Visual Studio will run the code in background and detect everything that Dexie puts on its api. You can see some benefits of coding if you start to type:
 
@@ -87,7 +87,8 @@ Notes:
 
 #### Transaction Lifetime
 
-IndexedDB transactions are short-lived. Remember that! :) A transaction is auto-committed once you do not do anything with it within a javascript tick. So, if you do `setTimeout(cb, 0)` anywhere, don't expect your transaction to live! The only way of keeping a transaction alive between ticks is to perform a database operation on it. Then it will live until that operation fails (catch()) or succeeds (then()). You can then do another operation to keep it alive some more time, etc. However, keeping a transaction alive like that is not a good coding practice. There might be situations where you would interact with an ajax server and wish to keep the transaction alive between the ajax calls. In that situation, it is better to emulate atomicity differently than in a transaction because keeping a transaction alive will block the database.
+A transaction is auto-committed once you do not do anything with it. So, if you do `setTimeout(cb, 0)` anywhere, don't expect your transaction to live when the callback comes back! The only way of keeping a transaction alive between ticks is to perform a database operation on it. Then it will live until that operation fails (catch()) or succeeds (then()). You can then do another operation to keep it alive some more time, etc. There might be situations where you would interact with other async APIs within a transaction (WebCrypto, fetch, $.ajax, etc). In that situation, it is often better to think twice if you should keep the transaction ongoing through the other async call. If you however decide that you need this, there's a new method in Dexie v2: Dexie.waitFor() that may keep the current transaction
+alive until given Promise is fulfilled. See [Dexie.waitFor()](Dexie.waitFor()).
 
 There is no commit() method on transactions, because it is not needed since it will auto-commit if no errors occur. You can abort() it however.
 

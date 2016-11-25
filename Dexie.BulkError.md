@@ -5,7 +5,7 @@
     * Dexie.BulkError
 
 ### Description 
-Error that may occur in [WriteableTable.bulkAdd()](WriteableTable.bulkAdd()).
+Error that may occur in [Table.bulkAdd()](Table.bulkAdd()).
 
 The method that may throw this error can perform multiple operations on a table.  Therefore this error object will contain an array of the errors the occurred during the failed operations. 
 

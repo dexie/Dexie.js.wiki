@@ -8,7 +8,7 @@ version.upgrade (upgraderFunction);
 <table>
   <tr>
     <td>upgraderFunction</td>
-    <td>Callback function with signature <code>function(transaction){}</code> where <code>transaction</code> is an instance of <code>WriteableTransaction</code></td>
+    <td>Callback function with signature <code>function(transaction){}</code> where <code>transaction</code> is an instance of <code>Transaction</code></td>
   </tr>
 </table>
 

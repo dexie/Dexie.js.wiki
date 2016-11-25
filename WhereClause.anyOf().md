@@ -12,7 +12,7 @@
 
 ### Return Value
 
-[Collection](Collection) or [WriteableCollection](WriteableCollection) depending on table type
+[Collection](Collection)
 
 ### Implementation Details
 

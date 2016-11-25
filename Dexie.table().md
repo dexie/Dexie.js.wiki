@@ -14,7 +14,7 @@ db.table(storeName)
 
 ### Return Value
 
-[WriteableTable](WriteableTable)
+[Table](Table)
 
 ### NOTES
 

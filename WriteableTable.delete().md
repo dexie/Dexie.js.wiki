@@ -1,26 +1,4 @@
-Delete object from store.
+Content has been moved to [Table.delete()](Table.delete())
 
-### Syntax
-
-    table.delete(primaryKey)
-
-### Parameters
-<table>
-<tr><td>primaryKey</td><td>Primary key of the object to delete</td></tr>
-</table>
-
-### Return Value
-
-[Promise](Promise) that resolves successfully with an undefined result, no matter if a record was deleted or not. Rejection happens if the provided key is not a valid key (not a Number, String, Date or Array<Number | String | Date>) or if the current transaction is readonly or inactive.
-
-### Remarks
-
-Deletes the object and resolves or rejects the returned promise when done.
-
-### See Also
-[WriteableCollection.delete()](WriteableCollection.delete())
-
-[WriteableTable.clear()](WriteableTable.clear())
-
-[Dexie.delete()](Dexie.delete())
+In Dexie v2, WriteableTable was incorporated into Table. There's no difference in usage, so this new documentation also applies to Dexie 1.x.
 

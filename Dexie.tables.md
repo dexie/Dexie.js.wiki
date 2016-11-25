@@ -10,7 +10,7 @@
 
 ### Type
 
-Array&lt;[WriteableTable](WriteableTable)&gt;
+Array&lt;[Table](Table)&gt;
 
 ### Sample
 

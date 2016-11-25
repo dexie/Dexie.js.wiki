@@ -183,7 +183,7 @@ Enable on('ready') subscribers to use db before open() is complete.
 The database name.
 
 #### [&#91;table&#93;](Dexie.[table])
-Each object store defined in [version().stores()](Version.stores()) gets a [WriteableTable](WriteableTable) instance named by the object store.
+Each object store defined in [version().stores()](Version.stores()) gets a [Table](Table) instance named by the object store.
 
 #### [tables](Dexie.tables)
 Javascript Array containing all Table instances.

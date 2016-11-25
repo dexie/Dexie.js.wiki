@@ -1,18 +1,4 @@
-Delete all objects from the store.
+Content has been moved to [Table.clear()](Table.clear())
 
-### Syntax
+In Dexie v2, WriteableTable was incorporated into Table. There's no difference in usage, so this new documentation also applies to Dexie 1.x.
 
-    table.clear()
-
-### Return Value
-
-[Promise](Promise)
-
-### Remarks
-
-Deletes all objects and resolves or rejects the returned promise when done.
-
-### See Also
-[WriteableCollection.delete()](WriteableCollection.delete())
-
-[Dexie.delete()](Dexie.delete())

@@ -10,8 +10,6 @@
 * [Transaction](Transaction)
 * [Version](Version)
 * [WhereClause](WhereClause)
-* [WriteableCollection](WriteableCollection) extends [Collection](Collection)
-* [WriteableTable](WriteableTable) extends [Table](Table)
 
 ### [Cheat Sheet](#quick-reference)
 Jump directly to [Quick Reference](#quick-reference)
@@ -21,7 +19,7 @@ Jump directly to [Quick Reference](#quick-reference)
 
 ### Operators & filters
 * [WhereClause](WhereClause)
-* [WriteableCollection](WriteableCollection)
+* [Collection](Collection)
 
 ### Addons, Adapters and Derived Work
 [Derived Work](DerivedWork)
@@ -104,13 +102,13 @@ Reference: [Table.mapToClass()](Table.mapToClass())
 db.friends.add({name: "Josephine", age: 21});
 ```
 
-Reference: [WriteableTable.add()](WriteableTable.add())
+Reference: [Table.add()](Table.add())
 
 ```js
 db.people.bulkAdd([{name: "Foo"},{name: "Bar"}]);
 ```
 
-Reference: [WriteableTable.bulkAdd()](WriteableTable.bulkAdd())
+Reference: [Table.bulkAdd()](Table.bulkAdd())
 
 
 #### Update Items
@@ -119,7 +117,7 @@ Reference: [WriteableTable.bulkAdd()](WriteableTable.bulkAdd())
 db.friends.put({id: 4, name: "Foo", age: 33});
 ```
 
-Reference: [WriteableTable.put()](WriteableTable.put())
+Reference: [Table.put()](Table.put())
 
 ```js
 db.friends.bulkPut([
@@ -128,13 +126,13 @@ db.friends.bulkPut([
 ]);
 ```
 
-Reference: [WriteableTable.bulkPut()](WriteableTable.bulkPut())
+Reference: [Table.bulkPut()](Table.bulkPut())
 
 ```js
 db.friends.update(4, {name: "Bar"});
 ```
 
-Reference: [WriteableTable.update()](WriteableTable.update())
+Reference: [Table.update()](Table.update())
 
 ```js
 db.customers
@@ -143,7 +141,7 @@ db.customers
     .modify({discount: 0.5});
 ```
 
-Reference: [WriteableCollection.modify()](WriteableCollection.modify())
+Reference: [Collection.modify()](Collection.modify())
 
 
 #### Delete items
@@ -152,13 +150,13 @@ Reference: [WriteableCollection.modify()](WriteableCollection.modify())
 db.friends.delete(4);
 ```
 
-Reference: [WriteableTable.delete()](WriteableTable.delete())
+Reference: [Table.delete()](Table.delete())
 
 ```js
 db.friends.bulkDelete([1,2,4]);
 ```
 
-Reference: [WriteableTable.bulkDelete()](WriteableTable.bulkDelete())
+Reference: [Table.bulkDelete()](Table.bulkDelete())
 
 ```js
 db.logEntries
@@ -166,7 +164,7 @@ db.logEntries
     .delete();
 ```
 
-Reference: [WriteableCollection.delete()](WriteableCollection.delete())
+Reference: [Collection.delete()](Collection.delete())
 
 #### Query Items
 ```js
@@ -208,7 +206,7 @@ db.friends
     .modify({discount: 0.5});
 ```
 
-References: [Table.where()](Table.where()), [WhereClause](WhereClause), [WriteableCollection.modify()](WriteableCollection.modify())
+References: [Table.where()](Table.where()), [WhereClause](WhereClause), [Collection.modify()](Collection.modify())
 
 ```js
 db.friends
