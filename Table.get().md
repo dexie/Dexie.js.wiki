@@ -48,7 +48,7 @@ If callback is specified and operation succeeds, given callback will be called a
 If operation fails, returned promise will reject, calling any [Promise.catch()](Promise.catch()) callback.
 
 
-### Sample
+### Samples
 ```js
 db.friends.get(1, function (firstFriend) {
     alert ("Friend with id 1: " + firstFriend.name);
