@@ -54,6 +54,6 @@ table names and instances.
 
 Obsolete since: v2.0.0
 
-Reason: Part of general diet of the dexie code base. Since version 1.4.0, Table instances are singletons per table type and no more dynamically created (unless you use Transaction.prototype.table(), which will still return a transaction-bound table as of Dexie 2.0.0-beta.5). There's no need to separate between WriteableTable and Table anymore. 
+Reason: Part of general diet of the dexie code base. There's no point of separating Writeable- from non-Writeable Tables and Collections. Rationale: If you're in a readonly transaction and access a method like put(), add() etcs, it is better you get a rejected Promise than just a runtime error about the non-exitance of that method.
 
-Workaround: For normal apps, this has no complications at all, but if you're writing an addon that extends WriteableTable or WriteableCollection, you'll need to change that to extend Table and Collection instead.
+Workaround: For normal apps, this has no complications at all, but if you're writing an addon that extends WriteableTable or WriteableCollection, you'll need to change that to extend Table and Collection instead. This will work on older Dexie's as well.
