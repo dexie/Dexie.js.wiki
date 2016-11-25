@@ -18,12 +18,8 @@ table.where({keyPath1: value1, keyPath2: value2, ...});
     <td>Strings identifying keyPaths to filter on. Must match a compound index or primary key.</td>
   </tr>
   <tr>
-    <td>keyPath1, keyPath2, ...</td>
-    <td>Strings identifying keyPath to filter on</td>
-  </tr>
-  <tr>
-    <td>value1, value2, ...</td>
-    <td>Values to match</td>
+    <td>{keyPath1: value1, keyPath2, value2...}</td>
+    <td>Equality criterias to match</td>
   </tr>
 </table>
 
@@ -50,8 +46,8 @@ db.friends.where("name").equalsIgnoreCase("david").each(function (friend) {
 ```
 
 ```js
-db.friends.where({name: "David"}).each(friends => {
-    console.log("Found: " + friend.name + ". Phone: " + friend.phoneNumber);
+db.friends.where({name: "David", age: 43}).first(friend => {
+    console.log("Found David, 43: " + JSON.stringify(friend));
 }).catch(error => {
     console.error(error.stack || error);
 });
