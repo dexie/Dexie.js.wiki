@@ -6,7 +6,7 @@ Start filtering the object store by creating a [WhereClause](WhereClause) instan
 table.where(indexOrPrimaryKey)
 
 // Dexie 2.0.0:
-table.where(keyPathArray: string[]);
+table.where(keyPathArray);
 table.where({keyPath1: value1, keyPath2: value2, ...});
 ```
 
