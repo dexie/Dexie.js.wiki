@@ -1,9 +1,10 @@
 ### Syntax
 
 ```js
+// Dexie 1.x and 2.x:
 table.get(primaryKey, callback);
 
-// Dexie 2.0.0:
+// Dexie 2.x only:
 table.get({keyPath1: value1, keyPath2: value2, ...}, callback);
 ```
 
@@ -19,12 +20,8 @@ table.get({keyPath1: value1, keyPath2: value2, ...}, callback);
     <td><i>optional</i></td>
   </tr>
   <tr>
-    <td>keyPath</td>
-    <td>String identifying keyPath to filter on</td>
-  </tr>
-  <tr>
-    <td>value</td>
-    <td>Value to match</td>
+    <td>{keyPath1: value1, keyPath2: value2, ...}</td>
+    <td>Criterias to filter</td>
   </tr>
 </table>
 
@@ -42,7 +39,7 @@ table.get({keyPath1: value1, keyPath2: value2, ...}, callback);
 
 ### Remarks
 
-Fetches object of given primaryKey or criteras ({keyPath1: value1, keyPath2: value2}) and returns the first matching result.
+Fetches object of given primaryKey or where given criteras ({keyPath1: value1, keyPath2: value2}) are fulfilled and returns the first matching result.
 
 If callback is omitted and operation succeeds, returned Promise will resolve with the result of the operation, calling any [Promise.then()](Promise.then()) callback.
 
