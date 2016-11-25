@@ -10,6 +10,10 @@ Dexie.waitFor(promise, timeout=60000)
 Dexie.waitFor(functionReturningPromise, timeout=60000)
 ```
 
+### Return Value
+
+[Promise](Promise)
+
 ### Description
 
 This method makes it possible execute asynchronic non-indexedDB work while still keeping current transaction alive. To accomplish this, a separate "thread" will keep the transaction alive by propagating dummy-requests on the transaction while the given promise or async function is being executed. Use this method with caution as it may keep a transaction alive for a long time in case the given promise is late to resolve. Keeping transaction alive means that it will block operations from other transactions while being locked.
