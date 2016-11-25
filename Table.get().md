@@ -2,6 +2,8 @@
 
 ```js
 table.get(primaryKey, callback);
+
+// Dexie 2.0.0 only:
 table.get({keyPath1: value1, keyPath2: value2, ...}, callback);
 ```
 
