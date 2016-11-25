@@ -55,3 +55,5 @@ db.friends.where({name: "David"}).each(friends => {
 ### See Also
 
 [WhereClause](WhereClause)
+
+[Collection](Collection)
