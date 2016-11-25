@@ -1,10 +1,5 @@
 Represents a collection of database objects. Note that it will not contain any objects by itself. Instead, it yields a preparation for how to execute a DB query. A query will be executed when calling methods that returns a Promise, such as [toArray()](Collection.toArray()) or [each()](Collection.each()).
 
-### Inheritance Hierarchy
-
-* Collection
-  * [WriteableCollection](WriteableCollection)
-
 ### Construction
 
 Collection constructor is private. Instances are returned from the [WhereClause](WhereClause) methods and some of the [Table](Table) methods.
@@ -66,6 +61,9 @@ Clone the query before manipulating it further (Does not clone database items).
 #### [count()](Collection.count())
 Get the number of items in the collection
 
+#### [delete()](Collection.delete())
+Delete all objects in the collection
+
 #### [desc()](Collection.desc())
 Sort in descending order
 
@@ -98,6 +96,9 @@ Get the last item in the collection
 
 #### [limit()](Collection.limit())
 Limit the result to given number of items
+
+#### [modify()](Collection.modify())
+Modify all objects in the collection with given properties or function.
 
 #### [offset()](Collection.offset())
 Ignore N items before given offset and return the rest
