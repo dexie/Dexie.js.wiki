@@ -58,6 +58,15 @@ db.friends.get(1).then (function (firstFriend) {
     alert ("Friend with id 1: " + firstFriend.name);
 });
 
+db.friends.get({firstName: "Austin", lastName: "Powers"}, austin => {
+    return db.pets.where({owner: austin.id}).toArray(austinsPets => {
+        austin.pets = austinsPets;
+        return austin;
+    });
+}).then (austinWithPets => {
+    //..
+});
+
 let firstFriend = await db.friends.get(1);
 
 let austinPowers = await db.friends.get({firstName: "Austin", lastName: "Powers"});
