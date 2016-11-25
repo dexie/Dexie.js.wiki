@@ -37,7 +37,7 @@ db.version(1).stores({
 The above sample uses a compound primary key containing four properties: date, firstName and lastName.
 
 # Browser limitations
-IE 8, IE 9, Edge <= 38 and Safari <= 9 does not support compound indexes or primary keys.
+IE 10, IE 11, Edge <= 38 and Safari <= 9 does not support compound indexes or primary keys.
 
 # Using with orderBy()
 
