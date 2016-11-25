@@ -59,11 +59,11 @@ db.friends.get(1).then (function (firstFriend) {
 });
 
 db.friends.get({firstName: "Austin", lastName: "Powers"}, austin => {
-    return db.pets.where({owner: austin.id}).toArray(austinsPets => {
-        austin.pets = austinsPets;
+    return db.vehicles.where({owner: austin.id}).toArray(austinsVehicles => {
+        austin.vehicles = austinsVehicles;
         return austin;
     });
-}).then (austinWithPets => {
+}).then (austinWithVehicles => {
     //..
 });
 
