@@ -1,10 +1,15 @@
 ### Syntax
 
-    version.upgrade (upgraderFunction);
+```js
+version.upgrade (upgraderFunction);
+```
 
 ### Parameters
 <table>
-<tr><td>upgraderFunction</td><td>Callback function with signature function(transaction){} where transaction is an instance of WriteableTransaction</td></tr>
+  <tr>
+    <td>upgraderFunction</td>
+    <td>Callback function with signature <code>function(transaction){}</code> where <code>transaction</code> is an instance of <code>WriteableTransaction</code></td>
+  </tr>
 </table>
 
 ### Return Value
@@ -12,23 +17,25 @@
 
 ### Sample
 
-    var db = new Dexie("FriendsAndPetsDatabase");
+```js
+var db = new Dexie("FriendsAndPetsDatabase");
 
-    db.version(1).stores({
-        friends: "++id,name,age,sex"
+db.version(1).stores({
+    friends: "++id,name,age,sex"
+});
+
+db.version(2).stores({
+    friends: "++id,name,birthdate,sex"
+}).upgrade (function (trans) {
+    var YEAR = 365 * 24 * 60 * 60 * 1000;
+    trans.friends.toCollection().modify (function (friend) {
+        friend.birthdate = new Date(Date.now() - (friend.age * YEAR));
+        delete friend.age;
     });
+});
 
-    db.version(2).stores({
-        friends: "++id,name,birthdate,sex"
-    }).upgrade (function (trans) {
-        var YEAR = 365 * 24 * 60 * 60 * 1000;
-        trans.friends.toCollection().modify (function (friend) {
-            friend.birthdate = new Date(Date.now() - (friend.age * YEAR));
-            delete friend.age;
-        });
-    });
-
-    db.open(); 
+db.open(); 
+```
 
 ### See Also
 
