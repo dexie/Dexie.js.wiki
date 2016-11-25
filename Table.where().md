@@ -18,8 +18,8 @@ table.where({keyPath1: value1, keyPath2: value2, ...});
     <td>Strings identifying keyPaths to filter on. Must match a compound index or primary key.</td>
   </tr>
   <tr>
-    <td>{keyPath1: value1, keyPath2, value2...}</td>
-    <td>Equality criterias to match</td>
+    <td>{keyPath1: value1, keyPath2: value2, ...}</td>
+    <td>Criterias to filter</td>
   </tr>
 </table>
 
