@@ -1,16 +1,28 @@
 ### Syntax
 
-    table.get(primaryKey, callback)
+```js
+table.get(primaryKey, callback);
+```
 
 ### Parameters
 <table>
-<tr><td>primaryKey</td><td>Primary key of object to get</td></tr>
-<tr><td>callback: Function</td><td>function (item) { }</td><td><i>optional</i></td></tr>
+  <tr>
+    <td>primaryKey</td>
+    <td>Primary key of object to get</td>
+  </tr>
+  <tr>
+    <td>callback: Function</td>
+    <td><code>function (item) { }</code></td>
+    <td><i>optional</i></td>
+  </tr>
 </table>
 
 ### Callback Parameters
 <table>
-<tr><td>item: Object</td><td>Found item if any, otherwise undefined.</td></tr>
+  <tr>
+    <td>item: Object</td>
+    <td>Found item if any, otherwise undefined.</td>
+  </tr>
 </table>
 
 ### Return Value
