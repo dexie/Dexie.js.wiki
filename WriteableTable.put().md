@@ -2,12 +2,22 @@ Adds new or replaces existing object in the object store.
 
 ### Syntax
 
-    table.put(item, [key])
+```js
+table.put(item, [key])
+```
 
 ### Parameters
 <table>
-<tr><td>item</td><td>Object to add</td><td></td></tr>
-<tr><td>key</td><td>Primary key</td><td><i>optional</i></td></tr>
+  <tr>
+    <td>item</td>
+    <td>Object to add</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>key</td>
+    <td>Primary key</td>
+    <td><i>optional</i></td>
+  </tr>
 </table>
 
 ### Return Value
@@ -16,7 +26,7 @@ Adds new or replaces existing object in the object store.
 
 ### Remarks
 
-If an object with the same primary already exist, it will be replaced with given object. If it does not exist, it will be added.
+If an object with the same primary key already exist, it will be replaced with the given object. If it does not exist, it will be added.
 
 ### See Also
 [WriteableTable.update()](WriteableTable.update())
