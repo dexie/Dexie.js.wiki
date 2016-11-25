@@ -36,7 +36,7 @@ If a plain object containing criterias was provided, this method returns a [Coll
 [Collection](Collection) if object was provided.
 
 ### Sample
-
+Find friends named david, ignoring case
 ```javascript
 db.friends.where("name").equalsIgnoreCase("david").each(function (friend) {
     console.log("Found: " + friend.name + ". Phone: " + friend.phoneNumber);
@@ -44,7 +44,18 @@ db.friends.where("name").equalsIgnoreCase("david").each(function (friend) {
     console.error(error);
 });
 ```
+Find friends named David with age between 23 and 43
+```js
+db.friends.where(["name", "age"])
+  .between(["David", 23], ["David", 43], true, true)
+  .each(friend => {
+      console.log("Found David, 43: " + JSON.stringify(friend));
+  }).catch(error => {
+      console.error(error.stack || error);
+  });
+```
 
+Find a friend named David with age 43
 ```js
 db.friends.where({name: "David", age: 43}).first(friend => {
     console.log("Found David, 43: " + JSON.stringify(friend));
@@ -58,3 +69,5 @@ db.friends.where({name: "David", age: 43}).first(friend => {
 [WhereClause](WhereClause)
 
 [Collection](Collection)
+
+[API-Reference#query-items](API-Reference#query-items)
