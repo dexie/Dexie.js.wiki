@@ -7,7 +7,7 @@ Dexie.waitFor(promise, timeout=60000)
 ```
 
 ```js
-Dexie.waitFor(functionReturningPromise, timeout=60000)
+Dexie.waitFor(promiseReturningFunction, timeout=60000)
 ```
 
 ### Return Value
