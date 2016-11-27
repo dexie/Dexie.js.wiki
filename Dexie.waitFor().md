@@ -65,13 +65,12 @@ What to keep in mind is this:
 
 ```js
 
-// This example shows that you could actually lock different tables on different levels
-// in a single atomic operation.
 // We are only locking db.friends for readwrite initially. But then later in the flow,
 // we also lock db.pets in readonly mode and query it atomically.
 db.transaction('rw', db.friends, () => {
     return db.friends.get({name: "Bert"}).then (bert => {
         return Dexie.waitFor(db.transaction('r!', db.pets, async () => {
+            // Locked with exclamation mark ('r!') meaning new top-level transaction.
             return db.pets.where({owner: bert.id}).toArray();
         })).then(bertsPets => {
             bert.pets = bertsPets;
