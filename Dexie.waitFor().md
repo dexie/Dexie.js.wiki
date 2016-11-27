@@ -58,4 +58,29 @@ await db.transaction('rw', db.friends, async ()=> {
 
 ```
 
-The reason for the above behaviour is due to how IndexedDB transactions work. They are only active temporarily only in tasks resulting from a previous operation on the transaction.
+What to keep in mind is this:
+
+* Don't access your own transaction in the operation you wait for using Dexie.waitFor().
+* Just access non-IndexedDB work, OR another transaction separate from your own. For example, you MAY start a new top-level transaction or wait on other databases
+
+```js
+
+// This example shows that you could actually lock different tables on different levels
+// in a single atomic operation.
+// We are only locking db.friends for readwrite initially. But then later in the flow,
+// we also lock db.pets in readonly mode and query it atomically.
+db.transaction('rw', db.friends, () => {
+    return db.friends.get({name: "Bert"}).then (bert => {
+        return Dexie.waitFor(db.transaction('r!', db.pets, async () => {
+            return db.pets.where({owner: bert.id}).toArray();
+        })).then(bertsPets => {
+            bert.pets = bertsPets;
+            return bert;
+        });
+    }).then(bertWithPets => {
+        // bertWithPets is now a "friend" with a 'pets' property added to it, that
+        // is an array of the pets that is owned by Bert.
+    });
+});
+
+```
