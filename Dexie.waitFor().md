@@ -65,9 +65,9 @@ What to keep in mind is this:
 
 ```js
 
-// We are only locking db.friends for readwrite initially. But then later in the flow,
-// we also lock db.pets in readonly mode and query it atomically.
-db.transaction('rw', db.friends, () => {
+// We are only locking db.friends initially. But then later in the flow,
+// we also lock db.pets to include it as we need it as well.
+db.transaction('r', db.friends, () => {
     return db.friends.get({name: "Bert"}).then (bert => {
         return Dexie.waitFor(db.transaction('r!', db.pets, async () => {
             // Locked with exclamation mark ('r!') meaning new top-level transaction.
