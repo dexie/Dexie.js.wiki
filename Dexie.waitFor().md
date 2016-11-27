@@ -38,26 +38,24 @@ await db.transaction('rw', db.friends, async ()=> {
 });
 
 ```
-The above sample shows that you can wait for non-IndexedDB Promises to complete while still keeping transaction alive. Note that while that promise is being executed, the transaction will be temporarily in an inactive state, so the operation must not work on your transaction - only non-transaction stuff.
-
-### Sample 2
+The above sample shows that you can wait for non-IndexedDB Promises to complete while still keeping transaction alive. Note that while that promise is being executed, the transaction will not be guaranteed to be in an active state (may be temporarily inactive after the return from a foreign promise), so the operation must NOT involve operations on the transaction. But when the waitFor() promise resolves, the transaction is guaranteed to be in active state again.
 
 ```js
+await db.transaction('rw', db.friends, async ()=> {
+    await Dexie.waitFor(mixedOperations());
 
-await db.transaction('rw', db.friends, async (trans)=> {
-    let theMan = await db.friends.get({name: "Åke"});
-    // Keep our transaction alive while starting another one on a different database:
-    await Dexie.waitFor(async ()=>{
-        // In this scope, there's no currentTransaction going on.
-        // We can start new transactions, work with non-indexedDB API's, or as in this sample,
-        // do a separate operation (or transaction) onto another database, while the
-        // above transaction is waiting for us:
-        logDB.log.add({time: new Date(), event: "Fetched the man " + theMan.name});
+    async function mixedOperations () {
+        await sleep(100);
+        await db.friends.get(1)
+        .catch('TransactionInactiveError', ex => {
+            // This will happen!
+        });
+    }
 
-        assert (Dexie.currentTransaction === null);
-    });
-    assert (Dexie.currentTransaction === trans);
+    await db.friends.get(1); // Will succeed though.
 });
 
+
 ```
-The above sample shows how the method behaves when supplying a function to it. The function will be executed in a zone that does not derive the ongoing transaction. This is logical since the ongoing transaction may temporarily be in an inactive state while between the non-indexeddb promises that the function may await. The sample shows that it is possible to keep the main transaction alive also while doing things on other separate transaction, maybe on other databases or API:s.
+
+The reason for the above behaviour is due to how IndexedDB transactions work. They are only active temporarily only in tasks resulting from a previous operation on the transaction.
