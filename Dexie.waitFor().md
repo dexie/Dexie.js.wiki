@@ -36,11 +36,9 @@ await db.transaction('rw', db.friends, async ()=> {
 ```
 
 ### Sample 1 in plain old ES5
-The above sample is simpler to read using await. That does not mean it is required to use async/await to utilize Dexie.waitFor(). Translating the sample to plain old ES5 code:
-
 ```js
 function sleep (ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
 }
 db.transaction('rw', db.friends, function () {
     Dexie.waitFor(sleep(100)) // Sleeps 100 milliseconds
