@@ -41,11 +41,10 @@ function sleep (ms) {
     return new Promise(function (resolve) { setTimeout(resolve, ms); });
 }
 db.transaction('rw', db.friends, function () {
-    Dexie.waitFor(sleep(100)) // Sleeps 100 milliseconds
-    .then(function (){
+    Dexie.waitFor(sleep(100)).then(function () { 
         return db.friends.put({id: 1, name: "Åke"});
     }).then(function () {
-        return Dexie.waitFor(sleep(100)); // Sleeps 100 milliseconds
+        return Dexie.waitFor(sleep(100));
     }).then(function () {
         return db.friends.get(1);
     }).then(function (theMan) {
