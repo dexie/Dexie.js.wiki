@@ -34,7 +34,30 @@ await db.transaction('rw', db.friends, async ()=> {
 });
 
 ```
-The above sample shows that you can wait for non-IndexedDB Promises to complete while still keeping transaction alive. When `Dexie.waitFor()` resolves it is guaranteed that the transaction will be in an active state and possible to continue working on. Note however that while the given promise is being executed, the transaction may not be guaranteed to be in an active state (may temporarily be inactive), so the operation must NOT involve operations on the transaction. But when the waitFor() promise resolves, the transaction is guaranteed to be in active state again.
+
+### Sample 1 in plain old ES5
+The above sample is simpler to read using await. That does not mean it is required to use async/await to utilize Dexie.waitFor(). Translating the sample to plain old ES5 code:
+
+```js
+function sleep (ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+db.transaction('rw', db.friends, function () {
+    Dexie.waitFor(sleep(100)) // Sleeps 100 milliseconds
+    .then(function (){
+        return db.friends.put({id: 1, name: "Åke"});
+    }).then(function () {
+        return Dexie.waitFor(sleep(100)); // Sleeps 100 milliseconds
+    }).then(function () {
+        return db.friends.get(1);
+    }).then(function (theMan) {
+        alert ('I still got the man: ' + theMan.name);
+    });
+})
+
+```
+
+The above samples shows that you can wait for non-IndexedDB Promises to complete while still keeping transaction alive. When `Dexie.waitFor()` resolves it is guaranteed that the transaction will be in an active state and possible to continue working on. Note however that while the given promise is being executed, the transaction may not be guaranteed to be in an active state (may temporarily be inactive), so the operation must NOT involve operations on the transaction. But when the waitFor() promise resolves, the transaction is guaranteed to be in active state again.
 
 ```js
 await db.transaction('rw', db.friends, async ()=> {
