@@ -54,7 +54,7 @@ db.transaction('rw', db.friends, function () {
 
 ```
 
-The above samples shows that you can wait for non-IndexedDB Promises to complete while still keeping transaction alive. When `Dexie.waitFor()` resolves it is guaranteed that the transaction will be in an active state and possible to continue working on. Note however that while the given promise is being executed, the transaction may not be guaranteed to be in an active state (may temporarily be inactive), so the operation must NOT involve operations on the transaction. But when the waitFor() promise resolves, the transaction is guaranteed to be in active state again.
+The above samples shows that you can wait for non-IndexedDB Promises to complete while still keeping transaction alive. You can replace sleep() with WebCrypto calls, fetch() or $.ajax(). When `Dexie.waitFor()` resolves it is guaranteed that the transaction will be in an active state and possible to continue working on. Note however that while the given promise is being executed, the transaction may not be guaranteed to be in an active state (may temporarily be inactive), so the operation must NOT involve operations on the transaction. But when the waitFor() promise resolves, the transaction is guaranteed to be in active state again.
 
 ```js
 await db.transaction('rw', db.friends, async ()=> {
