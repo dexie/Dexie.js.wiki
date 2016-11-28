@@ -551,7 +551,9 @@ The sample above shows that there's no need to wait for the add() operations to 
 
 #### The Auto-Commit Behavior of IndexedDB Transactions
 
-IndexedDB will commit a transaction as soon as it isn't used within a tick. This means that you MUST NOT call any other async API (at least not wait for it to finish) within a transaction scope. If you do, you will get a TransactionInactiveError thrown at you as soon as you try to continue using the transaction. This cannot be worked around by encapsulating the call with Dexie.Promise since it is a behaviour of IndexedDB.
+IndexedDB will commit a transaction as soon as it isn't used within the same task. This means that you MUST NOT call any other async API (at least not wait for it to finish) within a transaction scope. If you do, you will get a TransactionInactiveError thrown at you as soon as you try to continue using the transaction. This cannot be worked around by encapsulating the call with Dexie.Promise since it is a behaviour of IndexedDB.
+
+*News in Dexie 2.0.0-beta.6: You can now wait for other async APIs and still hold the transaction active, using [Dexie.waitFor()](Dexie.waitFor())*
 
 #### Nested IndexedDB Transactions
 
