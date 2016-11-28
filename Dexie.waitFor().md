@@ -19,7 +19,7 @@ This method kind of implements an anti-pattern of how not to use indexedDB trans
 *WARNING: This method can be CPU intensive while waiting for given Promise. It typically triggers about 1000 dummy-queries while waiting for just a 100 milliseconds.*
 
 ### Relation to [IDBTransaction.waitUntil()](https://github.com/inexorabletash/indexeddb-promises#transactions)
-[indexeddb-promises](https://github.com/inexorabletash/indexeddb-promises) currently has a slightly different method; IDBTransaction.waitUntil(), that works almost like this method, except that transaction is committed once the promise completes (as the proposal is today). This is also the reason why we name it differently - to distinguish it from the behavior of IDBTransaction.waitUntil().
+As of current state of the [indexeddb-promises](https://github.com/inexorabletash/indexeddb-promises) proposal, [IDBTransaction.waitUntil()](https://github.com/inexorabletash/indexeddb-promises#transactions) will commit the transaction directly after it resolves, while Dexie.waitFor() can be reused several times within the same transaction. This is the reason why we name it differently - to distinguish it from the behavior of IDBTransaction.waitUntil().
 
 ### Sample 1
 
