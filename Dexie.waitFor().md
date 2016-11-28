@@ -16,9 +16,9 @@ This method makes it possible execute asynchronic non-indexedDB work while still
 
 This method kind of violate a "holy principle" with IndexedDB. At the same time, it is in line with the new [indexeddb-promises](https://github.com/inexorabletash/indexeddb-promises) proposal where this will be possible. So in a future version if the proposal goes live, Dexie will start ride upon that new API if the browser supports it.
 
-*NOTE: [indexeddb-promises](https://github.com/inexorabletash/indexeddb-promises) currently has a slightly different method, waitUntil(), that works almost like this method, except that transaction is committed once the promise completes (as the proposal is today). The reason for naming it differently in Dexie is to distinguish it from the proposal's behavior.*
-
 *WARNING: This method can be CPU intensive while waiting for given Promise. Until [indexeddb-promises](https://github.com/inexorabletash/indexeddb-promises) is implemented in the browser, this method needs to keep querying the transaction for a dummy item over and over while waiting. Can trigger about 1000 queries while waiting for just 100 milliseconds.*
+
+*NOTE: [indexeddb-promises](https://github.com/inexorabletash/indexeddb-promises) currently has a slightly different method, waitUntil(), that works almost like this method, except that transaction is committed once the promise completes (as the proposal is today). The reason for naming it differently in Dexie is to distinguish it from the proposal's behavior.*
 
 ### Sample 1
 
