@@ -229,6 +229,26 @@ db.friends
 ```
 [Read more about compound index](Compound Index)
 
+In Dexie 2.0, you could do the above query a little simpler:
+
+```js
+db.friends.where({
+    firstName: "Angela",
+    lastName: "Merkel"
+}).first().then(function (forbundsKansler) {
+    ...
+})
+```
+Or simply:
+```js
+db.friends.get({
+    firstName: "Angela",
+    lastName: "Merkel"
+}).then(function (forbundsKansler) {
+    ...
+});
+```
+
 ```js
 db.friends
     .where('[firstName+lastName]')
