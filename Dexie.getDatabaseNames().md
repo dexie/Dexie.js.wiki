@@ -1,18 +1,16 @@
 ### Syntax
 
-    Dexie.getDatabaseNames(function callback(names){})
+```js
+Dexie.getDatabaseNames(function callback(names){})
+```
 
 ### Return Value
 
-Promise
+Promise&lt;String[]&gt;
 
 ### Parameters
 
- * callback - callback to be called with the result.
-
-### Callback Arguments
-
-names: Array&lt;String&gt;
+ * callback - Just a shortcut for Dexie.getDatabaseNames().then(callback)
 
 ### Description
 
@@ -28,9 +26,13 @@ Returns an array of database names at current host.
 
 ### Browser Specific Info
 
-This method is an extension to the native indexedDB API which does not support listing of database names. Chrome and Opera has implemented webkitGetDatabaseNames() but neither IE or Mozilla supports it. This method will check if webkitGetDatabaseNames() is present and use it if so. Otherwise it will return a list maintained by Dexie by using the localStorage API. The key in localStorage used for this, is "Dexie.DatabaseNames" pointing out a JSON representation of a string array.
+This method is an extension to the native indexedDB API which does not support listing of database names. Chrome and Opera has implemented webkitGetDatabaseNames() but neither IE, Edge, Mozilla or Safari supports it. This method will check if webkitGetDatabaseNames() is present and use it if so. Otherwise it will return a list maintained by Dexie by using the localStorage API. The key in localStorage used for this, is "Dexie.DatabaseNames" pointing out a JSON representation of a string array.
 
 This means that on Opera and Chrome, the method will work no matter if the database was created using Dexie or not, but on IE and Firefox, the method will only see databases created using Dexie.
+
+### Not reliable in workers
+
+Currently we use localStorage for maintaining the list of databasenames in non-chromium browsers. Since localStorage is not available from workers, Dexie.getDatabaseNames() will yield an empty array when called from there. Moreover, databases that are created in a worker will never be registered into the localStorage key.
 
 ### Detecting When Databases Are Added Or Deleted
 
