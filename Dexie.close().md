@@ -1,6 +1,8 @@
 ### Syntax
 
-    db.close();
+```javascript
+db.close();
+```
 
 ### Description
 
