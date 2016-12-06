@@ -1,11 +1,21 @@
 ### Syntax
 
-    table.bulkPut(items, keys?)
+```javascript
+table.bulkPut(items, keys?)
+```
 
 ### Parameters
 <table>
-<tr><td>items</td><td>Array of objects to put</td><td></td></tr>
-<tr><td>keys (optional)</td><td>Array of primary keys that corresponds to given items array</td><td></td></tr>
+  <tr>
+    <td><code>items</code></td>
+    <td>Array of objects to put</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>keys</code> (optional)</td>
+    <td>Array of primary keys that corresponds to given items array</td>
+    <td></td>
+  </tr>
 </table>
 
 #### When to use the keys argument
@@ -30,14 +40,15 @@ db.version(1).stores({
 Returns with the resulting primary key of the object that was last in given array.
 
 ### Errors
-If some operations fail, bulkPut() will ignore those failures but return a rejected Promise with a 
-[Dexie.BulkError](Dexie.BulkError) referencing failures. If caller does not catch that error, transaction will abort. If caller wants to ignore the failes, the bulkPut() operations must be catched. **NOTE: If you call bulkPut() outside a transaction scope and an error occur on one of the operations, the successful operations will still be persisted to DB! If this is not desired, surround your call to bulkPut() in a transaction and do not catch the bulkPut() operation but just the transaction promise!**
+
+If some operations fail, `bulkPut()` will ignore those failures but return a rejected Promise with a 
+[Dexie.BulkError](Dexie.BulkError) referencing failures. If caller does not catch that error, transaction will abort. If caller wants to ignore the failures, the `bulkPut()` operations must be caught. NOTE: If you call `bulkPut()` outside a transaction scope and an error occur on one of the operations, the successful operations will still be persisted to DB! If this is not desired, surround your call to `bulkPut()` in a transaction and do not catch the `bulkPut()` operation but just the transaction promise!**
 
 ### Remarks
 
 Add all given objects to the store.
 
-If you have a large number of objects to add to the object store, bulkPut() is faster than doing put() in a loop. Mainly because it only has to get called back for the last onsuccess of all indexedDB requests.
+If you have a large number of objects to add to the object store, `bulkPut()` is faster than doing `put()` in a loop. Mainly because it only has to get called back for the last onsuccess of all indexedDB requests.
 
 ### Sample
 
@@ -59,9 +70,10 @@ db.raindrops.bulkPut(drops).then(function(lastKey) {
     console.error ("Some raindrops did not succeed. However, " +
        100000-e.failures.length + " raindrops was added successfully");
 });
-
 ```
+
 ### See Also
+
 [Table.bulkAdd()](Table.bulkAdd())
 
 [Table.bulkDelete()](Table.bulkDelete())
