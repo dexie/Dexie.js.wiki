@@ -103,13 +103,13 @@ db.transaction('rw', db.users, function () {
 ### Detailed Sample Explained
 
 * Table "users" has:
-  * an auto-incremented primary key named **id**
+  * an auto-incremented primary key named **id**.
   * an index on the **name** property which could be of any type.
-  * a unique index on the **username** property
-  * a _multi_ index on the **email** proptery, meaning that it allow multiple emails and the possibility to index each of them and find the single user object. _NOTE! This feature lacks support in IE._
-  * an index on the netsted property 'address.city'
-* Table "relations" doesnt have a "visible" primary key (however, it must have one autoincremented internally)
-* Table "relations" has index on the **userId1**, **userId2** and **relation** properties
+  * a unique index on the **username** property.
+  * a _multi_ index on the **email** property, meaning that it allow multiple emails and the possibility to index each of them and find the single user object. _NOTE! This feature lacks support in IE._
+  * an index on the nested property 'address.city'.
+* Table "relations" doesn't have a "visible" primary key (however, it must have one autoincremented internally).
+* Table "relations" has index on the **userId1**, **userId2** and **relation** properties.
 * Table "relations" has a compound index of the properties **userId1 and userId2 combined** _NOTE! This feature lacks support in IE._
 
 Queries you could do with these indexes:
