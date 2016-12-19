@@ -1,8 +1,10 @@
 ### Interface
 
-interface **IPersistedContext** {<br/>
-&emsp;save ();<br/>
-};
+```ts
+interface IPersistedContext {
+    save () : Promise<any>;
+}
+```
 
 ### Description
 Context that the [ISyncProtocol](Dexie.Syncable.ISyncProtocol) implementor may use to store persistant state info within.
