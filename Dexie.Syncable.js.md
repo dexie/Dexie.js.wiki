@@ -105,9 +105,6 @@ List the URLs of each remote node we have a state saved for.
 ##### [db.syncable.on('statusChanged')](db.syncable.on('statusChanged'))
 Event triggered when sync status changes.
 
-##### [db.syncable.setFilter ([criteria], filter)](db.syncable.setFilter())
-Ignore certain objects from being synced defined by given filter.
-
 ##### [db.syncable.getStatus (url)](db.syncable.getStatus())
 Get sync status for given URL.
 
