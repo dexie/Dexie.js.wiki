@@ -1,3 +1,5 @@
+**NOTE: This method is NOT implemented, and is subject for change!**
+
 ### Syntax
 
     db.syncable.setFilter([criteria], filter);
