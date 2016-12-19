@@ -2,7 +2,7 @@
 
 ```ts
 interface IPersistedContext {
-    save() : Promise<void>;
+    save(): Promise<void>;
 }
 ```
 
