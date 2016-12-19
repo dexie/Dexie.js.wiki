@@ -2,20 +2,23 @@ Interface to implement for use with [Dexie.Syncable](Dexie.Syncable.js).
 
 ### Interface
 
-interface **ISyncProtocol** {<br/>
-&emsp;void **sync** (<br/>
-&emsp;&emsp;**[IPersistedContext](Dexie.Syncable.IPersistedContext)** [context](#context--ipersistedcontext),<br/>
-&emsp;&emsp;**String** [url](#url--string),<br/>
-&emsp;&emsp;**Object** [options](#options--object),<br/>
-&emsp;&emsp;**_any_** [baseRevision](#baserevision),<br/>
-&emsp;&emsp;**_any_** [syncedRevision](#syncedrevision),<br/>
-&emsp;&emsp;**Array&lt;[IDatabaseChange](Dexie.Syncable.IDatabaseChange)&gt;** [changes](#changes--arrayidatabasechange),<br/>
-&emsp;&emsp;**Boolean** [partial](#partial),<br/>
-&emsp;&emsp;**Function** [applyRemoteChanges](#applyremotechanges--function-changes-lastrevision-partial-clear),<br/>
-&emsp;&emsp;**Function** [onChangesAccepted](#onchangesaccepted--function-),<br/>
-&emsp;&emsp;**Function** [onSuccess](#onsuccess--function-continuation),<br/>
-&emsp;&emsp;**Function** [onError](#onerror--function-err-again))<br/>
+```ts
+interface ISyncProtocol {
+    sync (
+        context: IPersistedContext,
+        url: string,
+        options: Object,
+        baseRevision: any,
+        syncedRevision: any,
+        changes: IDatabaseChange[],
+        partial: boolean,
+        applyRemoteChanges: ApplyRemoteChangesFunction,
+        onChangesAccepted: ()=>void,
+        onSuccess: (continuation: Continuation)=>void,
+        onError: (error: any, again?: number) => void)
+    : void;
 }
+```
 
 ### Description
 
@@ -45,7 +48,11 @@ Some assumptions are made upon how the database is structured though. We assume 
 ### Parameters
 
 #### context : [IPersistedContext](Dexie.Syncable.IPersistedContext)
-A context that the implementation may use for storing persistent state bound to the local database. See [IPersistedContext](Dexie.Syncable.IPersistedContext). The same context instance will be given for all calls to sync() as long as the URL is the same. If calling context.save(), all properties stored on the context will be persisted in an internal table contained by the same database that is being synced. Context instance is also cached in memory and will not be reloaded from database during the application session.
+A context that you may store persistent state within if you'd need to. You may set any custom properties on the context. The context is an arbritary document that will persist within the _syncNodes table in property 'syncContext'.
+
+The same context instance will be given for all calls to sync() as long as the URL is the same. If calling context.save(), all properties stored on the context will be persisted in an internal table contained by the same database that is being synced.
+
+An example on how to use this context can be found in: [WebSocketSyncProtocol.js](https://github.com/dfahlander/Dexie.js/blob/master/samples/remote-sync/websocket/WebSocketSyncProtocol.js).
 
 #### url : String
 URL of the remote node to establish a continous sync with.
