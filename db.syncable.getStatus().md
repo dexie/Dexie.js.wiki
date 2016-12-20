@@ -20,9 +20,9 @@ To map a status number to a string, use [Dexie.Syncable.StatusTexts](Dexie.Synca
 
 [Dexie.Syncable.js](Dexie.Syncable.js)
 
-statuses
+[Dexie.Syncable.Statuses](Dexie.Syncable.Statuses)
 
-statusText
+[Dexie.Syncable.StatusTexts](Dexie.Syncable.StatusTexts)
 
 [db.syncable.list()](db.syncable.list())
 
