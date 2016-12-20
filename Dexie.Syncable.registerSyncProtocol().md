@@ -12,3 +12,7 @@
 ### Remarks
 
 Register a syncronization protocol that adapts Dexie.Syncable to your server and database type.
+
+## See also
+
+[Dexie.Syncable.js](Dexie.Syncable.js)
