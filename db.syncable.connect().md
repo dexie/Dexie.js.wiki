@@ -53,8 +53,12 @@ db.version(1).stores({foo: 'id'});
 //
 // 3. Call db.syncable.connect().
 //
-db.syncable.connect("myProtocol", "https://remote-server/...", {options...}).catch(err => {
-    console.error (`Failed to open database: ${err.stack || err}`);
+db.syncable.connect(
+    "myProtocol",
+    "https://remote-server/...",
+    {options...})
+.catch(err => {
+    console.error (`Failed to connect: ${err.stack || err}`);
 });
 
 //
