@@ -6,3 +6,7 @@
         "2": "ONLINE",
         "3": "SYNCING"
     }
+
+## See also
+
+[Dexie.Syncable.js](Dexie.Syncable.js)
