@@ -40,7 +40,6 @@ import 'dexie-syncable';
 //
 // 1. Register Your Protocol(s)!
 //
-
 Dexie.Syncable.registerProtocol("myProtocol", {
     sync: function (...) {...}; // An ISyncProtocol implementation.
 });
@@ -48,7 +47,6 @@ Dexie.Syncable.registerProtocol("myProtocol", {
 //
 // 2. Declare Your Database.
 //
-
 var db = new Dexie('mydb');
 db.version(1).stores({foo: 'id'});
 
@@ -56,13 +54,12 @@ db.version(1).stores({foo: 'id'});
 // 3. Call db.syncable.connect().
 //
 db.syncable.connect("myProtocol", "https://remote-server/...", {options...}).catch(err => {
-    console.error (`Failed to open database: ${err.stack || err});
+    console.error (`Failed to open database: ${err.stack || err}`);
 });
 
 //
 // 4. Start using the database as normal.
 //
-
 db.foo.toArray().then(foos => {
     // This promise will not resolve before an initial sync has taken place.
     // For sure, your data will be populated from server when you get here.
