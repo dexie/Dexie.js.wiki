@@ -20,3 +20,7 @@ Url https://remote.server.com/syncRoute is now CONNECTED
 
 */
 ```
+
+## See Also
+
+[Dexie.Syncable.js](Dexie.Syncable.js)
