@@ -6,6 +6,12 @@ List remote URLs
 db.syncable.list()
 ```
 
+## Return Value
+
+```ts
+Promise<string[]>
+```
+
 ## Remarks
 List remote URLs that we are connected or have been connected to. An URL will be listed even after disconnected. To remove an URL completely from this list, [db.syncable.delete(url)](db.syncable.delete()) should be used.
 
