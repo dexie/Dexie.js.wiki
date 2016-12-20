@@ -1,4 +1,4 @@
-Enables two-way synchronization with remote server.
+Enables two-way synchronization with a remote server of any kind.
 
 ### Dependency Tree
 
