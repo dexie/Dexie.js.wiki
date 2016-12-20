@@ -40,7 +40,7 @@ import 'dexie-syncable';
 //
 // 1. Register Your Protocol(s)!
 //
-Dexie.Syncable.registerProtocol("myProtocol", {
+Dexie.Syncable.registerSyncProtocol("myProtocol", {
     sync: function (...) {...}; // An ISyncProtocol implementation.
 });
 
