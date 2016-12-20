@@ -17,6 +17,8 @@ For a list of statuses, see XXX
 
 ## See also
 
+[Dexie.Syncable.js](Dexie.Syncable.js)
+
 statuses
 
 statusText
