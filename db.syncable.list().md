@@ -22,8 +22,8 @@ function listUrlsAndStatuses () {
     });
 }
 
-listUrlsAndStatuses().then(result) {
-    result.forEach(x => {
+listUrlsAndStatuses().then(results) {
+    results.forEach(x => {
         console.log(`URL: ${x.url}, status: ${Dexie.Syncable.StatusTexts[x.status]}`);
     }).catch (err => {
         console.error (`Error: ${err.stack || err}`);
