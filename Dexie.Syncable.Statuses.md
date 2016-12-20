@@ -6,3 +6,7 @@
         ONLINE:             2,  // Connected to server and currently in sync with server
         SYNCING:            3   // Syncing with server. For poll pattern, this is every poll call. For react pattern, this is when local changes are being sent to server.
     };
+
+## See also
+
+[Dexie.Syncable.js](Dexie.Syncable.js)
