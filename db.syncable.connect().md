@@ -1,6 +1,8 @@
 ### Syntax
 
-    db.syncable.connect (protocol, url, options);
+```ts
+db.syncable.connect (protocol: string, url: string, options: Object): Promise<void>
+```
 
 ### Parameters
 
