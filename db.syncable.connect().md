@@ -32,7 +32,21 @@ import Dexie from 'dexie';
 import 'dexie-observable';
 import 'dexie-syncable';
 
+Dexie.Syncable.registerProtocol("myProtocol", {
+    sync(...) {...};
+});
 
+var db = new Dexie('mydb');
+db.version(1).stores({foo: 'id'});
+
+db.syncable.connect("myProtocol", "https://remote-server/...", {options...}).catch(err => {
+    console.error (`Failed to open database: ${err.stack || err});
+});
+
+db.foo.toArray().then(foos => {
+    // This promise will resolve after initial sync has taken place (first time sync).
+    // Second time, it will be resolved directly when database is open.
+});
 
 ```
 
