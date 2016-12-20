@@ -33,7 +33,7 @@ import 'dexie-observable';
 import 'dexie-syncable';
 
 Dexie.Syncable.registerProtocol("myProtocol", {
-    sync(...) {...};
+    sync: function (...) {...}; // An ISyncProtocol implementation.
 });
 
 var db = new Dexie('mydb');
