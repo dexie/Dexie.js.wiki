@@ -2,7 +2,7 @@ Event that triggers when status is changed
 
 ## Syntax
 ```ts
-db.syncable.on('statusChanged', callback: (status, url)=>void);
+db.syncable.on('statusChanged', callback: (status, url) => void);
 ```
 
 ## Sample
