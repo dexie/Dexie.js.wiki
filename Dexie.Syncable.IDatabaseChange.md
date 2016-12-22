@@ -1,4 +1,4 @@
-##### Base Interface
+##### Interface Definition
 
 ```ts
 export enum DatabaseChangeType {
