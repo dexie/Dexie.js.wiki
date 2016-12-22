@@ -1,33 +1,33 @@
 ##### Interface Definition
 
 ```ts
-export enum DatabaseChangeType {
+enum DatabaseChangeType {
     Create = 1,
     Update = 2,
     Delete = 3
 }
 
-export interface ICreateChange {
+interface ICreateChange {
     type: DatabaseChangeType.Create,
     table: string;
     key: any;
     obj: any;
 }
 
-export interface IUpdateChange {
+interface IUpdateChange {
     type: DatabaseChangeType.Update;
     table: string;
     key: any;
     mods: {[keyPath: string]:any | undefined};
 }
 
-export interface IDeleteChange {
+interface IDeleteChange {
     type: DatabaseChangeType.Delete;
     table: string;
     key: any;
 }
 
-export type IDatabaseChange = ICreateChange | IUpdateChange | IDeleteChange; 
+type IDatabaseChange = ICreateChange | IUpdateChange | IDeleteChange; 
 
 ```
 
