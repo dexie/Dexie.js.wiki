@@ -1,27 +1,35 @@
 ##### Base Interface
 
-interface **IDatabaseChange** {<br/>
-&emsp;**Number** type; // 1 = CREATE, 2 = UPDATE, 3 = DELETE <br/>
-&emsp;**String** table;<br/>
-&emsp;**_any_** key;<br/>
-};
+```ts
+export enum DatabaseChangeType {
+    Create = 1,
+    Update = 2,
+    Delete = 3
+}
 
-##### Create
+export interface ICreateChange {
+    type: DatabaseChangeType.Create,
+    table: string;
+    key: any;
+    obj: any;
+}
 
-interface **IDatabaseCreateChange** : **IDatabaseChange** {<br/>
-&emsp;**Object** obj; // Created Object <br/> 
-};
+export interface IUpdateChange {
+    type: DatabaseChangeType.Update;
+    table: string;
+    key: any;
+    mods: {[keyPath: string]:any | undefined};
+}
 
-##### Update
+export interface IDeleteChange {
+    type: DatabaseChangeType.Delete;
+    table: string;
+    key: any;
+}
 
-interface **IDatabaseUpdateChange** : **IDatabaseChange** {<br/>
-&emsp;**Object** mods; // Set of keyPaths and their altered values <br/>
-};
+export type IDatabaseChange = ICreateChange | IUpdateChange | IDeleteChange; 
 
-##### Delete
-
-interface **IDatabaseDeleteChange** : **IDatabaseChange** {<br/>
-};
+```
 
 ### Description
 Javascript interface of a database change. The property 'type' tells whether the change is a creation (1), update (2) or deletion (3) of the given key in the given table.
@@ -42,7 +50,7 @@ Given the following object:
     }
 _Assuming that 'id' is the primary key and the name of the table is "table"_
 
-If street has been changed to "East 13:th Street", the IDatabaseUpdateChange would look like this:
+If street has been changed to "East 13:th Street", the IUpdateChange would look like this:
 
     {
         type: 2, // UPDATE
