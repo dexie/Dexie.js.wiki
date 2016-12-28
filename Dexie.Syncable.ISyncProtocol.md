@@ -4,6 +4,12 @@ Interface to implement for use with [Dexie.Syncable](Dexie.Syncable.js).
 
 ```ts
 interface ISyncProtocol {
+    /** Maximum number of changes to sync from client to server per sync() call.
+        Defaults to Infinity */
+    partialsThreshold?: number;
+
+    /** Called by the framework to send changes to server and
+     * receive changes back from server. */
     sync (
         context: IPersistedContext,
         url: string,
