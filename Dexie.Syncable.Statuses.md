@@ -1,11 +1,25 @@
-    Dexie.Syncable.Statuses = {
-        ERROR_WILL_RETRY:   -2, // An error occured such as net down but the sync provider will retry to connect.
-        ERROR:              -1, // An irrepairable error occurred and the sync provider is dead.
-        OFFLINE:            0,  // The sync provider hasnt yet become online, or it has been disconnected.
-        CONNECTING:         1,  // Trying to connect to server
-        ONLINE:             2,  // Connected to server and currently in sync with server
-        SYNCING:            3   // Syncing with server. For poll pattern, this is every poll call. For react pattern, this is when local changes are being sent to server.
-    };
+```ts
+enum SyncStatus {
+    /** An irrepairable error occurred and the sync provider is dead. */
+    ERROR = -1,
+
+    /** The sync provider hasnt yet become online, or it has been disconnected. */
+    OFFLINE = 0,
+
+    /** Trying to connect to server */
+    CONNECTING = 1,
+
+    /** Connected to server and currently in sync with server */
+    ONLINE = 2,
+
+    /** Syncing with server. For poll pattern, this is every poll call.
+     * For react pattern, this is when local changes are being sent to server. */
+    SYNCING = 3,
+
+    /** An error occured such as net down but the sync provider will retry to connect. */
+    ERROR_WILL_RETRY = 4
+}
+```
 
 ## See also
 
