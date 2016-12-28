@@ -114,8 +114,10 @@ Get sync status for given URL.
 Dexie.Syncable enables syncronization with a remote database (of almost any kind). It has it's own API [ISyncProtocol](Dexie.Syncable.ISyncProtocol). The [ISyncProtocol](Dexie.Syncable.ISyncProtocol) is pretty straight-forward to implement. The implementation of that API defines how client- and server- changes are transported between local and remote nodes. The API support both poll-patterns (such as ajax calls) and direct reaction pattern (such as WebSocket or long-polling methods). See samples below for each pattern.
 
 ### Sample [ISyncProtocol](Dexie.Syncable.ISyncProtocol) Implementations
+ * [https://github.com/nponiros/sync_client](https://github.com/nponiros/sync_client)
  * [AjaxSyncProtocol.js](https://github.com/dfahlander/Dexie.js/blob/master/samples/remote-sync/ajax/AjaxSyncProtocol.js)
  * [WebSocketSyncProtocol.js](https://github.com/dfahlander/Dexie.js/blob/master/samples/remote-sync/websocket/WebSocketSyncProtocol.js)
 
 ### Sample Sync Servers
+ * [https://github.com/nponiros/sync_server](https://github.com/nponiros/sync_server)
  * [WebSocketSyncServer.js](https://github.com/dfahlander/Dexie.js/blob/master/samples/remote-sync/websocket/WebSocketSyncServer.js)
