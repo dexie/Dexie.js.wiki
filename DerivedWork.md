@@ -15,6 +15,11 @@ Did you write something based on Dexie? Feel free to list it here. This wiki is 
 * [ngDexie](https://github.com/FlussoBV/NgDexie)
 * [angular-dexie-bind](https://github.com/nhahn/angular-dexie-bind)
 
+## Libraries
+
+* [sync_client](https://github.com/nponiros/sync_client)
+* [sync_server](https://github.com/nponiros/sync_client)
+
 ## Blogs and Samples
 * [Dexie.js - Because IndexedDB should be Awesome](http://blogs.bytecode.com.au/glen/2016/01/11/dexie.html) by [Glen Smith](http://blogs.bytecode.com.au/glen/about/)
 * [IndexedDB and Dexie](http://blog.marcoliceti.xyz/indexeddb-and-dexie-js/) by [Marco Liceti](http://blog.marcoliceti.xyz/author/marco/)
