@@ -11,4 +11,7 @@ Dexie.Syncable.StatusTexts = {
 
 ## See also
 
+[Dexie.Syncable.Statuses](Dexie.Syncable.Statuses)
+
 [Dexie.Syncable.js](Dexie.Syncable.js)
+
