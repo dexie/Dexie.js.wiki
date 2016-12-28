@@ -25,10 +25,10 @@ interface ISyncProtocol {
 }
 ```
 #### Referred Types
-[IPersistedContext](Dexie.Syncable.IPersistedContext)
-[IDatabaseChange](Dexie.Syncable.IDatabaseChange)
-[ApplyRemoteChangesFunction](#applyremotechanges--function-changes-lastrevision-partial-clear)
-[Continuation](#onSuccess---function--continuation-)
+* [IPersistedContext](Dexie.Syncable.IPersistedContext)
+* [IDatabaseChange](Dexie.Syncable.IDatabaseChange)
+* [ApplyRemoteChangesFunction](#applyremotechanges--function-changes-lastrevision-partial-clear)
+* [Continuation](#onsuccess--function-continuation)
 
 ### Description
 
