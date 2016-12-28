@@ -17,7 +17,7 @@ Did you write something based on Dexie? Feel free to list it here. This wiki is 
 
 ## Libraries
 
-* [sync_client](https://github.com/nponiros/sync_client) *Batteries-included 'Dexie that syncs'*
+* [sync_client](https://github.com/nponiros/sync_client) *A batteries-included Dexie that syncs*
 * [sync_server](https://github.com/nponiros/sync_client) *A backend for [sync_client](https://github.com/nponiros/sync_client)*
 
 ## Blogs and Samples
