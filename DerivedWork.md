@@ -17,8 +17,8 @@ Did you write something based on Dexie? Feel free to list it here. This wiki is 
 
 ## Libraries
 
-* [sync-client](https://www.npmjs.com/package/sync-client) A batteries-included *Dexie that syncs*
-* [sync-server](https://www.npmjs.com/package/sync-server) A backend for [sync_client](https://www.npmjs.com/package/sync-client)
+* [sync-client](https://www.npmjs.com/package/sync-client) *A batteries-included Dexie with sync built-in*
+* [sync-server](https://www.npmjs.com/package/sync-server) *A backend for [sync_client](https://www.npmjs.com/package/sync-client)*
 
 ## Blogs and Samples
 * [Dexie.js - Because IndexedDB should be Awesome](http://blogs.bytecode.com.au/glen/2016/01/11/dexie.html) by [Glen Smith](http://blogs.bytecode.com.au/glen/about/)
