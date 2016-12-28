@@ -4,9 +4,7 @@ Interface to implement for use with [Dexie.Syncable](Dexie.Syncable.js).
 
 ```ts
 interface ISyncProtocol {
-    /** Maximum number of changes to sync from client to server per sync() call.
-        Defaults to Infinity (as of dexie-syncable@^1.0.0-beta.1). In earlier
-        versions, this number was 1000 and could not be specified by the protocol.  */
+    /** Maximum number of changes per sync() call. Default Infinity. */
     partialsThreshold?: number;
 
     /** Called by the framework to send changes to server and
@@ -90,6 +88,8 @@ The argument 'partial' will tell whether all changes are sent or if it is only a
 
 #### partial
 If true, the changes only contains a part of the changes. The part might be cut in the middle of a transaction so the changes must not be applied until another request comes in from same client with partial = false. A sync server should store partial changes into a temporary storage until the same client sends a new request with partial = false. For an example of how to hande this, see WebSocketSyncServer.js under samples/remote-sync/websocket.
+
+As of dexie-syncable@^1.0.0-beta.1, partial never be true unless ISyncProtocol.partialTreshol is defined as a number less than Infinity.
 
 #### applyRemoteChanges : function (changes, lastRevision, partial, clear)
 Call this function whenever the response stream from the remote node contains new changes to apply. Provide the array of IDatabaseChange objects as well as the revision of the last change in the change set. If there are enormous amount of changes (would take too much RAM memory to put in a single array), you may call this function several times with 'partial' set to true until the last set of changes arrive. The framework will not commit the changes until method is called with partial = false or undefined.
