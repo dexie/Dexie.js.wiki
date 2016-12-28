@@ -24,6 +24,11 @@ interface ISyncProtocol {
     : void;
 }
 ```
+#### Referred Types
+[IPersistedContext](Dexie.Syncable.IPersistedContext)
+[IDatabaseChange](Dexie.Syncable.IDatabaseChange)
+[ApplyRemoteChangesFunction](#applyremotechanges--function-changes-lastrevision-partial-clear)
+[Continuation](#onSuccess---function--continuation-)
 
 ### Description
 
