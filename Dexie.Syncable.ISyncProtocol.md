@@ -24,14 +24,15 @@ interface ISyncProtocol {
     : void;
 }
 ```
-*Also defined in [addons/Dexie.Syncable/api.d.ts](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Syncable/api.d.ts)*
-
 Referred Types:
 
 * [IPersistedContext](Dexie.Syncable.IPersistedContext)
 * [IDatabaseChange](Dexie.Syncable.IDatabaseChange)
 * [ApplyRemoteChangesFunction](#applyremotechanges--function-changes-lastrevision-partial-clear)
 * [Continuation](#onsuccess--function-continuation)
+
+*This interface is defined in [addons/Dexie.Syncable/api.d.ts](https://github.com/dfahlander/Dexie.js/blob/master/addons/Dexie.Syncable/api.d.ts)*
+
 
 ### Description
 
