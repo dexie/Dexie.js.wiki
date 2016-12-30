@@ -9,17 +9,17 @@ Deletes all objects in the query.
 [Promise](Promise) where result is the Number of deleted records. 
 
 ### Error Handling
-If any object fails to be deleted or an exception occur in a callback function, entire operation will fail and transaction will be aborted.
+If any object fails to be deleted or an exception occurs in a callback function, the entire operation will fail and the transaction will be aborted.
 
-If you catch the returned Promise, transaction will not abort, and you recieve a [Dexie.MultiModifyError](Dexie.MultiModifyError) error object containing the following properties:
+If you catch the returned Promise, the transaction will not abort, and you recieve a [Dexie.MultiModifyError](Dexie.MultiModifyError) error object containing the following properties:
 
 <table>
-<tr><td>failures</td><td>Array of Error objects of all errors that have occurred</td></tr>
-<tr><td>failedKeys</td><td>Array of the keys of the failed deletions. This array will have the same order as failures so that failures[i] will always represent the failure of failedKeys[i]</td></tr>
+<tr><td>failures</td><td>Array of Error objects for all errors that have occurred</td></tr>
+<tr><td>failedKeys</td><td>Array with the keys of the failed deletions. This array will have the same order as failures so that failures[i] will always represent the failure of failedKeys[i]</td></tr>
 <tr><td>successCount</td><td>Number of successful deletions made.</td></tr>
 </table>
 
-If you do NOT catch the returned Promise, and an error occur, the transaction will be aborted.
+If you do NOT catch the returned Promise, and an error occurs, the transaction will be aborted.
 
 If you want to log the error but still abort the transaction, you must encapsulate the operation in a transaction() block and catch the transaction instead. It is also possible to catch the operation and call transaction.abort() in the catch() clause.
 
@@ -69,4 +69,4 @@ Collection.delete() is equivalent to:
 
     Collection.modify(function () {delete this.value;});
 
-..but Collection.delete() is much faster whan deleting using Collection.modify().
+..but Collection.delete() is much faster than deleting using Collection.modify().
