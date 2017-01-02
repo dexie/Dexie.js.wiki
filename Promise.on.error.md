@@ -1,7 +1,7 @@
 ### Description
 Global exception handler for non-catched promises. 
 
-_Since Dexie 1.0.4_
+_Deprecated Since Dexie 1.5.1. Obsolete since 2.0.0. Use onunhandledrejection instead_
 
 ### Subscibe
 
