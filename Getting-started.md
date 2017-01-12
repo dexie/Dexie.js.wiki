@@ -66,7 +66,7 @@ Dexie.js can be consumed as a module. But let's skip that for now and just show 
 
 or
 
-#### [Look at some other cool samples](https://github.com/dfahlander/Dexie.js/wiki/Samples)
+#### [Samples](https://github.com/dfahlander/Dexie.js/wiki/Samples)
 
 or
 
@@ -75,4 +75,6 @@ or
 or
 
 #### [Back to Tutorial](https://github.com/dfahlander/Dexie.js/wiki/Tutorial)
+
+
 
