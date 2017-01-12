@@ -1,3 +1,10 @@
+#### React + Dexie
+ * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/react)
+ * [Run in browser](http://rawgit.com/dfahlander/Dexie.js/demo/samples/react/build/)
+
+#### Angular2 + Dexie
+ * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/angular2)
+
 #### TODO list (by [Matt Andrews](https://mattandre.ws))
 
  * [Source](https://github.com/matthew-andrews/offline-todo-dexie/blob/gh-pages/application.js)
