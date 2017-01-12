@@ -1,11 +1,11 @@
 Enables two-way synchronization with a remote server of any kind.
 
-*If you are looking for a batteries-included sync solution, check out the following npm packages:*
+**If you are looking for a batteries-included sync solution, check out the following npm packages:**
 
-* *[sync-client](https://www.npmjs.com/package/sync-client)*
-* *[sync-server](https://www.npmjs.com/package/sync-server)*
+* **[sync-client](https://www.npmjs.com/package/sync-client)**
+* **[sync-server](https://www.npmjs.com/package/sync-server)**
 
-*They are built upon Dexie.Syncable but also implements ISyncProtocol and the backend.*
+*These are built upon Dexie.Syncable but also implements ISyncProtocol and the backend.*
 
 ### Dependency Tree
 
