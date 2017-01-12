@@ -4,6 +4,7 @@
 
 #### Angular2 + Dexie
  * [Source](https://github.com/dfahlander/Dexie.js/tree/master/samples/angular2)
+ * [Run in browser](http://rawgit.com/dfahlander/Dexie.js/demo/samples/angular2/dist/)
 
 #### Simple Demo from [Codeproject](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB) and [Mozilla Hacks](https://hacks.mozilla.org/2014/06/breaking-the-borders-of-indexeddb/) Articles:
 
