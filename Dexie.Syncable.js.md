@@ -1,6 +1,10 @@
 Enables two-way synchronization with a remote server of any kind.
 
-*If you are looking for a batteries-included sync solution, check out [sync-client](https://www.npmjs.com/package/sync-client) and [sync-server](https://www.npmjs.com/package/sync-server).*
+If you are looking for a batteries-included sync solution, check out:
+
+* [sync-client](https://www.npmjs.com/package/sync-client)
+* [sync-server](https://www.npmjs.com/package/sync-server)
+
 
 ### Dependency Tree
 
