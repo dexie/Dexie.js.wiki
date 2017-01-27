@@ -35,7 +35,9 @@ table.get({keyPath1: value1, keyPath2: value2, ...}, callback);
 
 ### Return Value
 
-[Promise](Promise)
+[Promise&lt;T | undefined&gt;](Promise)
+
+If item was not found, returned promise will resolve with undefined. Otherwise it will resolve with the found value.
 
 ### Remarks
 
