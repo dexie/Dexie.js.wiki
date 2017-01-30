@@ -1,7 +1,5 @@
 # Short Version
 
-Define your database module:
-
 ```js
 import Dexie from 'dexie';
 
@@ -17,14 +15,6 @@ Save the above code to for example `mydatabase.js` and import it from another mo
 
 ```js
 import db from './mydatabase';
-
-db.put({name: 'David', age: 43}).then(()=> {
-    return db.get('david');
-}).then(david => {
-    console.log(david);
-}).catch(err => {
-    console.error(err.stack || err);
-});
 ```
 
 
