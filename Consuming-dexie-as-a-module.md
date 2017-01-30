@@ -13,7 +13,7 @@ db.version(1).stores({
 export default db;
 
 ```
-Save the above code to for example `mydatabase.js` and import it from another file:
+Save the above code to for example `mydatabase.js` and import it from another module:
 
 ```js
 import db from './mydatabase';
