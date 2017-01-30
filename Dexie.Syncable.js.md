@@ -112,6 +112,7 @@ Event triggered when sync status changes.
 Get sync status for given URL.
 
 ##### [db.syncable.getOptions (url)](https://github.com/dfahlander/Dexie.js/wiki/db.syncable.getOptions())
+
 Get the options object for the given URL.
 
 ### Source
