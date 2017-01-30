@@ -10,7 +10,23 @@ db.version(1).stores({
     friends: `name, age`
 });
 
+export default db;
+
 ```
+Save the above code to db.js and import it like:
+
+```js
+import db from './db';
+
+db.put({name: 'David', age: 43}).then(()=> {
+    return db.get('david');
+}).then(david => {
+    console.log(david);
+}).catch(err => {
+    console.error(err.stack || err);
+});
+```
+
 
 # Long Version
 
