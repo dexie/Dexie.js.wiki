@@ -10,6 +10,14 @@ db.version(1).stores({
     friends: `name, age`
 });
 
+async function doSomeQuery () {
+   await db.friends.put({name: 'David', age: 43});
+   let david = await db.friends.get('david');
+   console.log(david);
+}
+
+doSomeQuery().catch(ex => console.error(ex.stack || ex));
+
 ```
 
 # Long Version
