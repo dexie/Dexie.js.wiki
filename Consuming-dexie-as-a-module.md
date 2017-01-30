@@ -1,6 +1,6 @@
 # Short Version
 
-Importing Dexie
+Define your database module:
 
 ```js
 import Dexie from 'dexie';
@@ -13,10 +13,10 @@ db.version(1).stores({
 export default db;
 
 ```
-Save the above code to db.js and import it like:
+Save the above code to mydatabase.js and import it like:
 
 ```js
-import db from './db';
+import db from './mydatabase';
 
 db.put({name: 'David', age: 43}).then(()=> {
     return db.get('david');
