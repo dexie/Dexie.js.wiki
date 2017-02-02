@@ -3,7 +3,7 @@
 ```js
 import Dexie from 'dexie';
 
-let db = new Dexie('myDb');
+const db = new Dexie('myDb');
 db.version(1).stores({
     friends: `name, age`
 });
