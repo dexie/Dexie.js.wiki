@@ -1,14 +1,1 @@
-Delete a property from object given a key path.
-
-### Sample
-
-    var obj = {
-        name: "Kalle",
-        address: {
-            street: "East 13th Street",
-            city: "New York"
-        }
-    };
-    
-    Dexie.delByKeyPath(obj, "address.street");
-    alert (obj.address.street); // Will alert (undefined);
+The wiki files were moved to [dexie.org](http://dexie.org). [Dexie.delByKeyPath()](http://dexie.org/docs/Dexie/Dexie.delByKeyPath()) on dexie.org.

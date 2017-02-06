@@ -1,14 +1,1 @@
-Return a collection of all items in table.
-
-### Syntax
-
-    table.toCollection()
-
-### Return Value
-
-[Collection](Collection)
-
-### Remarks
-
-Returns an unfiltered Collection instance containing all objects in the store.
-
+The wiki files were moved to [dexie.org](http://dexie.org). [Table.toCollection()](http://dexie.org/docs/Table/Table.toCollection()) on dexie.org.

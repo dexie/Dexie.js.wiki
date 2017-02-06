@@ -1,11 +1,1 @@
-### Syntax
-
-    collection.distinct()
-
-### Return Value
-
-This Collection instance (**this**)
-
-### Remarks
-
-Removes any duplicates of primary keys in the collection. Useful only when working with multi valued indexes, see [Version.stores()](Version.stores())
+The wiki files were moved to [dexie.org](http://dexie.org). [Collection.distinct()](http://dexie.org/docs/Collection/Collection.distinct()) on dexie.org.

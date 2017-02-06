@@ -1,18 +1,1 @@
-Delete all objects from the store.
-
-### Syntax
-
-    table.clear()
-
-### Return Value
-
-[Promise](Promise)
-
-### Remarks
-
-Deletes all objects and resolves or rejects the returned promise when done.
-
-### See Also
-[Collection.delete()](Collection.delete())
-
-[Dexie.delete()](Dexie.delete())
+The wiki files were moved to [dexie.org](http://dexie.org). [Table.clear()](http://dexie.org/docs/Table/Table.clear()) on dexie.org.

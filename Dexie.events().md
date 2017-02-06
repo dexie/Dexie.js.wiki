@@ -1,18 +1,1 @@
-Create a set of events
-
-### Sample
-
-    function Car() {
-        this.on = Dexie.Events(this, "move", "stop", "crash");
-    }
-
-    Car.prototype.move = function() {
-        this.on.move.fire();
-    }
-
-    var car = new Car();
-    car.on('move', function() {
-        alert ("Oh, it's moving!");
-    });
-    car.move();
-
+The wiki files were moved to [dexie.org](http://dexie.org). [Dexie.events()](http://dexie.org/docs/Dexie/Dexie.events()) on dexie.org.

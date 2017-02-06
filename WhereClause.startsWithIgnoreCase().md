@@ -1,17 +1,1 @@
-### Syntax
-
-    table.where(indexOrPrimKey).startsWithIgnoreCase(prefix)
-
-### Parameters
-<table>
-<tr><td>indexOrPrimKey: String</td><td>Name of an index or primary key registered in <a href="Version.stores()">Version.stores()</a></td></tr>
-<tr><td>prefix</td><td>Prefix to look for. Must be a string</td></tr>
-</table>
-
-### Return Value
-
-[Collection](Collection)
-
-### Implementation Details
-
-This method is an extension to the standard indexedDB API and is implemented using an algorithm invented by [David Fahlander](https://github.com/dfahlander/). For more details, please read [this article](http://www.codeproject.com/Articles/744986/How-to-do-some-magic-with-indexedDB)
+The wiki files were moved to [dexie.org](http://dexie.org). [WhereClause.startsWithIgnoreCase()](http://dexie.org/docs/WhereClause/WhereClause.startsWithIgnoreCase()) on dexie.org.

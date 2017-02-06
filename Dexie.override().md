@@ -1,12 +1,1 @@
-Enables overriding existing functions and still be able to call the original function from within your overridden function.
-
-### Sample
-
-The following sample shows how to log to console each time window.open() is called.
-
-        window.open = Dexie.override(window.open, function(origFunc) {
-            return function (url) {
-                console.log("Opening url: " + url);
-                return origFunc.apply(this, arguments);
-            }
-        }
+The wiki files were moved to [dexie.org](http://dexie.org). [Dexie.override()](http://dexie.org/docs/Dexie/Dexie.override()) on dexie.org.

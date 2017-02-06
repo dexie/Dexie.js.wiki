@@ -1,1 +1,1 @@
-See [Collection.toArray()](Collection.toArray())
+See [Collection.toArray()](http://dexie.org/docs/Collection/Collection.toArray())

@@ -1,16 +1,1 @@
-### Syntax
-
-    table.where(indexOrPrimKey).between(lowerBound, upperBound, includeLower, includeUpper)
-
-### Parameters
-<table>
-<tr><td>indexOrPrimKey: String</td><td>Name of an index or primary key registered in <a href="Version.stores()">Version.stores()</a></td></tr>
-<tr><td>lowerBound</td><td>Lower bound</td></tr>
-<tr><td>upperBound</td><td>Upper bound</td></tr>
-<tr><td>includeLower</td><td>Whether lowerBound should be included or not. Default: true. Specify 'false' explicitly if lowerBound should NOT be included in the results.</td></tr>
-<tr><td>includeUpper</td><td>Whether upperBound should be included or not. Default: false</td></tr>
-</table>
-
-### Return Value
-
-[Collection](Collection)
+The wiki files were moved to [dexie.org](http://dexie.org). [WhereClause.between()](http://dexie.org/docs/WhereClause/WhereClause.between()) on dexie.org.

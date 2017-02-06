@@ -1,13 +1,1 @@
-### Syntax
-
-    trans.on("abort", function () {
-        // Do stuff when transaction aborts
-    });
-
-### Example
-
-    db.transaction('rw', db.friends, function() {
-        Dexie.currentTransaction.on('abort', function(){
-            console.log('Transaction aborted');
-        });
-    });
+The wiki files were moved to [dexie.org](http://dexie.org). [Transaction.on.abort](http://dexie.org/docs/Transaction/Transaction.on.abort) on dexie.org.

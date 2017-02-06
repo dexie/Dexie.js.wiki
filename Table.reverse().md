@@ -1,12 +1,1 @@
-### Syntax
-
-    table.reverse()
-
-### Return Value
-
-[Collection](Collection)
-
-### Remarks
-
-Returns a collection ordered by primary key in reversed order.
-
+The wiki files were moved to [dexie.org](http://dexie.org). [Table.reverse()](http://dexie.org/docs/Table/Table.reverse()) on dexie.org.

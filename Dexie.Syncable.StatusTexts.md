@@ -1,17 +1,1 @@
-```js
-Dexie.Syncable.StatusTexts = {
-    "-1": "ERROR",
-    "0": "OFFLINE",
-    "1": "CONNECTING",
-    "2": "ONLINE",
-    "3": "SYNCING",
-    "4": "ERROR_WILL_RETRY"
-}
-```
-
-## See also
-
-[Dexie.Syncable.Statuses](Dexie.Syncable.Statuses)
-
-[Dexie.Syncable.js](Dexie.Syncable.js)
-
+The wiki files were moved to [dexie.org](http://dexie.org). [Dexie.Syncable.StatusTexts](http://dexie.org/docs/Syncable/Dexie.Syncable.StatusTexts) on dexie.org.

@@ -1,11 +1,1 @@
-### Syntax
-
-    collection.raw()
-
-### Return Value
-
-This Collection instance (**this**)
-
-### Remarks
-
-Makes the resulting operation ignore any subscriber to [Table.hook('reading')](Table.hook('reading')). For example, it will not map objects to their [mapped class](Table.mapToClass()).
+The wiki files were moved to [dexie.org](http://dexie.org). [Collection.raw()](http://dexie.org/docs/Collection/Collection.raw()) on dexie.org.

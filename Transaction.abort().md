@@ -1,10 +1,1 @@
-Abort the transaction.
-
-### Sample
-
-    db.transaction("rw", db.friends, db.pets, function () {
-        db.friends.add({name: "Zlatan", shoeSize: 47});
-        Dexie.currentTransaction.abort(); // Will discard all changes.
-    }).catch(function (e) {
-        // e will be an instanceof AbortError.
-    });
+The wiki files were moved to [dexie.org](http://dexie.org). [Transaction.abort()](http://dexie.org/docs/Transaction/Transaction.abort()) on dexie.org.
